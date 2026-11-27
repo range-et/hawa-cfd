@@ -1,0 +1,70 @@
+{
+  "slate": 3,
+  "name": "example_size",
+  "language": "python",
+  "intent": "Validate or resolve default grid resolution for a named example case.",
+  "contract": "CASES is ALREADY defined at module level via _prelude; NEVER define CASES locally inside example_size! If name not in CASES: raise ValueError('Unknown example'). Default n = (12 if CASES[name][0] == 'tgv3d' else 32) if size is None else size. If type(n) is not int or not (8 <= n <= 128): raise ValueError('Example size must be an integer from 8 to 128'). Return n. Reject bool via `type(n) is not int`. Note: Slate test harness runs strict Pydantic validate_call, so in test_example_size test size=7 with match='Example size must be an integer' and test size=True with bare pytest.raises(ValueError) without regex.",
+  "context": [
+    "hawa/cases/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nassert example_size('tgv2d-bgk') == 32\nassert example_size('tgv3d-bgk') == 12\nassert example_size('cavity2d-bgk') == 32\nassert example_size('poiseuille2d-guo') == 32\nwith pytest.raises(ValueError, match='Unknown example'):\n    example_size('bad')\nwith pytest.raises(ValueError, match='Example size must be an integer'):\n    example_size('tgv2d-bgk', 7)\nwith pytest.raises(ValueError):\n    example_size('tgv2d-bgk', True)"
+    }
+  ],
+  "check": [
+    "def test_example_size():",
+    "    import pytest",
+    "    ",
+    "    assert example_size('tgv2d-bgk') == 32",
+    "    assert example_size('tgv3d-bgk') == 12",
+    "    assert example_size('cavity2d-bgk') == 32",
+    "    assert example_size('poiseuille2d-guo') == 32",
+    "    ",
+    "    with pytest.raises(ValueError, match='Unknown example'):",
+    "        example_size('bad')",
+    "    ",
+    "    with pytest.raises(ValueError, match='Example size must be an integer'):",
+    "        example_size('tgv2d-bgk', 7)",
+    "    ",
+    "    with pytest.raises(ValueError):",
+    "        example_size('tgv2d-bgk', True)"
+  ],
+  "verification": {
+    "nodeId": "hawa/cases/example_size",
+    "state": "passed",
+    "timestamp": 1795779550605,
+    "sourceHash": "sha256:51ebd24bdb8d00f38545b3b29db438644c6799844707dcbf391af4f30cb6a1f3",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Optional"
+  ],
+  "uses": [
+    "hawa/cases/_prelude"
+  ],
+  "code": [
+    "def example_size(name: str, size: Optional[int] = None) -> int:",
+    "    if name not in CASES:",
+    "        raise ValueError('Unknown example')",
+    "    ",
+    "    if size is None:",
+    "        n = 12 if CASES[name][0] == 'tgv3d' else 32",
+    "    else:",
+    "        n = size",
+    "    ",
+    "    if type(n) is not int or not (8 <= n <= 128):",
+    "        raise ValueError('Example size must be an integer from 8 to 128')",
+    "    ",
+    "    return n"
+  ]
+}

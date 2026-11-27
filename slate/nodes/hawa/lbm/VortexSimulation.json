@@ -1,0 +1,31 @@
+{
+  "slate": 3,
+  "name": "VortexSimulation",
+  "language": "python",
+  "kind": "class",
+  "intent": "Standalone persistent D2Q9 BGK Taylor-Green vortex simulation.",
+  "contract": "Holds populations f, velocity weights, initial velocity/mass, and provides advance, diagnostics, and snapshot.",
+  "context": [
+    "hawa/backends/Backend"
+  ],
+  "locked": true,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "import time",
+    "from typing import Any, Dict, Optional, Tuple",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/backends/Backend"
+  ],
+  "code": [
+    "class VortexSimulation:",
+    "    backend: Backend",
+    "    config: Any",
+    "    iteration: int",
+    "    elapsed_seconds: float",
+    "    f: torch.Tensor"
+  ],
+  "order": 2
+}

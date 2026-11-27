@@ -1,0 +1,105 @@
+{
+  "slate": 3,
+  "name": "wing_analysis",
+  "language": "python",
+  "intent": "Prandtl linear lifting-line finite-wing solver with optional attached-flow polar profile drag integration.",
+  "contract": "Validate all numeric args finite and min(span, root_chord, tip_chord) > 0.0 else raise ValueError('Finite conditions and positive dimensions required'). Require type(stations) is int and 5 <= stations <= 101 else raise ValueError('Stations must be 5..101'). Build theta = np.arange(1, stations+1)*np.pi/(stations+1), y = -0.5*span*np.cos(theta), eta = np.abs(2*y/span), chord = root_chord + (tip_chord - root_chord)*eta, modes = np.arange(1, stations+1), matrix = np.sin(theta[:, None]*modes)*(2*span/(np.pi*chord[:, None]) + modes/np.sin(theta[:, None])), rhs = np.deg2rad(alpha + twist*eta - alpha_zero), coeff = np.linalg.solve(matrix, rhs). Compute area = span*(root_chord + tip_chord)/2.0, ar = span*span/area, cl = float(np.pi*ar*coeff[0]), cdi = float(np.pi*ar*np.sum(modes*coeff**2)), circulation = 2*span*(np.sin(theta[:, None]*modes) @ coeff). Build result dict with CL, CDi, area, aspect_ratio, span_positions, section_cl = (2.0 * circulation / chord).tolist() (EXACT formula, NOT a custom sine series!), chords, limits. If polar is not None, compute effective = np.rad2deg(np.asarray(result['section_cl'])/(2*np.pi)) + alpha_zero, positions = np.r_[-span/2, y, span/2], chords_full = np.r_[tip_chord, chord, tip_chord], points = [operating_point(polar, float(a)) for a in np.r_[alpha_zero, effective, alpha_zero]], cd_profile = float(np.trapezoid(np.array([pt['cd'] for pt in points])*chords_full, positions)/area), update CD_profile, CD_total, polar_source, effective_alpha, and extend limits. Keep <= 40 lines. In test_wing_analysis, import numpy as np and pytest inside test.",
+  "context": [
+    "hawa/airfoils/operating_point"
+  ],
+  "cases": [
+    {
+      "code": "import pytest, numpy as np\nz = wing_analysis(2.0, 0.3, 0.3, 0.0)\na = wing_analysis(2.0, 0.3, 0.3, 4.0)\nb = wing_analysis(2.0, 0.3, 0.3, -4.0)\nassert z['CL'] == pytest.approx(0.0, abs=1e-12) and a['CL'] == pytest.approx(-b['CL']) and a['CDi'] > 0.0\nnp.testing.assert_allclose(a['section_cl'], a['section_cl'][::-1], atol=1e-12)"
+    }
+  ],
+  "check": [
+    "def test_wing_analysis():",
+    "    import pytest",
+    "    import numpy as np",
+    "    ",
+    "    # Case \"case_1\"",
+    "    z = wing_analysis(2.0, 0.3, 0.3, 0.0)",
+    "    a = wing_analysis(2.0, 0.3, 0.3, 4.0)",
+    "    b = wing_analysis(2.0, 0.3, 0.3, -4.0)",
+    "    assert z['CL'] == pytest.approx(0.0, abs=1e-12)",
+    "    assert a['CL'] == pytest.approx(-b['CL'])",
+    "    assert a['CDi'] > 0.0",
+    "    np.testing.assert_allclose(a['section_cl'], a['section_cl'][::-1], atol=1e-12)",
+    "    ",
+    "    # Additional validation",
+    "    with pytest.raises(ValueError, match='Finite conditions and positive dimensions required'):",
+    "        wing_analysis(0.0, 0.3, 0.3, 0.0)",
+    "    with pytest.raises(ValueError, match='Stations must be 5..101'):",
+    "        wing_analysis(2.0, 0.3, 0.3, 0.0, stations=4)",
+    "    with pytest.raises(ValueError, match='Stations must be 5..101'):",
+    "        wing_analysis(2.0, 0.3, 0.3, 0.0, stations=102)"
+  ],
+  "verification": {
+    "nodeId": "hawa/airfoils/wing_analysis",
+    "state": "passed",
+    "timestamp": 1795780735764,
+    "sourceHash": "sha256:80bda879178c6ccb569220b99b805f5037b7877179f330e493d4d3c7521530ec",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Optional",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/airfoils/operating_point"
+  ],
+  "code": [
+    "def wing_analysis(span: float, root_chord: float, tip_chord: float, alpha: float, twist: float = 0.0, alpha_zero: float = 0.0, stations: int = 21, polar: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:",
+    "    if not all(np.isfinite(x) for x in [span, root_chord, tip_chord, alpha, twist, alpha_zero]):",
+    "        raise ValueError('Finite conditions and positive dimensions required')",
+    "    if min(span, root_chord, tip_chord) <= 0.0:",
+    "        raise ValueError('Finite conditions and positive dimensions required')",
+    "    if type(stations) is not int or not (5 <= stations <= 101):",
+    "        raise ValueError('Stations must be 5..101')",
+    "    ",
+    "    theta = np.arange(1, stations + 1) * np.pi / (stations + 1)",
+    "    y = -0.5 * span * np.cos(theta)",
+    "    eta = np.abs(2 * y / span)",
+    "    chord = root_chord + (tip_chord - root_chord) * eta",
+    "    modes = np.arange(1, stations + 1)",
+    "    matrix = np.sin(theta[:, None] * modes) * (2 * span / (np.pi * chord[:, None]) + modes / np.sin(theta[:, None]))",
+    "    rhs = np.deg2rad(alpha + twist * eta - alpha_zero)",
+    "    coeff = np.linalg.solve(matrix, rhs)",
+    "    ",
+    "    area = span * (root_chord + tip_chord) / 2.0",
+    "    ar = span * span / area",
+    "    cl = float(np.pi * ar * coeff[0])",
+    "    cdi = float(np.pi * ar * np.sum(modes * coeff ** 2))",
+    "    circulation = 2 * span * (np.sin(theta[:, None] * modes) @ coeff)",
+    "    section_cl = (2.0 * circulation / chord).tolist()",
+    "    ",
+    "    result = {",
+    "        'CL': cl, 'CDi': cdi, 'area': area, 'aspect_ratio': ar,",
+    "        'span_positions': y, 'section_cl': section_cl, 'chords': chord,",
+    "        'limits': {'alpha_min': -90.0, 'alpha_max': 90.0}",
+    "    }",
+    "    ",
+    "    if polar is not None:",
+    "        effective = np.rad2deg(np.asarray(result['section_cl']) / (2 * np.pi)) + alpha_zero",
+    "        positions = np.r_[-span / 2, y, span / 2]",
+    "        chords_full = np.r_[tip_chord, chord, tip_chord]",
+    "        points = [operating_point(polar, float(a)) for a in np.r_[alpha_zero, effective, alpha_zero]]",
+    "        cd_profile = float(np.trapezoid(np.array([pt['cd'] for pt in points]) * chords_full, positions) / area)",
+    "        result['CD_profile'] = cd_profile",
+    "        result['CD_total'] = cdi + cd_profile",
+    "        result['polar_source'] = polar",
+    "        result['effective_alpha'] = effective.tolist()",
+    "        result['limits'] = {'alpha_min': -90.0, 'alpha_max': 90.0}",
+    "    ",
+    "    return result"
+  ]
+}

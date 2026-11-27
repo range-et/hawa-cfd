@@ -1,0 +1,42 @@
+{
+  "slate": 3,
+  "name": "native_available",
+  "classOwner": "hawa/collision/SmagorinskyV1",
+  "intent": "Report that SmagorinskyV1 uses the portable PyTorch tensor path without native kernels.",
+  "contract": "Always return False without accessing instance attributes so it works even on object.__new__(SmagorinskyV1).",
+  "check": [
+    "def test_native_available():",
+    "    # Construct instance without calling __init__ to verify contract",
+    "    instance = object.__new__(SmagorinskyV1)",
+    "    result = instance.native_available()",
+    "    assert result is False",
+    "    assert isinstance(result, bool)",
+    "    ",
+    "    # Also test with normal construction",
+    "    instance2 = SmagorinskyV1(tau=1.0, smagorinsky_constant=0.17)",
+    "    result2 = instance2.native_available()",
+    "    assert result2 is False",
+    "    assert isinstance(result2, bool)"
+  ],
+  "verification": {
+    "nodeId": "hawa/collision/SmagorinskyV1/native_available",
+    "state": "passed",
+    "timestamp": 1795775552432,
+    "sourceHash": "sha256:8c7acca9b6621c6927f605809476726f9053b84f3d554504488e7cb046d65990",
+    "pydanticValid": true,
+    "testsPassed": 1,
+    "testsTotal": 1,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def native_available(self) -> bool:",
+    "    return False"
+  ]
+}

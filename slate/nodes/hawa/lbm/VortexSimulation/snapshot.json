@@ -1,0 +1,58 @@
+{
+  "slate": 3,
+  "name": "snapshot",
+  "language": "python",
+  "classOwner": "hawa/lbm/VortexSimulation",
+  "intent": "Export detached NumPy copies of density, velocity, and iteration.",
+  "contract": "Call rho, u = self.fields() and return {'density': rho.cpu().numpy().copy(), 'velocity': u.cpu().numpy().copy(), 'iteration': self.iteration}. Decorate with @torch.no_grad(). In test_snapshot, import torch inside test (Backend, VortexConfig, VortexSimulation are ALREADY in scope — do NOT write from vortex import ...).",
+  "cases": [
+    {
+      "code": "import torch\nsim = VortexSimulation(Backend(torch.device('cpu'), 'cpu'), VortexConfig(size=16))\ns = sim.snapshot()\nassert set(s) == {'density', 'velocity', 'iteration'} and s['iteration'] == 0"
+    }
+  ],
+  "check": [
+    "import numpy as np",
+    "",
+    "def test_snapshot():",
+    "    import torch",
+    "    sim = VortexSimulation(Backend(torch.device('cpu'), 'cpu'), VortexConfig(size=16))",
+    "    s = sim.snapshot()",
+    "    assert set(s) == {'density', 'velocity', 'iteration'}",
+    "    assert s['iteration'] == 0",
+    "    assert isinstance(s['density'], np.ndarray)",
+    "    assert isinstance(s['velocity'], np.ndarray)",
+    "    assert s['density'].shape == (16, 16)",
+    "    assert s['velocity'].shape == (2, 16, 16)"
+  ],
+  "verification": {
+    "nodeId": "hawa/lbm/VortexSimulation/snapshot",
+    "state": "passed",
+    "timestamp": 1795779988496,
+    "sourceHash": "sha256:bb4a177c3841fae278dad6a0bf0aea568f713b537f5c9af53c9f0c035ce551b1",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import torch"
+  ],
+  "code": [
+    "@torch.no_grad()",
+    "def snapshot(self) -> Dict[str, Any]:",
+    "    rho, u = self.fields()",
+    "    return {",
+    "        'density': rho.cpu().numpy().copy(),",
+    "        'velocity': u.cpu().numpy().copy(),",
+    "        'iteration': self.iteration",
+    "    }"
+  ]
+}

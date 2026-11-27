@@ -1,0 +1,91 @@
+{
+  "slate": 3,
+  "name": "read_airfoil",
+  "language": "python",
+  "intent": "Parse Selig or Lednicer airfoil coordinate file and normalize to unit chord.",
+  "contract": "Let p = Path(path); reject if p.stat().st_size > 2_000_000 with ValueError('Coordinate file exceeds 2 MB'). Parse utf-8-sig text lines replacing ',' with ' ', collecting 2-float rows (ignoring non-numeric title lines). Require xy = np.array(rows, float) with ndim == 2, len(xy) >= 5, np.isfinite(xy).all() else raise ValueError('Expected finite two-column airfoil coordinates'). Detect Lednicer by inspecting xy[0] directly (NOT lines[0]!): if np.all(xy[0] >= 2) and np.all(xy[0] == np.floor(xy[0])): nu, nl = map(int, xy[0]); xy = xy[1:]; verify len(xy) == nu + nl else raise ValueError('Lednicer point counts do not match'); xy = np.concatenate((xy[:nu][::-1], xy[nu:])). Deduplicate consecutive points <= 1e-12 apart; require chord = np.ptp(xy[:, 0]) > 0.0 else ValueError('Airfoil chord must be positive'); shift x to min 0.0 and divide xy by chord; reject len(xy) > 10000 with ValueError('Limit airfoils to 10000 coordinates'). Return {'name': p.stem, 'coordinates': xy.tolist(), 'source': str(p.resolve()), 'original_text': text}. In test_read_airfoil, import numpy as np, tempfile, pathlib and check Selig and Lednicer formats match.",
+  "cases": [
+    {
+      "code": "import tempfile, pathlib, numpy as np\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'f.dat'\n    p.write_text('foil\\n1 0\\n0.5 0.1\\n0 0\\n0.5 -0.1\\n1 0\\n')\n    a = read_airfoil(p)\n    p.write_text('foil\\n3 3\\n0 0\\n0.5 0.1\\n1 0\\n\\n0 0\\n0.5 -0.1\\n1 0\\n')\n    b = read_airfoil(p)\n    assert a['name'] == 'f' and len(a['coordinates']) == 5\n    np.testing.assert_allclose(a['coordinates'], b['coordinates'])"
+    }
+  ],
+  "check": [
+    "def test_read_airfoil():",
+    "    import tempfile",
+    "    import pathlib",
+    "    import numpy as np",
+    "    ",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        p = pathlib.Path(td) / 'f.dat'",
+    "        p.write_text('foil\\n1 0\\n0.5 0.1\\n0 0\\n0.5 -0.1\\n1 0\\n')",
+    "        a = read_airfoil(p)",
+    "        p.write_text('foil\\n3 3\\n0 0\\n0.5 0.1\\n1 0\\n\\n0 0\\n0.5 -0.1\\n1 0\\n')",
+    "        b = read_airfoil(p)",
+    "        assert a['name'] == 'f' and len(a['coordinates']) == 5",
+    "        np.testing.assert_allclose(a['coordinates'], b['coordinates'])"
+  ],
+  "verification": {
+    "nodeId": "hawa/airfoils/read_airfoil",
+    "state": "passed",
+    "timestamp": 1795780729903,
+    "sourceHash": "sha256:d730ad6d4939e71a3bbeeb340c96d1cfb743f5bf4ca8784056f10d8aae3311c4",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def read_airfoil(path: Any) -> Dict[str, Any]:",
+    "    p = Path(path)",
+    "    if p.stat().st_size > 2_000_000:",
+    "        raise ValueError('Coordinate file exceeds 2 MB')",
+    "    text = p.read_text(encoding='utf-8-sig')",
+    "    lines = [line.strip().replace(',', ' ') for line in text.splitlines() if line.strip()]",
+    "    rows = []",
+    "    for line in lines:",
+    "        parts = line.split()",
+    "        if len(parts) == 2:",
+    "            try:",
+    "                rows.append([float(parts[0]), float(parts[1])])",
+    "            except ValueError:",
+    "                continue",
+    "    xy = np.array(rows, dtype=float)",
+    "    if xy.ndim != 2 or xy.shape[1] != 2 or len(xy) < 5 or not np.isfinite(xy).all():",
+    "        raise ValueError('Expected finite two-column airfoil coordinates')",
+    "    # Detect Lednicer by inspecting xy[0] directly",
+    "    if np.all(xy[0] >= 2) and np.all(xy[0] == np.floor(xy[0])):",
+    "        nu, nl = map(int, xy[0])",
+    "        xy = xy[1:]",
+    "        if len(xy) != nu + nl:",
+    "            raise ValueError('Lednicer point counts do not match')",
+    "        xy = np.concatenate((xy[:nu][::-1], xy[nu:]))",
+    "    # Deduplicate consecutive points <= 1e-12 apart",
+    "    if len(xy) > 1:",
+    "        mask = np.ones(len(xy), dtype=bool)",
+    "        for i in range(1, len(xy)):",
+    "            if np.linalg.norm(xy[i] - xy[i-1]) <= 1e-12:",
+    "                mask[i] = False",
+    "        xy = xy[mask]",
+    "    if len(xy) < 5:",
+    "        raise ValueError('Expected finite two-column airfoil coordinates')",
+    "    if len(xy) > 10000:",
+    "        raise ValueError('Limit airfoils to 10000 coordinates')",
+    "    chord = np.ptp(xy[:, 0])",
+    "    if chord <= 0:",
+    "        raise ValueError('Airfoil chord must be positive')",
+    "    xy[:, 0] -= xy[:, 0].min()",
+    "    xy /= chord",
+    "    return {'name': p.stem, 'coordinates': xy.tolist(), 'source': str(p.resolve()), 'original_text': text}"
+  ]
+}

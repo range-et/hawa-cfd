@@ -1,0 +1,90 @@
+{
+  "slate": 3,
+  "name": "make_case",
+  "language": "python",
+  "intent": "Construct Lettuce flow and Simulation for a named benchmark case.",
+  "contract": "CASES and example_size are ALREADY imported/defined at module level; NEVER redefine CASES or example_size locally! Call n = example_size(name, size) and unpack flow_type, collision_type = CASES[name]. Use `import lettuce as lt` (pre-declared). Build common = dict(context=context, reynolds_number=10, mach_number=0.05), force = None. Branch flow_type: startswith('tgv') -> dimension = 3 if flow_type == 'tgv3d' else 2, lt.TaylorGreenVortex(resolution=[n] * dimension, **common); 'cavity2d' -> lt.Cavity2D(resolution=n, **common); 'poiseuille2d' -> set common['reynolds_number'] = 1, lt.PoiseuilleFlow2D(resolution=n, initialize_with_zeros=True, **common), force = lt.Guo(flow, flow.units.relaxation_parameter_lu, flow.units.convert_acceleration_to_lu(flow.acceleration)); else raise ValueError('Unknown flow: ' + flow_type). Read tau = flow.units.relaxation_parameter_lu; select lt.TRTCollision(tau), lt.SmagorinskyCollision(tau), or lt.BGKCollision(tau, force=force). Return (flow, lt.Simulation(flow=flow, collision=collision, reporter=[])). In test_make_case, import lettuce as lt and torch inside the test and test 'tgv2d-bgk' and 'cavity2d-bgk' (NOT non-existent 'poiseuille2d-bgk'). Note: Cavity2D.resolution is [n, n] (list), so check tuple(flow.resolution) == (8, 8), NOT flow.resolution == 8.",
+  "context": [
+    "hawa/cases/_prelude",
+    "hawa/cases/example_size"
+  ],
+  "cases": [
+    {
+      "code": "import torch, lettuce as lt\nctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)\nflow, sim = make_case('tgv2d-bgk', ctx, 8)\nassert tuple(flow.resolution) == (8, 8) and sim is not None"
+    }
+  ],
+  "check": [
+    "def test_make_case():",
+    "    import lettuce as lt",
+    "    import torch",
+    "    ",
+    "    ctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)",
+    "    ",
+    "    # Test tgv2d-bgk",
+    "    flow, sim = make_case('tgv2d-bgk', ctx, 8)",
+    "    assert tuple(flow.resolution) == (8, 8)",
+    "    assert sim is not None",
+    "    ",
+    "    # Test cavity2d-bgk",
+    "    flow, sim = make_case('cavity2d-bgk', ctx, 8)",
+    "    assert tuple(flow.resolution) == (8, 8)",
+    "    assert sim is not None"
+  ],
+  "verification": {
+    "nodeId": "hawa/cases/make_case",
+    "state": "passed",
+    "timestamp": 1795779789027,
+    "sourceHash": "sha256:9e94140e6cb7c87aa89880af53324141c46df3a094d20414b4d43b821bf8143b",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Optional, Tuple",
+    "import lettuce as lt"
+  ],
+  "uses": [
+    "hawa/cases/_prelude",
+    "hawa/cases/example_size"
+  ],
+  "code": [
+    "def make_case(name: str, context: Any, size: Optional[int] = None) -> Tuple[Any, Any]:",
+    "    n = example_size(name, size)",
+    "    flow_type, collision_type = CASES[name]",
+    "    ",
+    "    common = dict(context=context, reynolds_number=10, mach_number=0.05)",
+    "    force = None",
+    "    ",
+    "    if flow_type.startswith('tgv'):",
+    "        dimension = 3 if flow_type == 'tgv3d' else 2",
+    "        flow = lt.TaylorGreenVortex(resolution=[n] * dimension, **common)",
+    "    elif flow_type == 'cavity2d':",
+    "        flow = lt.Cavity2D(resolution=[n, n], **common)",
+    "    elif flow_type == 'poiseuille2d':",
+    "        common['reynolds_number'] = 1",
+    "        flow = lt.PoiseuilleFlow2D(resolution=n, initialize_with_zeros=True, **common)",
+    "        force = lt.Guo(flow, flow.units.relaxation_parameter_lu, flow.units.convert_acceleration_to_lu(flow.acceleration))",
+    "    else:",
+    "        raise ValueError('Unknown flow: ' + flow_type)",
+    "    ",
+    "    tau = flow.units.relaxation_parameter_lu",
+    "    ",
+    "    if collision_type == 'trt':",
+    "        collision = lt.TRTCollision(tau)",
+    "    elif collision_type == 'smagorinsky':",
+    "        collision = lt.SmagorinskyCollision(tau)",
+    "    elif collision_type == 'bgk':",
+    "        collision = lt.BGKCollision(tau, force=force)",
+    "    else:",
+    "        raise ValueError('Unknown collision type: ' + collision_type)",
+    "    ",
+    "    return flow, lt.Simulation(flow=flow, collision=collision, reporter=[])"
+  ]
+}

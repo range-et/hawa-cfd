@@ -1,0 +1,46 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/step/StepCoordinator",
+  "intent": "Initialize StepCoordinator bound to a Lettuce simulation.",
+  "contract": "Set self.simulation = simulation, self.after_collision = [], self.after_stream = [], self.names = set(). In test___init__, pass a dummy object directly to StepCoordinator(obj).",
+  "cases": [
+    {
+      "code": "s = StepCoordinator(object())\nassert s.after_collision == [] and s.after_stream == [] and s.names == set()"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    s = StepCoordinator(object())",
+    "    assert s.after_collision == []",
+    "    assert s.after_stream == []",
+    "    assert s.names == set()"
+  ],
+  "verification": {
+    "nodeId": "hawa/step/StepCoordinator/__init__",
+    "state": "passed",
+    "timestamp": 1795779028359,
+    "sourceHash": "sha256:b868a418cb1387557c945fb4e11ab5f8810dec5ca390cdd12c249ca1732c425b",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def __init__(self, simulation: Any) -> None:",
+    "    self.simulation = simulation",
+    "    self.after_collision = []",
+    "    self.after_stream = []",
+    "    self.names = set()"
+  ]
+}

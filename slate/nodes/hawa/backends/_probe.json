@@ -1,0 +1,57 @@
+{
+  "slate": 3,
+  "name": "_probe",
+  "language": "python",
+  "intent": "Verify tensor allocation, roll, where, and reduction ops on candidate device.",
+  "contract": "Inside `with torch.no_grad():`, create x = torch.arange(16, dtype=torch.float32, device=device).reshape(4, 4), y = torch.roll(x, (1, -1), (0, 1)), compute actual = torch.where(y >= 0, y * 0.5, y).sum().cpu().item(). If abs(actual - 60.0) > 1e-5, raise RuntimeError('Device operation probe returned incorrect results'). In test__probe, import torch inside the test.",
+  "cases": [
+    {
+      "code": "import torch\nassert _probe(torch.device('cpu')) is None"
+    }
+  ],
+  "check": [
+    "def test__probe():",
+    "    import torch",
+    "    # Case \"case_1\": code=\"import torch\\nassert _probe(torch.device('cpu')) is None\"",
+    "    assert _probe(torch.device('cpu')) is None",
+    "    ",
+    "    # Additional verification for correctness",
+    "    result = _probe(torch.device('cpu'))",
+    "    assert result is None",
+    "    ",
+    "    # Verify with approximate comparison via manual check",
+    "    with torch.no_grad():",
+    "        x = torch.arange(16, dtype=torch.float32, device='cpu').reshape(4, 4)",
+    "        y = torch.roll(x, (1, -1), (0, 1))",
+    "        actual = torch.where(y >= 0, y * 0.5, y).sum().cpu().item()",
+    "        assert abs(actual - 60.0) <= 1e-5"
+  ],
+  "verification": {
+    "nodeId": "hawa/backends/_probe",
+    "state": "passed",
+    "timestamp": 1795778984141,
+    "sourceHash": "sha256:805742cfbc7f1b7db1ffdb54d834284b35ad4efe67e124ac1e34a5262b92e07b",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "import torch"
+  ],
+  "code": [
+    "def _probe(device: torch.device) -> None:",
+    "    with torch.no_grad():",
+    "        x = torch.arange(16, dtype=torch.float32, device=device).reshape(4, 4)",
+    "        y = torch.roll(x, (1, -1), (0, 1))",
+    "        actual = torch.where(y >= 0, y * 0.5, y).sum().cpu().item()",
+    "        if abs(actual - 60.0) > 1e-5:",
+    "            raise RuntimeError('Device operation probe returned incorrect results')"
+  ]
+}

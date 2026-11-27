@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "MeasuredBounceBack",
+  "language": "python",
+  "kind": "class",
+  "intent": "Full-way bounce-back boundary recording per-step X/Y/Z momentum exchange on obstacle/fluid links.",
+  "contract": "Subclasses lt.BounceBackBoundary. __init__ computes per-direction fluid-source masks and initializes deque history; __call__ sums 2*f*e into history then calls super().__call__(flow).",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "from __future__ import annotations",
+    "from collections import deque",
+    "import math",
+    "from typing import Any, Callable, Dict, List, Optional, Tuple",
+    "import lettuce as lt",
+    "import numpy as np",
+    "import torch"
+  ],
+  "uses": [],
+  "code": [
+    "class MeasuredBounceBack(lt.BounceBackBoundary):",
+    "    links: List[Tuple[int, Any, torch.Tensor]]",
+    "    history: deque"
+  ],
+  "order": 1
+}

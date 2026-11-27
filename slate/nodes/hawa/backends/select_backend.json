@@ -1,0 +1,108 @@
+{
+  "slate": 3,
+  "name": "select_backend",
+  "language": "python",
+  "intent": "Select explicit or auto PyTorch backend device and verify it via _probe.",
+  "contract": "Lowercase requested; if 'cuda', normalize to 'cuda:0'. If not 'auto', parse device = torch.device(requested), wrapping RuntimeError/ValueError into ValueError('Use auto, cpu, mps, or cuda:<index>'). Reject if device is not None and (device.type not in ('cpu', 'mps', 'cuda') or (device.type != 'cuda' and device.index is not None)) with ValueError('Use auto, cpu, mps, or cuda:<index>'). Build candidates = [device] or [torch.device('cuda:0'), torch.device('mps'), torch.device('cpu')]. For each candidate: check cuda.is_available / backends.mps.is_available (raising RuntimeError on unavailable), call _probe(candidate), build backend = Backend(candidate, requested, notes), backend.synchronize(), return backend. On (RuntimeError, NotImplementedError), re-raise RuntimeError('Cannot use ...') if explicit device was given, else append note; if all fail raise RuntimeError('No usable backend: ' + '; '.join(notes)).",
+  "context": [
+    "hawa/backends/Backend",
+    "hawa/backends/_probe"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nb = select_backend('cpu')\nassert str(b.device) == 'cpu'\nwith pytest.raises(ValueError, match='Use auto, cpu, mps, or cuda'):\n    select_backend('cpu:0')\nwith pytest.raises(ValueError, match='Use auto, cpu, mps, or cuda'):\n    select_backend('invalid_dev')"
+    }
+  ],
+  "check": [
+    "import pytest",
+    "import torch",
+    "",
+    "def test_select_backend():",
+    "    # Case 1: basic cpu selection",
+    "    b = select_backend('cpu')",
+    "    assert str(b.device) == 'cpu'",
+    "    ",
+    "    # Invalid device indices",
+    "    with pytest.raises(ValueError, match='Use auto, cpu, mps, or cuda'):",
+    "        select_backend('cpu:0')",
+    "    ",
+    "    with pytest.raises(ValueError, match='Use auto, cpu, mps, or cuda'):",
+    "        select_backend('invalid_dev')",
+    "    ",
+    "    # Test auto selection (should succeed on any environment with at least one backend)",
+    "    try:",
+    "        b_auto = select_backend('auto')",
+    "        assert b_auto.device.type in ('cpu', 'mps', 'cuda')",
+    "    except RuntimeError as e:",
+    "        if 'No usable backend' not in str(e):",
+    "            raise",
+    "    ",
+    "    # Test explicit cuda selection when available",
+    "    if torch.cuda.is_available():",
+    "        b_cuda = select_backend('cuda')",
+    "        assert b_cuda.device.type == 'cuda'",
+    "        assert b_cuda.device.index == 0"
+  ],
+  "verification": {
+    "nodeId": "hawa/backends/select_backend",
+    "state": "passed",
+    "timestamp": 1795779059233,
+    "sourceHash": "sha256:f8663c1382ca75085a1e53c489017844c6c3cb60feaa72ce0a891d6c30e87578",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "import torch",
+    "from typing import List"
+  ],
+  "uses": [
+    "hawa/backends/Backend",
+    "hawa/backends/_probe"
+  ],
+  "code": [
+    "def select_backend(requested: str = \"auto\") -> Backend:",
+    "    requested = requested.lower()",
+    "    if requested == \"cuda\":",
+    "        requested = \"cuda:0\"",
+    "    ",
+    "    device = None",
+    "    if requested != \"auto\":",
+    "        try:",
+    "            device = torch.device(requested)",
+    "        except (RuntimeError, ValueError):",
+    "            raise ValueError(\"Use auto, cpu, mps, or cuda:<index>\")",
+    "        ",
+    "        if device.type not in (\"cpu\", \"mps\", \"cuda\") or (device.type != \"cuda\" and device.index is not None):",
+    "            raise ValueError(\"Use auto, cpu, mps, or cuda:<index>\")",
+    "    ",
+    "    candidates = [device] if device is not None else [torch.device(\"cuda:0\"), torch.device(\"mps\"), torch.device(\"cpu\")]",
+    "    notes: List[str] = []",
+    "    ",
+    "    for cand in candidates:",
+    "        try:",
+    "            if cand.type == \"cuda\" and not torch.cuda.is_available():",
+    "                raise RuntimeError(\"CUDA not available\")",
+    "            if cand.type == \"mps\" and not torch.backends.mps.is_available():",
+    "                raise RuntimeError(\"MPS not available\")",
+    "            ",
+    "            _probe(cand)",
+    "            backend = Backend(cand, requested, notes)",
+    "            backend.synchronize()",
+    "            return backend",
+    "        except (RuntimeError, NotImplementedError) as e:",
+    "            msg = str(e) if str(e) else \"Unknown error\"",
+    "            if device is not None:",
+    "                raise RuntimeError(f\"Cannot use {cand}: {msg}\")",
+    "            notes.append(f\"{cand}: {msg}\")",
+    "    ",
+    "    raise RuntimeError(\"No usable backend: \" + \"; \".join(notes))"
+  ]
+}

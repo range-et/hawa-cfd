@@ -1,0 +1,46 @@
+{
+  "slate": 3,
+  "name": "synchronize",
+  "language": "python",
+  "classOwner": "hawa/backends/Backend",
+  "intent": "Synchronize active GPU backend device when applicable.",
+  "contract": "If self.device.type == 'cuda', call torch.cuda.synchronize(self.device); elif self.device.type == 'mps', call torch.mps.synchronize(); otherwise do nothing. In test_synchronize, import torch inside the test and construct Backend(torch.device('cpu'), 'cpu').synchronize().",
+  "cases": [
+    {
+      "code": "import torch\nb = Backend(torch.device('cpu'), 'cpu')\nassert b.synchronize() is None"
+    }
+  ],
+  "check": [
+    "def test_synchronize():",
+    "    import torch",
+    "    b = Backend(torch.device('cpu'), 'cpu')",
+    "    assert b.synchronize() is None"
+  ],
+  "verification": {
+    "nodeId": "hawa/backends/Backend/synchronize",
+    "state": "passed",
+    "timestamp": 1795778989654,
+    "sourceHash": "sha256:841838809d37a50778fa8961b851ab6adcf2cdeaba12fa8bd9adb603b89d0e56",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import torch"
+  ],
+  "code": [
+    "def synchronize(self) -> None:",
+    "    if self.device.type == 'cuda':",
+    "        torch.cuda.synchronize(self.device)",
+    "    elif self.device.type == 'mps':",
+    "        torch.mps.synchronize()",
+    "    return None"
+  ]
+}

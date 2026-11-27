@@ -1,0 +1,50 @@
+{
+  "slate": 3,
+  "name": "_equilibrium",
+  "language": "python",
+  "classOwner": "hawa/lbm/VortexSimulation",
+  "intent": "Compute D2Q9 equilibrium populations f_eq(rho, u).",
+  "contract": "Compute cu = self.c[:, 0, None, None] * u[0] + self.c[:, 1, None, None] * u[1], uu = (u * u).sum(dim=0), return self.w * rho * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * uu). In test__equilibrium, import torch and pytest inside test and use `sim = object.__new__(VortexSimulation); sim.c = torch.tensor([(0,0),(1,0),(0,1),(-1,0),(0,-1),(1,1),(-1,1),(-1,-1),(1,-1)], dtype=torch.float32); sim.w = torch.tensor([4/9,1/9,1/9,1/9,1/9,1/36,1/36,1/36,1/36], dtype=torch.float32)[:, None, None]` so _equilibrium tests without calling __init__.",
+  "cases": [
+    {
+      "code": "import torch, pytest\nsim = object.__new__(VortexSimulation)\nsim.c = torch.tensor([(0,0),(1,0),(0,1),(-1,0),(0,-1),(1,1),(-1,1),(-1,-1),(1,-1)], dtype=torch.float32)\nsim.w = torch.tensor([4/9,1/9,1/9,1/9,1/9,1/36,1/36,1/36,1/36], dtype=torch.float32)[:, None, None]\nrho = torch.ones((16, 16)); u = torch.zeros((2, 16, 16))\nfeq = sim._equilibrium(rho, u)\nassert float(feq.sum()) == pytest.approx(256.0, rel=1e-5)"
+    }
+  ],
+  "check": [
+    "def test__equilibrium():",
+    "    import torch",
+    "    import pytest",
+    "    sim = object.__new__(VortexSimulation)",
+    "    sim.c = torch.tensor([(0,0),(1,0),(0,1),(-1,0),(0,-1),(1,1),(-1,1),(-1,-1),(1,-1)], dtype=torch.float32)",
+    "    sim.w = torch.tensor([4/9,1/9,1/9,1/9,1/9,1/36,1/36,1/36,1/36], dtype=torch.float32)[:, None, None]",
+    "    rho = torch.ones((16, 16))",
+    "    u = torch.zeros((2, 16, 16))",
+    "    feq = sim._equilibrium(rho, u)",
+    "    assert float(feq.sum()) == pytest.approx(256.0, rel=1e-5)"
+  ],
+  "verification": {
+    "nodeId": "hawa/lbm/VortexSimulation/_equilibrium",
+    "state": "passed",
+    "timestamp": 1795779786474,
+    "sourceHash": "sha256:349e7920a90e7980487b6caec33e459c40c31325e79e88000941e6f86a37695c",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "import torch"
+  ],
+  "code": [
+    "def _equilibrium(self, rho: torch.Tensor, u: torch.Tensor) -> torch.Tensor:",
+    "    cu = self.c[:, 0, None, None] * u[0] + self.c[:, 1, None, None] * u[1]",
+    "    uu = (u * u).sum(dim=0)",
+    "    return self.w * rho * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * uu)"
+  ]
+}

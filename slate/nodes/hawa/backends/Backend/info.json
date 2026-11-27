@@ -1,0 +1,59 @@
+{
+  "slate": 3,
+  "name": "info",
+  "language": "python",
+  "classOwner": "hawa/backends/Backend",
+  "intent": "Return JSON-serializable backend metadata dictionary.",
+  "contract": "Return dict with exact keys: 'requested': self.requested, 'selected': str(self.device), 'torch': torch.__version__, 'cuda_available': torch.cuda.is_available(), 'mps_available': torch.backends.mps.is_available(), 'notes': self.notes. In test_info, import torch inside the test and construct Backend(torch.device('cpu'), 'auto', ['n1']) directly.",
+  "cases": [
+    {
+      "code": "import torch\ninfo = Backend(torch.device('cpu'), 'auto', ['ok']).info()\nassert info['requested'] == 'auto' and info['selected'] == 'cpu' and info['notes'] == ['ok'] and 'cuda_available' in info and 'mps_available' in info"
+    }
+  ],
+  "check": [
+    "def test_info():",
+    "    import torch",
+    "    backend = Backend(torch.device('cpu'), 'auto', ['n1'])",
+    "    info = backend.info()",
+    "    assert info['requested'] == 'auto'",
+    "    assert info['selected'] == 'cpu'",
+    "    assert info['notes'] == ['n1']",
+    "    assert 'torch' in info",
+    "    assert isinstance(info['torch'], str)",
+    "    assert 'cuda_available' in info",
+    "    assert isinstance(info['cuda_available'], bool)",
+    "    assert 'mps_available' in info",
+    "    assert isinstance(info['mps_available'], bool)"
+  ],
+  "verification": {
+    "nodeId": "hawa/backends/Backend/info",
+    "state": "passed",
+    "timestamp": 1795778990537,
+    "sourceHash": "sha256:852d59847a177eeaafe5241abfd916a51de8834c1506ef971ae3d6baa2433da4",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import torch"
+  ],
+  "code": [
+    "def info(self) -> Dict[str, Any]:",
+    "    return {",
+    "        'requested': self.requested,",
+    "        'selected': str(self.device),",
+    "        'torch': torch.__version__,",
+    "        'cuda_available': torch.cuda.is_available(),",
+    "        'mps_available': torch.backends.mps.is_available(),",
+    "        'notes': self.notes",
+    "    }"
+  ]
+}

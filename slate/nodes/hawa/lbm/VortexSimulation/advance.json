@@ -1,0 +1,73 @@
+{
+  "slate": 3,
+  "name": "advance",
+  "language": "python",
+  "classOwner": "hawa/lbm/VortexSimulation",
+  "intent": "Advance VortexSimulation by a nonnegative integer number of BGK collide+stream steps.",
+  "contract": "Validate isinstance(steps, int) and not isinstance(steps, bool) and steps >= 0 else ValueError('steps must be a nonnegative integer'). Synchronize backend, time loop computing rho, u = self.fields(), self.f.add_((self._equilibrium(rho, u) - self.f) / self.config.tau). CRITICAL streaming loop: for q, (cx, cy) in enumerate(VELOCITIES): self._next[q].copy_(torch.roll(self.f[q], (cy, cx), (0, 1))) — write into self._next[q] (NOT self.f[q]) and unpack (cx, cy) before shifting (cy, cx), THEN swap self.f, self._next = self._next, self.f, increment self.iteration += 1 (VELOCITIES is ALREADY in module scope from _prelude, NEVER self.VELOCITIES). CRITICAL: Put the final self.backend.synchronize(), self.elapsed_seconds += time.perf_counter() - start, and return self AFTER the for _ in range(steps) loop (NOT indented inside the loop), so advance(3) increments self.iteration 3 times! Decorate with @torch.no_grad(). In test_advance, construct VortexSimulation(Backend(torch.device('cpu'), 'cpu'), VortexConfig(size=16)). Note: Pydantic validate_call intercepts non-int inputs (e.g. 2.5 or True), so in test_advance test steps=-1 for match='nonnegative integer' and do NOT pass 2.5 or True with regex match.",
+  "context": [
+    "hawa/lbm/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import torch, pytest\nsim = VortexSimulation(Backend(torch.device('cpu'), 'cpu'), VortexConfig(size=16))\nassert sim.advance(1) is sim and sim.iteration == 1\nassert abs(float(sim.f.sum().cpu()) - sim.initial_mass) / sim.initial_mass < 1e-4 and bool((sim.fields()[0] > 0).all().cpu())\nassert sim.advance(2) is sim and sim.iteration == 3\nwith pytest.raises(ValueError, match='nonnegative integer'):\n    sim.advance(-1)"
+    }
+  ],
+  "check": [
+    "def test_advance():",
+    "    import torch",
+    "    sim = VortexSimulation(Backend(torch.device('cpu'), 'cpu'), VortexConfig(size=16))",
+    "    assert sim.advance(1) is sim and sim.iteration == 1",
+    "    assert abs(float(sim.f.sum().cpu()) - sim.initial_mass) / sim.initial_mass < 1e-4 and bool((sim.fields()[0] > 0).all().cpu())",
+    "    assert sim.advance(2) is sim and sim.iteration == 3",
+    "    with pytest.raises(ValueError, match='nonnegative integer'):",
+    "        sim.advance(-1)"
+  ],
+  "verification": {
+    "nodeId": "hawa/lbm/VortexSimulation/advance",
+    "state": "passed",
+    "timestamp": 1795780596698,
+    "sourceHash": "sha256:95d0f0580dfdcbcf30dd144da2949c31cab64ab8338dbf613737d57e63d5a629",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "import time",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/lbm/_prelude"
+  ],
+  "code": [
+    "@torch.no_grad()",
+    "def advance(self, steps: int) -> VortexSimulation:",
+    "    if not (isinstance(steps, int) and not isinstance(steps, bool) and steps >= 0):",
+    "        raise ValueError('steps must be a nonnegative integer')",
+    "    ",
+    "    self.backend.synchronize()",
+    "    start = time.perf_counter()",
+    "    ",
+    "    for _ in range(steps):",
+    "        rho, u = self.fields()",
+    "        self.f.add_((self._equilibrium(rho, u) - self.f) / self.config.tau)",
+    "        ",
+    "        for q, (cx, cy) in enumerate(VELOCITIES):",
+    "            self._next[q].copy_(torch.roll(self.f[q], (cy, cx), (0, 1)))",
+    "        ",
+    "        self.f, self._next = self._next, self.f",
+    "        self.iteration += 1",
+    "    ",
+    "    self.backend.synchronize()",
+    "    self.elapsed_seconds += time.perf_counter() - start",
+    "    return self"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "slate": 3,
+  "name": "_positive",
+  "intent": "Validate and coerce a scalar input to a strictly positive finite float.",
+  "contract": "Reject bool and str inputs immediately; coerce via float(value); raise ValueError(name + ' must be a finite positive number') if coercion fails, value is not math.isfinite, or value <= 0. Return the positive float.",
+  "cases": [
+    {
+      "name": "positive_float",
+      "inputs": {
+        "value": 2.5,
+        "name": "length"
+      },
+      "expected": 2.5
+    },
+    {
+      "name": "positive_int",
+      "inputs": {
+        "value": 3,
+        "name": "length"
+      },
+      "expected": 3
+    },
+    {
+      "name": "zero_rejected",
+      "inputs": {
+        "value": 0,
+        "name": "length"
+      },
+      "error": "ValueError"
+    },
+    {
+      "name": "negative_rejected",
+      "inputs": {
+        "value": -1,
+        "name": "length"
+      },
+      "error": "ValueError"
+    },
+    {
+      "name": "bool_rejected",
+      "inputs": {
+        "value": true,
+        "name": "length"
+      },
+      "error": "ValueError"
+    },
+    {
+      "name": "str_rejected",
+      "inputs": {
+        "value": "1",
+        "name": "length"
+      },
+      "error": "ValueError"
+    }
+  ],
+  "check": [
+    "import pytest",
+    "",
+    "def test__positive():",
+    "    # Case \"positive_float\"",
+    "    assert _positive(2.5, \"length\") == pytest.approx(2.5)",
+    "    ",
+    "    # Case \"positive_int\"",
+    "    assert _positive(3, \"length\") == pytest.approx(3)",
+    "    ",
+    "    # Case \"zero_rejected\"",
+    "    with pytest.raises(ValueError, match=\"must be a finite positive number\"):",
+    "        _positive(0, \"length\")",
+    "    ",
+    "    # Case \"negative_rejected\"",
+    "    with pytest.raises(ValueError, match=\"must be a finite positive number\"):",
+    "        _positive(-1, \"length\")",
+    "    ",
+    "    # Case \"bool_rejected\"",
+    "    with pytest.raises(ValueError, match=\"must be a finite positive number\"):",
+    "        _positive(True, \"length\")",
+    "    ",
+    "    # Case \"str_rejected\"",
+    "    with pytest.raises(ValueError, match=\"must be a finite positive number\"):",
+    "        _positive(\"1\", \"length\")"
+  ],
+  "verification": {
+    "nodeId": "hawa/atmosphere/_positive",
+    "state": "passed",
+    "timestamp": 1795775520832,
+    "sourceHash": "sha256:80810b3128679fd8b69c43b054828f6333878b540c54c7ea87ed5fa488cd2a35",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any"
+  ],
+  "code": [
+    "def _positive(value: Any, name: str) -> float:",
+    "    if isinstance(value, bool):",
+    "        raise ValueError(name + ' must be a finite positive number')",
+    "    if isinstance(value, str):",
+    "        raise ValueError(name + ' must be a finite positive number')",
+    "    try:",
+    "        f = float(value)",
+    "    except (TypeError, ValueError):",
+    "        raise ValueError(name + ' must be a finite positive number')",
+    "    if not math.isfinite(f) or f <= 0:",
+    "        raise ValueError(name + ' must be a finite positive number')",
+    "    return f"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "slate": 3,
+  "name": "evaluate",
+  "language": "python",
+  "intent": "Run fresh single-phase simulation to completion with averaged obstacle momentum-exchange objective.",
+  "contract": "Reject moving sessions (`hasattr(session.solver, 'moving')`) with ValueError('Use cycle-based motion evaluation for moving bodies'). Validate `type(steps) is int and 2 <= steps <= 10000` (else ValueError('Evaluation steps must be an integer from 2 to 10000')), `type(window) is int and 1 <= window < steps` (else ValueError('Averaging window must be positive and smaller than steps')), `math.isfinite(reference_volume) and reference_volume > 0.0` (else ValueError('Reference volume must be finite and positive')). Require `session.flow.i == 0 and hasattr(session.flow, 'solid')` else ValueError('Evaluate a fresh physical case with a closed obstacle'). Read mask = session.flow.solid; require bool(mask.any().cpu()) else ValueError('The hull contains no solid lattice sites; refine the grid'). For axis in range(3) and side in (0, -1): if bool(mask.select(axis, side).any().cpu()): raise ValueError('The hull touches a domain face; enlarge the domain'). If hasattr(session.solver, 'wall_history'): assign `session.solver.wall_history = deque(maxlen=window)` and `history = session.solver.wall_history`; else attach `MeasuredBounceBack(session.flow, mask, window)` to `session.solver.post_boundaries[-1]`. Advance by calling `session.advance(n)` where `n = min(5, remaining)` (NEVER `session.solver.step`!), checking `session.stop.is_set()` (raising `RuntimeError('Evaluation cancelled')`) before each chunk AND once after the while loop, and calling `checkpoint(session.flow.i)` before each chunk and once after loop. Set `session.state = 'completed'`, `session.target = steps`. Return `_finalize_force_result(history, session, steps, window, reference_volume, mask)`. Note: MeasuredBounceBack and _finalize_force_result are ALREADY in scope (do NOT import them from slate.* or elsewhere). Keep evaluate <= 45 lines and keep test_evaluate <= 20 lines (test ONLY moving-body/invalid-steps ValueError checks in test_evaluate; do NOT duplicate the TaylorGreenVortex fixture since structured cases already run it!).",
+  "context": [
+    "hawa/optimization/MeasuredBounceBack",
+    "hawa/optimization/_finalize_force_result"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nclass Solver: moving = True\nclass Sess: solver = Solver()\nwith pytest.raises(ValueError, match='moving bodies'):\n    evaluate(Sess(), 4, 2, 1.0)"
+    },
+    {
+      "code": "import threading, torch, lettuce as lt\nctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)\nflow = lt.TaylorGreenVortex(resolution=[6, 6, 6], context=ctx, reynolds_number=10, mach_number=0.05)\nflow.solid = torch.zeros((6, 6, 6), dtype=torch.bool); flow.solid[2:4, 2:4, 2:4] = True; flow.i = 0\nclass Solver1: post_boundaries = [None]\nclass Sess1:\n    def __init__(self): self.flow = flow; self.solver = Solver1(); self.stop = threading.Event(); self.spec = {'dx': 0.1, 'speed': 10.0, 'density': 1.225}; self.chunks = []\n    def advance(self, n): self.chunks.append(n); flow.f[1][flow.solid] += 1.0; self.solver.post_boundaries[-1](flow); flow.i += n\ns1 = Sess1(); r1 = evaluate(s1, 7, 3, 1.0)\nassert r1['fitness'] > 0 and s1.chunks == [5, 2] and s1.state == 'completed'\nclass Solver2: wall_history = None\nclass Sess2:\n    def __init__(self): self.flow = flow; flow.i = 0; self.solver = Solver2(); self.stop = threading.Event(); self.spec = {'dx': 0.1, 'speed': 10.0, 'density': 1.225}\n    def advance(self, n): self.solver.wall_history.append(torch.tensor([1.0, 0.0, 0.0])); flow.i += n\ns2 = Sess2(); r2 = evaluate(s2, 4, 2, 1.0)\nassert r2['fitness'] > 0 and len(s2.solver.wall_history) == 1"
+    }
+  ],
+  "check": [
+    "def test_evaluate():",
+    "    import pytest, threading, torch, lettuce as lt",
+    "    ",
+    "    # Case 1: moving body rejection",
+    "    class Solver: moving = True",
+    "    class Sess: solver = Solver()",
+    "    with pytest.raises(ValueError, match='moving bodies'):",
+    "        evaluate(Sess(), 4, 2, 1.0)",
+    "    ",
+    "    # Case 2: invalid steps",
+    "    ctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)",
+    "    flow = lt.TaylorGreenVortex(resolution=[6, 6, 6], context=ctx, reynolds_number=10, mach_number=0.05)",
+    "    flow.solid = torch.zeros((6, 6, 6), dtype=torch.bool); flow.solid[2:4, 2:4, 2:4] = True; flow.i = 0",
+    "    class Solver1: post_boundaries = [None]",
+    "    class Sess1:",
+    "        def __init__(self): self.flow = flow; self.solver = Solver1(); self.stop = threading.Event()",
+    "        def advance(self, n): flow.i += n",
+    "    with pytest.raises(ValueError, match='Evaluation steps must be an integer'):",
+    "        evaluate(Sess1(), 1, 1, 1.0)",
+    "    with pytest.raises(ValueError, match='Evaluation steps must be an integer'):",
+    "        evaluate(Sess1(), 10001, 1, 1.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/optimization/evaluate",
+    "state": "passed",
+    "timestamp": 1795780965692,
+    "sourceHash": "sha256:3c7d9e6106ecda3a4396c80e2f00b1b06e7646145870a8db6fd0b8a9c7f26774",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from collections import deque",
+    "import math",
+    "from typing import Any, Callable, Dict, Optional"
+  ],
+  "uses": [
+    "hawa/optimization/MeasuredBounceBack",
+    "hawa/optimization/_finalize_force_result"
+  ],
+  "code": [
+    "def evaluate(session: Any, steps: int, window: int, reference_volume: float, checkpoint: Optional[Callable[[int], Any]] = None) -> Dict[str, Any]:",
+    "    if hasattr(session.solver, 'moving'):",
+    "        raise ValueError('Use cycle-based motion evaluation for moving bodies')",
+    "    if type(steps) is not int or not (2 <= steps <= 10000):",
+    "        raise ValueError('Evaluation steps must be an integer from 2 to 10000')",
+    "    if type(window) is not int or not (1 <= window < steps):",
+    "        raise ValueError('Averaging window must be positive and smaller than steps')",
+    "    if not (math.isfinite(reference_volume) and reference_volume > 0.0):",
+    "        raise ValueError('Reference volume must be finite and positive')",
+    "    if session.flow.i != 0 or not hasattr(session.flow, 'solid'):",
+    "        raise ValueError('Evaluate a fresh physical case with a closed obstacle')",
+    "    mask = session.flow.solid",
+    "    if not bool(mask.any().cpu()):",
+    "        raise ValueError('The hull contains no solid lattice sites; refine the grid')",
+    "    for axis in range(3):",
+    "        for side in (0, -1):",
+    "            if bool(mask.select(axis, side).any().cpu()):",
+    "                raise ValueError('The hull touches a domain face; enlarge the domain')",
+    "    if hasattr(session.solver, 'wall_history'):",
+    "        session.solver.wall_history = deque(maxlen=window)",
+    "        history = session.solver.wall_history",
+    "    else:",
+    "        mbb = MeasuredBounceBack(session.flow, mask, window)",
+    "        session.solver.post_boundaries[-1] = mbb",
+    "        history = mbb.history",
+    "    remaining = steps",
+    "    while remaining > 0:",
+    "        if session.stop.is_set():",
+    "            raise RuntimeError('Evaluation cancelled')",
+    "        chunk = min(5, remaining)",
+    "        if checkpoint is not None:",
+    "            checkpoint(session.flow.i)",
+    "        session.advance(chunk)",
+    "        remaining -= chunk",
+    "    if session.stop.is_set():",
+    "        raise RuntimeError('Evaluation cancelled')",
+    "    if checkpoint is not None:",
+    "        checkpoint(session.flow.i)",
+    "    session.state = 'completed'",
+    "    session.target = steps",
+    "    return _finalize_force_result(history, session, steps, window, reference_volume, mask)"
+  ]
+}

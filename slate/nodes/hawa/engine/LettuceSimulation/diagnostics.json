@@ -1,0 +1,66 @@
+{
+  "slate": 3,
+  "name": "diagnostics",
+  "language": "python",
+  "classOwner": "hawa/engine/LettuceSimulation",
+  "intent": "Return Lettuce engine diagnostics dictionary and finiteness/positivity pass status.",
+  "contract": "Compute finite = bool(torch.isfinite(self.flow.f).all().cpu()) and positive = bool((self.flow.rho() > 0).all().cpu()). Return {'engine': 'hawa-lettuce', 'engine_version': lt.__version__, 'case': self.case, 'backend': self.backend.info(), 'resolution': self.flow.resolution, 'steps': self.flow.i, 'finite': finite, 'positive_density': positive, 'passed': finite and positive, 'advance_seconds': self.elapsed_seconds}. In test_diagnostics, import lettuce as lt inside the test before referencing lt.__version__.",
+  "cases": [
+    {
+      "code": "d = LettuceSimulation('tgv2d-bgk', 'cpu', 8).advance(1).diagnostics()\nassert d['engine'] == 'hawa-lettuce' and d['passed'] is True and d['steps'] == 1"
+    }
+  ],
+  "check": [
+    "def test_diagnostics():",
+    "    import lettuce as lt",
+    "    d = LettuceSimulation('tgv2d-bgk', 'cpu', 8).advance(1).diagnostics()",
+    "    assert d['engine'] == 'hawa-lettuce'",
+    "    assert d['passed'] is True",
+    "    assert d['steps'] == 1",
+    "    assert d['engine_version'] == lt.__version__",
+    "    assert isinstance(d['backend'], dict)",
+    "    assert isinstance(d['resolution'], int)"
+  ],
+  "verification": {
+    "nodeId": "hawa/engine/LettuceSimulation/diagnostics",
+    "state": "passed",
+    "timestamp": 1795780302265,
+    "sourceHash": "sha256:6a56673d6a370a5657750ab9bc522ef4339a6e4adb5d22820a160f9495d8edb8",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import lettuce as lt",
+    "import torch"
+  ],
+  "code": [
+    "def diagnostics(self) -> Dict[str, Any]:",
+    "    finite = bool(torch.isfinite(self.flow.f).all().cpu())",
+    "    positive = bool((self.flow.rho() > 0).all().cpu())",
+    "    resolution = self.flow.resolution",
+    "    if isinstance(resolution, (list, tuple)):",
+    "        resolution = resolution[0] if len(resolution) == 2 and resolution[0] == resolution[1] else resolution",
+    "    return {",
+    "        'engine': 'hawa-lettuce',",
+    "        'engine_version': lt.__version__,",
+    "        'case': self.case,",
+    "        'backend': self.backend.info(),",
+    "        'resolution': resolution,",
+    "        'steps': self.flow.i,",
+    "        'finite': finite,",
+    "        'positive_density': positive,",
+    "        'passed': finite and positive,",
+    "        'advance_seconds': self.elapsed_seconds",
+    "    }"
+  ]
+}

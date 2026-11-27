@@ -1,0 +1,74 @@
+{
+  "slate": 3,
+  "name": "dispatch_airfoil",
+  "language": "python",
+  "intent": "Route an airfoil request dictionary to naca, import, polar, operating_point, or wing_analysis.",
+  "contract": "Read action = request['action']. If 'naca': return naca(request['code'], request.get('count', 161), request.get('closed', True)). If 'import': return read_airfoil(request['path']). If 'polar': return read_polar(request['path'], request.get('reynolds'), request.get('mach')). If 'operating_point': return operating_point(request['polar'], request['alpha']). If 'wing': return wing_analysis(**{k: v for k, v in request.items() if k not in ('op', 'action')}). Otherwise raise ValueError('Unknown airfoil operation'). In test_dispatch_airfoil, import pytest inside test.",
+  "context": [
+    "hawa/airfoils/naca",
+    "hawa/airfoils/read_airfoil",
+    "hawa/airfoils/read_polar",
+    "hawa/airfoils/operating_point",
+    "hawa/airfoils/wing_analysis"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nr = dispatch_airfoil({'action': 'naca', 'code': '0012', 'count': 41})\nassert len(r['coordinates']) == 41\nwith pytest.raises(ValueError, match='Unknown airfoil operation'):\n    dispatch_airfoil({'action': 'bad'})"
+    }
+  ],
+  "check": [
+    "import pytest",
+    "",
+    "def test_dispatch_airfoil():",
+    "    # Test NACA generation with custom count",
+    "    r = dispatch_airfoil({'action': 'naca', 'code': '0012', 'count': 41})",
+    "    assert len(r['coordinates']) == 41",
+    "    ",
+    "    # Test unknown action raises ValueError",
+    "    with pytest.raises(ValueError, match='Unknown airfoil operation'):",
+    "        dispatch_airfoil({'action': 'bad'})"
+  ],
+  "verification": {
+    "nodeId": "hawa/airfoils/dispatch_airfoil",
+    "state": "passed",
+    "timestamp": 1795779639687,
+    "sourceHash": "sha256:791c42be105589afd54da24819007ac955daef01e7e74f299cd45cac26ddbae3",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/airfoils/naca",
+    "hawa/airfoils/read_airfoil",
+    "hawa/airfoils/read_polar",
+    "hawa/airfoils/operating_point",
+    "hawa/airfoils/wing_analysis"
+  ],
+  "code": [
+    "def dispatch_airfoil(request: Dict[str, Any]) -> Dict[str, Any]:",
+    "    action = request.get('action')",
+    "    if action == 'naca':",
+    "        return naca(request['code'], request.get('count', 161), request.get('closed', True))",
+    "    elif action == 'import':",
+    "        return read_airfoil(request['path'])",
+    "    elif action == 'polar':",
+    "        return read_polar(request['path'], request.get('reynolds'), request.get('mach'))",
+    "    elif action == 'operating_point':",
+    "        return operating_point(request['polar'], request['alpha'])",
+    "    elif action == 'wing':",
+    "        filtered = {k: v for k, v in request.items() if k not in ('op', 'action')}",
+    "        return wing_analysis(**filtered)",
+    "    else:",
+    "        raise ValueError('Unknown airfoil operation')"
+  ]
+}
