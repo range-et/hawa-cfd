@@ -1,0 +1,19 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "kind": "prelude",
+  "intent": "BoundarySeries v1 schema tag and 64 MiB budget limit.",
+  "contract": "Defines MAX_BYTES and SCHEMA.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [],
+  "code": [
+    "MAX_BYTES = 64 * 1024 ** 2",
+    "SCHEMA = 'hawa-boundary-series-1'"
+  ],
+  "order": 0
+}

@@ -7,6 +7,7 @@ import numpy as np
 from collections import deque
 import torch
 from hawa.step import coordinator
+from hawa.boundary_data import capture
 
 
 # slate: nodes/hawa/walls/_validate_wall_links

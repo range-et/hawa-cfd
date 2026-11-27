@@ -1,0 +1,96 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/boundaries/NEEBoundary",
+  "intent": "Bind simulation/plan tensors, velocities, pressures, optional FieldInlet, and slip projections.",
+  "contract": "velocity_plane is ALREADY in scope (do NOT import). Set self.sim = simulation, self.flow = simulation.flow, self.plan = plan; f = self.flow; device = f.context.device. Allocate self.ix = torch.tensor(plan['indices'], device=device, dtype=torch.long), self.donor = torch.tensor(plan['donors'], device=device, dtype=torch.long), self.owner = plan['owner'].flat[plan['indices']]. Initialize self.velocity, self.select, self.rho = [], [], [] and self.mapped = None. Loop face, c in enumerate(plan['conditions']): selected = self.owner == face; self.select.append(torch.tensor(selected, device=device)); coords = np.array(np.unravel_index(plan['indices'][selected], tuple(f.resolution))); axes = [a for a in range(3) if a != face // 2]; plane = velocity_plane(f.spec, face, c); v = plane[:, coords[axes[0]], coords[axes[1]]] (MUST index plane with coords[axes[0]], coords[axes[1]] -> shape (3, count), NEVER unindexed plane!); self.velocity.append(f.units.convert_velocity_to_lu(f.context.convert_to_tensor(v))). Compute rho = 1.0 + float(f.units.convert_pressure_pu_to_density_lu(c.get('pressure_pa', 0.0))) - float(f.units.convert_pressure_pu_to_density_lu(0.0)); check np.isfinite(rho) and abs(rho - 1.0) <= 0.1 else raise ValueError('Pressure exceeds supported 10% density range'); append rho. If c.get('profile') == 'mapped': lazily `from hawa.boundary_data import FieldInlet`; self.mapped = FieldInlet(f, f.context.zero_tensor(f.resolution, dtype=torch.bool)); self.mapped_coords = coords[1:]. Call self.slip_projections = self._init_slip_projections(plan, f, device). Set self.report = dict(plan['report']). Keep <= 30 lines, test___init__ <= 20 lines (boundary_set requires {'schema': 1, 'patches': [...]} where every patch has a unique 'id' and 'face').",
+  "context": [
+    "hawa/boundaries/velocity_plane",
+    "hawa/boundaries/compile_plan"
+  ],
+  "cases": [
+    {
+      "code": "import torch, lettuce as lt\nctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)\nflow = lt.TaylorGreenVortex(resolution=[5, 5, 5], context=ctx, reynolds_number=10, mach_number=0.05)\npatches = [{'id': 'in', 'face': 'x-', 'condition': {'type': 'velocity', 'velocity': [1.0, 0.0, 0.0]}}, {'id': 'out', 'face': 'x+', 'condition': {'type': 'pressure', 'pressure_pa': 0.0}}, {'id': 'ym', 'face': 'y-', 'condition': {'type': 'slip'}}, {'id': 'yp', 'face': 'y+', 'condition': {'type': 'slip'}}, {'id': 'zm', 'face': 'z-', 'condition': {'type': 'slip'}}, {'id': 'zp', 'face': 'z+', 'condition': {'type': 'slip'}}]\nflow.spec = {'shape': [5, 5, 5], 'speed': 1.0, 'boundary_method': 'hawa-nee-v1', 'boundary_set': {'schema': 1, 'patches': patches}}\nsim = lt.Simulation(flow=flow, collision=lt.BGKCollision(flow.units.relaxation_parameter_lu), reporter=[])\nnb = NEEBoundary(sim, compile_plan(flow.spec))\nassert len(nb.slip_projections) == 4 and nb.report['method'] == 'hawa-nee-v1' and tuple(nb.velocity[0].shape) == (3, 9)"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import torch, lettuce as lt",
+    "    ctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)",
+    "    flow = lt.TaylorGreenVortex(resolution=[5, 5, 5], context=ctx, reynolds_number=10, mach_number=0.05)",
+    "    patches = [",
+    "        {'id': 'in', 'face': 'x-', 'condition': {'type': 'velocity', 'velocity': [1.0, 0.0, 0.0]}},",
+    "        {'id': 'out', 'face': 'x+', 'condition': {'type': 'pressure', 'pressure_pa': 0.0}},",
+    "        {'id': 'ym', 'face': 'y-', 'condition': {'type': 'slip'}},",
+    "        {'id': 'yp', 'face': 'y+', 'condition': {'type': 'slip'}},",
+    "        {'id': 'zm', 'face': 'z-', 'condition': {'type': 'slip'}},",
+    "        {'id': 'zp', 'face': 'z+', 'condition': {'type': 'slip'}}",
+    "    ]",
+    "    flow.spec = {'shape': [5, 5, 5], 'speed': 1.0, 'boundary_method': 'hawa-nee-v1', 'boundary_set': {'schema': 1, 'patches': patches}}",
+    "    sim = lt.Simulation(flow=flow, collision=lt.BGKCollision(flow.units.relaxation_parameter_lu), reporter=[])",
+    "    nb = NEEBoundary(sim, compile_plan(flow.spec))",
+    "    assert len(nb.slip_projections) == 4",
+    "    assert nb.report['method'] == 'hawa-nee-v1'",
+    "    assert tuple(nb.velocity[0].shape) == (3, 9)",
+    "    assert len(nb.velocity) == 6",
+    "    assert len(nb.rho) == 6",
+    "    assert nb.rho[1] == pytest.approx(1.0, abs=1e-6)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundaries/NEEBoundary/__init__",
+    "state": "passed",
+    "timestamp": 1795805136919,
+    "sourceHash": "sha256:7506213e5f52df81eea31718c8154cea755452647b5438ba65d3932b308c1f9a",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/boundaries/velocity_plane",
+    "hawa/boundaries/compile_plan"
+  ],
+  "code": [
+    "def __init__(self, simulation: Any, plan: Dict[str, Any]) -> None:",
+    "    self.sim = simulation",
+    "    self.flow = simulation.flow",
+    "    self.plan = plan",
+    "    f = self.flow",
+    "    device = f.context.device",
+    "    self.ix = torch.tensor(plan['indices'], device=device, dtype=torch.long)",
+    "    self.donor = torch.tensor(plan['donors'], device=device, dtype=torch.long)",
+    "    self.owner = plan['owner'].flat[plan['indices']]",
+    "    self.velocity, self.select, self.rho = [], [], []",
+    "    self.mapped = None",
+    "    for face, c in enumerate(plan['conditions']):",
+    "        selected = self.owner == face",
+    "        self.select.append(torch.tensor(selected, device=device))",
+    "        coords = np.array(np.unravel_index(plan['indices'][selected], tuple(f.resolution)))",
+    "        axes = [a for a in range(3) if a != face // 2]",
+    "        plane = velocity_plane(f.spec, face, c)",
+    "        v = plane[:, coords[axes[0]], coords[axes[1]]]",
+    "        self.velocity.append(f.units.convert_velocity_to_lu(f.context.convert_to_tensor(v)))",
+    "        rho_val = 1.0 + float(f.units.convert_pressure_pu_to_density_lu(c.get('pressure_pa', 0.0))) - float(f.units.convert_pressure_pu_to_density_lu(0.0))",
+    "        if not np.isfinite(rho_val) or abs(rho_val - 1.0) > 0.1:",
+    "            raise ValueError('Pressure exceeds supported 10% density range')",
+    "        self.rho.append(rho_val)",
+    "        if c.get('profile') == 'mapped':",
+    "            from hawa.boundary_data import FieldInlet",
+    "            self.mapped = FieldInlet(f, f.context.zero_tensor(f.resolution, dtype=torch.bool))",
+    "            self.mapped_coords = coords[1:]",
+    "    self.slip_projections = self._init_slip_projections(plan, f, device)",
+    "    self.report = dict(plan['report'])"
+  ]
+}

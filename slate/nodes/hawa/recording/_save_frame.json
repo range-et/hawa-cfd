@@ -1,0 +1,93 @@
+{
+  "slate": 3,
+  "name": "_save_frame",
+  "language": "python",
+  "intent": "Compress and write one simulation frame .npz (including optional neutral strain/wall_velocity) and return updated size + entry.",
+  "contract": "Call checkpoint(session.flow.i). Build meta = {'iteration': session.flow.i, 'time': session.flow.units.convert_time_to_pu(session.flow.i), 'case': case, 'mean': False, 'samples': 0, 'quality': dict(session.quality)}. If hasattr(session.solver, 'moving'): meta['motion'] = session.solver.moving.metadata(). Set name = 'frame-{:06d}.npz'.format(frame_index), fields = session.fields(). If session.spec.get('neutral_precursor'): lazily `import torch`; compute kinetic strain from pi = flow.shear_tensor(flow.f - flow.equilibrium(flow)), magnitude, tau, strain, zero on flow.solid, store fields['strain_rate']; if wall.filtered is not None store fields['wall_velocity']. Set metadata = np.array(json.dumps(meta)), size = sum(v.nbytes for v in fields.values()) + metadata.nbytes; if saved_bytes + size > 2 * 1024 ** 3: raise ValueError('Recording exceeds 2 GiB uncompressed budget'). Write `with (root / name).open('wb') as f: np.savez_compressed(f, **fields, metadata=metadata)`. Return (saved_bytes + size, {'file': name, 'time': meta['time'], 'iteration': meta['iteration']}). Keep <= 28 lines, test__save_frame <= 18 lines.",
+  "cases": [
+    {
+      "code": "import tempfile, pathlib, numpy as np\nu = type('U', (), {'convert_time_to_pu': lambda s, i: float(i) * 0.5})()\nf = type('F', (), {'i': 2, 'units': u})()\nsess = type('S', (), {'flow': f, 'solver': type('Sol', (), {})(), 'spec': {}, 'quality': {'status': 'within-tested-envelope'}, 'fields': lambda s: {'velocity': np.zeros((3,2,2,2)), 'pressure': np.zeros((2,2,2)), 'density': np.ones((2,2,2))}})()\nwith tempfile.TemporaryDirectory() as td:\n    sb, entry = _save_frame(sess, pathlib.Path(td), {'dx': 0.5}, 0, 0, lambda n: None)\n    assert sb > 0 and entry['file'] == 'frame-000000.npz' and (pathlib.Path(td) / entry['file']).exists()"
+    }
+  ],
+  "check": [
+    "def test__save_frame():",
+    "    import tempfile",
+    "    import pathlib",
+    "    import numpy as np",
+    "",
+    "    u = type('U', (), {'convert_time_to_pu': lambda s, i: float(i) * 0.5})()",
+    "    f = type('F', (), {'i': 2, 'units': u})()",
+    "    sess = type('S', (), {",
+    "        'flow': f,",
+    "        'solver': type('Sol', (), {})(),",
+    "        'spec': {},",
+    "        'quality': {'status': 'within-tested-envelope'},",
+    "        'fields': lambda s: {'velocity': np.zeros((3,2,2,2)), 'pressure': np.zeros((2,2,2)), 'density': np.ones((2,2,2))}",
+    "    })()",
+    "",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        sb, entry = _save_frame(sess, pathlib.Path(td), {'dx': 0.5}, 0, 0, lambda n: None)",
+    "        assert sb > 0",
+    "        assert entry['file'] == 'frame-000000.npz'",
+    "        assert (pathlib.Path(td) / entry['file']).exists()",
+    "        assert entry['time'] == pytest.approx(1.0)",
+    "        assert entry['iteration'] == 2"
+  ],
+  "verification": {
+    "nodeId": "hawa/recording/_save_frame",
+    "state": "passed",
+    "timestamp": 1795803145867,
+    "sourceHash": "sha256:c24082df88c39c52f814031b0a1ef683eff56204926d8307121f46ca25e970ab",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import json",
+    "from pathlib import Path",
+    "from typing import Any, Dict, Tuple",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _save_frame(session: Any, root: Path, case: Dict[str, Any], frame_index: int, saved_bytes: int, checkpoint: Any) -> Tuple[int, Dict[str, Any]]:",
+    "    checkpoint(session.flow.i)",
+    "    meta = {",
+    "        'iteration': session.flow.i,",
+    "        'time': session.flow.units.convert_time_to_pu(session.flow.i),",
+    "        'case': case,",
+    "        'mean': False,",
+    "        'samples': 0,",
+    "        'quality': dict(session.quality)",
+    "    }",
+    "    if hasattr(session.solver, 'moving'):",
+    "        meta['motion'] = session.solver.moving.metadata()",
+    "    name = f'frame-{frame_index:06d}.npz'",
+    "    fields = session.fields()",
+    "    if session.spec.get('neutral_precursor'):",
+    "        import torch",
+    "        flow = session.flow",
+    "        pi = flow.shear_tensor(flow.f - flow.equilibrium(flow))",
+    "        magnitude = torch.sqrt(torch.sum(pi ** 2, dim=tuple(range(1, pi.ndim))))",
+    "        tau = torch.full_like(magnitude, 0.5)",
+    "        strain = magnitude * (tau - 0.5)",
+    "        strain = strain.cpu().numpy()",
+    "        strain = np.where(flow.solid, 0.0, strain)",
+    "        fields['strain_rate'] = strain",
+    "        if hasattr(flow, 'wall') and flow.wall.filtered is not None:",
+    "            fields['wall_velocity'] = flow.wall.filtered",
+    "    metadata = np.array(json.dumps(meta))",
+    "    size = sum(v.nbytes for v in fields.values()) + metadata.nbytes",
+    "    if saved_bytes + size > 2 * 1024 ** 3:",
+    "        raise ValueError('Recording exceeds 2 GiB uncompressed budget')",
+    "    with (root / name).open('wb') as f:",
+    "        np.savez_compressed(f, **fields, metadata=metadata)",
+    "    return saved_bytes + size, {'file': name, 'time': meta['time'], 'iteration': meta['iteration']}"
+  ]
+}

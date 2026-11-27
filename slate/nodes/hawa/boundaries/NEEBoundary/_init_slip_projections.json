@@ -1,0 +1,63 @@
+{
+  "slate": 3,
+  "name": "_init_slip_projections",
+  "language": "python",
+  "classOwner": "hawa/boundaries/NEEBoundary",
+  "intent": "Precompute axis, edge mask, and reflected population permutations for slip faces.",
+  "contract": "Initialize slip_projections = [], coords = np.array(np.unravel_index(plan['indices'], tuple(f.resolution))), e = np.asarray(f.stencil.e). Loop face, c in enumerate(plan['conditions']): skip if c['type'] != 'slip'; axis = face // 2; edge = coords[axis] == (f.resolution[axis] - 1 if face % 2 else 0); reflected = e.copy(); reflected[:, axis] *= -1; reflection = [int(np.flatnonzero(np.all(e == v, axis=1))[0]) for v in reflected]; slip_projections.append((axis, torch.tensor(edge, device=device), reflection)). Return slip_projections. Keep <= 14 lines; test__init_slip_projections <= 15 lines using object.__new__(NEEBoundary).",
+  "cases": [
+    {
+      "code": "import torch, numpy as np, lettuce as lt\nnb = object.__new__(NEEBoundary); f = type('F', (), {'resolution': [4, 4, 4], 'stencil': lt.D3Q19()})()\nconds = [{'type': 'velocity'}, {'type': 'open'}, {'type': 'slip'}, {'type': 'slip'}, {'type': 'slip'}, {'type': 'slip'}]\nout = nb._init_slip_projections({'conditions': conds, 'indices': np.array([0])}, f, torch.device('cpu'))\nassert len(out) == 4 and len(out[0][2]) == 19"
+    }
+  ],
+  "check": [
+    "def test__init_slip_projections():",
+    "    import torch, numpy as np, lettuce as lt",
+    "    nb = object.__new__(NEEBoundary)",
+    "    f = type('F', (), {'resolution': [4, 4, 4], 'stencil': lt.D3Q19()})()",
+    "    conds = [{'type': 'velocity'}, {'type': 'open'}, {'type': 'slip'}, {'type': 'slip'}, {'type': 'slip'}, {'type': 'slip'}]",
+    "    out = nb._init_slip_projections({'conditions': conds, 'indices': np.array([0])}, f, torch.device('cpu'))",
+    "    assert len(out) == 4",
+    "    assert len(out[0][2]) == 19",
+    "    assert all(isinstance(proj[0], int) for proj in out)",
+    "    assert all(isinstance(proj[1], torch.Tensor) for proj in out)",
+    "    assert all(len(proj[2]) == 19 for proj in out)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundaries/NEEBoundary/_init_slip_projections",
+    "state": "passed",
+    "timestamp": 1795803869057,
+    "sourceHash": "sha256:208d6944c4e9739e04f921376a0797900dde966520bc3b1b4857a04409c885c1",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List",
+    "import numpy as np",
+    "import torch"
+  ],
+  "code": [
+    "def _init_slip_projections(self, plan: Dict[str, Any], f: Any, device: Any) -> List[Any]:",
+    "    slip_projections = []",
+    "    coords = np.array(np.unravel_index(plan['indices'], tuple(f.resolution)))",
+    "    e = np.asarray(f.stencil.e)",
+    "    for face, c in enumerate(plan['conditions']):",
+    "        if c['type'] != 'slip':",
+    "            continue",
+    "        axis = face // 2",
+    "        edge = coords[axis] == (f.resolution[axis] - 1 if face % 2 else 0)",
+    "        reflected = e.copy()",
+    "        reflected[:, axis] *= -1",
+    "        reflection = [int(np.flatnonzero(np.all(e == v, axis=1))[0]) for v in reflected]",
+    "        slip_projections.append((axis, torch.tensor(edge, device=device), reflection))",
+    "    return slip_projections"
+  ]
+}

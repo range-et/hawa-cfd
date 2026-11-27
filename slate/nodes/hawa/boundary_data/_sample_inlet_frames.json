@@ -1,0 +1,107 @@
+{
+  "slate": 3,
+  "name": "_sample_inlet_frames",
+  "language": "python",
+  "intent": "Sample parent recorded frames onto child X- inlet world points with quality and provenance checks.",
+  "contract": "digest and geometry are ALREADY in scope (do NOT import them). Lazily `from hawa.fields import read_frame` and `from hawa.plugin import sample_arrays`. Initialize velocities, times, hashes, q = [], [], [], {}. Loop i, entry in enumerate(entries): checkpoint(i); frame_path = root.parent / entry['file']; arrays, meta = read_frame(frame_path); q = meta.get('quality', {}); if q.get('transfer_scope') == 'experimental-neutral-nesting': raise ValueError('Neutral parent requires an explicitly enabled neutral child and BoundarySeries v2'); if not q.get('transfer_eligible') or q.get('policy') != 'hawa-low-mach-v1': raise ValueError('Parent recording quality does not permit transfer; re-record with diagnostics'); parent = meta['case']; if parent != source['case'] or not np.isclose(meta['time'], entry['time']): raise ValueError('Recording frame provenance does not match manifest'); po, pb, pdx = geometry(parent); points = (world - po) @ pb.T / pdx; points[np.abs(points) < 1e-10] = 0; values = []; for start in range(0, len(points), 1024): checkpoint(i); values.extend(sample_arrays(arrays, points[start:start+1024])); if any(v is None for v in values): raise ValueError('Child inlet has missing or solid parent coverage'); velocity = np.array([v['velocity'] for v in values]) @ pb @ basis.T; velocities.append(velocity.T.reshape(3, n[1], n[2])); times.append(float(meta['time'])); hashes.append(digest(frame_path)). Return velocities, times, hashes, q. Keep <= 30 lines; test__sample_inlet_frames <= 18 lines using types.SimpleNamespace (NEVER type(...)() which binds self!) to mock sys.modules['hawa.fields'] and sys.modules['hawa.plugin'].",
+  "context": [
+    "hawa/boundary_data/digest",
+    "hawa/boundary_data/geometry"
+  ],
+  "cases": [
+    {
+      "code": "import sys, tempfile, pathlib, numpy as np\nfrom types import SimpleNamespace\nwith tempfile.TemporaryDirectory() as td:\n    root = pathlib.Path(td) / 'manifest.json'; fp = pathlib.Path(td) / 'f0.npz'; fp.write_bytes(b'x')\n    meta = {'case': {'dx': 0.5}, 'time': 1.0, 'quality': {'policy': 'hawa-low-mach-v1', 'transfer_eligible': True}}\n    sys.modules['hawa.fields'] = SimpleNamespace(read_frame=lambda p: ({}, meta))\n    sys.modules['hawa.plugin'] = SimpleNamespace(sample_arrays=lambda a, pts: [{'velocity': [1.0, 0.0, 0.0]} for _ in pts])\n    vs, ts, hs, q = _sample_inlet_frames([{'file': 'f0.npz', 'time': 1.0}], root, {'case': {'dx': 0.5}}, np.zeros((4, 3)), np.eye(3), [4, 2, 2], lambda n: None)\n    assert len(vs) == 1 and vs[0].shape == (3, 2, 2) and ts == [1.0]"
+    }
+  ],
+  "check": [
+    "def test__sample_inlet_frames():",
+    "    import sys, tempfile, pathlib, numpy as np",
+    "    from types import SimpleNamespace",
+    "",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        root = pathlib.Path(td) / 'manifest.json'",
+    "        fp = pathlib.Path(td) / 'f0.npz'",
+    "        fp.write_bytes(b'x')",
+    "        meta = {",
+    "            'case': {'dx': 0.5},",
+    "            'time': 1.0,",
+    "            'quality': {'policy': 'hawa-low-mach-v1', 'transfer_eligible': True}",
+    "        }",
+    "        sys.modules['hawa.fields'] = SimpleNamespace(read_frame=lambda p: ({}, meta))",
+    "        sys.modules['hawa.plugin'] = SimpleNamespace(sample_arrays=lambda a, pts: [{'velocity': [1.0, 0.0, 0.0]} for _ in pts])",
+    "        ",
+    "        world = np.zeros((4, 3))",
+    "        basis = np.eye(3)",
+    "        n = [4, 2, 2]",
+    "        ",
+    "        vs, ts, hs, q = _sample_inlet_frames(",
+    "            [{'file': 'f0.npz', 'time': 1.0}],",
+    "            root,",
+    "            {'case': {'dx': 0.5}},",
+    "            world,",
+    "            basis,",
+    "            n,",
+    "            lambda n: None",
+    "        )",
+    "        assert len(vs) == 1 and vs[0].shape == (3, 2, 2) and ts == [1.0]",
+    "        assert q == {'policy': 'hawa-low-mach-v1', 'transfer_eligible': True}"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_data/_sample_inlet_frames",
+    "state": "passed",
+    "timestamp": 1795803712608,
+    "sourceHash": "sha256:c6450b90d2a828c23b04e361ee0e6415bf4eddf6f1775f81401e401990117cda",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from typing import Any, Dict, List, Tuple",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundary_data/digest",
+    "hawa/boundary_data/geometry"
+  ],
+  "code": [
+    "def _sample_inlet_frames(entries: List[Dict[str, Any]], root: Path, source: Dict[str, Any], world: np.ndarray, basis: np.ndarray, n: List[int], checkpoint: Any) -> Tuple[List[np.ndarray], List[float], List[str], Dict[str, Any]]:",
+    "    from hawa.fields import read_frame",
+    "    from hawa.plugin import sample_arrays",
+    "",
+    "    velocities, times, hashes, q = [], [], [], {}",
+    "    for i, entry in enumerate(entries):",
+    "        checkpoint(i)",
+    "        frame_path = root.parent / entry['file']",
+    "        arrays, meta = read_frame(frame_path)",
+    "        q = meta.get('quality', {})",
+    "        if q.get('transfer_scope') == 'experimental-neutral-nesting':",
+    "            raise ValueError('Neutral parent requires an explicitly enabled neutral child and BoundarySeries v2')",
+    "        if not q.get('transfer_eligible') or q.get('policy') != 'hawa-low-mach-v1':",
+    "            raise ValueError('Parent recording quality does not permit transfer; re-record with diagnostics')",
+    "        parent = meta['case']",
+    "        if parent != source['case'] or not np.isclose(meta['time'], entry['time']):",
+    "            raise ValueError('Recording frame provenance does not match manifest')",
+    "        po, pb, pdx = geometry(parent)",
+    "        points = (world - po) @ pb.T / pdx",
+    "        points[np.abs(points) < 1e-10] = 0",
+    "        values = []",
+    "        for start in range(0, len(points), 1024):",
+    "            checkpoint(i)",
+    "            values.extend(sample_arrays(arrays, points[start:start+1024]))",
+    "        if any(v is None for v in values):",
+    "            raise ValueError('Child inlet has missing or solid parent coverage')",
+    "        velocity = np.array([v['velocity'] for v in values]) @ pb @ basis.T",
+    "        velocities.append(velocity.T.reshape(3, n[1], n[2]))",
+    "        times.append(float(meta['time']))",
+    "        hashes.append(digest(frame_path))",
+    "    return velocities, times, hashes, q"
+  ]
+}

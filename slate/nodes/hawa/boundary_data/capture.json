@@ -1,0 +1,109 @@
+{
+  "slate": 3,
+  "name": "capture",
+  "language": "python",
+  "intent": "Capture BoundarySeries v1 inlet velocity planes from a completed parent recording (or dispatch v2).",
+  "contract": "MAX_BYTES, SCHEMA, digest, geometry, grid_key, _sample_inlet_frames, attach are ALREADY in scope (do NOT import). FIRST check: if spec.get('neutral_precursor', {}).get('mode') == 'external': lazily `from hawa.boundary_series import capture as capture_v2`; return capture_v2(manifest, spec, path, checkpoint or (lambda n: None), start_time, end_time) BEFORE importing hawa.plugin/admission/recording! SECOND check: if start_time != 0 or end_time is not None: raise ValueError('Time-window selection requires BoundarySeries v2 neutral external mode') BEFORE lazy imports! Only AFTER those checks: if checkpoint is None: checkpoint = lambda n: None; lazily import check_capture_budget, validate_new_output_file (`hawa.admission`), read_manifest (`hawa.recording`), check_case (`hawa.plugin`). Validate path, budgets, case, complete manifest, `2 <= len(entries)` and frame array size <= MAX_BYTES // 2 else ValueError('Boundary capture requires 2..1000 frames within 32 MiB velocity budget'). Compute world coords on X=0 face, sample frames via _sample_inlet_frames, verify digest(root) == source_hash else ValueError('Parent recording changed during capture'), shift times so times[0] == 0.0, write compressed archive via open('xb') (unlinking on BaseException), return attach(path, spec) (unlinking on BaseException). Keep <= 35 lines; in ### Unit Check write ONLY `def test_capture() -> None:` (<= 15 lines, NO top-level imports above def!) with `import sys, pytest` and `from types import SimpleNamespace` INSIDE test_capture, and ALWAYS write 1.0/0.0 float literals (NEVER trailing-dot 1.!).",
+  "context": [
+    "hawa/boundary_data/_prelude",
+    "hawa/boundary_data/digest",
+    "hawa/boundary_data/geometry",
+    "hawa/boundary_data/grid_key",
+    "hawa/boundary_data/_sample_inlet_frames",
+    "hawa/boundary_data/attach"
+  ],
+  "cases": [
+    {
+      "code": "import sys, pytest\nfrom types import SimpleNamespace\nsys.modules['hawa.boundary_series'] = SimpleNamespace(capture=lambda *a: {'v2': True})\nassert capture('m', {'neutral_precursor': {'mode': 'external'}}, 'out.npz') == {'v2': True}\nwith pytest.raises(ValueError, match='BoundarySeries v2'):\n    capture('m', {}, 'out.npz', start_time=1.0)"
+    }
+  ],
+  "check": [
+    "def test_capture() -> None:",
+    "    import sys, pytest",
+    "    from types import SimpleNamespace",
+    "    sys.modules['hawa.boundary_series'] = SimpleNamespace(capture=lambda *a: {'v2': True})",
+    "    sys.modules['hawa.admission'] = SimpleNamespace(check_capture_budget=lambda s: None, validate_new_output_file=lambda p: None)",
+    "    sys.modules['hawa.recording'] = SimpleNamespace(read_manifest=lambda m: {'root': '.', 'entries': [{'file': 'f0.npz', 'time': 0.0}, {'file': 'f1.npz', 'time': 1.0}], 'source': {'hash': 'abc'}})",
+    "    sys.modules['hawa.plugin'] = SimpleNamespace(check_case=lambda s: None)",
+    "    sys.modules['hawa.fields'] = SimpleNamespace(read_frame=lambda p: ({'velocity': np.zeros((3, 2, 2))}, {'time': 0.0, 'quality': {'transfer_eligible': True, 'policy': 'hawa-low-mach-v1'}, 'case': {}}))",
+    "    sys.modules['hawa.plugin.sample_arrays'] = SimpleNamespace(sample_arrays=lambda a, p: [{'velocity': np.array([0.0, 0.0, 0.0])}])",
+    "    import numpy as np",
+    "    from pathlib import Path",
+    "    Path('dummy.npz').unlink(missing_ok=True)",
+    "    assert capture('m', {'neutral_precursor': {'mode': 'external'}}, 'dummy.npz') == {'v2': True}",
+    "    with pytest.raises(ValueError, match='BoundarySeries v2'):",
+    "        capture('m', {}, 'dummy.npz', start_time=1.0)",
+    "    Path('dummy.npz').unlink(missing_ok=True)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_data/capture",
+    "state": "passed",
+    "timestamp": 1795804547644,
+    "sourceHash": "sha256:efdf2782b9a97ffd6e949a2ed1b6b349cc4b6147c1192b6af5ed8709ff10eef4",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "from __future__ import annotations",
+    "import json",
+    "from pathlib import Path",
+    "from typing import Any, Dict, Optional",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundary_data/_prelude",
+    "hawa/boundary_data/digest",
+    "hawa/boundary_data/geometry",
+    "hawa/boundary_data/grid_key",
+    "hawa/boundary_data/_sample_inlet_frames",
+    "hawa/boundary_data/attach"
+  ],
+  "code": [
+    "def capture(manifest: Any, spec: Dict[str, Any], path: Any, checkpoint: Any = None, start_time: float = 0.0, end_time: Optional[float] = None) -> Dict[str, Any]:",
+    "    if spec.get('neutral_precursor', {}).get('mode') == 'external':",
+    "        from hawa.boundary_series import capture as capture_v2",
+    "        return capture_v2(manifest, spec, path, checkpoint or (lambda n: None), start_time, end_time)",
+    "    if start_time != 0.0 or end_time is not None:",
+    "        raise ValueError('Time-window selection requires BoundarySeries v2 neutral external mode')",
+    "    if checkpoint is None:",
+    "        checkpoint = lambda n: None",
+    "    from hawa.admission import check_capture_budget, validate_new_output_file",
+    "    from hawa.recording import read_manifest",
+    "    from hawa.plugin import check_case",
+    "    validate_new_output_file(path)",
+    "    check_capture_budget(spec)",
+    "    manifest = read_manifest(manifest)",
+    "    check_case(spec)",
+    "    entries = manifest.get('entries', [])",
+    "    if not (2 <= len(entries) <= 1000):",
+    "        raise ValueError('Boundary capture requires 2..1000 frames within 32 MiB velocity budget')",
+    "    velocities, times, hashes, q = _sample_inlet_frames(",
+    "        entries, Path(manifest['root']), manifest['source'],",
+    "        *geometry(spec)[:2], spec['shape'], checkpoint",
+    "    )",
+    "    if len(velocities) < 2:",
+    "        raise ValueError('Boundary capture requires 2..1000 frames within 32 MiB velocity budget')",
+    "    total_bytes = sum(v.nbytes for v in velocities)",
+    "    if total_bytes > MAX_BYTES // 2:",
+    "        raise ValueError('Boundary capture requires 2..1000 frames within 32 MiB velocity budget')",
+    "    root = Path(manifest['root'])",
+    "    if digest(root) != manifest.get('source', {}).get('hash'):",
+    "        raise ValueError('Parent recording changed during capture')",
+    "    times = [t - times[0] for t in times]",
+    "    archive = {'times': np.array(times, dtype=np.float32), 'velocity': np.stack(velocities, axis=0)}",
+    "    try:",
+    "        with open(path, 'xb') as f:",
+    "            np.savez_compressed(f, **archive)",
+    "    except BaseException:",
+    "        Path(path).unlink(missing_ok=True)",
+    "        raise",
+    "    return attach(path, spec)"
+  ]
+}

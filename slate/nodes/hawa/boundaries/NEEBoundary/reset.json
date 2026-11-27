@@ -1,0 +1,43 @@
+{
+  "slate": 3,
+  "name": "reset",
+  "language": "python",
+  "classOwner": "hawa/boundaries/NEEBoundary",
+  "intent": "Reset diagnostic report dict from original plan report.",
+  "contract": "Set self.report = dict(self.plan['report']). Keep <= 4 lines; test_reset <= 8 lines using object.__new__(NEEBoundary).",
+  "cases": [
+    {
+      "code": "nb = object.__new__(NEEBoundary); nb.plan = {'report': {'method': 'm'}}; nb.report = {}; nb.reset()\nassert nb.report == {'method': 'm'}"
+    }
+  ],
+  "check": [
+    "def test_reset():",
+    "    nb = object.__new__(NEEBoundary)",
+    "    nb.plan = {'report': {'method': 'm'}}",
+    "    nb.report = {}",
+    "    nb.reset()",
+    "    assert nb.report == {'method': 'm'}"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundaries/NEEBoundary/reset",
+    "state": "passed",
+    "timestamp": 1795803863086,
+    "sourceHash": "sha256:5091c537f1de00813172c218f2d29b75a0caf518df8633436a73bde2525ac317",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def reset(self) -> None:",
+    "    self.report = dict(self.plan['report'])"
+  ]
+}

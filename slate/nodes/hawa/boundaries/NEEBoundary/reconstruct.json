@@ -1,0 +1,91 @@
+{
+  "slate": 3,
+  "name": "reconstruct",
+  "language": "python",
+  "classOwner": "hawa/boundaries/NEEBoundary",
+  "intent": "Perform compact donor non-equilibrium extrapolation, slip symmetrization, moment matching, and diagnostic update.",
+  "contract": "Let f = self.flow; source = f.f.reshape(f.stencil.q, -1)[:, self.donor].clone(); rho = source.sum(0, keepdim=True); u = torch.einsum('qd,qn->dn', f.torch_stencil.e, source) / rho; neq = source - f.equilibrium(f, rho, u); mass = neq.sum(0); momentum = torch.einsum('qd,qn->dn', f.torch_stencil.e, neq); neq -= f.torch_stencil.w[:, None] * (mass[None] + torch.einsum('qd,dn->qn', f.torch_stencil.e, momentum) / f.stencil.cs ** 2). Call target_rho, target_u, reversed_nodes = self._compute_targets(f, rho, u). For axis, mask, reflection in self.slip_projections: target_u[axis, mask] = 0; neq[:, mask] = 0.5 * (neq[:, mask] + neq[reflection][:, mask]). Compute values = f.equilibrium(f, target_rho, target_u) + neq; drho = target_rho[0] - values.sum(0); dm = target_rho * target_u - torch.einsum('qd,qn->dn', f.torch_stencil.e, values); values += f.torch_stencil.w[:, None] * (drho[None] + torch.einsum('qd,dn->qn', f.torch_stencil.e, dm) / f.stencil.cs ** 2). Update delta = (values - f.f.reshape(f.stencil.q, -1)[:, self.ix]).sum(); f.f.reshape(f.stencil.q, -1)[:, self.ix] = values. Update self.report.update(reconstruction_mass_lu=float(delta.cpu()), open_incoming_nodes=reversed_nodes, conservation_claim=False, method_note='full-node NEE; open sign switch is approximate and may reflect disturbances'). Keep <= 30 lines, test_reconstruct <= 20 lines (boundary_set requires {'schema': 1, 'patches': [...]} with unique 'id' and 'face').",
+  "context": [
+    "hawa/boundaries/compile_plan"
+  ],
+  "cases": [
+    {
+      "code": "import torch, lettuce as lt\nctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)\nflow = lt.TaylorGreenVortex(resolution=[5, 5, 5], context=ctx, reynolds_number=10, mach_number=0.05)\npatches = [{'id': 'in', 'face': 'x-', 'condition': {'type': 'velocity', 'velocity': [1.0, 0.0, 0.0]}}, {'id': 'out', 'face': 'x+', 'condition': {'type': 'pressure', 'pressure_pa': 0.0}}, {'id': 'ym', 'face': 'y-', 'condition': {'type': 'slip'}}, {'id': 'yp', 'face': 'y+', 'condition': {'type': 'slip'}}, {'id': 'zm', 'face': 'z-', 'condition': {'type': 'slip'}}, {'id': 'zp', 'face': 'z+', 'condition': {'type': 'slip'}}]\nflow.spec = {'shape': [5, 5, 5], 'speed': 1.0, 'boundary_method': 'hawa-nee-v1', 'boundary_set': {'schema': 1, 'patches': patches}}\nsim = lt.Simulation(flow=flow, collision=lt.BGKCollision(flow.units.relaxation_parameter_lu), reporter=[])\nnb = NEEBoundary(sim, compile_plan(flow.spec))\nnb.reconstruct()\nassert torch.isfinite(flow.f).all() and 'reconstruction_mass_lu' in nb.report"
+    }
+  ],
+  "check": [
+    "def test_reconstruct():",
+    "    import torch, lettuce as lt",
+    "    ctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)",
+    "    flow = lt.TaylorGreenVortex(resolution=[5, 5, 5], context=ctx, reynolds_number=10, mach_number=0.05)",
+    "    patches = [",
+    "        {'id': 'in', 'face': 'x-', 'condition': {'type': 'velocity', 'velocity': [1.0, 0.0, 0.0]}},",
+    "        {'id': 'out', 'face': 'x+', 'condition': {'type': 'pressure', 'pressure_pa': 0.0}},",
+    "        {'id': 'ym', 'face': 'y-', 'condition': {'type': 'slip'}},",
+    "        {'id': 'yp', 'face': 'y+', 'condition': {'type': 'slip'}},",
+    "        {'id': 'zm', 'face': 'z-', 'condition': {'type': 'slip'}},",
+    "        {'id': 'zp', 'face': 'z+', 'condition': {'type': 'slip'}}",
+    "    ]",
+    "    flow.spec = {",
+    "        'shape': [5, 5, 5],",
+    "        'speed': 1.0,",
+    "        'boundary_method': 'hawa-nee-v1',",
+    "        'boundary_set': {'schema': 1, 'patches': patches}",
+    "    }",
+    "    sim = lt.Simulation(flow=flow, collision=lt.BGKCollision(flow.units.relaxation_parameter_lu), reporter=[])",
+    "    nb = NEEBoundary(sim, compile_plan(flow.spec))",
+    "    nb.reconstruct()",
+    "    assert torch.isfinite(flow.f).all()",
+    "    assert 'reconstruction_mass_lu' in nb.report",
+    "    assert isinstance(nb.report['reconstruction_mass_lu'], float)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundaries/NEEBoundary/reconstruct",
+    "state": "passed",
+    "timestamp": 1795805150652,
+    "sourceHash": "sha256:2d045be6b72d253e48d003c263875aedca0eabfc6142410386f8e7999039f87e",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/boundaries/compile_plan"
+  ],
+  "code": [
+    "def reconstruct(self) -> None:",
+    "    f = self.flow",
+    "    source = f.f.reshape(f.stencil.q, -1)[:, self.donor].clone()",
+    "    rho = source.sum(0, keepdim=True)",
+    "    u = torch.einsum('qd,qn->dn', f.torch_stencil.e, source) / rho",
+    "    neq = source - f.equilibrium(f, rho, u)",
+    "    mass = neq.sum(0)",
+    "    momentum = torch.einsum('qd,qn->dn', f.torch_stencil.e, neq)",
+    "    neq -= f.torch_stencil.w[:, None] * (mass[None] + torch.einsum('qd,dn->qn', f.torch_stencil.e, momentum) / f.stencil.cs ** 2)",
+    "    target_rho, target_u, reversed_nodes = self._compute_targets(f, rho, u)",
+    "    for axis, mask, reflection in self.slip_projections:",
+    "        target_u[axis, mask] = 0",
+    "        neq[:, mask] = 0.5 * (neq[:, mask] + neq[reflection][:, mask])",
+    "    values = f.equilibrium(f, target_rho, target_u) + neq",
+    "    drho = target_rho[0] - values.sum(0)",
+    "    dm = target_rho * target_u - torch.einsum('qd,qn->dn', f.torch_stencil.e, values)",
+    "    values += f.torch_stencil.w[:, None] * (drho[None] + torch.einsum('qd,dn->qn', f.torch_stencil.e, dm) / f.stencil.cs ** 2)",
+    "    delta = (values - f.f.reshape(f.stencil.q, -1)[:, self.ix]).sum()",
+    "    f.f.reshape(f.stencil.q, -1)[:, self.ix] = values",
+    "    self.report.update(",
+    "        reconstruction_mass_lu=float(delta.cpu()),",
+    "        open_incoming_nodes=reversed_nodes,",
+    "        conservation_claim=False,",
+    "        method_note='full-node NEE; open sign switch is approximate and may reflect disturbances'",
+    "    )"
+  ]
+}

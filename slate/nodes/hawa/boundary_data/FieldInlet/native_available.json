@@ -1,0 +1,39 @@
+{
+  "slate": 3,
+  "name": "native_available",
+  "language": "python",
+  "classOwner": "hawa/boundary_data/FieldInlet",
+  "intent": "Report False so dynamic mapped inlet uses Python time-interpolation callback.",
+  "contract": "Return False. Keep <= 3 lines; test_native_available <= 5 lines using object.__new__(FieldInlet).",
+  "cases": [
+    {
+      "code": "assert object.__new__(FieldInlet).native_available() is False"
+    }
+  ],
+  "check": [
+    "def test_native_available():",
+    "    assert object.__new__(FieldInlet).native_available() is False"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_data/FieldInlet/native_available",
+    "state": "passed",
+    "timestamp": 1795803874129,
+    "sourceHash": "sha256:8c7acca9b6621c6927f605809476726f9053b84f3d554504488e7cb046d65990",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def native_available(self) -> bool:",
+    "    return False"
+  ]
+}

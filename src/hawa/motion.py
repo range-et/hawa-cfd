@@ -8,6 +8,8 @@ import pydantic
 import pydantic_core
 import numpy as np
 import math
+from hawa.boundary_data import geometry
+from hawa.roughness import grid
 
 
 # slate: nodes/hawa/motion/_prelude

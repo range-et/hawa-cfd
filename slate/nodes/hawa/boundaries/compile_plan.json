@@ -1,0 +1,113 @@
+{
+  "slate": 3,
+  "name": "compile_plan",
+  "language": "python",
+  "intent": "Compile face ownership, interior donors, compatibility checks, and NEE boundary plan dictionary.",
+  "contract": "METHOD, conditions, and _owner_and_donors are ALREADY in scope (do NOT import). Require spec.get('boundary_method') == METHOD else raise ValueError('Boundary set requires explicit boundary_method ' + METHOD); check not spec.get('moving_bodies') and not spec.get('refinement_lower') else raise ValueError('NEE boundaries support stationary uniform grids only'). Set cs = conditions(spec), shape = tuple(spec['shape']). Check no c.get('backflow_mode') == 'pressure' else ValueError('Pressure-derived backflow currently requires Neutral Flow external mode'); if spec.get('boundary_field') and sum(c.get('profile') == 'mapped' for c in cs) != 1: raise ValueError('Attached field requires exactly one mapped velocity condition'); check all np.linalg.norm(c.get('velocity', [0.0, 0.0, 0.0])) * spec.get('mach', 0.05) / spec['speed'] <= 0.15 else ValueError('Boundary velocity exceeds lattice Mach 0.15'); check paired periodic faces (else 'Periodic boundaries must occur in opposite-face pairs'), active = [i for i, c in enumerate(cs) if c['type'] in ('velocity', 'pressure', 'open')] on single axis (else 'Adjacent open/velocity/pressure faces are not qualified; use one opposite-face pair'), and pressure/open reference if active (else 'Velocity boundaries require a pressure or open reference face'). Call solid, owner, indices, donors = _owner_and_donors(spec, cs, shape). Return dict(conditions=cs, owner=owner, indices=indices, donors=donors, report=dict(method=METHOD, schema=1, boundary_nodes=int(len(indices)), solid_boundary_nodes=int(sum(np.count_nonzero(np.take(solid, 0 if i % 2 == 0 else -1, axis=i // 2)) for i in range(6))), ownership='disjoint full-node NEE; solid sites excluded', limits='stationary uniform grid; one opposite open pair; no atmospheric or nonreflection qualification')). Keep compile_plan STRICTLY <= 32 lines and test_compile_plan <= 15 lines (compile_plan IS ALREADY IN SCOPE — NEVER write `from hawa... import compile_plan` or `conditions` inside test_compile_plan!; boundary_set requires {'schema': 1, 'patches': [...]} where every patch has a unique 'id' and 'face').",
+  "context": [
+    "hawa/boundaries/_prelude",
+    "hawa/boundaries/_owner_and_donors"
+  ],
+  "cases": [
+    {
+      "code": "patches = [{'id': 'in', 'face': 'x-', 'condition': {'type': 'velocity', 'velocity': [1.0, 0.0, 0.0]}}, {'id': 'out', 'face': 'x+', 'condition': {'type': 'pressure', 'pressure_pa': 0.0}}, {'id': 'ym', 'face': 'y-', 'condition': {'type': 'slip'}}, {'id': 'yp', 'face': 'y+', 'condition': {'type': 'slip'}}, {'id': 'zm', 'face': 'z-', 'condition': {'type': 'slip'}}, {'id': 'zp', 'face': 'z+', 'condition': {'type': 'slip'}}]\np = compile_plan({'shape': [5, 5, 5], 'speed': 1.0, 'boundary_method': 'hawa-nee-v1', 'boundary_set': {'schema': 1, 'patches': patches}})\nassert len(p['indices']) == p['report']['boundary_nodes'] and len(p['donors']) == len(p['indices'])"
+    }
+  ],
+  "check": [
+    "def test_compile_plan():",
+    "    import pytest",
+    "    patches = [",
+    "        {'id': 'in', 'face': 'x-', 'condition': {'type': 'velocity', 'velocity': [1.0, 0.0, 0.0]}},",
+    "        {'id': 'out', 'face': 'x+', 'condition': {'type': 'pressure', 'pressure_pa': 0.0}},",
+    "        {'id': 'ym', 'face': 'y-', 'condition': {'type': 'slip'}},",
+    "        {'id': 'yp', 'face': 'y+', 'condition': {'type': 'slip'}},",
+    "        {'id': 'zm', 'face': 'z-', 'condition': {'type': 'slip'}},",
+    "        {'id': 'zp', 'face': 'z+', 'condition': {'type': 'slip'}}",
+    "    ]",
+    "    p = compile_plan({",
+    "        'shape': [5, 5, 5],",
+    "        'speed': 1.0,",
+    "        'boundary_method': 'hawa-nee-v1',",
+    "        'boundary_set': {'schema': 1, 'patches': patches}",
+    "    })",
+    "    assert len(p['indices']) == p['report']['boundary_nodes']",
+    "    assert len(p['donors']) == len(p['indices'])",
+    "    assert p['report']['method'] == 'hawa-nee-v1'",
+    "    assert p['report']['schema'] == 1"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundaries/compile_plan",
+    "state": "passed",
+    "timestamp": 1795804990679,
+    "sourceHash": "sha256:103fadb30c71ea2a04a71801fdea7543ffc8647dbb0f236a56ebf9069c6080c9",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundaries/_prelude",
+    "hawa/boundaries/_owner_and_donors"
+  ],
+  "code": [
+    "def compile_plan(spec: Dict[str, Any]) -> Dict[str, Any]:",
+    "    METHOD = 'hawa-nee-v1'",
+    "    if spec.get('boundary_method') != METHOD:",
+    "        raise ValueError('Boundary set requires explicit boundary_method ' + METHOD)",
+    "    if spec.get('moving_bodies') or spec.get('refinement_lower'):",
+    "        raise ValueError('NEE boundaries support stationary uniform grids only')",
+    "    cs = conditions(spec)",
+    "    shape = tuple(spec['shape'])",
+    "    for c in cs:",
+    "        if c.get('backflow_mode') == 'pressure':",
+    "            raise ValueError('Pressure-derived backflow currently requires Neutral Flow external mode')",
+    "    if spec.get('boundary_field') and sum(c.get('profile') == 'mapped' for c in cs) != 1:",
+    "        raise ValueError('Attached field requires exactly one mapped velocity condition')",
+    "    speed = spec['speed']",
+    "    for c in cs:",
+    "        vel = c.get('velocity', [0.0, 0.0, 0.0])",
+    "        if np.linalg.norm(vel) * spec.get('mach', 0.05) / speed > 0.15:",
+    "            raise ValueError('Boundary velocity exceeds lattice Mach 0.15')",
+    "    faces = [c.get('face') for c in cs]",
+    "    face_map = {'x-': 0, 'x+': 1, 'y-': 2, 'y+': 3, 'z-': 4, 'z+': 5}",
+    "    face_pairs = [(0, 1), (2, 3), (4, 5)]",
+    "    for a, b in face_pairs:",
+    "        fa, fb = faces[a], faces[b]",
+    "        if (fa == 'periodic') != (fb == 'periodic'):",
+    "            raise ValueError('Periodic boundaries must occur in opposite-face pairs')",
+    "    active = [i for i, c in enumerate(cs) if c['type'] in ('velocity', 'pressure', 'open')]",
+    "    if len(active) > 0:",
+    "        axes = [i // 2 for i in active]",
+    "        if len(set(axes)) != 1 or len(active) != 2 or abs(active[0] - active[1]) != 1:",
+    "            raise ValueError('Adjacent open/velocity/pressure faces are not qualified; use one opposite-face pair')",
+    "        if not any(cs[i]['type'] in ('pressure', 'open') for i in active):",
+    "            raise ValueError('Velocity boundaries require a pressure or open reference face')",
+    "    solid, owner, indices, donors = _owner_and_donors(spec, cs, shape)",
+    "    boundary_nodes = len(indices)",
+    "    solid_boundary_nodes = sum(np.count_nonzero(np.take(solid, 0 if i % 2 == 0 else -1, axis=i // 2)) for i in range(6))",
+    "    return dict(",
+    "        conditions=cs,",
+    "        owner=owner,",
+    "        indices=indices,",
+    "        donors=donors,",
+    "        report=dict(",
+    "            method=METHOD,",
+    "            schema=1,",
+    "            boundary_nodes=boundary_nodes,",
+    "            solid_boundary_nodes=int(solid_boundary_nodes),",
+    "            ownership='disjoint full-node NEE; solid sites excluded',",
+    "            limits='stationary uniform grid; one opposite open pair; no atmospheric or nonreflection qualification'",
+    "        )",
+    "    )"
+  ]
+}

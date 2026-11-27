@@ -1,0 +1,84 @@
+{
+  "slate": 3,
+  "name": "_validate_edge_compatibility",
+  "language": "python",
+  "intent": "Check velocity/open boundary conditions against adjacent wall and slip edge compatibility.",
+  "contract": "velocity_plane is ALREADY in scope (do NOT import). Shape = tuple(spec['shape']). Loop face, c in enumerate(cs): skip if c['type'] not in ('velocity', 'wall', 'open'). If c.get('profile') == 'mapped': lazily `from hawa.boundary_data import read`; _, values, _ = read(spec['boundary_field']['path'], spec['boundary_field']['sha256'], allow_wall_zero=True); if np.any(values[:, 0, owner[0] == face] < 0): raise ValueError('Mapped fluid inflow cannot reverse; open series are not supported'). Else: values = velocity_plane(spec, face, c)[None]. Let tangents = [a for a in range(3) if a != face // 2]. Loop other, wall in enumerate(cs): skip if other // 2 == face // 2 or wall['type'] not in ('wall', 'slip'); edge = [slice(None)] * 4; edge[2 + tangents.index(other // 2)] = -1 if other % 2 else 0; v = values[tuple(edge)]; expected = np.asarray(wall.get('velocity', [0.0, 0.0, 0.0]))[None, :, None]; tol = 5e-6 * spec['speed'] if c.get('profile') == 'mapped' else 1e-8; if wall['type'] == 'wall' and not np.allclose(v, expected, atol=tol, rtol=0): raise ValueError('Velocity must match the wall at shared edge nodes; use a compatible profile'); if wall['type'] == 'slip' and np.any(np.abs(v[:, other // 2]) > tol): raise ValueError('Velocity must have zero normal component at a slip edge'). Keep <= 22 lines, test__validate_edge_compatibility <= 15 lines.",
+  "context": [
+    "hawa/boundaries/velocity_plane"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np, pytest\ncs = [{'type': 'velocity', 'velocity': [1.0, 1.0, 0.0]}, {'type': 'open'}, {'type': 'slip'}, {'type': 'slip'}, {'type': 'slip'}, {'type': 'slip'}]\nwith pytest.raises(ValueError, match='zero normal component'):\n    _validate_edge_compatibility({'shape': [4, 4, 4], 'speed': 1.0}, cs, np.zeros((4, 4, 4), np.int8))"
+    }
+  ],
+  "check": [
+    "def test__validate_edge_compatibility():",
+    "    import numpy as np",
+    "    import pytest",
+    "",
+    "    # Case: slip edge normal velocity mismatch",
+    "    cs = [",
+    "        {'type': 'velocity', 'velocity': [1.0, 1.0, 0.0]},",
+    "        {'type': 'open'},",
+    "        {'type': 'slip'},",
+    "        {'type': 'slip'},",
+    "        {'type': 'slip'},",
+    "        {'type': 'slip'}",
+    "    ]",
+    "    owner = np.zeros((4, 4, 4), dtype=np.int8)",
+    "    owner[0] = 0  # face 0 (x=0) owner",
+    "    with pytest.raises(ValueError, match='zero normal component'):",
+    "        _validate_edge_compatibility({'shape': [4, 4, 4], 'speed': 1.0}, cs, owner)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundaries/_validate_edge_compatibility",
+    "state": "passed",
+    "timestamp": 1795804157656,
+    "sourceHash": "sha256:5ce3f3f42a8feaf002bb84ed956bc6c39566b77b7974dcdfa33af7993a162991",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundaries/velocity_plane"
+  ],
+  "code": [
+    "def _validate_edge_compatibility(spec: Dict[str, Any], cs: List[Dict[str, Any]], owner: np.ndarray) -> None:",
+    "    shape = tuple(spec['shape'])",
+    "    for face, c in enumerate(cs):",
+    "        if c['type'] not in ('velocity', 'wall', 'open'):",
+    "            continue",
+    "        if c.get('profile') == 'mapped':",
+    "            from hawa.boundary_data import read",
+    "            _, values, _ = read(spec['boundary_field']['path'], spec['boundary_field']['sha256'], allow_wall_zero=True)",
+    "            if np.any(values[:, 0, owner[0] == face] < 0):",
+    "                raise ValueError('Mapped fluid inflow cannot reverse; open series are not supported')",
+    "        else:",
+    "            values = velocity_plane(spec, face, c)[None]",
+    "        tangents = [a for a in range(3) if a != face // 2]",
+    "        for other, wall in enumerate(cs):",
+    "            if other // 2 == face // 2 or wall['type'] not in ('wall', 'slip'):",
+    "                continue",
+    "            edge = [slice(None)] * 4",
+    "            edge[2 + tangents.index(other // 2)] = -1 if other % 2 else 0",
+    "            v = values[tuple(edge)]",
+    "            expected = np.asarray(wall.get('velocity', [0.0, 0.0, 0.0]))[None, :, None]",
+    "            tol = 5e-6 * spec['speed'] if c.get('profile') == 'mapped' else 1e-8",
+    "            if wall['type'] == 'wall' and not np.allclose(v, expected, atol=tol, rtol=0):",
+    "                raise ValueError('Velocity must match the wall at shared edge nodes; use a compatible profile')",
+    "            if wall['type'] == 'slip' and np.any(np.abs(v[:, other // 2]) > tol):",
+    "                raise ValueError('Velocity must have zero normal component at a slip edge')"
+  ]
+}

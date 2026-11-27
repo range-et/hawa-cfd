@@ -260,3 +260,43 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
     - `tests/test_quality_provenance.py -k "not (session or checkpoint or dispatch or roundtrip)"`: `33 passed, 16 deselected`
     - `tests/test_lbm.py tests/test_engine.py tests/test_airfoils.py tests/test_cli.py`: `32 passed, 9 skipped` (CUDA/MPS skipped on CPU host)
   - Direct Py3.9 parity script (`verify_wave3b_parity.py`): `WAVE3B_PARITY_OK`
+
+---
+
+## Wave 4A Friction Entries
+
+### `F-29` — Mocking functions via `type('Mod', (), {'fn': lambda x: ...})()` binds `self` in Slate `cases`
+- **Status:** Pattern avoided
+- **Location:** Inline `cases` test harnesses for `hawa/roughness`, `hawa/boundary_data`, `hawa/boundaries`
+- **What happened:** Assigning a plain function/lambda on a dynamic `type(...)()` class and instantiating `Mod()` turns the lambda into a bound method that injects `self` as first argument (`TypeError: takes 1 positional argument but 2 were given`).
+- **Workaround / Fix:** Always use `types.SimpleNamespace(...)` (or `@staticmethod`) when mocking module namespaces or helper objects in `cases`.
+
+### `F-30` — Class-sibling dependency expansion blocks standalone class methods when another sibling is unforged
+- **Status:** Workaround active (strict batch ordering)
+- **Location:** `hawa/boundaries/NEEBoundary` (`native_available`, `reset` blocked while `__init__` depended on unforged `interpolated_donors`)
+- **What happened:** Slate's dependency expansion inspects all methods attached to a class when forging any method of that class; if any sibling method depends on an unforged node, standalone methods on the same class fail or skip batch forging.
+- **Workaround / Fix:** Always forge all module-level functions and helpers BEFORE any class methods in the same module, and compile intermediate dependencies before cross-module dependents.
+
+### `F-31` — Omitting manifest metadata field (`'case': case`) & overwriting `record` atomic replace
+- **Status:** Fixed cleanly by updating `hawa/recording/record` contract + `cases`
+- **Location:** `hawa/recording/record` (`src/hawa/recording.py`)
+- **What happened:** First-pass Qwen implementation omitted `'case': case` in `manifest.json` and used `write_text(read_text())` instead of atomic `temporary.replace(root / 'manifest.json')`; caught immediately by `verify_wave4a_parity.py` (`read_manifest` raised `ValueError('Recording requires case metadata')`).
+- **Workaround / Fix:** Spelled out exact manifest dict keys (`{'case': case, 'frames': frames, 'complete': session.flow.i == steps}`) and `temporary.replace(...)` in `contract`, plus JSON assertion in `cases`, and re-forged cleanly on attempt 1.
+
+---
+
+## Wave 4A Telemetry Summary
+
+- **Modules ported (4):** `roughness`, `boundary_data`, `recording`, `boundaries` (30 new nodes: 26 atomic units + 2 class frames `FieldInlet`, `NEEBoundary` + 2 preludes).
+- **Cumulative repository progress:** 25 / 39 modules compiled (`198` total Slate nodes, `151 / 151` atomic units forged by `qwen/qwen3-coder-next`, `0` frontier-written implementation LOC).
+- **OpenRouter spend delta:** Daily spend `$0.437963` → `$0.579464` (**+\$0.1415** for Wave 4A across 26 atomic units + `NEEBoundary` split/retry + `recording/record` re-forge; cumulative `$0.5847` / `$50.00`).
+- **Checks passed:**
+  - `compile-slate.js`: 25 modules compiled cleanly
+  - `slate_verify_ci.js`: `PASSED 4/4` (`[1/4 Schema] PASS` 198 nodes / 0 flows, `[2/4 Stub] PASS`, `[3/4 Code] PASS` parity=25/drift=25, `[4/4 Test] PASS` covered=151/151, missing=0)
+  - `ruff check src` (Python 3.9 target + `FA102`): `All checks passed!`
+  - Python 3.9 (`3.9.25`) & Python 3.12 (`3.12.10`) `pytest`:
+    - `tests/test_measurements.py tests/test_sweeps.py`: `163 passed`
+    - `tests/test_payload_schemas.py -k "not (openfoam or every_model_with_fields)"`: `12 passed, 2 deselected`
+    - `tests/test_quality_provenance.py -k "not (session or checkpoint or dispatch or roundtrip)"`: `33 passed, 16 deselected`
+    - `tests/test_lbm.py tests/test_engine.py tests/test_airfoils.py tests/test_cli.py`: `32 passed, 9 skipped` (CUDA/MPS skipped on CPU host)
+  - Direct Py3.9 parity script (`verify_wave4a_parity.py`): `WAVE4A_PARITY_OK`

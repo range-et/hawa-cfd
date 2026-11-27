@@ -1,0 +1,84 @@
+{
+  "slate": 3,
+  "name": "_owner_and_donors",
+  "language": "python",
+  "intent": "Assign disjoint NEE boundary ownership masks, verify edge compatibility, and compute valid fluid donor indices.",
+  "contract": "_validate_edge_compatibility is ALREADY in scope (do NOT import). Allocate solid = np.zeros(shape, bool); solid.flat[spec.get('solid', [])] = True. Allocate owner = np.full(shape, -1, dtype=np.int8); for kinds in (('velocity', 'pressure', 'open'), ('slip',), ('wall',)): for face, c in enumerate(cs): if c['type'] in kinds: sl = [slice(None)] * 3; sl[face // 2] = -1 if face % 2 else 0; owner[tuple(sl)] = face. Set owner[solid] = -1. Call _validate_edge_compatibility(spec, cs, owner). Set indices = np.flatnonzero(owner >= 0), coords = np.array(np.unravel_index(indices, shape)).T, donor = coords.copy(); for a, n in enumerate(shape): if cs[2 * a]['type'] != 'periodic': donor[coords[:, a] == 0, a] = 1; if cs[2 * a + 1]['type'] != 'periodic': donor[coords[:, a] == n - 1, a] = n - 2. Compute donors = np.ravel_multi_index(donor.T, shape). If np.any(solid.flat[donors]): raise ValueError('Boundary reconstruction donor is solid; enlarge the window or refine geometry'). If spec.get('wall_links'): links = np.asarray(spec['wall_links']); sites = links[:, 1].astype(int); if np.any(owner.flat[sites] >= 0) or np.isin(sites, donors).any(): raise ValueError('Curved-wall corrections overlap NEE boundary nodes; add clearance'). Return solid, owner, indices, donors. Keep <= 28 lines, test__owner_and_donors <= 15 lines (MUST write `import numpy as np` inside test__owner_and_donors or avoid np!).",
+  "context": [
+    "hawa/boundaries/_validate_edge_compatibility"
+  ],
+  "cases": [
+    {
+      "code": "cs = [{'type': 'velocity', 'velocity': [1.0, 0.0, 0.0]}, {'type': 'pressure', 'pressure_pa': 0.0}, {'type': 'slip'}, {'type': 'slip'}, {'type': 'slip'}, {'type': 'slip'}]\ns, o, ix, dn = _owner_and_donors({'shape': [5, 5, 5], 'speed': 1.0}, cs, (5, 5, 5))\nassert len(ix) == len(dn) and len(ix) == 5*5*5 - 3*3*3"
+    }
+  ],
+  "check": [
+    "def test__owner_and_donors():",
+    "    import numpy as np",
+    "    from typing import Dict, List, Any, Tuple",
+    "",
+    "    cs = [{'type': 'velocity', 'velocity': [1.0, 0.0, 0.0]}, {'type': 'pressure', 'pressure_pa': 0.0},",
+    "          {'type': 'slip'}, {'type': 'slip'}, {'type': 'slip'}, {'type': 'slip'}]",
+    "    s, o, ix, dn = _owner_and_donors({'shape': [5, 5, 5], 'speed': 1.0}, cs, (5, 5, 5))",
+    "    assert len(ix) == len(dn)",
+    "    assert len(ix) == 5 * 5 * 5 - 3 * 3 * 3",
+    "    assert np.array_equal(s.shape, (5, 5, 5))",
+    "    assert np.array_equal(o.shape, (5, 5, 5))",
+    "    assert np.array_equal(ix.shape, (len(ix),))",
+    "    assert np.array_equal(dn.shape, (len(ix),))"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundaries/_owner_and_donors",
+    "state": "passed",
+    "timestamp": 1795804538608,
+    "sourceHash": "sha256:44ad4ff1d2da2182da660ba450d3536bbbc293b018e764953fc78bad74be8fd2",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List, Tuple",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundaries/_validate_edge_compatibility"
+  ],
+  "code": [
+    "def _owner_and_donors(spec: Dict[str, Any], cs: List[Dict[str, Any]], shape: Tuple[int, int, int]) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:",
+    "    solid = np.zeros(shape, bool)",
+    "    solid.flat[spec.get('solid', [])] = True",
+    "    owner = np.full(shape, -1, dtype=np.int8)",
+    "    for kinds in (('velocity', 'pressure', 'open'), ('slip',), ('wall',)):",
+    "        for face, c in enumerate(cs):",
+    "            if c['type'] in kinds:",
+    "                sl = [slice(None)] * 3",
+    "                sl[face // 2] = -1 if face % 2 else 0",
+    "                owner[tuple(sl)] = face",
+    "    owner[solid] = -1",
+    "    _validate_edge_compatibility(spec, cs, owner)",
+    "    indices = np.flatnonzero(owner >= 0)",
+    "    coords = np.array(np.unravel_index(indices, shape)).T",
+    "    donor = coords.copy()",
+    "    for a, n in enumerate(shape):",
+    "        if cs[2 * a]['type'] != 'periodic':",
+    "            donor[coords[:, a] == 0, a] = 1",
+    "        if cs[2 * a + 1]['type'] != 'periodic':",
+    "            donor[coords[:, a] == n - 1, a] = n - 2",
+    "    donors = np.ravel_multi_index(donor.T, shape)",
+    "    if np.any(solid.flat[donors]):",
+    "        raise ValueError('Boundary reconstruction donor is solid; enlarge the window or refine geometry')",
+    "    if spec.get('wall_links'):",
+    "        links = np.asarray(spec['wall_links'])",
+    "        sites = links[:, 1].astype(int)",
+    "        if np.any(owner.flat[sites] >= 0) or np.isin(sites, donors).any():",
+    "            raise ValueError('Curved-wall corrections overlap NEE boundary nodes; add clearance')",
+    "    return solid, owner, indices, donors"
+  ]
+}

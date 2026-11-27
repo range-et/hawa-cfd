@@ -1,0 +1,85 @@
+{
+  "slate": 3,
+  "name": "_compute_targets",
+  "language": "python",
+  "classOwner": "hawa/boundaries/NEEBoundary",
+  "intent": "Compute per-node target density, velocity, and reversed open-inflow count across all faces.",
+  "contract": "Initialize target_rho = rho.clone(), target_u = u.clone(), reversed_nodes = 0. If self.mapped is not None: self.mapped(f); physical = self.mapped.velocity[:, 0]. Loop face, c in enumerate(self.plan['conditions']): mask = self.select[face]; kind = c['type']; if kind in ('velocity', 'wall'): v = self.velocity[face]; if c.get('profile') == 'mapped': v = f.units.convert_velocity_to_lu(physical[:, self.mapped_coords[0], self.mapped_coords[1]]); target_u[:, mask] = v; elif kind == 'slip': target_u[face // 2, mask] = 0; elif kind == 'pressure': target_rho[:, mask] = self.rho[face]; elif kind == 'open': inward = u[face // 2, mask] * (1 if face % 2 else -1) < 0; reversed_nodes += int(inward.sum().cpu()); target_u[:, mask] = torch.where(inward[None], self.velocity[face], u[:, mask]); target_rho[:, mask] = torch.where(inward[None], rho[:, mask], torch.full_like(rho[:, mask], self.rho[face])). Return target_rho, target_u, reversed_nodes. Keep <= 22 lines; test__compute_targets <= 16 lines using object.__new__(NEEBoundary).",
+  "cases": [
+    {
+      "code": "import torch, pytest\nnb = object.__new__(NEEBoundary); nb.mapped = None; nb.plan = {'conditions': [{'type': 'pressure'}, {'type': 'slip'}]}; nb.rho = [1.05, 1.0]; nb.velocity = [None, None]; nb.select = [torch.tensor([True, False]), torch.tensor([False, True])]\ntr, tu, rev = nb._compute_targets(None, torch.ones((1, 2)), torch.ones((3, 2)))\nassert float(tr[0, 0]) == pytest.approx(1.05) and float(tu[0, 1]) == 0.0 and rev == 0"
+    }
+  ],
+  "check": [
+    "def test__compute_targets():",
+    "    import torch",
+    "    nb = object.__new__(NEEBoundary)",
+    "    nb.mapped = None",
+    "    nb.plan = {'conditions': [{'type': 'pressure'}, {'type': 'slip'}]}",
+    "    nb.rho = [1.05, 1.0]",
+    "    nb.velocity = [None, None]",
+    "    nb.select = [torch.tensor([True, False]), torch.tensor([False, True])]",
+    "    tr, tu, rev = nb._compute_targets(",
+    "        None, torch.ones((1, 2)), torch.ones((3, 2))",
+    "    )",
+    "    assert float(tr[0, 0]) == pytest.approx(1.05)",
+    "    assert float(tu[0, 1]) == 0.0",
+    "    assert rev == 0"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundaries/NEEBoundary/_compute_targets",
+    "state": "passed",
+    "timestamp": 1795804149311,
+    "sourceHash": "sha256:dabd5fb00c7cea7ced15570e1c9ef841d0da46f5d9fd2fee42620feba14605b1",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Tuple",
+    "import torch"
+  ],
+  "code": [
+    "def _compute_targets(self, f: Any, rho: torch.Tensor, u: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor, int]:",
+    "    target_rho = rho.clone()",
+    "    target_u = u.clone()",
+    "    reversed_nodes = 0",
+    "    if self.mapped is not None:",
+    "        self.mapped(f)",
+    "        physical = self.mapped.velocity[:, 0]",
+    "    for face, c in enumerate(self.plan['conditions']):",
+    "        mask = self.select[face]",
+    "        kind = c['type']",
+    "        if kind in ('velocity', 'wall'):",
+    "            v = self.velocity[face]",
+    "            if c.get('profile') == 'mapped':",
+    "                v = f.units.convert_velocity_to_lu(",
+    "                    physical[:, self.mapped_coords[0], self.mapped_coords[1]]",
+    "                )",
+    "            target_u[:, mask] = v",
+    "        elif kind == 'slip':",
+    "            target_u[face // 2, mask] = 0",
+    "        elif kind == 'pressure':",
+    "            target_rho[:, mask] = self.rho[face]",
+    "        elif kind == 'open':",
+    "            inward = u[face // 2, mask] * (1 if face % 2 else -1) < 0",
+    "            reversed_nodes += int(inward.sum().cpu())",
+    "            target_u[:, mask] = torch.where(",
+    "                inward[None], self.velocity[face], u[:, mask]",
+    "            )",
+    "            target_rho[:, mask] = torch.where(",
+    "                inward[None],",
+    "                rho[:, mask],",
+    "                torch.full_like(rho[:, mask], self.rho[face])",
+    "            )",
+    "    return target_rho, target_u, reversed_nodes"
+  ]
+}

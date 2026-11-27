@@ -7,6 +7,7 @@ from hawa.motion import require_pinned_pydantic
 from typing import Optional, Literal, Any, Dict, List, Tuple
 from copy import deepcopy
 from hawa.measurements import coefficients
+from hawa.recording import record
 
 
 # slate: nodes/hawa/sweeps/_prelude

@@ -1,0 +1,82 @@
+{
+  "slate": 3,
+  "name": "grid",
+  "language": "python",
+  "intent": "Return 2D ground roughness length grid (z0 in m) from wall_roughness schema or uniform default.",
+  "contract": "Read default = spec['neutral_precursor']['roughness_length_m'], n = spec['shape'][:2], data = spec.get('wall_roughness'). If data is None: return np.full(n, default, float). If not isinstance(data, dict) or data.get('schema') != 1 or data.get('face') != 'z-': raise ValueError('Wall roughness requires schema 1 on Z-'). Convert values = np.asarray(data.get('length_m'), float); check values.shape == (n[0] * n[1],) and np.isfinite(values).all() and not np.any(values <= 0) and not np.any(values >= spec['dx'] / 2.0) else raise ValueError('Roughness requires one finite 0 < z0 < dx/2 value per ground column'). Return values.reshape(n). Keep <= 12 lines, test_grid <= 14 lines (import numpy as np and pytest inside test_grid, and use valid z0 strictly < dx / 2.0, e.g. 0.2 for dx=1.0, NEVER 0.5!).",
+  "cases": [
+    {
+      "code": "import pytest\nspec = {'shape': [4, 4, 4], 'dx': 1.0, 'neutral_precursor': {'roughness_length_m': 0.1}}\ng = grid(spec)\nassert g.shape == (4, 4) and float(g[0, 0]) == 0.1\nwith pytest.raises(ValueError, match='schema 1'):\n    grid({**spec, 'wall_roughness': {'schema': 2, 'face': 'z-'}})"
+    }
+  ],
+  "check": [
+    "def test_grid():",
+    "    import pytest",
+    "    import numpy as np",
+    "    ",
+    "    # Case 1: default roughness",
+    "    spec = {'shape': [4, 4, 4], 'dx': 1.0, 'neutral_precursor': {'roughness_length_m': 0.1}}",
+    "    g = grid(spec)",
+    "    assert g.shape == (4, 4) and g[0, 0] == pytest.approx(0.1)",
+    "    ",
+    "    with pytest.raises(ValueError, match='schema 1'):",
+    "        grid({**spec, 'wall_roughness': {'schema': 2, 'face': 'z-'}})",
+    "    ",
+    "    # Case 2: explicit grid roughness",
+    "    spec2 = {'shape': [2, 3, 4], 'dx': 1.0, 'neutral_precursor': {'roughness_length_m': 0.1},",
+    "             'wall_roughness': {'schema': 1, 'face': 'z-', 'length_m': [0.2] * 6}}",
+    "    g2 = grid(spec2)",
+    "    assert g2.shape == (2, 3)",
+    "    assert np.allclose(g2, 0.2)",
+    "    ",
+    "    # Case 3: invalid roughness value (>= dx/2)",
+    "    with pytest.raises(ValueError, match='Roughness requires'):",
+    "        grid({**spec, 'wall_roughness': {'schema': 1, 'face': 'z-', 'length_m': [0.5] * 16}})",
+    "    ",
+    "    # Case 4: invalid roughness value (<= 0)",
+    "    with pytest.raises(ValueError, match='Roughness requires'):",
+    "        grid({**spec, 'wall_roughness': {'schema': 1, 'face': 'z-', 'length_m': [-0.1] * 16}})"
+  ],
+  "verification": {
+    "nodeId": "hawa/roughness/grid",
+    "state": "passed",
+    "timestamp": 1795803702970,
+    "sourceHash": "sha256:136688903a14716d5df4ea0e4d928f2d86ae166f434f3e864940648831e79af3",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 2
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def grid(spec: Dict[str, Any]) -> np.ndarray:",
+    "    default = spec['neutral_precursor']['roughness_length_m']",
+    "    n = spec['shape'][:2]",
+    "    data = spec.get('wall_roughness')",
+    "    ",
+    "    if data is None:",
+    "        return np.full(n, default, float)",
+    "    ",
+    "    if not isinstance(data, dict) or data.get('schema') != 1 or data.get('face') != 'z-':",
+    "        raise ValueError('Wall roughness requires schema 1 on Z-')",
+    "    ",
+    "    values = np.asarray(data.get('length_m'), float)",
+    "    if not (values.shape == (n[0] * n[1],) and ",
+    "            np.isfinite(values).all() and ",
+    "            not np.any(values <= 0) and ",
+    "            not np.any(values >= spec['dx'] / 2.0)):",
+    "        raise ValueError('Roughness requires one finite 0 < z0 < dx/2 value per ground column')",
+    "    ",
+    "    return values.reshape(n)"
+  ]
+}

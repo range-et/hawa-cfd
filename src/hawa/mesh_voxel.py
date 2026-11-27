@@ -8,6 +8,7 @@ import numpy as np
 from hawa.stationary_loads import MAX_GRID_CELLS
 from collections import Counter
 from hawa.measurements import finite_vectors
+from hawa.boundary_data import geometry
 
 
 # slate: nodes/hawa/mesh_voxel/_number
