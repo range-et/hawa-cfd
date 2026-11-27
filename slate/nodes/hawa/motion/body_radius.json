@@ -1,0 +1,78 @@
+{
+  "slate": 3,
+  "name": "body_radius",
+  "language": "python",
+  "intent": "Compute bounding radius of a body's geometry relative to its time-zero pivot.",
+  "contract": "Read g = body['geometry'], center = np.asarray(g.get('center', body['pivot'])). If g['type'] == 'sphere': radius = float(g['radius']). Elif g['type'] == 'cylinder': radius = math.hypot(float(g['radius']), float(g['length']) / 2.0). Else compute lo = np.asarray(g['origin']), hi = lo + (np.asarray(g['shape']) - 1) * g['spacing'] and return max Euclidean distance from body['pivot'] across all 8 corners of [lo, hi]. For sphere/cylinder return float(np.linalg.norm(center - body['pivot']) + radius). In test_body_radius, import math and pytest inside test.",
+  "cases": [
+    {
+      "code": "import pytest\nassert body_radius({'pivot': [0.0, 0.0, 0.0], 'geometry': {'type': 'sphere', 'center': [3.0, 4.0, 0.0], 'radius': 2.0}}) == pytest.approx(7.0)"
+    }
+  ],
+  "check": [
+    "def test_body_radius():",
+    "    import math",
+    "    import pytest",
+    "    ",
+    "    # Case 1: sphere",
+    "    assert body_radius({'pivot': [0.0, 0.0, 0.0], 'geometry': {'type': 'sphere', 'center': [3.0, 4.0, 0.0], 'radius': 2.0}}) == pytest.approx(7.0)",
+    "    ",
+    "    # Additional cases for cylinder and box",
+    "    # Cylinder: radius=3, length=4 => hypot(3, 2) = sqrt(13) ≈ 3.6056",
+    "    # center at [0,0,0], pivot at [0,0,0] => total ≈ 3.6056",
+    "    assert body_radius({'pivot': [0.0, 0.0, 0.0], 'geometry': {'type': 'cylinder', 'radius': 3.0, 'length': 4.0}}) == pytest.approx(math.hypot(3.0, 2.0))",
+    "    ",
+    "    # Box: origin=[0,0,0], shape=[2,2,2], spacing=[1,1,1] => hi=[1,1,1]",
+    "    # corners: all combinations of 0 and 1 => farthest corner [1,1,1] from pivot [0,0,0] is sqrt(3)",
+    "    assert body_radius({'pivot': [0.0, 0.0, 0.0], 'geometry': {'type': 'box', 'origin': [0.0, 0.0, 0.0], 'shape': [2, 2, 2], 'spacing': [1.0, 1.0, 1.0]}}) == pytest.approx(math.sqrt(3))"
+  ],
+  "verification": {
+    "nodeId": "hawa/motion/body_radius",
+    "state": "passed",
+    "timestamp": 1795799151347,
+    "sourceHash": "sha256:816999d49464ee789c9fc95700214280c8f965d50375530fd65196f9772eda3f",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 12,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def body_radius(body: Dict[str, Any]) -> float:",
+    "    g = body['geometry']",
+    "    center = np.asarray(g.get('center', body['pivot']))",
+    "    pivot = np.asarray(body['pivot'])",
+    "    ",
+    "    if g['type'] == 'sphere':",
+    "        radius = float(g['radius'])",
+    "        return float(np.linalg.norm(center - pivot) + radius)",
+    "    elif g['type'] == 'cylinder':",
+    "        radius = math.hypot(float(g['radius']), float(g['length']) / 2.0)",
+    "        return float(np.linalg.norm(center - pivot) + radius)",
+    "    else:",
+    "        lo = np.asarray(g['origin'])",
+    "        hi = lo + (np.asarray(g['shape']) - 1) * g['spacing']",
+    "        corners = np.array([",
+    "            [lo[0], lo[1], lo[2]],",
+    "            [lo[0], lo[1], hi[2]],",
+    "            [lo[0], hi[1], lo[2]],",
+    "            [lo[0], hi[1], hi[2]],",
+    "            [hi[0], lo[1], lo[2]],",
+    "            [hi[0], lo[1], hi[2]],",
+    "            [hi[0], hi[1], lo[2]],",
+    "            [hi[0], hi[1], hi[2]]",
+    "        ])",
+    "        distances = np.linalg.norm(corners - pivot, axis=1)",
+    "        return float(np.max(distances))"
+  ]
+}

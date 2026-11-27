@@ -1,0 +1,67 @@
+{
+  "slate": 3,
+  "name": "preflight_job",
+  "language": "python",
+  "intent": "Run early filesystem and memory admission checks for record and boundary capture requests.",
+  "contract": "validate_new_output_dir, validate_new_output_file, and check_capture_budget are ALREADY in scope (do NOT import them). If request.get('kind') == 'record': call validate_new_output_dir(request.get('directory')). Elif request.get('kind') == 'query': inner = request.get('request', {}); if inner.get('op') == 'boundary' and inner.get('action') == 'capture': call validate_new_output_file(inner.get('path')), read spec = inner.get('case'), if isinstance(spec, dict): reserve = 512 if spec.get('neutral_precursor', {}).get('mode') == 'external' else 64; call check_capture_budget(spec, reserve). In test_preflight_job, import tempfile, pathlib, pytest inside test.",
+  "context": [
+    "hawa/admission/validate_new_output_dir",
+    "hawa/admission/validate_new_output_file",
+    "hawa/admission/check_capture_budget"
+  ],
+  "cases": [
+    {
+      "code": "import tempfile, pathlib, pytest\nwith tempfile.TemporaryDirectory() as td:\n    preflight_job({'kind': 'record', 'directory': str(pathlib.Path(td) / 'rec')})\n    out = pathlib.Path(td) / 'cap.dat'\n    preflight_job({'kind': 'query', 'request': {'op': 'boundary', 'action': 'capture', 'path': str(out), 'case': {'shape': [8, 8, 8], 'memory_limit_mb': 128}}})\n    with pytest.raises(ValueError, match='already exists'):\n        preflight_job({'kind': 'record', 'directory': td})"
+    }
+  ],
+  "check": [
+    "def test_preflight_job():",
+    "    import tempfile",
+    "    import pathlib",
+    "    import pytest",
+    "",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        preflight_job({'kind': 'record', 'directory': str(pathlib.Path(td) / 'rec')})",
+    "        out = pathlib.Path(td) / 'cap.dat'",
+    "        preflight_job({'kind': 'query', 'request': {'op': 'boundary', 'action': 'capture', 'path': str(out), 'case': {'shape': [8, 8, 8], 'memory_limit_mb': 128}}})",
+    "        with pytest.raises(ValueError, match='already exists'):",
+    "            preflight_job({'kind': 'record', 'directory': td})"
+  ],
+  "verification": {
+    "nodeId": "hawa/admission/preflight_job",
+    "state": "passed",
+    "timestamp": 1795781410828,
+    "sourceHash": "sha256:561a03309974a8520e66d61b519db3b88bc3e689e70d345a55f343b8de8f8dcf",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/admission/validate_new_output_dir",
+    "hawa/admission/validate_new_output_file",
+    "hawa/admission/check_capture_budget"
+  ],
+  "code": [
+    "def preflight_job(request: Dict[str, Any]) -> None:",
+    "    if request.get('kind') == 'record':",
+    "        validate_new_output_dir(request.get('directory'))",
+    "    elif request.get('kind') == 'query':",
+    "        inner = request.get('request', {})",
+    "        if inner.get('op') == 'boundary' and inner.get('action') == 'capture':",
+    "            validate_new_output_file(inner.get('path'))",
+    "            spec = inner.get('case')",
+    "            if isinstance(spec, dict):",
+    "                reserve = 512 if spec.get('neutral_precursor', {}).get('mode') == 'external' else 64",
+    "                check_capture_budget(spec, reserve)"
+  ]
+}

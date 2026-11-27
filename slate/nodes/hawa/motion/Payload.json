@@ -1,0 +1,20 @@
+{
+  "slate": 3,
+  "name": "Payload",
+  "language": "python",
+  "kind": "class",
+  "intent": "Base strict Pydantic model forbidding extra keys and nonfinite floats.",
+  "contract": "BaseModel subclass with ConfigDict(extra='forbid', allow_inf_nan=False).",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "from __future__ import annotations",
+    "from pydantic import BaseModel, ConfigDict"
+  ],
+  "uses": [],
+  "code": [
+    "class Payload(BaseModel):",
+    "    model_config = ConfigDict(extra='forbid', allow_inf_nan=False)"
+  ],
+  "order": 2
+}

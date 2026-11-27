@@ -1,0 +1,72 @@
+{
+  "slate": 3,
+  "name": "velocity",
+  "language": "python",
+  "classOwner": "hawa/moving_boundaries/MovingBoundaries",
+  "intent": "Evaluate rigid-body physical surface velocity v + omega x (points - pivot).",
+  "contract": "Return self.tensor(state['velocity']) + torch.linalg.cross(self.tensor(state['omega']).expand_as(points), points - self.tensor(state['pivot']), dim=-1). In test_velocity, use `mb = object.__new__(MovingBoundaries); mb.tensor = lambda v: torch.tensor(v, dtype=torch.float32)` and import torch inside test.",
+  "cases": [
+    {
+      "code": "import torch\nmb = object.__new__(MovingBoundaries); mb.tensor = lambda v: torch.tensor(v, dtype=torch.float32)\nv = mb.velocity({'velocity': [1.0, 0.0, 0.0], 'omega': [0.0, 0.0, 2.0], 'pivot': [0.0, 0.0, 0.0]}, torch.tensor([[0.0, 3.0, 0.0]]))\nassert torch.allclose(v, torch.tensor([[-5.0, 0.0, 0.0]]))"
+    }
+  ],
+  "check": [
+    "def test_velocity():",
+    "    import torch",
+    "    mb = object.__new__(MovingBoundaries)",
+    "    mb.tensor = lambda v: torch.tensor(v, dtype=torch.float32)",
+    "    ",
+    "    # Case 1: pure rotation about origin",
+    "    v = mb.velocity(",
+    "        {'velocity': [1.0, 0.0, 0.0], 'omega': [0.0, 0.0, 2.0], 'pivot': [0.0, 0.0, 0.0]},",
+    "        torch.tensor([[0.0, 3.0, 0.0]])",
+    "    )",
+    "    expected = torch.tensor([[-5.0, 0.0, 0.0]])",
+    "    assert torch.allclose(v, expected), f\"Expected {expected}, got {v}\"",
+    "    ",
+    "    # Additional case: translation only",
+    "    v2 = mb.velocity(",
+    "        {'velocity': [2.0, 3.0, 4.0], 'omega': [0.0, 0.0, 0.0], 'pivot': [0.0, 0.0, 0.0]},",
+    "        torch.tensor([[1.0, 2.0, 3.0]])",
+    "    )",
+    "    expected2 = torch.tensor([[2.0, 3.0, 4.0]])",
+    "    assert torch.allclose(v2, expected2), f\"Expected {expected2}, got {v2}\"",
+    "    ",
+    "    # Case with non-zero pivot",
+    "    v3 = mb.velocity(",
+    "        {'velocity': [0.0, 0.0, 0.0], 'omega': [0.0, 0.0, 1.0], 'pivot': [1.0, 0.0, 0.0]},",
+    "        torch.tensor([[1.0, 1.0, 0.0]])",
+    "    )",
+    "    # omega x (p - pivot) = [0,0,1] x [0,1,0] = [-1,0,0]",
+    "    expected3 = torch.tensor([[-1.0, 0.0, 0.0]])",
+    "    assert torch.allclose(v3, expected3), f\"Expected {expected3}, got {v3}\""
+  ],
+  "verification": {
+    "nodeId": "hawa/moving_boundaries/MovingBoundaries/velocity",
+    "state": "passed",
+    "timestamp": 1795781468759,
+    "sourceHash": "sha256:453090959be15f7261f73d66cfe332019d381aa1b00b370762f64725a70af276",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import torch"
+  ],
+  "code": [
+    "def velocity(self, state: Dict[str, Any], points: torch.Tensor) -> torch.Tensor:",
+    "    v = self.tensor(state['velocity'])",
+    "    omega = self.tensor(state['omega']).expand_as(points)",
+    "    pivot = self.tensor(state['pivot'])",
+    "    return v + torch.linalg.cross(omega, points - pivot, dim=-1)"
+  ]
+}

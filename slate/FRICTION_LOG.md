@@ -176,3 +176,53 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
   - `slate_verify_ci.js`: `PASSED` (`[1/4 Schema] PASS`, `[2/4 Stub] PASS`, `[3/4 Code] PASS`, `[4/4 Test] PASS`, `covered=46/46`)
   - `ruff check src` (Python 3.9 target + `FA102`): `All checks passed!`
   - Python 3.9 (`3.9.25`) & Python 3.12 (`3.12.10`) `pytest`: `tests/test_lbm.py`, `tests/test_engine.py`, `tests/test_airfoils.py`, `tests/test_cli.py` -> `32 passed, 9 skipped` (CUDA/MPS skipped on CPU host), plus `tests/test_atmosphere.py` (`10 passed, 2 deselected`), plus direct parity checks (`WAVE2_PARITY_OK`).
+
+---
+
+## Wave 3 Friction Entries
+
+### `F-22` — Qwen drops `*args: Any` on `MovingBoundaries.step(self, *args: Any)`
+- **Status:** Workaround active
+- **Location:** `hawa/moving_boundaries/MovingBoundaries/step`
+- **What happened:** Validation rejected candidate with `"Candidate parameter count does not match target stub (expected 2, got 1)."` because Qwen simplified `def step(self, *args: Any)` down to `def step(self)`.
+- **Workaround / Fix:** State `MUST preserve *args: Any in signature` explicitly in `contract` whenever a callback signature ignores `*args`.
+
+### `F-23` — Mid-file `from __future__ import annotations` `SyntaxError` in unit checks
+- **Status:** Workaround active
+- **Location:** `hawa/moving_boundaries/MovingBoundaries/update` (`test_update.py` line 9)
+- **What happened:** Qwen emitted `from __future__ import annotations` inside `### Unit Check` above `def test_update():`, which Slate's test assembler placed after helper preambles, producing `SyntaxError: from __future__ imports must occur at the beginning of the file`.
+- **Workaround / Fix:** Instruct Qwen explicitly in `contract` to start `### Unit Check` directly with `def test_<name>() -> None:` (zero module-level/future imports above it; place local imports inside `test_<name>`).
+
+### `F-24` — Under-tested leaf tensor shapes (`impulses` list vs 1D tensor, `count` 3-channel vs 1-channel) exposed only by downstream callers
+- **Status:** Resolved via structured integration cases
+- **Location:** `hawa/moving_boundaries/MovingBoundaries/{update,_refill_and_impulse,step,_step_body}`
+- **What happened:** `update` forged `self.impulses = torch.zeros((3,))` instead of `[self.tensor([0.0, 0.0, 0.0]) for _ in self.bodies]`, and `_refill_and_impulse` forged `count = torch.zeros((3,) + old.shape)` instead of `torch.zeros_like(rho)` because its isolated unit test only tested the early-exit error branch. Both compiled and passed isolated checks but crashed when `_step_body` / `step` ran real 19-direction D3Q19 tensors.
+- **Workaround / Fix:** Give initialization and helper leaves structured `cases` asserting container length, tensor shapes (including broadcast dimensions), and a real happy-path execution alongside failure cases.
+
+### `F-25` — `TaylorGreenVortex` `[0, 2*pi)` domain coordinate mismatch in test fixtures
+- **Status:** Fixed in Wave 3A `cases`
+- **Location:** `hawa/moving_boundaries/MovingBoundaries/{__init__,_step_body,step,reset}`
+- **What happened:** Initial test cases placed a radius-`0.12` sphere at `[0.4, 0.4, 0.4]` inside an `8x8x8` `lt.TaylorGreenVortex`, whose grid spans `[0, 2*pi * 7/8]` (`dx ≈ 0.785`), leaving zero fluid/solid intersection (`ValueError: Moving body is unresolved or has left the domain`).
+- **Workaround / Fix:** Place Lettuce `TaylorGreenVortex([8,8,8])` test spheres at center `[3.14, 3.14, 3.14]`, `radius=0.5`, `dx=0.785` (landing cleanly on interior site `(4, 4, 4)` outside the 2-cell border).
+
+### `F-26` — Isolated node contracts omitting exact dict keys/labels passed node tests but failed compiled downstream test suite
+- **Status:** Resolved in Wave 3A (`hawa/quality`)
+- **Location:** `hawa/quality/{_envelope_status,assess,validate_provenance}` (`tests/test_quality_provenance.py`)
+- **What happened:** Compiled `test_quality_provenance.py` failed 16/33 checks because initial `quality` contracts omitted secondary schema field names (`max_lattice_mach` vs `lattice_mach`, `lattice Mach` vs `lattice mach`), exact `peaks = {}` key emission, sticky `status=worst`, `boundary_flux`/`physical_model_status`/`transfer_scope`/`absolute_time_seconds` values, and strict `type(x) is int` vs `isinstance` (rejecting `bool`s) + `finite_positive_fluid` handling. After tightening the contracts + `cases` and re-forging `hawa/quality`, all 33/33 non-session `test_quality_provenance.py` tests passed on first compile.
+
+---
+
+## Wave 3A Telemetry Summary
+
+- **Modules ported (4):** `admission`, `quality`, `motion`, `moving_boundaries` (45 new nodes: 34 atomic units + 8 class frames + 2 preludes + 1 epilogue).
+- **Cumulative repository progress:** 17 / 39 modules compiled (`103` total Slate nodes, `80 / 80` atomic units forged by `qwen/qwen3-coder-next`, `0` frontier-written implementation LOC).
+- **OpenRouter spend delta:** Daily spend `$0.186336` → `$0.374162` (**+\$0.1878** for Wave 3A across 34 atomic units + retries + `hawa/quality` parity pass; cumulative `$0.3794` / `$50.00`).
+- **Checks passed:**
+  - `compile-slate.js`: 17 modules compiled cleanly
+  - `slate_verify_ci.js`: `PASSED 4/4` (`[1/4 Schema] PASS` 103 nodes / 0 flows, `[2/4 Stub] PASS`, `[3/4 Code] PASS` parity=17/drift=17, `[4/4 Test] PASS` covered=80/80, missing=0)
+  - `ruff check src` (Python 3.9 target + `FA102`): `All checks passed!`
+  - Python 3.9 (`3.9.25`) & Python 3.12 (`3.12.10`) `pytest`:
+    - `tests/test_payload_schemas.py -k "not (measurement or sweep or openfoam or every_model_with_fields)"`: `6 passed, 8 deselected`
+    - `tests/test_quality_provenance.py -k "not (session or checkpoint or dispatch or roundtrip)"`: `33 passed, 16 deselected`
+    - `tests/test_lbm.py tests/test_engine.py tests/test_airfoils.py tests/test_cli.py`: `32 passed, 9 skipped` (CUDA/MPS skipped on CPU host)
+  - Direct Py3.9 parity script (`verify_wave3a_parity.py`): `WAVE3A_PARITY_OK`

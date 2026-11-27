@@ -1,0 +1,63 @@
+{
+  "slate": 3,
+  "name": "metadata",
+  "language": "python",
+  "classOwner": "hawa/moving_boundaries/MovingBoundaries",
+  "intent": "Return schema-1 moving boundary poses, latest loads, and transition mass balance.",
+  "contract": "Return dict(schema=1, poses=self.poses, loads=self.history[-1]['loads'] if self.history else [], transition_mass_lu=self.transition_mass). Keep <= 6 lines; test using object.__new__(MovingBoundaries).",
+  "cases": [
+    {
+      "code": "from collections import deque\nmb = object.__new__(MovingBoundaries); mb.poses = [{'id': 'b'}]; mb.history = deque(); mb.transition_mass = 0.0\nassert mb.metadata() == {'schema': 1, 'poses': [{'id': 'b'}], 'loads': [], 'transition_mass_lu': 0.0}"
+    }
+  ],
+  "check": [
+    "import pytest",
+    "from collections import deque",
+    "",
+    "def test_metadata():",
+    "    mb = object.__new__(MovingBoundaries)",
+    "    mb.poses = [{'id': 'b'}]",
+    "    mb.history = deque()",
+    "    mb.transition_mass = 0.0",
+    "    assert mb.metadata() == {'schema': 1, 'poses': [{'id': 'b'}], 'loads': [], 'transition_mass_lu': 0.0}",
+    "    ",
+    "    # Additional case with history",
+    "    mb2 = object.__new__(MovingBoundaries)",
+    "    mb2.poses = [{'id': 'a'}]",
+    "    mb2.history = deque([{'loads': [1.0, 2.0]}])",
+    "    mb2.transition_mass = 3.14",
+    "    result = mb2.metadata()",
+    "    assert result['schema'] == 1",
+    "    assert result['poses'] == [{'id': 'a'}]",
+    "    assert result['loads'] == [1.0, 2.0]",
+    "    assert result['transition_mass_lu'] == pytest.approx(3.14)"
+  ],
+  "verification": {
+    "nodeId": "hawa/moving_boundaries/MovingBoundaries/metadata",
+    "state": "passed",
+    "timestamp": 1795781448296,
+    "sourceHash": "sha256:ef149d92d891a76771641f7efc2dfce069029a696a3633160f21c86f6975c67c",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "code": [
+    "def metadata(self) -> Dict[str, Any]:",
+    "    return {",
+    "        'schema': 1,",
+    "        'poses': self.poses,",
+    "        'loads': self.history[-1]['loads'] if self.history else [],",
+    "        'transition_mass_lu': self.transition_mass",
+    "    }"
+  ]
+}

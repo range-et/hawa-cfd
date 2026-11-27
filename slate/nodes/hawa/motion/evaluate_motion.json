@@ -1,0 +1,106 @@
+{
+  "slate": 3,
+  "name": "evaluate_motion",
+  "language": "python",
+  "intent": "Run moving-body simulation over settling plus measurement cycles and compute mean metric objective.",
+  "contract": "MotionEvaluation and check are ALREADY in scope (do NOT import them). Validate r = check(MotionEvaluation, request, 'Motion evaluation'). Check `if not getattr(session.solver, 'moving', None): raise ValueError('Motion evaluation requires moving bodies')`. For body in session.spec['moving_bodies']: kind = m.get('type', 'fixed'); rate = abs(m.get('rpm', 0.0)) / 60.0 if kind == 'rotation' else m.get('frequency', 0.0) if kind == 'oscillation' else 0.0; if kind == 'translation' or (rate and (period * rate < 1.0 - 1e-7 or abs(period * rate - round(period * rate)) > 1e-7)): raise ValueError('Evaluation period must contain whole cycles of every motion'); if m.get('ramp', 0.0) > settle * period: raise ValueError('Startup ramp must finish during settling cycles'). Compute dt = session.solver.moving.dt (NOT session.solver.dt!) and steps = int(math.ceil((settle + cycles) * period / dt)); require steps <= 10000 else ValueError('Motion evaluation exceeds 10000 steps; shorten cycles or revise scaling'). Loop while session.flow.i < steps: checkpoint(session.flow.i); session.advance(min(5, steps - session.flow.i)); then checkpoint(steps). Filter history for settle*period < h['time'] <= (settle+cycles)*period + dt*1e-7; require >= 10 entries else ValueError('Use at least ten samples in the measurement window'). Set body_id = session.spec['moving_bodies'][0]['id'] if r.body_id is None else r.body_id; metric = r.metric; axis = r.axis. Build values = [] across ALL filtered h: load = next((v for v in h['loads'] if v['id'] == body_id), None); if load is None: raise ValueError('Unknown evaluation body ID'); append (-load['power'] if metric == 'input_power' else load[metric] if metric == 'power' else load[metric][axis]). Return exact dict(fitness=float(np.mean(values)), std=float(np.std(values)), samples=len(values), steps=steps, metric=metric, body_id=body_id, period=period, settle_cycles=settle, cycles=cycles, limits='Prescribed motion; minimize signed mean load. Check cycle and grid convergence.'). Keep <= 35 lines; keep test_evaluate_motion <= 15 lines testing ONLY missing moving-bodies with `SessMissing = type('S', (), {'solver': type('Sol', (), {})()})()` expecting ValueError (do NOT mock complex history in test_evaluate_motion).",
+  "context": [
+    "hawa/motion/MotionEvaluation",
+    "hawa/motion/check"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nclass Solver: moving = type('M', (), {'dt': 0.05, 'history': [{'time': 0.05 * i, 'loads': [{'id': 'b1', 'force': [2.0, 0.0, 0.0], 'torque': [0.0, 0.0, 0.0], 'power': -4.0}]} for i in range(1, 25)]})()\nclass Flow: i = 0\nclass Sess:\n    solver = Solver(); flow = Flow(); spec = {'moving_bodies': [{'id': 'b1', 'motion': {'type': 'fixed'}}]}\n    def advance(self, n): self.flow.i += n\nout = evaluate_motion(Sess(), {'period': 0.5, 'settle_cycles': 0, 'cycles': 2, 'metric': 'input_power'}, lambda s: None)\nassert out['fitness'] == pytest.approx(4.0) and out['samples'] == 20"
+    }
+  ],
+  "check": [
+    "def test_evaluate_motion():",
+    "    SessMissing = type('S', (), {'solver': type('Sol', (), {})()})()",
+    "    try:",
+    "        evaluate_motion(SessMissing, {'period': 0.5, 'settle_cycles': 0, 'cycles': 2, 'metric': 'input_power'}, lambda s: None)",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as e:",
+    "        assert 'Motion evaluation requires moving bodies' in str(e)"
+  ],
+  "verification": {
+    "nodeId": "hawa/motion/evaluate_motion",
+    "state": "passed",
+    "timestamp": 1795800504536,
+    "sourceHash": "sha256:2e69a20a6f93b4224700589cbd37cdce4b8ae42294ed5ab7a91f9c11a02830cc",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 15,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any, Callable, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/motion/MotionEvaluation",
+    "hawa/motion/check"
+  ],
+  "code": [
+    "def evaluate_motion(session: Any, request: Dict[str, Any], checkpoint: Callable[[int], Any]) -> Dict[str, Any]:",
+    "    r = check(MotionEvaluation, request, 'Motion evaluation')",
+    "    if not getattr(session.solver, 'moving', None):",
+    "        raise ValueError('Motion evaluation requires moving bodies')",
+    "    settle = r.settle_cycles",
+    "    cycles = r.cycles",
+    "    period = r.period",
+    "    for m in session.spec['moving_bodies']:",
+    "        kind = m.get('type', 'fixed')",
+    "        rate = abs(m.get('rpm', 0.0)) / 60.0 if kind == 'rotation' else m.get('frequency', 0.0) if kind == 'oscillation' else 0.0",
+    "        if kind == 'translation' or (rate and (period * rate < 1.0 - 1e-7 or abs(period * rate - round(period * rate)) > 1e-7)):",
+    "            raise ValueError('Evaluation period must contain whole cycles of every motion')",
+    "        if m.get('ramp', 0.0) > settle * period:",
+    "            raise ValueError('Startup ramp must finish during settling cycles')",
+    "    dt = session.solver.moving.dt",
+    "    steps = int(math.ceil((settle + cycles) * period / dt))",
+    "    if steps > 10000:",
+    "        raise ValueError('Motion evaluation exceeds 10000 steps; shorten cycles or revise scaling')",
+    "    while session.flow.i < steps:",
+    "        checkpoint(session.flow.i)",
+    "        session.advance(min(5, steps - session.flow.i))",
+    "    checkpoint(steps)",
+    "    t_start = settle * period",
+    "    t_end = (settle + cycles) * period + dt * 1e-7",
+    "    history = [h for h in session.solver.moving.history if t_start < h['time'] <= t_end]",
+    "    if len(history) < 10:",
+    "        raise ValueError('Use at least ten samples in the measurement window')",
+    "    body_id = session.spec['moving_bodies'][0]['id'] if r.body_id is None else r.body_id",
+    "    metric = r.metric",
+    "    axis = r.axis",
+    "    values = []",
+    "    for h in history:",
+    "        load = next((v for v in h['loads'] if v['id'] == body_id), None)",
+    "        if load is None:",
+    "            raise ValueError('Unknown evaluation body ID')",
+    "        if metric == 'input_power':",
+    "            values.append(-load['power'])",
+    "        elif metric == 'power':",
+    "            values.append(load['power'])",
+    "        else:",
+    "            values.append(load[metric][axis])",
+    "    return dict(",
+    "        fitness=float(np.mean(values)),",
+    "        std=float(np.std(values)),",
+    "        samples=len(values),",
+    "        steps=steps,",
+    "        metric=metric,",
+    "        body_id=body_id,",
+    "        period=period,",
+    "        settle_cycles=settle,",
+    "        cycles=cycles,",
+    "        limits='Prescribed motion; minimize signed mean load. Check cycle and grid convergence.'",
+    "    )"
+  ]
+}

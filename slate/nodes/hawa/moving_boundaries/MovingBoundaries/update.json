@@ -1,0 +1,90 @@
+{
+  "slate": 3,
+  "name": "update",
+  "language": "python",
+  "classOwner": "hawa/moving_boundaries/MovingBoundaries",
+  "intent": "Update body poses, signed distances, overlap checks, refill/impulses, and solver solid masks at time t.",
+  "contract": "pose is ALREADY in scope (do NOT import). Let flow = self.flow, old = flow.solid.clone(), occupied = self.static.clone(). Set self.poses = [pose(b, time) for b in self.bodies] using top-level function pose(b, time) (NEVER self._pose!), self.distances = [], self.masks = []. Loop b, state: compute sdf = self.distance(b, state), mask = sdf <= 0; check any(mask) else ValueError('Moving body is unresolved or has left the domain'); check not any(mask & self.border) else ValueError('Moving body needs two-cell clearance from every domain face'); check not any(mask & occupied) else ValueError('Moving bodies overlap another body or stationary geometry'); occupied |= mask; append sdf and mask. Reset self.impulses = [self.tensor([0.0, 0.0, 0.0]) for _ in self.bodies] and self.impulse_torques = [x.clone() for x in self.impulses] (MUST be per-body lists of shape-(3,) tensors!). If refill: call self._refill_and_impulse(old, occupied). Call flow.solid.copy_(occupied), self.sim.no_collision_mask.copy_(self.base_mask), set self.sim.no_collision_mask[occupied] = self.boundary_index, self.previous_masks = [m.clone() for m in self.masks]. Keep <= 30 lines; in ### Unit Check write ONLY `def test_update() -> None:` (<= 25 lines, using object.__new__(MovingBoundaries)) with ZERO top-level imports or `from __future__` lines outside `def test_update`, and ALWAYS write 1.0/7.0 floats (NEVER 7.!).",
+  "context": [
+    "hawa/motion/pose"
+  ],
+  "cases": [
+    {
+      "code": "import torch, pytest\nmb = object.__new__(MovingBoundaries)\nmb.bodies = [{'id': 'b1', 'pivot': [3.0, 3.0, 3.0], 'geometry': {'type': 'sphere', 'center': [3.0, 3.0, 3.0], 'radius': 1.2}}]\nmb.tensor = lambda v: torch.tensor(v, dtype=torch.float32); mb.dx = 1.0; mb.sdfs = {}\ngrid = torch.meshgrid(torch.arange(7.0), torch.arange(7.0), torch.arange(7.0), indexing='ij')\nmb.points = torch.stack(grid, -1)\nmb.border = torch.zeros((7, 7, 7), dtype=torch.bool)\nfor a in range(3): mb.border.narrow(a, 0, 2).fill_(True); mb.border.narrow(a, 5, 2).fill_(True)\nmb.static = torch.zeros((7, 7, 7), dtype=torch.bool); mb.base_mask = torch.zeros((7, 7, 7), dtype=torch.long); mb.boundary_index = 2\nmb.flow = type('F', (), {'solid': torch.zeros((7, 7, 7), dtype=torch.bool), 'context': type('C', (), {'device': torch.device('cpu')})()})()\nmb.sim = type('S', (), {'no_collision_mask': torch.zeros((7, 7, 7), dtype=torch.long)})()\nmb.update(0.0, False)\nassert bool(mb.flow.solid[3, 3, 3]) and bool((mb.sim.no_collision_mask[mb.flow.solid] == 2).all()) and len(mb.impulses) == 1 and tuple(mb.impulses[0].shape) == (3,)"
+    }
+  ],
+  "check": [
+    "def test_update() -> None:",
+    "    import torch",
+    "    mb = object.__new__(MovingBoundaries)",
+    "    mb.bodies = [{'id': 'b1', 'pivot': [3.0, 3.0, 3.0], 'geometry': {'type': 'sphere', 'center': [3.0, 3.0, 3.0], 'radius': 1.2}}]",
+    "    mb.tensor = lambda v: torch.tensor(v, dtype=torch.float32)",
+    "    mb.dx = 1.0",
+    "    mb.sdfs = {}",
+    "    grid = torch.meshgrid(torch.arange(7.0), torch.arange(7.0), torch.arange(7.0), indexing='ij')",
+    "    mb.points = torch.stack(grid, -1)",
+    "    mb.border = torch.zeros((7, 7, 7), dtype=torch.bool)",
+    "    for a in range(3):",
+    "        mb.border.narrow(a, 0, 2).fill_(True)",
+    "        mb.border.narrow(a, 5, 2).fill_(True)",
+    "    mb.static = torch.zeros((7, 7, 7), dtype=torch.bool)",
+    "    mb.base_mask = torch.zeros((7, 7, 7), dtype=torch.long)",
+    "    mb.boundary_index = 2",
+    "    mb.flow = type('F', (), {'solid': torch.zeros((7, 7, 7), dtype=torch.bool), 'context': type('C', (), {'device': torch.device('cpu')})()})()",
+    "    mb.sim = type('S', (), {'no_collision_mask': torch.zeros((7, 7, 7), dtype=torch.long)})()",
+    "    mb.update(0.0, False)",
+    "    assert bool(mb.flow.solid[3, 3, 3]) and bool((mb.sim.no_collision_mask[mb.flow.solid] == 2).all())",
+    "    assert len(mb.impulses) == 1 and tuple(mb.impulses[0].shape) == (3,)"
+  ],
+  "verification": {
+    "nodeId": "hawa/moving_boundaries/MovingBoundaries/update",
+    "state": "passed",
+    "timestamp": 1795800654728,
+    "sourceHash": "sha256:e55f9510a7e536bcad2d91deb122933cf5dd45d7238e1b68eef0cfcbc1a5b354",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/motion/pose"
+  ],
+  "code": [
+    "def update(self, time: float, refill: bool = True) -> None:",
+    "    flow = self.flow",
+    "    old = flow.solid.clone()",
+    "    occupied = self.static.clone()",
+    "    self.poses = [pose(b, time) for b in self.bodies]",
+    "    self.distances = []",
+    "    self.masks = []",
+    "    for b, state in zip(self.bodies, self.poses):",
+    "        sdf = self.distance(b, state)",
+    "        mask = sdf <= 0",
+    "        if not torch.any(mask):",
+    "            raise ValueError('Moving body is unresolved or has left the domain')",
+    "        if torch.any(mask & self.border):",
+    "            raise ValueError('Moving body needs two-cell clearance from every domain face')",
+    "        if torch.any(mask & occupied):",
+    "            raise ValueError('Moving bodies overlap another body or stationary geometry')",
+    "        occupied |= mask",
+    "        self.distances.append(sdf)",
+    "        self.masks.append(mask)",
+    "    self.impulses = [self.tensor([0.0, 0.0, 0.0]) for _ in self.bodies]",
+    "    self.impulse_torques = [x.clone() for x in self.impulses]",
+    "    if refill:",
+    "        self._refill_and_impulse(old, occupied)",
+    "    flow.solid.copy_(occupied)",
+    "    self.sim.no_collision_mask.copy_(self.base_mask)",
+    "    self.sim.no_collision_mask[occupied] = self.boundary_index",
+    "    self.previous_masks = [m.clone() for m in self.masks]"
+  ]
+}

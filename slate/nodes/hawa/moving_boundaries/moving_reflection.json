@@ -1,0 +1,54 @@
+{
+  "slate": 3,
+  "name": "moving_reflection",
+  "language": "python",
+  "intent": "Compute Bouzidi moving-wall interpolated bounce-back population.",
+  "contract": "Return torch.where(q < 0.5, 2.0 * q * incoming + (1.0 - 2.0 * q) * back - 6.0 * weight * rho * wall_dot_e, incoming / (2.0 * q) + (1.0 - 1.0 / (2.0 * q)) * opposite - 3.0 * weight * rho * wall_dot_e / q). In test_moving_reflection, import torch inside test.",
+  "cases": [
+    {
+      "code": "import torch, pytest\nz = torch.tensor([0.0]); inc = torch.tensor([2.0]); opp = torch.tensor([4.0]); bk = torch.tensor([1.0]); rho = torch.tensor([1.0])\nassert float(moving_reflection(inc, opp, bk, torch.tensor([0.25]), rho, z, 0.1)) == pytest.approx(1.5)\nassert float(moving_reflection(inc, opp, bk, torch.tensor([1.0]), rho, z, 0.1)) == pytest.approx(3.0)"
+    }
+  ],
+  "check": [
+    "def test_moving_reflection():",
+    "    import torch",
+    "    z = torch.tensor([0.0])",
+    "    inc = torch.tensor([2.0])",
+    "    opp = torch.tensor([4.0])",
+    "    bk = torch.tensor([1.0])",
+    "    rho = torch.tensor([1.0])",
+    "    ",
+    "    # Case \"case_1\": q=0.25",
+    "    result1 = moving_reflection(inc, opp, bk, torch.tensor([0.25]), rho, z, 0.1)",
+    "    assert float(result1) == pytest.approx(1.5)",
+    "    ",
+    "    # Case \"case_1\": q=1.0",
+    "    result2 = moving_reflection(inc, opp, bk, torch.tensor([1.0]), rho, z, 0.1)",
+    "    assert float(result2) == pytest.approx(3.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/moving_boundaries/moving_reflection",
+    "state": "passed",
+    "timestamp": 1795781305120,
+    "sourceHash": "sha256:5f46a9fa9524436c9697c08f14229868885bc9e7f110a33d849a962288d381fd",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "import torch"
+  ],
+  "code": [
+    "def moving_reflection(incoming: torch.Tensor, opposite: torch.Tensor, back: torch.Tensor, q: torch.Tensor, rho: torch.Tensor, wall_dot_e: torch.Tensor, weight: float) -> torch.Tensor:",
+    "    term1 = 2.0 * q * incoming + (1.0 - 2.0 * q) * back - 6.0 * weight * rho * wall_dot_e",
+    "    term2 = incoming / (2.0 * q) + (1.0 - 1.0 / (2.0 * q)) * opposite - 3.0 * weight * rho * wall_dot_e / q",
+    "    return torch.where(q < 0.5, term1, term2)"
+  ]
+}

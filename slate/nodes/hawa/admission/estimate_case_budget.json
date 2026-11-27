@@ -1,0 +1,85 @@
+{
+  "slate": 3,
+  "name": "estimate_case_budget",
+  "language": "python",
+  "intent": "Estimate physical-case peak memory and external boundary preparation overhead without building arrays.",
+  "contract": "check_case_budget and conditions are ALREADY in scope (do NOT import them). Read shape = spec['shape']; if len(shape) != 3 or any(type(n) is not int or n < 4 for n in shape): raise ValueError('A 3D domain requires three integer resolutions >= 4'). If math.prod(shape) > 2_000_000: raise ValueError('This release limits dense grids to two million cells'). Let neutral = 'neutral_precursor' in spec. Compute estimated = math.prod(shape) * 19 * 4 * (24 if spec.get('moving_bodies') or neutral else 10). If spec.get('boundary_field'): estimated += (512 if spec['boundary_field'].get('schema') == 'hawa-boundary-series-2' else 64) * 1024 ** 2. Set boundary_preparation = 0. If neutral and spec['neutral_precursor'].get('mode') == 'external': call faces = conditions(spec), interior = math.prod(n - sum(faces[2 * a + i]['type'] in ('open', 'velocity') for i in (0, 1)) for a, n in enumerate(shape)), boundary_preparation = (math.prod(shape) - interior) * 32 * 1024, estimated += boundary_preparation. Call budget = check_case_budget(estimated, spec, neutral). Return dict(valid=True, **budget, estimated_boundary_preparation_mb=boundary_preparation / 1024 ** 2).",
+  "context": [
+    "hawa/admission/check_case_budget",
+    "hawa/boundary_contracts/conditions"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nr = estimate_case_budget({'shape': [8, 8, 8], 'memory_limit_mb': 128})\nassert r['valid'] is True and r['estimated_boundary_preparation_mb'] == 0.0\nwith pytest.raises(ValueError, match='integer resolutions >= 4'):\n    estimate_case_budget({'shape': [3, 8, 8]})\nwith pytest.raises(ValueError, match='two million cells'):\n    estimate_case_budget({'shape': [200, 200, 200]})"
+    }
+  ],
+  "check": [
+    "def test_estimate_case_budget():",
+    "    # Case \"case_1\"",
+    "    r = estimate_case_budget({'shape': [8, 8, 8], 'memory_limit_mb': 128})",
+    "    assert r['valid'] is True and r['estimated_boundary_preparation_mb'] == 0.0",
+    "    ",
+    "    with pytest.raises(ValueError, match='integer resolutions >= 4'):",
+    "        estimate_case_budget({'shape': [3, 8, 8]})",
+    "    ",
+    "    with pytest.raises(ValueError, match='two million cells'):",
+    "        estimate_case_budget({'shape': [200, 200, 200]})",
+    "    ",
+    "    # Test estimated peak allocation exceeds budget",
+    "    with pytest.raises(ValueError, match='Estimated peak allocation'):",
+    "        estimate_case_budget({'shape': [100, 100, 100], 'memory_limit_mb': 1})"
+  ],
+  "verification": {
+    "nodeId": "hawa/admission/estimate_case_budget",
+    "state": "passed",
+    "timestamp": 1795781395108,
+    "sourceHash": "sha256:27302ee37125f9ef8ab15b814a96168ab5c67883ca69c7c5238432a6e5a976b9",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 2
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/admission/check_case_budget",
+    "hawa/boundary_contracts/conditions"
+  ],
+  "code": [
+    "def estimate_case_budget(spec: Dict[str, Any]) -> Dict[str, Any]:",
+    "    shape = spec['shape']",
+    "    if len(shape) != 3 or any(type(n) is not int or n < 4 for n in shape):",
+    "        raise ValueError('A 3D domain requires three integer resolutions >= 4')",
+    "    if math.prod(shape) > 2_000_000:",
+    "        raise ValueError('This release limits dense grids to two million cells')",
+    "    ",
+    "    neutral = 'neutral_precursor' in spec",
+    "    estimated = math.prod(shape) * 19 * 4 * (24 if spec.get('moving_bodies') or neutral else 10)",
+    "    ",
+    "    if spec.get('boundary_field'):",
+    "        schema = spec['boundary_field'].get('schema')",
+    "        estimated += (512 if schema == 'hawa-boundary-series-2' else 64) * 1024 ** 2",
+    "    ",
+    "    boundary_preparation = 0",
+    "    if neutral and spec['neutral_precursor'].get('mode') == 'external':",
+    "        faces = conditions(spec)",
+    "        interior = math.prod(",
+    "            n - sum(faces[2 * a + i]['type'] in ('open', 'velocity') for i in (0, 1))",
+    "            for a, n in enumerate(shape)",
+    "        )",
+    "        boundary_preparation = (math.prod(shape) - interior) * 32 * 1024",
+    "        estimated += boundary_preparation",
+    "    ",
+    "    budget = check_case_budget(estimated, spec, neutral)",
+    "    return dict(valid=True, **budget, estimated_boundary_preparation_mb=boundary_preparation / 1024 ** 2)"
+  ]
+}

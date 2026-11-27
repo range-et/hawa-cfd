@@ -1,0 +1,60 @@
+{
+  "slate": 3,
+  "name": "_rotate",
+  "language": "python",
+  "intent": "Rotate vector field deterministically by summing weighted columns in fixed order.",
+  "contract": "Return ((vector[..., 0, None] * matrix[0] + vector[..., 1, None] * matrix[1]) + vector[..., 2, None] * matrix[2]). In test__rotate, import torch inside test.",
+  "cases": [
+    {
+      "code": "import torch, pytest\nv = torch.tensor([1.0, 0.0, 0.0])\nm = torch.tensor([[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])\nassert torch.allclose(_rotate(v, m), torch.tensor([0.0, 1.0, 0.0]))"
+    }
+  ],
+  "check": [
+    "def test__rotate():",
+    "    import torch",
+    "    ",
+    "    # Case 1: Basic rotation test",
+    "    v = torch.tensor([1.0, 0.0, 0.0])",
+    "    m = torch.tensor([[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])",
+    "    expected = torch.tensor([0.0, 1.0, 0.0])",
+    "    assert torch.allclose(_rotate(v, m), expected)",
+    "    ",
+    "    # Additional test cases",
+    "    # Identity matrix should preserve vector",
+    "    v2 = torch.tensor([1.0, 2.0, 3.0])",
+    "    m2 = torch.eye(3)",
+    "    assert torch.allclose(_rotate(v2, m2), v2)",
+    "    ",
+    "    # Test with batched input",
+    "    v_batch = torch.tensor([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])",
+    "    m_batch = torch.tensor([[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])",
+    "    expected_batch = torch.tensor([[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]])",
+    "    assert torch.allclose(_rotate(v_batch, m_batch), expected_batch)"
+  ],
+  "verification": {
+    "nodeId": "hawa/moving_boundaries/_rotate",
+    "state": "passed",
+    "timestamp": 1795781298505,
+    "sourceHash": "sha256:f78492a74620f2a3cfd92d2acd0e55bccb2637f9b52c29cbc4b8af29bef849da",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import torch"
+  ],
+  "code": [
+    "def _rotate(vector: torch.Tensor, matrix: torch.Tensor) -> torch.Tensor:",
+    "    # Compute weighted sum of matrix columns using vector components",
+    "    result = vector[..., 0, None] * matrix[0] + vector[..., 1, None] * matrix[1]",
+    "    result = result + vector[..., 2, None] * matrix[2]",
+    "    return result"
+  ]
+}

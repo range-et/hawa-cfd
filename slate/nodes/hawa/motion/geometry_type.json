@@ -1,0 +1,47 @@
+{
+  "slate": 3,
+  "name": "geometry_type",
+  "language": "python",
+  "intent": "Pydantic discriminator extracting geometry 'type' from raw dict input.",
+  "contract": "Return value.get('type') if isinstance(value, dict) else None.",
+  "cases": [
+    {
+      "code": "assert geometry_type({'type': 'sphere'}) == 'sphere' and geometry_type('x') is None"
+    }
+  ],
+  "check": [
+    "def test_geometry_type():",
+    "    assert geometry_type({'type': 'sphere'}) == 'sphere'",
+    "    assert geometry_type('x') is None",
+    "    assert geometry_type({'type': 'cube', 'size': 5}) == 'cube'",
+    "    assert geometry_type({}) is None",
+    "    assert geometry_type(None) is None",
+    "    assert geometry_type([]) is None",
+    "    assert geometry_type({'type': None}) is None"
+  ],
+  "verification": {
+    "nodeId": "hawa/motion/geometry_type",
+    "state": "passed",
+    "timestamp": 1795781260154,
+    "sourceHash": "sha256:00f90d770716f6d59caf49f5e54aedd17ec7366d94dfb8b002ab85d0cb4f0c67",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Optional"
+  ],
+  "code": [
+    "def geometry_type(value: Any) -> Optional[str]:",
+    "    if isinstance(value, dict):",
+    "        return value.get('type')",
+    "    return None"
+  ]
+}

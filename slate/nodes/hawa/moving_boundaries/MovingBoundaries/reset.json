@@ -1,0 +1,54 @@
+{
+  "slate": 3,
+  "name": "reset",
+  "language": "python",
+  "classOwner": "hawa/moving_boundaries/MovingBoundaries",
+  "intent": "Clear moving-boundary history and re-initialize masks at given iteration without refill.",
+  "contract": "Call self.history.clear(), self.transition_mass = 0.0, self.update(iteration * self.dt, False). Keep <= 15 lines. In test_reset, keep <= 20 lines, start inside test_reset with `import torch, lettuce as lt`, and construct `mb = MovingBoundaries(sim, spec)` directly (NEVER `lt.MovingBoundaries`!) using sphere center=[3.14, 3.14, 3.14], radius=0.5.",
+  "cases": [
+    {
+      "code": "import torch, lettuce as lt\nctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)\nflow = lt.TaylorGreenVortex(resolution=[8, 8, 8], context=ctx, reynolds_number=10, mach_number=0.05)\nflow.solid = torch.zeros((8, 8, 8), dtype=torch.bool)\nsim = lt.Simulation(flow=flow, collision=lt.BGKCollision(flow.units.relaxation_parameter_lu), reporter=[])\nsim.no_collision_mask = torch.zeros((8, 8, 8), dtype=torch.long); sim.collision_index = 1; sim.post_boundaries = []\nspec = {'dx': 0.785, 'moving_bodies': [{'id': 'b1', 'pivot': [3.14, 3.14, 3.14], 'geometry': {'type': 'sphere', 'center': [3.14, 3.14, 3.14], 'radius': 0.5}}]}\nmb = MovingBoundaries(sim, spec)\nmb.history.append({'dummy': 1}); mb.transition_mass = 3.0\nmb.reset(0)\nassert len(mb.history) == 0 and mb.transition_mass == 0.0"
+    }
+  ],
+  "check": [
+    "def test_reset():",
+    "    import torch, lettuce as lt",
+    "    ctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)",
+    "    flow = lt.TaylorGreenVortex(resolution=[8, 8, 8], context=ctx, reynolds_number=10, mach_number=0.05)",
+    "    flow.solid = torch.zeros((8, 8, 8), dtype=torch.bool)",
+    "    sim = lt.Simulation(flow=flow, collision=lt.BGKCollision(flow.units.relaxation_parameter_lu), reporter=[])",
+    "    sim.no_collision_mask = torch.zeros((8, 8, 8), dtype=torch.long)",
+    "    sim.collision_index = 1",
+    "    sim.post_boundaries = []",
+    "    spec = {'dx': 0.785, 'moving_bodies': [{'id': 'b1', 'pivot': [3.14, 3.14, 3.14], 'geometry': {'type': 'sphere', 'center': [3.14, 3.14, 3.14], 'radius': 0.5}}]}",
+    "    mb = MovingBoundaries(sim, spec)",
+    "    mb.history.append({'dummy': 1})",
+    "    mb.transition_mass = 3.0",
+    "    mb.reset(0)",
+    "    assert len(mb.history) == 0 and mb.transition_mass == 0.0"
+  ],
+  "verification": {
+    "nodeId": "hawa/moving_boundaries/MovingBoundaries/reset",
+    "state": "passed",
+    "timestamp": 1795800947711,
+    "sourceHash": "sha256:ec3dced885a2d3918f7cb06ba6dd1ad9ad01aa0da62e8610f9738a2b35c25a7b",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 9,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def reset(self, iteration: int = 0) -> None:",
+    "    self.history.clear()",
+    "    self.transition_mass = 0.0",
+    "    self.update(iteration * self.dt, False)"
+  ]
+}

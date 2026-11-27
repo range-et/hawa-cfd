@@ -1,0 +1,52 @@
+{
+  "slate": 3,
+  "name": "require_pinned_pydantic",
+  "language": "python",
+  "intent": "Verify runtime pydantic and pydantic-core match pinned 2.13.5 / 2.46.5 versions.",
+  "contract": "Set found = (pydantic.VERSION, pydantic_core.__version__). If found != expected: raise RuntimeError('pydantic {} with pydantic-core {} was already loaded, probably by another plugin or script. Hawa requires pydantic 2.13.5 with pydantic-core 2.46.5; restart Rhino before using moving bodies.'.format(*found)) — CRITICAL: format ONLY *found into the first two {} placeholders and keep literal '2.13.5' and '2.46.5' in the second sentence! Keep <= 12 lines; in test_require_pinned_pydantic import pytest inside test and pass expected=('9.9.9', '9.9.9').",
+  "cases": [
+    {
+      "code": "import pytest\nassert require_pinned_pydantic() is None\nwith pytest.raises(RuntimeError, match='Hawa requires pydantic 2.13.5'):\n    require_pinned_pydantic(('9.9.9', '0.0.0'))"
+    }
+  ],
+  "check": [
+    "def test_require_pinned_pydantic():",
+    "    import pytest",
+    "    # Case 1: valid versions should pass",
+    "    assert require_pinned_pydantic() is None",
+    "    ",
+    "    # Case 2: mismatched versions should raise RuntimeError",
+    "    with pytest.raises(RuntimeError, match='Hawa requires pydantic 2.13.5'):",
+    "        require_pinned_pydantic(('9.9.9', '0.0.0'))"
+  ],
+  "verification": {
+    "nodeId": "hawa/motion/require_pinned_pydantic",
+    "state": "passed",
+    "timestamp": 1795799155638,
+    "sourceHash": "sha256:c3f3f5f35826a4df68ddfda64538b278ac4e8ed67fc3632cafef6b1759ad4c0d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Tuple",
+    "import pydantic",
+    "import pydantic_core"
+  ],
+  "code": [
+    "def require_pinned_pydantic(expected: Tuple[str, str] = ('2.13.5', '2.46.5')) -> None:",
+    "    found = (pydantic.VERSION, pydantic_core.__version__)",
+    "    if found != expected:",
+    "        raise RuntimeError(",
+    "            'pydantic {} with pydantic-core {} was already loaded, probably by another plugin or script. '",
+    "            'Hawa requires pydantic 2.13.5 with pydantic-core 2.46.5; restart Rhino before using moving bodies.'.format(*found)",
+    "        )"
+  ]
+}

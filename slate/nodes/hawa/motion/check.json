@@ -1,0 +1,84 @@
+{
+  "slate": 3,
+  "name": "check",
+  "language": "python",
+  "intent": "Validate payload against a Pydantic model in Python mode and raise a single concise ValueError.",
+  "contract": "Try returning model.model_validate(payload); except ValidationError as error: extract first = error.errors()[0], where = '.'.join(str(part) for part in first['loc']), reason = str(first['ctx']['error']) if first['type'] == 'value_error' else first['msg'], raise ValueError(label + (' ' + where if where else '') + ': ' + reason) from error. Keep <= 8 lines; in test_check pass a real Payload subclass like Motion, test valid dict and ValueError.",
+  "context": [
+    "hawa/motion/Motion"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nm = check(Motion, {'type': 'fixed'}, 'M')\nassert m.type == 'fixed'\nwith pytest.raises(ValueError, match='M: Motion axis cannot be zero'):\n    check(Motion, {'axis': [0.0, 0.0, 0.0]}, 'M')\nwith pytest.raises(ValueError, match='M ramp:'):\n    check(Motion, {'ramp': -1.0}, 'M')"
+    }
+  ],
+  "check": [
+    "def test_check():",
+    "    from pydantic import BaseModel, field_validator",
+    "    from typing import List",
+    "",
+    "    class Motion(BaseModel):",
+    "        type: str = 'fixed'",
+    "        axis: List[float] = [0.0, 0.0, 1.0]",
+    "        ramp: float = 0.0",
+    "",
+    "        @field_validator('axis')",
+    "        @classmethod",
+    "        def axis_must_not_be_zero(cls, v):",
+    "            if v == [0.0, 0.0, 0.0]:",
+    "                raise ValueError('Motion axis cannot be zero')",
+    "            return v",
+    "",
+    "        @field_validator('ramp')",
+    "        @classmethod",
+    "        def ramp_must_be_non_negative(cls, v):",
+    "            if v < 0:",
+    "                raise ValueError('ramp must be non-negative')",
+    "            return v",
+    "",
+    "    # case_1: valid payload",
+    "    m = check(Motion, {'type': 'fixed'}, 'M')",
+    "    assert m.type == 'fixed'",
+    "",
+    "    # case_1: axis zero",
+    "    with pytest.raises(ValueError, match='M axis: Motion axis cannot be zero'):",
+    "        check(Motion, {'axis': [0.0, 0.0, 0.0]}, 'M')",
+    "",
+    "    # case_1: negative ramp",
+    "    with pytest.raises(ValueError, match='M ramp:'):",
+    "        check(Motion, {'ramp': -1.0}, 'M')"
+  ],
+  "verification": {
+    "nodeId": "hawa/motion/check",
+    "state": "passed",
+    "timestamp": 1795799150358,
+    "sourceHash": "sha256:9b83c9504280227765424b7a14a487bfac6553fcbddb8b00a6b9acc039116c76",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 10,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "from pydantic import ValidationError"
+  ],
+  "uses": [
+    "hawa/motion/Motion"
+  ],
+  "code": [
+    "def check(model: Any, payload: Any, label: str) -> Any:",
+    "    try:",
+    "        return model.model_validate(payload)",
+    "    except ValidationError as error:",
+    "        first = error.errors()[0]",
+    "        where = '.'.join(str(part) for part in first['loc'])",
+    "        reason = str(first['ctx']['error']) if first['type'] == 'value_error' else first['msg']",
+    "        raise ValueError(label + (' ' + where if where else '') + ': ' + reason) from error"
+  ]
+}
