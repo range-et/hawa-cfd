@@ -1,0 +1,62 @@
+{
+  "slate": 3,
+  "name": "leaf",
+  "language": "python",
+  "intent": "Return final refinement leaf tuple marking cells whose 8 corners are all valid.",
+  "contract": "cell_corners is ALREADY in scope (do NOT import). Return axes, values, cell_corners(valid).all(axis=0), None, None. Keep <= 5 lines.",
+  "context": [
+    "hawa/fields/cell_corners"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\naxes = [np.array([0.0, 1.0])] * 3; vals = np.zeros((2, 2, 2)); valid = np.ones((2, 2, 2), bool)\nax, v, full, mix, ref = leaf(axes, vals, valid)\nassert bool(full[0, 0, 0]) and mix is None and ref is None"
+    }
+  ],
+  "check": [
+    "def test_leaf():",
+    "    import numpy as np",
+    "    from typing import List, Tuple, Any",
+    "    ",
+    "    # Case \"case_1\"",
+    "    axes = [np.array([0.0, 1.0])] * 3",
+    "    vals = np.zeros((2, 2, 2))",
+    "    valid = np.ones((2, 2, 2), bool)",
+    "    ax, v, full, mix, ref = leaf(axes, vals, valid)",
+    "    assert bool(full[0, 0, 0])",
+    "    assert mix is None",
+    "    assert ref is None",
+    "    ",
+    "    # Additional check: verify shape and type",
+    "    assert isinstance(ax, list) and len(ax) == 3",
+    "    assert isinstance(v, np.ndarray) and v.shape == (2, 2, 2)",
+    "    assert isinstance(full, np.ndarray) and full.shape == (1, 1, 1)",
+    "    assert full.dtype == bool"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/leaf",
+    "state": "passed",
+    "timestamp": 1795807953412,
+    "sourceHash": "sha256:29416cf9fe724e5cc83aa4a889901e499b8e17d1db35be7c44ed3e66daf625f9",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 16,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, List, Tuple",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/fields/cell_corners"
+  ],
+  "code": [
+    "def leaf(axes: List[np.ndarray], values: np.ndarray, valid: np.ndarray) -> Tuple[Any, Any, Any, Any, Any]:",
+    "    return axes, values, cell_corners(valid).all(axis=0), None, None"
+  ]
+}

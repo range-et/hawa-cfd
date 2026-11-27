@@ -1,0 +1,65 @@
+{
+  "slate": 3,
+  "name": "sample_scalar",
+  "language": "python",
+  "intent": "Sample derived scalar field using field-specific validity mask via hawa.plugin.sample_arrays.",
+  "contract": "scalar and validity_mask are ALREADY in scope (do NOT import). Lazily import `from hawa.plugin import sample_arrays`. Set values = scalar(fields, name, spec); proxy = {**fields, 'pressure': values, 'solid': validity_mask(fields, name)}; rows = sample_arrays(proxy, points); return [r['pressure'] if r else 0.0 for r in rows], [r is not None for r in rows]. Keep <= 10 lines. In test_sample_scalar, NEVER import hawa.plugin before mocking sys.modules['hawa.plugin'] with types.SimpleNamespace (hawa.plugin does not exist yet).",
+  "context": [
+    "hawa/fields/scalar",
+    "hawa/fields/validity_mask"
+  ],
+  "cases": [
+    {
+      "code": "import sys, types, numpy as np\nsys.modules['hawa.plugin'] = types.SimpleNamespace(sample_arrays=lambda arr, pts: [{'pressure': float(arr['pressure'][int(p[0]), int(p[1]), int(p[2])])} if not arr['solid'][int(p[0]), int(p[1]), int(p[2])] else None for p in pts])\ntry:\n    f = {'velocity': np.ones((3, 5, 5, 5)), 'pressure': np.zeros((5, 5, 5))}\n    vals, ok = sample_scalar(f, [[0, 2, 2], [2, 2, 2]], 'q', {'dx': 1.0})\n    assert ok == [False, True] and len(vals) == 2\nfinally:\n    sys.modules.pop('hawa.plugin', None)"
+    }
+  ],
+  "check": [
+    "def test_sample_scalar():",
+    "    import sys, types, numpy as np",
+    "    sys.modules['hawa.plugin'] = types.SimpleNamespace(",
+    "        sample_arrays=lambda arr, pts: [",
+    "            {'pressure': float(arr['pressure'][int(p[0]), int(p[1]), int(p[2])])}",
+    "            if not arr['solid'][int(p[0]), int(p[1]), int(p[2])] else None",
+    "            for p in pts",
+    "        ]",
+    "    )",
+    "    try:",
+    "        f = {'velocity': np.ones((3, 5, 5, 5)), 'pressure': np.zeros((5, 5, 5))}",
+    "        vals, ok = sample_scalar(f, [[0, 2, 2], [2, 2, 2]], 'q', {'dx': 1.0})",
+    "        assert ok == [False, True] and len(vals) == 2",
+    "        assert vals[0] == 0.0 and vals[1] == 0.0",
+    "    finally:",
+    "        sys.modules.pop('hawa.plugin', None)"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/sample_scalar",
+    "state": "passed",
+    "timestamp": 1795807048274,
+    "sourceHash": "sha256:a8cfa65e91cb6e6039f48ed0f98055aa9d343567b5b8fc6dfabb8bc56a28ad2c",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 10,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List, Tuple"
+  ],
+  "uses": [
+    "hawa/fields/scalar",
+    "hawa/fields/validity_mask"
+  ],
+  "code": [
+    "def sample_scalar(fields: Dict[str, Any], points: Any, name: str, spec: Dict[str, Any]) -> Tuple[List[float], List[bool]]:",
+    "    from hawa.plugin import sample_arrays",
+    "    values = scalar(fields, name, spec)",
+    "    proxy = {**fields, 'pressure': values, 'solid': validity_mask(fields, name)}",
+    "    rows = sample_arrays(proxy, points)",
+    "    return [r['pressure'] if r else 0.0 for r in rows], [r is not None for r in rows]"
+  ]
+}

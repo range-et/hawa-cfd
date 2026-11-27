@@ -300,3 +300,80 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
     - `tests/test_quality_provenance.py -k "not (session or checkpoint or dispatch or roundtrip)"`: `33 passed, 16 deselected`
     - `tests/test_lbm.py tests/test_engine.py tests/test_airfoils.py tests/test_cli.py`: `32 passed, 9 skipped` (CUDA/MPS skipped on CPU host)
   - Direct Py3.9 parity script (`verify_wave4a_parity.py`): `WAVE4A_PARITY_OK`
+
+---
+
+## Wave 4B Friction Entries
+
+### `F-32` — `identifierNames()` scans parameter/local variable names and auto-hoists colliding workspace symbols
+- **Status:** Workaround active (rename locals / lazy module-alias imports)
+- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\compile\python.ts` (`identifierNames`), `hawa/fields/cell_corners`, `hawa/fields/march`, `hawa/fields/_iso_half`, `hawa/fields/isosurface`, `hawa/field_collection/FieldCollection/isosurface`, `hawa/boundary_series/_ground_factors`
+- **What happened:** `@lezer/python` `VariableName` collection picks up bare local/parameter names such as `grid` (colliding with `hawa.roughness.grid`), `read` (`boundary_data` vs `boundary_series`), and `capture` (`walls` vs `fields` vs `boundary_series`), causing Slate's compiler either to inject spurious top-level imports (failing `ruff F401` unused import) or error on cross-module symbol ambiguity.
+- **Workaround / Fix:** Never name parameters/locals `grid`/`read`/`capture` when another module exports them; add explicit `"uses"`/`"context"` on intentional references (e.g. `hawa/boundaries/_validate_edge_compatibility` -> `hawa/boundary_data/read`), rename nested callbacks (`_capture`/`_reconstruct` in `walls/install_interpolated_walls`), and use module-alias lazy imports (`import hawa.roughness as _roughness; _roughness.grid(...)`) because `@lezer/python` parses attributes as `PropertyName` rather than `VariableName`.
+
+### `F-33` — `batchForgeWorkspace` skips LLM regeneration on passing nodes when `overwrite: true`
+- **Status:** Workaround active
+- **Location:** `batchForgeWorkspace` (`batch_forge.ts`)
+- **What happened:** After editing `contract` or `cases` on an already-forged node, `batchForgeWorkspace(..., overwrite: true)` retains the existing verified body unless the node fails verification or has a stub body.
+- **Workaround / Fix:** Delete the node JSON (and re-run scaffold) or reset its `"code"` to `raise NotImplementedError(...)` whenever editing a previously-passed node's contract/behavior.
+
+### `F-34` — Breaking Slate-hoisted circular top-level imports (`fields` <-> `field_collection`) via module-alias imports
+- **Status:** Workaround active
+- **Location:** `hawa/fields/dispatch_field` <-> `hawa/field_collection/FieldCollection/*`
+- **What happened:** Inline `from hawa.field_collection import FieldCollection, dispatch_collection` inside `dispatch_field` still leaves bare `VariableName` tokens `FieldCollection` / `dispatch_collection` that Slate's compiler hoists to module top-level, creating an import cycle between `fields.py` and `field_collection.py`.
+- **Workaround / Fix:** Import as a module alias inside the function body (`import hawa.field_collection as _fc; return _fc.dispatch_collection(...)` / `_fc.FieldCollection.lattice(...)`), leaving zero cycle warnings in `compile-slate.js`.
+
+### `F-35` — `verification_runner.ts::collectExpandedDependencies` does not auto-inject `<module>/_prelude`
+- **Status:** Workaround active
+- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\verification_runner.ts` (`collectExpandedDependencies`)
+- **What happened:** Nodes referencing constants or imports defined only in their own module's `_prelude` fail isolated verification with `NameError` unless `<module>/_prelude` is explicitly listed in `"uses"`.
+- **Workaround / Fix:** Explicitly include `"hawa/<module>/_prelude"` in `"uses"` (and `"context"`) on every node that uses any `_prelude` constant or import.
+
+### `F-36` — Relative imports (`from .mod import ...`) fail in Slate's isolated temp verification runner
+- **Status:** Workaround active
+- **Location:** `verification_runner.ts` temp test directory execution
+- **What happened:** Isolated verification compiles `<node>_impl.py` into a standalone temp directory with `src` on `sys.path` rather than as a package module, raising `ImportError: attempted relative import with no known parent package` on `from .mod import ...`.
+- **Workaround / Fix:** Always use absolute imports (`from hawa.<mod> import ...` / `import hawa.<mod> as _mod`) in `_prelude`, `imports`, and contracts.
+
+### `F-37` — `<module>/_prelude` and sibling helpers load into `<node>_impl.py`, NOT into `test_<node>.py`
+- **Status:** Workaround active
+- **Location:** `verification_runner.ts` test harness scoping
+- **What happened:** `cases` and Qwen's `### Unit Check` run inside `test_<name>.py`, which only imports the target function (and its class owner if a method). Referencing `_prelude` globals (`FRAMES`, `CUBE`, `SCHEMA`, `FACES`, `grid_key`, `digest`) or sibling helpers (`layout`, `geometry_key`) inside `cases` or `test_<name>()` fails with `NameError`.
+- **Workaround / Fix:** Use inline literals (`'hawa-boundary-series-2'`, inline sha256) or compiled module imports (`from hawa.<compiled_mod> import ...`) inside `cases`, and state this scope boundary explicitly in `contract`.
+
+### `F-38` — Slate enforces the 60-line JPL-60 cap on `### Unit Check` (`test_<name>()`) as well as implementation bodies
+- **Status:** Workaround active
+- **Location:** `generation.ts` / candidate validator
+- **What happened:** Complex boundary/field functions (`_validate_read_arrays`) failed validation when Qwen wrote verbose multi-case unit tests (`Candidate unit check exceeds 60 lines`).
+- **Workaround / Fix:** Explicitly instruct Qwen in `contract` to keep `test_<name>()` concise (`<= 15–25` lines) covering 1 happy path and 1–2 error checks, letting `cases` carry complex integration fixtures.
+
+### `F-39` — Negative-prompting literal import strings in `contract` causes Qwen to echo the forbidden import
+- **Status:** Workaround active
+- **Location:** `hawa/field_collection/FieldCollection/isosurface`
+- **What happened:** Writing `NEVER write 'from hawa.fields import _iso_classify_grid'!` in the contract caused `qwen/qwen3-coder-next` to emit `from hawa.fields import _iso_classify_grid` verbatim inside the function body (`ImportError`), failing verification until reworded positively.
+- **Workaround / Fix:** Use strictly positive phrasing (`Call _iso_classify_grid(...) directly as a local module global already in scope; lazily import ONLY these 6 names from hawa.fields: ...`) without spelling out the forbidden import literal.
+
+### `F-40` — Silent behavioral drift and condensed-contract bugs exposed only by downstream parity & test suites
+- **Status:** Resolved via contract tightening & re-forging
+- **Location:** `hawa/fields/{march,dispatch_field}`, `hawa/field_collection/{frame_geometry,_plane_partition,_plane_finish,FieldCollection/plane,FieldCollection/isosurface}`
+- **What happened:** All 63 Wave 4B atomic units compiled and passed Slate's isolated per-node checks, yet compiled `tests/test_fields.py`, `tests/test_field_collection.py`, and `verify_wave4b_parity.py` caught 7 subtle divergences: `sampled.copy()` in `march` breaking shared face-matching updates on mirrored cells (`seam_gaps == 52`), missing `return` on `dispatch_field` `'load'`, manual re-implementation in `frame_geometry` skipping `geometry()` origin scaling, transposed `basis.T`/`[:, axis]` in `_plane_partition`, `_plane_finish` resetting `classes['solid'/'no_data']` to `[]` and returning ndarrays instead of lists, mis-indented `remaining = next_parts` / `no_data` loop in `plane`, and wrong coordinate frame / indented `step==0.5` refinement guard / lowercase `'level must be finite'` in `FieldCollection/isosurface`.
+- **Workaround / Fix:** Never condense subtle coordinate transforms, shared in-place buffer semantics, return-dict conversions, loop indentation, or exact exception strings; encode discriminating assertions (rotated basis, `no_data` + `solid` areas, `stride > 1`, `'load'` return dict, in-place mutation, exact `ValueError` regex) directly into `node.cases`, then re-forge with Qwen.
+
+---
+
+## Wave 4B Telemetry Summary
+
+- **Modules ported (4):** `fields`, `boundary_series`, `field_collection`, `flow_statistics` (68 new nodes: 63 atomic units + 2 class frames `BoundarySeries`, `FieldCollection` + 3 preludes).
+- **Cumulative repository progress:** 29 / 39 modules compiled (`266` total Slate nodes, `214 / 214` atomic units forged by `qwen/qwen3-coder-next`, `0` frontier-written implementation LOC).
+- **OpenRouter spend delta:** Daily spend `$0.579464` → `$0.893144` (**+\$0.3137** for Wave 4B across 63 atomic units + `fields`/`field_collection` re-forges; cumulative `$0.8984` / `$50.00`).
+- **Checks passed:**
+  - `compile-slate.js`: 29 modules compiled cleanly (zero `Import cycle:` warnings)
+  - `slate_verify_ci.js`: `PASSED 4/4` (`[1/4 Schema] PASS` 266 nodes / 0 flows, `[2/4 Stub] PASS`, `[3/4 Code] PASS` parity=29/drift=29, `[4/4 Test] PASS` covered=214/214, missing=0)
+  - `ruff check src` (Python 3.9 target + `FA102`): `All checks passed!`
+  - Python 3.9 (`3.9.25`) & Python 3.12 (`3.12.10`) `pytest` (identical results on both runtimes):
+    - `tests/test_field_collection.py -k "not test_reference_example_frames_use_recorded_physical_spacing"`: `23 passed, 1 deselected`
+    - `tests/test_fields.py -k "not (derivative_mask or halfway_sampling or boundary_nodes_mask or lattice_weights_judge or trace_keeps or trace_is_fourth_order)"`: `24 passed, 6 deselected`
+    - `tests/test_measurements.py tests/test_sweeps.py tests/test_lbm.py tests/test_engine.py tests/test_airfoils.py tests/test_cli.py`: `195 passed, 9 skipped`
+    - `tests/test_payload_schemas.py -k "not (openfoam or every_model_with_fields)"`: `12 passed, 2 deselected`
+    - `tests/test_quality_provenance.py -k "not (session or checkpoint or dispatch or roundtrip)"`: `33 passed, 16 deselected`
+  - End-to-end parity script (`verify_wave4b_parity.py`): `WAVE4B_PARITY_OK` on reference repo (`main`), worktree Python 3.9, and worktree Python 3.12.

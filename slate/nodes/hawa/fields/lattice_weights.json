@@ -1,0 +1,69 @@
+{
+  "slate": 3,
+  "name": "lattice_weights",
+  "language": "python",
+  "intent": "Compute renormalized multi-linear corner indices, weights, and halfway-wall validity mask.",
+  "contract": "Convert points = np.asarray(points, float).reshape(-1, mask.ndim); n = np.array(mask.shape); count = len(points). Compute finite = np.isfinite(points).all(axis=1); inside = finite & np.all(np.where(np.isfinite(points), points, -1) >= 0, axis=1) & np.all(np.where(np.isfinite(points), points, np.inf) <= n - 1, axis=1). Set p = np.where(inside[:, None], points, 0.0); lo = np.minimum(np.floor(p).astype(int), n - 1); hi = np.minimum(lo + 1, n - 1); w = p - lo. Allocate corners = np.zeros((2 ** mask.ndim, count, mask.ndim), int); weights = np.zeros((count, 2 ** mask.ndim)); near = np.zeros(count, bool). Loop c, corner in enumerate(itertools.product((0, 1), repeat=mask.ndim)): ix = np.where(corner, hi, lo); fluid = ~mask[tuple(ix.T)]; weights[:, c] = np.prod(np.where(corner, w, 1 - w), axis=1) * fluid; near |= fluid & np.all(np.abs(p - ix) <= 0.5 + 1e-9, axis=1); corners[c] = ix. Set valid = inside & near; support = weights.sum(axis=1); weights = np.where(valid[:, None], weights / np.maximum(support, 1e-30)[:, None], 0.0). Return corners, weights, valid. Keep <= 22 lines; import numpy as np inside test_lattice_weights and keep test <= 12 lines.",
+  "cases": [
+    {
+      "code": "import numpy as np\nm = np.zeros((4, 4, 4), bool); m[2, 2, 2] = True\nc, w, ok = lattice_weights(m, [[1.5, 2.0, 2.0], [2.0, 2.0, 2.0], [10.0, 0.0, 0.0]])\nassert ok.tolist() == [True, False, False] and np.isclose(w[0].sum(), 1.0)"
+    }
+  ],
+  "check": [
+    "def test_lattice_weights():",
+    "    import numpy as np",
+    "    m = np.zeros((4, 4, 4), bool)",
+    "    m[2, 2, 2] = True",
+    "    c, w, ok = lattice_weights(m, [[1.5, 2.0, 2.0], [2.0, 2.0, 2.0], [10.0, 0.0, 0.0]])",
+    "    assert ok.tolist() == [True, False, False]",
+    "    assert np.isclose(w[0].sum(), 1.0)",
+    "    assert c.shape == (8, 3, 3)",
+    "    assert w.shape == (3, 8)"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/lattice_weights",
+    "state": "passed",
+    "timestamp": 1795807051959,
+    "sourceHash": "sha256:8105f69ee7af0067eadf5ee5d5b067a10b230da8684c9218eeefc67906bb4fd6",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Tuple",
+    "import itertools",
+    "import numpy as np"
+  ],
+  "code": [
+    "def lattice_weights(mask: np.ndarray, points: Any) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:",
+    "    points = np.asarray(points, float).reshape(-1, mask.ndim)",
+    "    n = np.array(mask.shape)",
+    "    count = len(points)",
+    "    finite = np.isfinite(points).all(axis=1)",
+    "    inside = finite & np.all(np.where(np.isfinite(points), points, -1) >= 0, axis=1) & np.all(np.where(np.isfinite(points), points, np.inf) <= n - 1, axis=1)",
+    "    p = np.where(inside[:, None], points, 0.0)",
+    "    lo = np.minimum(np.floor(p).astype(int), n - 1)",
+    "    hi = np.minimum(lo + 1, n - 1)",
+    "    w = p - lo",
+    "    corners = np.zeros((2 ** mask.ndim, count, mask.ndim), int)",
+    "    weights = np.zeros((count, 2 ** mask.ndim))",
+    "    near = np.zeros(count, bool)",
+    "    for c, corner in enumerate(itertools.product((0, 1), repeat=mask.ndim)):",
+    "        ix = np.where(corner, hi, lo)",
+    "        fluid = ~mask[tuple(ix.T)]",
+    "        weights[:, c] = np.prod(np.where(corner, w, 1 - w), axis=1) * fluid",
+    "        near |= fluid & np.all(np.abs(p - ix) <= 0.5 + 1e-9, axis=1)",
+    "        corners[c] = ix",
+    "    valid = inside & near",
+    "    support = weights.sum(axis=1)",
+    "    weights = np.where(valid[:, None], weights / np.maximum(support, 1e-30)[:, None], 0.0)",
+    "    return corners, weights, valid"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "slate": 3,
+  "name": "validity_mask",
+  "language": "python",
+  "intent": "Dilate solid mask by one cell and exclude domain boundary faces for derivative fields (vorticity, q).",
+  "contract": "display_solid is ALREADY in scope (do NOT import). Set solid = display_solid(fields); if name not in ('vorticity', 'q'): return solid. Copy mask = solid.copy(); for axis in range(solid.ndim): mask |= np.roll(solid, 1, axis) | np.roll(solid, -1, axis); first = [slice(None)] * solid.ndim; first[axis] = 0; mask[tuple(first)] = True; last = [slice(None)] * solid.ndim; last[axis] = -1; mask[tuple(last)] = True. Return mask. Keep <= 14 lines.",
+  "context": [
+    "hawa/fields/display_solid"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\nf = {'pressure': np.zeros((5, 5, 5)), 'solid': np.zeros((5, 5, 5), bool)}\nm = validity_mask(f, 'q')\nassert m[0, 2, 2] and not m[2, 2, 2] and not validity_mask(f, 'speed')[0, 2, 2]"
+    }
+  ],
+  "check": [
+    "def test_validity_mask():",
+    "    import numpy as np",
+    "    f = {'pressure': np.zeros((5, 5, 5)), 'solid': np.zeros((5, 5, 5), bool)}",
+    "    m = validity_mask(f, 'q')",
+    "    assert m[0, 2, 2] and not m[2, 2, 2] and not validity_mask(f, 'speed')[0, 2, 2]"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/validity_mask",
+    "state": "passed",
+    "timestamp": 1795806270161,
+    "sourceHash": "sha256:caacfd5efdacada543c4b4b583e8fe356c0f6302b40f3395f1146ddf0bf0f3af",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 2
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 9,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/fields/display_solid"
+  ],
+  "code": [
+    "def validity_mask(fields: Dict[str, Any], name: str) -> np.ndarray:",
+    "    solid = display_solid(fields)",
+    "    if name not in ('vorticity', 'q'):",
+    "        return solid",
+    "    mask = solid.copy()",
+    "    for axis in range(solid.ndim):",
+    "        mask |= np.roll(solid, 1, axis) | np.roll(solid, -1, axis)",
+    "        first = [slice(None)] * solid.ndim",
+    "        first[axis] = 0",
+    "        mask[tuple(first)] = True",
+    "        last = [slice(None)] * solid.ndim",
+    "        last[axis] = -1",
+    "        mask[tuple(last)] = True",
+    "    return mask"
+  ]
+}

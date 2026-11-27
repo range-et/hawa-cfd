@@ -1,0 +1,79 @@
+{
+  "slate": 3,
+  "name": "_plane_partition",
+  "language": "python",
+  "intent": "Clip a convex polygon against an oriented domain or half-cell box via Sutherland-Hodgman splitting.",
+  "contract": "Define split(polygon, axis, side): p = np.asarray(polygon); world = origin + p @ basis * dx (use `basis` directly, NO `.T`!); q = (world - row['origin']) @ row['basis'][axis] / row['dx'] (index ROW `row['basis'][axis]`, NEVER column `[:, axis]`!); distance = q if side == 0 else row['shape'][axis] - 1 - q; inside = []; outside = []; for i in range(len(p)): j = (i + 1) % len(p); a, b = distance[i], distance[j]; (inside if a >= -1e-10 else outside).append(p[i]); if (a >= -1e-10) != (b >= -1e-10): inter = p[i] + a / (a - b) * (p[j] - p[i]); inside.append(inter); outside.append(inter); return inside, outside. Set inside = poly; outside = []. For axis in range(2 if row.get('flat') else 3): for side in (0, 1): if len(inside) < 3: return [], outside; inside, part = split(inside, axis, side); if len(part) >= 3: outside.append(part). Return inside, outside. Keep EXACT signature `-> Tuple[List[Any], List[Any]]` (do NOT change List[Any] to List[np.ndarray]!). Keep <= 24 lines; test <= 14 lines.",
+  "cases": [
+    {
+      "code": "import numpy as np\nb = np.array([[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])\nrow = {'origin': np.zeros(3), 'basis': np.eye(3), 'dx': 1.0, 'shape': np.array([2, 2, 2])}\npoly = [np.array([0.0, 0.0, 0.5]), np.array([2.0, 0.0, 0.5]), np.array([2.0, 2.0, 0.5]), np.array([0.0, 2.0, 0.5])]\nins, out = _plane_partition(poly, np.zeros(3), b, 1.0, row)\nassert len(ins) >= 3 and np.all((np.asarray(ins) @ b)[:, 0] >= -1e-9)"
+    }
+  ],
+  "check": [
+    "def test__plane_partition():",
+    "    import numpy as np",
+    "    b = np.array([[0.0, 1.0, 0.0], [-1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])",
+    "    row = {'origin': np.zeros(3), 'basis': np.eye(3), 'dx': 1.0, 'shape': np.array([2, 2, 2])}",
+    "    poly = [np.array([0.0, 0.0, 0.5]), np.array([2.0, 0.0, 0.5]), np.array([2.0, 2.0, 0.5]), np.array([0.0, 2.0, 0.5])]",
+    "    ins, out = _plane_partition(poly, np.zeros(3), b, 1.0, row)",
+    "    assert len(ins) >= 3",
+    "    arr_ins = np.asarray(ins)",
+    "    assert np.all((arr_ins @ b)[:, 0] >= -1e-9)",
+    "    # Additional sanity check: outside should contain clipped parts",
+    "    assert len(out) >= 1"
+  ],
+  "verification": {
+    "nodeId": "hawa/field_collection/_plane_partition",
+    "state": "passed",
+    "timestamp": 1795819184060,
+    "sourceHash": "sha256:ef300890c98806cf4e772d99dfc5f11929c6bed26707e656021a68ef9814b9f7",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List, Tuple",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _plane_partition(poly: Any, origin: np.ndarray, basis: np.ndarray, dx: float, row: Dict[str, Any]) -> Tuple[List[Any], List[Any]]:",
+    "    def split(polygon, axis, side):",
+    "        p = np.asarray(polygon)",
+    "        world = origin + p @ basis * dx",
+    "        q = (world - row['origin']) @ row['basis'][axis] / row['dx']",
+    "        distance = q if side == 0 else row['shape'][axis] - 1 - q",
+    "        inside = []",
+    "        outside = []",
+    "        for i in range(len(p)):",
+    "            j = (i + 1) % len(p)",
+    "            a, b = distance[i], distance[j]",
+    "            if a >= -1e-10:",
+    "                inside.append(p[i])",
+    "            else:",
+    "                outside.append(p[i])",
+    "            if (a >= -1e-10) != (b >= -1e-10):",
+    "                inter = p[i] + a / (a - b) * (p[j] - p[i])",
+    "                inside.append(inter)",
+    "                outside.append(inter)",
+    "        return inside, outside",
+    "",
+    "    inside = [np.array(pt) for pt in poly]",
+    "    outside = []",
+    "    axes = range(2 if row.get('flat') else 3)",
+    "    for axis in axes:",
+    "        for side in (0, 1):",
+    "            if len(inside) < 3:",
+    "                return [], outside",
+    "            inside, part = split(inside, axis, side)",
+    "            if len(part) >= 3:",
+    "                outside.append(part)",
+    "    return inside, outside"
+  ]
+}

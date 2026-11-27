@@ -1,0 +1,70 @@
+{
+  "slate": 3,
+  "name": "_ground_factors",
+  "language": "python",
+  "intent": "Compute modelled neutral-ground log-law velocity scaling factors and clamp sub-plane z to 0.",
+  "contract": "Work on pts = points.copy(). Initialize factors = np.ones((len(pts), 3)); ground = (pts[:, 2] < 0) & (pts[:, 2] >= -0.5 - 1e-9) & active; height = None; z0 = None (CRITICAL: ALWAYS initialize height = None and z0 = None BEFORE 'if ground.any():' so ground.any()==False does not raise UnboundLocalError!). If ground.any(): c = parent.get('neutral_precursor'); if not c: raise ValueError('Child below parent sampling planes requires a declared neutral wall law'); height = (pts[ground, 2] + 0.5) * dx; lazily `import hawa.roughness as _roughness`; rough = _roughness.grid(parent) (NEVER import bare `grid`!); xy = np.clip(pts[ground, :2], 0, n[:2] - 1); lower = np.floor(xy).astype(int); upper = np.minimum(lower + 1, n[:2] - 1); weight = xy - lower; z0 = sum(np.prod(np.where(corner, weight, 1 - weight), axis=1) * rough[tuple(np.where(corner, upper, lower).T)] for corner in itertools.product((0, 1), repeat=2)); factors[ground, :2] = (np.log1p(height / z0) / np.log1p(0.5 * dx / z0))[:, None]; factors[ground, 2] = height / (0.5 * dx); pts[ground, 2] = 0.0. Return ground, factors, pts, height, z0. Keep <= 18 lines. In test__ground_factors, import numpy as np inside the test and call with real compiled hawa.roughness (do NOT mock roughness!).",
+  "cases": [
+    {
+      "code": "import numpy as np\np = {'shape': [4, 4, 4], 'dx': 1.0, 'neutral_precursor': {'roughness_length_m': 0.01}}\ng, fac, out_p, h, z0 = _ground_factors(np.array([[1.0, 1.0, -0.25]]), p, np.array([True]), np.array([4, 4, 4]), 1.0)\nassert bool(g[0]) and np.isclose(out_p[0, 2], 0.0) and fac[0, 2] == 0.5\ng2, fac2, _, h2, z2 = _ground_factors(np.array([[1.0, 1.0, 0.5]]), p, np.array([True]), np.array([4, 4, 4]), 1.0)\nassert (not bool(g2[0])) and h2 is None and z2 is None"
+    }
+  ],
+  "check": [
+    "def test__ground_factors():",
+    "    import numpy as np",
+    "    p = {'shape': [4, 4, 4], 'dx': 1.0, 'neutral_precursor': {'roughness_length_m': 0.01}}",
+    "    g, fac, out_p, h, z0 = _ground_factors(np.array([[1.0, 1.0, -0.25]]), p, np.array([True]), np.array([4, 4, 4]), 1.0)",
+    "    assert bool(g[0]) and np.isclose(out_p[0, 2], 0.0) and np.isclose(fac[0, 2], 0.5)",
+    "    g2, fac2, _, h2, z2 = _ground_factors(np.array([[1.0, 1.0, 0.5]]), p, np.array([True]), np.array([4, 4, 4]), 1.0)",
+    "    assert (not bool(g2[0])) and h2 is None and z2 is None"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/_ground_factors",
+    "state": "passed",
+    "timestamp": 1795807963996,
+    "sourceHash": "sha256:a878dd00ece06d1a115434450f9961dafce11bd6d911211322084dcba4ef3f1b",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 10,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple",
+    "import itertools",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _ground_factors(points: np.ndarray, parent: Dict[str, Any], active: np.ndarray, n: np.ndarray, dx: float) -> Tuple[np.ndarray, np.ndarray, np.ndarray, Any, Any]:",
+    "    pts = points.copy()",
+    "    factors = np.ones((len(pts), 3))",
+    "    ground = (pts[:, 2] < 0) & (pts[:, 2] >= -0.5 - 1e-9) & active",
+    "    height = None",
+    "    z0 = None",
+    "    if ground.any():",
+    "        c = parent.get('neutral_precursor')",
+    "        if not c:",
+    "            raise ValueError('Child below parent sampling planes requires a declared neutral wall law')",
+    "        height = (pts[ground, 2] + 0.5) * dx",
+    "        import hawa.roughness as _roughness",
+    "        rough = _roughness.grid(parent)",
+    "        xy = np.clip(pts[ground, :2], 0, n[:2] - 1)",
+    "        lower = np.floor(xy).astype(int)",
+    "        upper = np.minimum(lower + 1, n[:2] - 1)",
+    "        weight = xy - lower",
+    "        z0 = sum(",
+    "            np.prod(np.where(corner, weight, 1 - weight), axis=1) *",
+    "            rough[tuple(np.where(corner, upper, lower).T)]",
+    "            for corner in itertools.product((0, 1), repeat=2)",
+    "        )",
+    "        factors[ground, :2] = (np.log1p(height / z0) / np.log1p(0.5 * dx / z0))[:, None]",
+    "        factors[ground, 2] = height / (0.5 * dx)",
+    "        pts[ground, 2] = 0.0",
+    "    return ground, factors, pts, height, z0"
+  ]
+}

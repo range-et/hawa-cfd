@@ -7,7 +7,6 @@ import numpy as np
 from collections import deque
 import torch
 from hawa.step import coordinator
-from hawa.boundary_data import capture
 
 
 # slate: nodes/hawa/walls/_validate_wall_links
@@ -67,7 +66,7 @@ def _validate_wall_links(flow: Any, links: Any) -> Tuple[np.ndarray, np.ndarray,
 
 # slate: nodes/hawa/walls/install_interpolated_walls
 # intent: Install Bouzidi linear interpolated bounce-back capture/reconstruct callbacks onto StepCoordinator.
-# contract: Call direction, index, distance, e, behind, fallback_mask = _validate_wall_links(simulation.flow, links). Let flow = simulation.flow, ctx = flow.context, shape = tuple(flow.resolution). Set simulation.wall_fallback_links = int(fallback_mask.sum()). Convert qi = torch.tensor(direction, device=ctx.device, dtype=torch.long), oi = torch.tensor(np.asarray(flow.stencil.opposite)[direction], device=ctx.device, dtype=torch.long), ix = torch.tensor(index, device=ctx.device, dtype=torch.long), bi = torch.tensor(np.ravel_multi_index(behind.T, shape), device=ctx.device, dtype=torch.long), q = ctx.convert_to_tensor(distance), ev = ctx.convert_to_tensor(e), fallback = torch.tensor(fallback_mask, device=ctx.device, dtype=torch.bool). Set simulation.wall_history = deque(maxlen=20) and pending = {}. Define capture() with `f = flow.f.view(flow.stencil.q, -1); incoming = f[qi, ix].clone(); opposite = f[oi, ix].clone(); back = f[qi, bi].clone()` (all 1D shape (L,)), computing interpolated = torch.where(q < 0.5, 2.0 * q * incoming + (1.0 - 2.0 * q) * back, incoming / (2.0 * q) + (1.0 - 1.0 / (2.0 * q)) * opposite) and reflected = torch.where(fallback, incoming, interpolated), storing into pending; define reconstruct() popping reflected/incoming, writing flow.f.view(flow.stencil.q, -1)[oi, ix] = reflected, and appending torch.sum((incoming + reflected)[:, None] * ev, dim=0).detach().clone() to simulation.wall_history. Register via coordinator(simulation).register('interpolated-walls', capture, reconstruct) and return simulation. In test_install_interpolated_walls, import numpy as np and torch inside the test.
+# contract: Call direction, index, distance, e, behind, fallback_mask = _validate_wall_links(simulation.flow, links). Let flow = simulation.flow, ctx = flow.context, shape = tuple(flow.resolution). Set simulation.wall_fallback_links = int(fallback_mask.sum()). Convert qi = torch.tensor(direction, device=ctx.device, dtype=torch.long), oi = torch.tensor(np.asarray(flow.stencil.opposite)[direction], device=ctx.device, dtype=torch.long), ix = torch.tensor(index, device=ctx.device, dtype=torch.long), bi = torch.tensor(np.ravel_multi_index(behind.T, shape), device=ctx.device, dtype=torch.long), q = ctx.convert_to_tensor(distance), ev = ctx.convert_to_tensor(e), fallback = torch.tensor(fallback_mask, device=ctx.device, dtype=torch.bool). Set simulation.wall_history = deque(maxlen=20) and pending = {}. Define _capture() (NEVER bare name `capture` — global collision!) with `f = flow.f.view(flow.stencil.q, -1); incoming = f[qi, ix].clone(); opposite = f[oi, ix].clone(); back = f[qi, bi].clone()` (all 1D shape (L,)), computing interpolated = torch.where(q < 0.5, 2.0 * q * incoming + (1.0 - 2.0 * q) * back, incoming / (2.0 * q) + (1.0 - 1.0 / (2.0 * q)) * opposite) and reflected = torch.where(fallback, incoming, interpolated), storing into pending; define _reconstruct() popping reflected/incoming, writing flow.f.view(flow.stencil.q, -1)[oi, ix] = reflected, and appending torch.sum((incoming + reflected)[:, None] * ev, dim=0).detach().clone() to simulation.wall_history. Register via coordinator(simulation).register('interpolated-walls', _capture, _reconstruct) and return simulation. In test_install_interpolated_walls, import numpy as np and torch inside the test.
 def install_interpolated_walls(simulation: Any, links: Any) -> Any:
     from collections import deque
     import numpy as np
@@ -90,21 +89,21 @@ def install_interpolated_walls(simulation: Any, links: Any) -> Any:
     simulation.wall_history = deque(maxlen=20)
     pending = {}
     
-    def capture():
+    def _capture():
         f = flow.f.view(flow.stencil.q, -1)
         incoming = f[qi, ix].clone()
         opposite = f[oi, ix].clone()
         back = f[qi, bi].clone()
         interpolated = torch.where(
-            q < 0.5, 
-            2.0 * q * incoming + (1.0 - 2.0 * q) * back, 
+            q < 0.5,
+            2.0 * q * incoming + (1.0 - 2.0 * q) * back,
             incoming / (2.0 * q) + (1.0 - 1.0 / (2.0 * q)) * opposite
         )
         reflected = torch.where(fallback, incoming, interpolated)
         pending['reflected'] = reflected
         pending['incoming'] = incoming
     
-    def reconstruct():
+    def _reconstruct():
         f = flow.f.view(flow.stencil.q, -1)
         reflected = pending.pop('reflected')
         incoming = pending.pop('incoming')
@@ -113,5 +112,5 @@ def install_interpolated_walls(simulation: Any, links: Any) -> Any:
             torch.sum((incoming + reflected)[:, None] * ev, dim=0).detach().clone()
         )
     
-    coordinator(simulation).register('interpolated-walls', capture, reconstruct)
+    coordinator(simulation).register('interpolated-walls', _capture, _reconstruct)
     return simulation

@@ -1,0 +1,92 @@
+{
+  "slate": 3,
+  "name": "_plane_finish",
+  "language": "python",
+  "intent": "Filter boundary-rejected triangles, extract plane contours, compute class areas, and format plane dict.",
+  "contract": "Convert vertices = np.asarray(list(vertices_map), float).reshape(-1, 3); values = []; valid = []. For start in range(0, len(vertices), 8192): v, ok, _, _ = sample_fn(vertices[start:start + 8192]); values.extend(v); valid.extend(ok). Convert values = np.asarray(values); valid = np.asarray(valid, bool). CRITICAL: Copy classes = {k: list(v) for k, v in classes.items()} so existing classes['solid'], classes['invalid'], and classes['no_data'] are PRESERVED (never overwrite them with empty lists!). Set rejected = [f for f in classes['fluid'] if not valid[list(f)].all()]; classes['fluid'] = [f for f in classes['fluid'] if valid[list(f)].all()]. If rejected: centers = vertices[np.asarray(rejected)].mean(axis=1); solid = np.zeros(len(centers), bool); owner = np.concatenate([sample_fn(centers[start:start + 8192])[3] for start in range(0, len(centers), 8192)]); for row in rows: ids = np.flatnonzero(owner == row['order']); if len(ids): local = np.rint((origin + centers[ids] @ basis * dx - row['origin']) @ row['basis'].T / row['dx']).astype(int); solid[ids] = row['display'][tuple(np.clip(local, 0, row['shape'] - 1).T)]; for face, flag in zip(rejected, solid): classes['solid' if flag else 'invalid'].append(face). Extract lines = []: for level in levels: for a, b, c in classes['fluid']: cut = [(vertices[x] + (level - values[x]) / (values[y] - values[x]) * (vertices[y] - vertices[x])).tolist() for x, y in ((a, b), (b, c), (c, a)) if (values[x] <= level) != (values[y] <= level)]; if len(cut) == 2: lines.append(cut); if len(lines) > 100000: raise ValueError('Contours exceed 100000 segments; reduce levels or resolution'). Helper area(faces): f = np.asarray(faces, int).reshape(-1, 3); return float(np.linalg.norm(np.cross(vertices[f[:, 1]] - vertices[f[:, 0]], vertices[f[:, 2]] - vertices[f[:, 0]]), axis=1).sum() / 2.0). Return exact dict with Python lists (`.tolist()` for arrays!): dict(mesh_vertices=vertices.tolist(), mesh_faces=classes['fluid'], mesh_values=values.tolist(), lines=lines, solid_faces=classes['solid'], invalid_faces=classes['invalid'], no_data_faces=classes['no_data'], class_areas={k: area(v) for k, v in classes.items()}, display_reconstruction=\"Halfway mask partition; samples are valid inside a fluid node's half-cell and interpolate fluid nodes only. Solid, invalid (no derivative stencil or a rejected corner) and no-data pieces are listed separately; areas are in grid units squared.\"). Keep <= 32 lines; keep test <= 18 lines.",
+  "cases": [
+    {
+      "code": "import numpy as np\nvmap = {(0.0, 0.0, 0.0): 0, (1.0, 0.0, 0.0): 1, (0.0, 1.0, 0.0): 2, (1.0, 1.0, 0.0): 3}\ncls = {'fluid': [(0, 1, 2)], 'solid': [(1, 3, 2)], 'invalid': [], 'no_data': [(0, 1, 3)]}\nsample_fn = lambda pts: (np.array([p[0] for p in pts]), np.ones(len(pts), bool), np.zeros((len(pts), 3)), np.zeros(len(pts), int))\nout = _plane_finish(vmap, cls, [0.5], sample_fn, np.zeros(3), np.eye(3), 1.0, [])\nassert len(out['lines']) == 1 and np.isclose(out['class_areas']['solid'], 0.5) and np.isclose(out['class_areas']['no_data'], 0.5) and isinstance(out['mesh_vertices'], list)"
+    }
+  ],
+  "check": [
+    "def test__plane_finish():",
+    "    import numpy as np",
+    "    vmap = {(0.0, 0.0, 0.0): 0, (1.0, 0.0, 0.0): 1, (0.0, 1.0, 0.0): 2, (1.0, 1.0, 0.0): 3}",
+    "    cls = {'fluid': [(0, 1, 2)], 'solid': [(1, 3, 2)], 'invalid': [], 'no_data': [(0, 1, 3)]}",
+    "    sample_fn = lambda pts: (np.array([p[0] for p in pts]), np.ones(len(pts), bool), np.zeros((len(pts), 3)), np.zeros(len(pts), int))",
+    "    out = _plane_finish(vmap, cls, [0.5], sample_fn, np.zeros(3), np.eye(3), 1.0, [])",
+    "    assert len(out['lines']) == 1",
+    "    assert np.isclose(out['class_areas']['solid'], 0.5)",
+    "    assert np.isclose(out['class_areas']['no_data'], 0.5)",
+    "    assert isinstance(out['mesh_vertices'], list)",
+    "    assert isinstance(out['mesh_faces'], list)",
+    "    assert isinstance(out['lines'], list)"
+  ],
+  "verification": {
+    "nodeId": "hawa/field_collection/_plane_finish",
+    "state": "passed",
+    "timestamp": 1795819175741,
+    "sourceHash": "sha256:9465b7430fbeda3507d1d88505bb746fc64c2e8e52c51488f8719d17ec95436c",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _plane_finish(vertices_map: Dict[Any, int], classes: Dict[str, Any], levels: Any, sample_fn: Any, origin: np.ndarray, basis: np.ndarray, dx: float, rows: List[Dict[str, Any]]) -> Dict[str, Any]:",
+    "    vertices = np.asarray(list(vertices_map), float).reshape(-1, 3)",
+    "    values, valid = [], []",
+    "    for start in range(0, len(vertices), 8192):",
+    "        v, ok, _, _ = sample_fn(vertices[start:start + 8192])",
+    "        values.extend(v); valid.extend(ok)",
+    "    values = np.asarray(values); valid = np.asarray(valid, bool)",
+    "    classes = {k: list(v) for k, v in classes.items()}",
+    "    rejected = [f for f in classes['fluid'] if not valid[list(f)].all()]",
+    "    classes['fluid'] = [f for f in classes['fluid'] if valid[list(f)].all()]",
+    "    if rejected:",
+    "        centers = vertices[np.asarray(rejected)].mean(axis=1)",
+    "        owner = np.concatenate([sample_fn(centers[start:start + 8192])[3] for start in range(0, len(centers), 8192)])",
+    "        solid = np.zeros(len(centers), bool)",
+    "        for row in rows:",
+    "            ids = np.flatnonzero(owner == row['order'])",
+    "            if len(ids):",
+    "                local = np.rint((origin + centers[ids] @ basis * dx - row['origin']) @ row['basis'].T / row['dx']).astype(int)",
+    "                solid[ids] = row['display'][tuple(np.clip(local, 0, row['shape'] - 1).T)]",
+    "        for face, flag in zip(rejected, solid):",
+    "            classes['solid' if flag else 'invalid'].append(face)",
+    "    lines = []",
+    "    for level in levels:",
+    "        for a, b, c in classes['fluid']:",
+    "            cut = [(vertices[x] + (level - values[x]) / (values[y] - values[x]) * (vertices[y] - vertices[x])).tolist()",
+    "                   for x, y in ((a, b), (b, c), (c, a)) if (values[x] <= level) != (values[y] <= level)]",
+    "            if len(cut) == 2:",
+    "                lines.append(cut)",
+    "            if len(lines) > 100000:",
+    "                raise ValueError('Contours exceed 100000 segments; reduce levels or resolution')",
+    "    def area(faces):",
+    "        f = np.asarray(faces, int).reshape(-1, 3)",
+    "        return float(np.linalg.norm(np.cross(vertices[f[:, 1]] - vertices[f[:, 0]], vertices[f[:, 2]] - vertices[f[:, 0]]), axis=1).sum() / 2.0)",
+    "    return dict(",
+    "        mesh_vertices=vertices.tolist(),",
+    "        mesh_faces=classes['fluid'],",
+    "        mesh_values=values.tolist(),",
+    "        lines=lines,",
+    "        solid_faces=classes['solid'],",
+    "        invalid_faces=classes['invalid'],",
+    "        no_data_faces=classes['no_data'],",
+    "        class_areas={k: area(v) for k, v in classes.items()},",
+    "        display_reconstruction=\"Halfway mask partition; samples are valid inside a fluid node's half-cell and interpolate fluid nodes only. Solid, invalid (no derivative stencil or a rejected corner) and no-data pieces are listed separately; areas are in grid units squared.\"",
+    "    )"
+  ]
+}

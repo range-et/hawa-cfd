@@ -1,0 +1,48 @@
+{
+  "slate": 3,
+  "name": "solid_mask",
+  "language": "python",
+  "intent": "Build 3D boolean solid mask from flat solid cell indices in case spec.",
+  "contract": "value = np.zeros(spec['shape'], bool); value.flat[spec.get('solid', [])] = True; return value. Keep <= 5 lines. Import numpy as np INSIDE test_solid_mask and keep test <= 8 lines.",
+  "cases": [
+    {
+      "code": "import numpy as np\nm = solid_mask({'shape': [2, 2, 2], 'solid': [0, 7]})\nassert bool(m[0, 0, 0]) and bool(m[1, 1, 1]) and not bool(m[1, 0, 0])"
+    }
+  ],
+  "check": [
+    "def test_solid_mask():",
+    "    import numpy as np",
+    "    m = solid_mask({'shape': [2, 2, 2], 'solid': [0, 7]})",
+    "    assert bool(m[0, 0, 0]) and bool(m[1, 1, 1]) and not bool(m[1, 0, 0])",
+    "    assert m.shape == (2, 2, 2)",
+    "    assert m.dtype == bool",
+    "    assert np.sum(m) == 2"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/solid_mask",
+    "state": "passed",
+    "timestamp": 1795807167085,
+    "sourceHash": "sha256:88b6c6503dd75908163aebb902e86c1b36d67581ecdb9ffdbd431d9e91e15485",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def solid_mask(spec: Dict[str, Any]) -> np.ndarray:",
+    "    import numpy as np",
+    "    value = np.zeros(spec['shape'], bool)",
+    "    value.flat[spec.get('solid', [])] = True",
+    "    return value"
+  ]
+}

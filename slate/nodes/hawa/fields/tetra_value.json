@@ -1,0 +1,59 @@
+{
+  "slate": 3,
+  "name": "tetra_value",
+  "language": "python",
+  "intent": "Evaluate piecewise-linear marching-tetrahedra interpolant over a hexahedral cell.",
+  "contract": "CORNER is ALREADY in scope. Set t = np.clip((points - lo) / (hi - lo), 0, 1); rows = np.arange(len(t)); bits = np.zeros(t.shape, int); value = previous = corners[0]. For axis in np.argsort(-t, axis=1, kind='stable').T: bits[rows, axis] = 1; current = corners[CORNER[tuple(bits.T)]]; value = value + t[rows, axis] * (current - previous); previous = current. Return value. CRITICAL: index 1D length-8 corners via corners[CORNER[tuple(bits.T)]] (NEVER corners[tuple(bits.T)]). Notice CUBE order puts [0,1,0] at corner index 3 and [1,1,0] at index 2 (NOT binary!). In test_tetra_value(), put 'import numpy as np' at line 1, NEVER import tetra_value or declare CORNER, and test ONLY corners=np.array([0.0,1.0,1.0,0.0,0.0,1.0,1.0,0.0]) at point [[0.25,0.5,0.5]] expecting [0.25] (plus [[0.0,0.0,0.0]] -> [0.0]). Keep <= 12 lines.",
+  "context": [
+    "hawa/fields/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\ncorners = np.array([0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0])\nout = tetra_value(np.zeros(3), np.ones(3), corners, np.array([[0.25, 0.5, 0.5]]))\nassert np.isclose(out[0], 0.25)"
+    }
+  ],
+  "check": [
+    "def test_tetra_value():",
+    "    import numpy as np",
+    "    corners = np.array([0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0, 0.0])",
+    "    out = tetra_value(np.zeros(3), np.ones(3), corners, np.array([[0.25, 0.5, 0.5]]))",
+    "    assert np.isclose(out[0], 0.25)",
+    "    out2 = tetra_value(np.zeros(3), np.ones(3), corners, np.array([[0.0, 0.0, 0.0]]))",
+    "    assert np.isclose(out2[0], 0.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/tetra_value",
+    "state": "passed",
+    "timestamp": 1795809373300,
+    "sourceHash": "sha256:071a68d5b7a9a09813b7e22fcf6c6b9c66575992df45b29cfeff5a0fe0c366d4",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 11,
+  "imports": [
+    "from __future__ import annotations",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/fields/_prelude"
+  ],
+  "code": [
+    "def tetra_value(lo: np.ndarray, hi: np.ndarray, corners: np.ndarray, points: np.ndarray) -> np.ndarray:",
+    "    t = np.clip((points - lo) / (hi - lo), 0, 1)",
+    "    rows = np.arange(len(t))",
+    "    bits = np.zeros(t.shape, int)",
+    "    value = previous = corners[0]",
+    "    for axis in np.argsort(-t, axis=1, kind='stable').T:",
+    "        bits[rows, axis] = 1",
+    "        current = corners[CORNER[tuple(bits.T)]]",
+    "        value = value + t[rows, axis] * (current - previous)",
+    "        previous = current",
+    "    return value"
+  ]
+}

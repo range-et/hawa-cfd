@@ -1,0 +1,107 @@
+{
+  "slate": 3,
+  "name": "sample_parent",
+  "language": "python",
+  "intent": "Sample parent fluid velocity, pressure, and optional strain tensor with fluid-normalized trilinear stencil.",
+  "contract": "geometry and _ground_factors are ALREADY in scope (do NOT import). If checkpoint is None: checkpoint = lambda _n: None. Set origin, basis, dx = geometry(parent); points = (np.asarray(world) - origin) @ basis.T / dx; n = np.asarray(arrays['pressure'].shape); active = ~np.asarray(child_solid, bool); points[np.abs(points) < 1e-9] = 0.0. Call ground, factors, points, height, z0 = _ground_factors(points, parent, active, n, float(dx)). Clamp upper snap: points[np.abs(points - (n - 1)) < 1e-9] = np.broadcast_to(n - 1, points.shape)[np.abs(points - (n - 1)) < 1e-9]. Require not np.any(active & (np.any(points < 0, axis=1) | np.any(points > n - 1, axis=1))) else ValueError('Child fluid has missing parent coverage; enlarge the parent domain'). Set points = np.clip(points, 0, n - 1); lo = np.floor(points).astype(int); hi = np.minimum(lo + 1, n - 1); w = points - lo; velocity = np.zeros((len(points), 3)); pressure = np.zeros(len(points)); support = np.zeros(len(points)); solid = arrays.get('solid', np.zeros(tuple(n), bool)). If return_strain: strain_source = arrays.get('strain_rate'); if strain_source is None: grad = np.array([np.gradient(v, dx, edge_order=2) for v in arrays['velocity']]); strain_source = 0.5 * (grad + grad.swapaxes(0, 1)); strain = np.zeros((len(points), 3, 3)). Loop corner in itertools.product((0, 1), repeat=3): checkpoint(0); ix = np.where(corner, hi, lo); weight = np.prod(np.where(corner, w, 1 - w), axis=1) * ~solid[tuple(ix.T)]; support += weight; velocity += weight[:, None] * arrays['velocity'][:, ix[:, 0], ix[:, 1], ix[:, 2]].T; pressure += weight * arrays['pressure'][tuple(ix.T)]; if return_strain: strain += weight[:, None, None] * strain_source[:, :, ix[:, 0], ix[:, 1], ix[:, 2]].transpose(2, 0, 1). If np.any(active & (support < 1e-8)): raise ValueError('Child fluid has no parent fluid support; move the boundary or resolve the parent geometry'). Normalize velocity /= np.maximum(support[:, None], 1e-30); pressure /= np.maximum(support, 1e-30). If return_strain: strain /= np.maximum(support[:, None, None], 1e-30); if ground.any(): for axis in (0, 1): strain[ground, axis, 2] = strain[ground, 2, axis] = 0.5 * velocity[ground, axis] / (np.log1p(0.5 * dx / z0) * (height + z0)); strain[ground, 2, 2] = velocity[ground, 2] / (0.5 * dx); strain[~active] = 0. Set velocity *= factors; velocity[~active] = 0.0; pressure[~active] = 0.0; report = dict(ground_extended=int(ground.sum()), partial_fluid_stencil=int((active & (support < 1.0 - 1e-7)).sum()), minimum_fluid_support=float(support[active].min()) if active.any() else 0.0); result = (velocity @ basis, pressure, report). Return result + (np.einsum('ai,nab,bj->nij', basis, strain, basis),) if return_strain else result. Keep <= 38 lines. Import numpy as np INSIDE test_sample_parent(); do NOT mock or import hawa.boundary_series.",
+  "context": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/_ground_factors"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\npar = {'shape': [4, 4, 4], 'dx': 1.0, 'origin': [0.0, 0.0, 0.5], 'neutral_precursor': {'roughness_length_m': 0.01}}\narr = {'velocity': np.ones((3, 4, 4, 4)), 'pressure': np.full((4, 4, 4), 2.0)}\nv, p, rep = sample_parent(arr, par, [[1.0, 1.0, 0.5]], [False])\nassert np.allclose(v[0], [1.0, 1.0, 1.0]) and np.isclose(p[0], 2.0) and rep['ground_extended'] == 0"
+    }
+  ],
+  "check": [
+    "def test_sample_parent():",
+    "    import numpy as np",
+    "    par = {'shape': [4, 4, 4], 'dx': 1.0, 'origin': [0.0, 0.0, 0.5], 'neutral_precursor': {'roughness_length_m': 0.01}}",
+    "    arr = {'velocity': np.ones((3, 4, 4, 4)), 'pressure': np.full((4, 4, 4), 2.0)}",
+    "    v, p, rep = sample_parent(arr, par, [[1.0, 1.0, 0.5]], [False])",
+    "    assert np.allclose(v[0], [1.0, 1.0, 1.0], atol=1e-7)",
+    "    assert np.isclose(p[0], 2.0, atol=1e-7)",
+    "    assert rep['ground_extended'] == 0"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/sample_parent",
+    "state": "passed",
+    "timestamp": 1795808043648,
+    "sourceHash": "sha256:c4d8aa7d8c6e5fde17e4aab36749f38c368899688ed859869266e538c99598a9",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 11,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple",
+    "import itertools",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/_ground_factors"
+  ],
+  "code": [
+    "def sample_parent(arrays: Dict[str, Any], parent: Dict[str, Any], world: Any, child_solid: Any, checkpoint: Any = None, return_strain: bool = False) -> Tuple[Any, ...]:",
+    "    if checkpoint is None:",
+    "        checkpoint = lambda _n: None",
+    "    origin, basis, dx = geometry(parent)",
+    "    points = (np.asarray(world) - origin) @ basis.T / dx",
+    "    n = np.asarray(arrays['pressure'].shape)",
+    "    active = ~np.asarray(child_solid, bool)",
+    "    points[np.abs(points) < 1e-9] = 0.0",
+    "    ground, factors, points, height, z0 = _ground_factors(points, parent, active, n, float(dx))",
+    "    points[np.abs(points - (n - 1)) < 1e-9] = np.broadcast_to(n - 1, points.shape)[np.abs(points - (n - 1)) < 1e-9]",
+    "    if np.any(active & (np.any(points < 0, axis=1) | np.any(points > n - 1, axis=1))):",
+    "        raise ValueError('Child fluid has missing parent coverage; enlarge the parent domain')",
+    "    points = np.clip(points, 0, n - 1)",
+    "    lo = np.floor(points).astype(int)",
+    "    hi = np.minimum(lo + 1, n - 1)",
+    "    w = points - lo",
+    "    velocity = np.zeros((len(points), 3))",
+    "    pressure = np.zeros(len(points))",
+    "    support = np.zeros(len(points))",
+    "    solid = arrays.get('solid', np.zeros(tuple(n), bool))",
+    "    if return_strain:",
+    "        strain_source = arrays.get('strain_rate')",
+    "        if strain_source is None:",
+    "            grad = np.array([np.gradient(v, dx, edge_order=2) for v in arrays['velocity']])",
+    "            strain_source = 0.5 * (grad + grad.swapaxes(0, 1))",
+    "        strain = np.zeros((len(points), 3, 3))",
+    "    for corner in itertools.product((0, 1), repeat=3):",
+    "        checkpoint(0)",
+    "        ix = np.where(corner, hi, lo)",
+    "        weight = np.prod(np.where(corner, w, 1 - w), axis=1) * ~solid[tuple(ix.T)]",
+    "        support += weight",
+    "        velocity += weight[:, None] * arrays['velocity'][:, ix[:, 0], ix[:, 1], ix[:, 2]].T",
+    "        pressure += weight * arrays['pressure'][tuple(ix.T)]",
+    "        if return_strain:",
+    "            strain += weight[:, None, None] * strain_source[:, :, ix[:, 0], ix[:, 1], ix[:, 2]].transpose(2, 0, 1)",
+    "    if np.any(active & (support < 1e-8)):",
+    "        raise ValueError('Child fluid has no parent fluid support; move the boundary or resolve the parent geometry')",
+    "    velocity /= np.maximum(support[:, None], 1e-30)",
+    "    pressure /= np.maximum(support, 1e-30)",
+    "    if return_strain:",
+    "        strain /= np.maximum(support[:, None, None], 1e-30)",
+    "        if ground.any():",
+    "            for axis in (0, 1):",
+    "                strain[ground, axis, 2] = strain[ground, 2, axis] = 0.5 * velocity[ground, axis] / (np.log1p(0.5 * dx / z0) * (height + z0))",
+    "            strain[ground, 2, 2] = velocity[ground, 2] / (0.5 * dx)",
+    "        strain[~active] = 0.0",
+    "    velocity *= factors",
+    "    velocity[~active] = 0.0",
+    "    pressure[~active] = 0.0",
+    "    report = dict(ground_extended=int(ground.sum()), partial_fluid_stencil=int((active & (support < 1.0 - 1e-7)).sum()), minimum_fluid_support=float(support[active].min()) if active.any() else 0.0)",
+    "    result = (velocity @ basis, pressure, report)",
+    "    if return_strain:",
+    "        return result + (np.einsum('ai,nab,bj->nij', basis, strain, basis),)",
+    "    return result"
+  ]
+}

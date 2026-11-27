@@ -1,0 +1,81 @@
+{
+  "slate": 3,
+  "name": "validate_attachment",
+  "language": "python",
+  "intent": "Check child grid/geometry/face/wall-model compatibility and low-Mach / pressure stability budgets.",
+  "contract": "grid_key, geometry_key, and active_faces are ALREADY in scope in module boundary_series — DO NOT write ANY 'import' statement inside validate_attachment() body at all! Require grid_key(spec) == meta['grid'] else ValueError('Boundary dataset belongs to a different child grid'). Require geometry_key(spec) == meta.get('child_geometry_sha256') else ValueError('Child solid/halo geometry changed; capture boundary data again'). Require active_faces(spec) == meta['faces'] else ValueError('Exterior face layout changed; capture boundary data again'). If 'initial_wall_velocity' in arrays: c = spec['neutral_precursor']; model = dict(sample_height_m=(c.get('wall_sample_index', 0) + 0.5) * spec['dx'], filter_seconds=c.get('wall_filter_seconds', 0.0)); if meta.get('initial_wall_model') != model: raise ValueError('Wall sampling/filter changed; capture boundary data again'). Compute speed = max(float(np.linalg.norm(arrays['velocity'], axis=1).max()), float(np.linalg.norm(arrays['initial_velocity'], axis=0).max())); maximum = speed * spec.get('mach', 0.05) / spec['speed']; if maximum > 0.1: raise ValueError('Imported velocity exceeds child lattice Mach 0.10 budget'). Compute pressure = max(float(np.abs(arrays['pressure']).max()), float(np.abs(arrays['initial_pressure']).max())); if pressure / spec.get('density', 1.225) * (spec.get('mach', 0.05) / spec['speed']) ** 2 > 0.02: raise ValueError('Imported pressure exceeds 2% density budget; move the child inlet downstream or increase Start time (T0) past the parent startup transient'). Return maximum. Keep <= 20 lines; keep test_validate_attachment <= 20 lines. CRITICAL: In test_validate_attachment(), import ONLY `from hawa.boundary_data import grid_key` — NEVER import `geometry_key` or `active_faces` anywhere (they do NOT exist in hawa.boundary_data; compute sha256 inline cleanly with hashlib + json)!",
+  "context": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/geometry_key",
+    "hawa/boundary_series/active_faces"
+  ],
+  "cases": [
+    {
+      "code": "import hashlib, json, numpy as np\nfrom hawa.boundary_data import grid_key\nspec = {'shape': [3, 3, 3], 'dx': 1.0, 'speed': 1.0, 'mach': 0.05, 'neutral_precursor': {'mode': 'external'}, 'boundary_set': {'patches': [{'face': 'x-', 'condition': {'type': 'open'}}]}}\ngkey = hashlib.sha256(json.dumps({'grid': grid_key(spec), 'halo': [], 'solid': []}, sort_keys=True, separators=(',', ':')).encode()).hexdigest()\narr = {'velocity': np.zeros((2, 3, 9)), 'pressure': np.zeros((2, 9)), 'initial_velocity': np.zeros((3, 3, 3, 3)), 'initial_pressure': np.zeros((3, 3, 3))}\nmeta = {'grid': grid_key(spec), 'child_geometry_sha256': gkey, 'faces': ['x-']}\nassert validate_attachment(spec, arr, meta) == 0.0"
+    }
+  ],
+  "check": [
+    "def test_validate_attachment():",
+    "    import hashlib, json, numpy as np",
+    "    from hawa.boundary_data import grid_key",
+    "    spec = {'shape': [3, 3, 3], 'dx': 1.0, 'speed': 1.0, 'mach': 0.05, 'neutral_precursor': {'mode': 'external'},",
+    "            'boundary_set': {'patches': [{'face': 'x-', 'condition': {'type': 'open'}}]}}",
+    "    gkey = hashlib.sha256(json.dumps({'grid': grid_key(spec), 'halo': [], 'solid': []},",
+    "                                     sort_keys=True, separators=(',', ':')).encode()).hexdigest()",
+    "    arr = {'velocity': np.zeros((2, 3, 9)), 'pressure': np.zeros((2, 9)),",
+    "           'initial_velocity': np.zeros((3, 3, 3, 3)), 'initial_pressure': np.zeros((3, 3, 3))}",
+    "    meta = {'grid': grid_key(spec), 'child_geometry_sha256': gkey, 'faces': ['x-']}",
+    "    assert validate_attachment(spec, arr, meta) == pytest.approx(0.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/validate_attachment",
+    "state": "passed",
+    "timestamp": 1795809498739,
+    "sourceHash": "sha256:23ecfb559eecac7ac39829a6e661304aced65377ecb2e8a8810274247c9e5035",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/geometry_key",
+    "hawa/boundary_series/active_faces"
+  ],
+  "code": [
+    "def validate_attachment(spec: Dict[str, Any], arrays: Dict[str, Any], meta: Dict[str, Any]) -> float:",
+    "    if grid_key(spec) != meta['grid']:",
+    "        raise ValueError('Boundary dataset belongs to a different child grid')",
+    "    if geometry_key(spec) != meta.get('child_geometry_sha256'):",
+    "        raise ValueError('Child solid/halo geometry changed; capture boundary data again')",
+    "    if active_faces(spec) != meta['faces']:",
+    "        raise ValueError('Exterior face layout changed; capture boundary data again')",
+    "    if 'initial_wall_velocity' in arrays:",
+    "        c = spec['neutral_precursor']",
+    "        model = dict(sample_height_m=(c.get('wall_sample_index', 0) + 0.5) * spec['dx'],",
+    "                     filter_seconds=c.get('wall_filter_seconds', 0.0))",
+    "        if meta.get('initial_wall_model') != model:",
+    "            raise ValueError('Wall sampling/filter changed; capture boundary data again')",
+    "    speed = max(float(np.linalg.norm(arrays['velocity'], axis=1).max()),",
+    "                float(np.linalg.norm(arrays['initial_velocity'], axis=0).max()))",
+    "    maximum = speed * spec.get('mach', 0.05) / spec['speed']",
+    "    if maximum > 0.1:",
+    "        raise ValueError('Imported velocity exceeds child lattice Mach 0.10 budget')",
+    "    pressure = max(float(np.abs(arrays['pressure']).max()),",
+    "                   float(np.abs(arrays['initial_pressure']).max()))",
+    "    if pressure / spec.get('density', 1.225) * (spec.get('mach', 0.05) / spec['speed']) ** 2 > 0.02:",
+    "        raise ValueError('Imported pressure exceeds 2% density budget; move the child inlet downstream or increase Start time (T0) past the parent startup transient')",
+    "    return maximum"
+  ]
+}

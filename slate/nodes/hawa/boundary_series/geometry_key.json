@@ -1,0 +1,68 @@
+{
+  "slate": 3,
+  "name": "geometry_key",
+  "language": "python",
+  "intent": "Compute deterministic SHA-256 key over grid coordinates and sorted solid/solid_halo indices.",
+  "contract": "grid_key is ALREADY in scope (from _prelude). Compute hashlib.sha256(json.dumps(dict(grid=grid_key(spec), solid=sorted(spec.get('solid', [])), halo=sorted(spec.get('solid_halo', []))), sort_keys=True, separators=(',', ':')).encode()).hexdigest(). Keep <= 6 lines.",
+  "context": [
+    "hawa/boundary_series/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "s = {'shape': [4, 4, 4], 'dx': 1.0, 'solid': [2, 1]}\nassert geometry_key(s) == geometry_key({**s, 'solid': [1, 2]})"
+    }
+  ],
+  "check": [
+    "def test_geometry_key():",
+    "    s = {'shape': [4, 4, 4], 'dx': 1.0, 'solid': [2, 1]}",
+    "    assert geometry_key(s) == geometry_key({**s, 'solid': [1, 2]})",
+    "    ",
+    "    # Additional deterministic check",
+    "    spec1 = {'shape': [2, 2, 2], 'dx': 0.5, 'solid': [0, 1], 'solid_halo': [3, 2]}",
+    "    spec2 = {'shape': [2, 2, 2], 'dx': 0.5, 'solid_halo': [2, 3], 'solid': [1, 0]}",
+    "    assert geometry_key(spec1) == geometry_key(spec2)",
+    "    ",
+    "    # Verify non-equality for different inputs",
+    "    spec3 = {'shape': [3, 3, 3], 'dx': 1.0, 'solid': [0]}",
+    "    assert geometry_key(spec1) != geometry_key(spec3)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/geometry_key",
+    "state": "passed",
+    "timestamp": 1795807163532,
+    "sourceHash": "sha256:f6ed155ad2e1a8187717073be70c1aa7ac4cfd59738ad65153d4f771c899be2d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import hashlib",
+    "import json"
+  ],
+  "uses": [
+    "hawa/boundary_series/_prelude"
+  ],
+  "code": [
+    "def geometry_key(spec: Dict[str, Any]) -> str:",
+    "    grid_key_spec = grid_key(spec)  # type: ignore[name-defined]",
+    "    return hashlib.sha256(",
+    "        json.dumps(",
+    "            dict(",
+    "                grid=grid_key_spec,",
+    "                solid=sorted(spec.get('solid', [])),",
+    "                halo=sorted(spec.get('solid_halo', []))",
+    "            ),",
+    "            sort_keys=True,",
+    "            separators=(',', ':')",
+    "        ).encode()",
+    "    ).hexdigest()"
+  ]
+}

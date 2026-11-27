@@ -1,0 +1,50 @@
+{
+  "slate": 3,
+  "name": "get",
+  "language": "python",
+  "intent": "Fetch cached (arrays, meta) frame entry by UUID key under thread lock.",
+  "contract": "FRAMES and LOCK are ALREADY in scope. Under `with LOCK:`: if key not in FRAMES: raise ValueError('Frame expired. Capture or load the frame again.'); return FRAMES[key][:2]. Keep <= 8 lines. Do NOT reference FRAMES inside test_get() — test missing-key ValueError with pytest.",
+  "context": [
+    "hawa/fields/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nwith pytest.raises(ValueError, match='Frame expired'):\n    get('missing-frame-key')"
+    }
+  ],
+  "check": [
+    "def test_get():",
+    "    import pytest",
+    "    with pytest.raises(ValueError, match='Frame expired'):",
+    "        get('missing-frame-key')"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/get",
+    "state": "passed",
+    "timestamp": 1795807878386,
+    "sourceHash": "sha256:82013979e8a7c2f66674058cac04687274035afa74fee737f14c8e441ebadf2c",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple"
+  ],
+  "uses": [
+    "hawa/fields/_prelude"
+  ],
+  "code": [
+    "def get(key: str) -> Tuple[Dict[str, Any], Dict[str, Any]]:",
+    "    with LOCK:",
+    "        if key not in FRAMES:",
+    "            raise ValueError('Frame expired. Capture or load the frame again.')",
+    "        return FRAMES[key][:2]"
+  ]
+}

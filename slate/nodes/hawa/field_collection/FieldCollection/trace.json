@@ -1,0 +1,69 @@
+{
+  "slate": 3,
+  "name": "trace",
+  "language": "python",
+  "classOwner": "hawa/field_collection/FieldCollection",
+  "intent": "Trace multi-domain streamlines across finest-resolution subgrid step size.",
+  "contract": "Lazily `from hawa.fields import trace_result, trace_seed`. Check `len(seeds) > 2000 or type(steps) is not int or not 1 <= steps <= 2000 or not 0.01 <= step <= 1 or direction not in (-1, 1)` (NEVER isinstance for steps!) -> ValueError('Trace limits: 2000 seeds/steps, step .01..1, direction -1 or 1'). Compute h = step * min(row['dx'] for row in self.rows) / self.dx. Define tangent(p): _, valid, u, _ = self.sample([p], 'display'); speed = np.linalg.norm(u[0]); if not valid[0]: return 'left_flow'; return direction * u[0] / speed if speed > 1e-10 else 'stalled'. Define colour(path): values, valid, _, _ = self.sample(path); return list(zip(values.tolist(), valid.tolist())). Return trace_result(seeds, lambda p: trace_seed(np.asarray(p, float), steps, h, tangent, self.checkpoint), colour). Keep <= 16 lines. Inside test_trace(), write ONLY 'import numpy as np' and call FieldCollection.lattice(...) directly (FieldCollection is already in scope). Keep test <= 18 lines.",
+  "context": [
+    "hawa/field_collection/_prelude",
+    "hawa/field_collection/FieldCollection/lattice",
+    "hawa/field_collection/FieldCollection/sample"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\nu = np.zeros((3, 4, 4, 4)); u[0] = 1.0\nv = FieldCollection.lattice({'velocity': u, 'pressure': np.zeros((4, 4, 4)), 'density': np.ones((4, 4, 4))}, {'case': {'dx': 1.0}}, 'speed')\nout = v.trace([[1.0, 1.0, 1.0]], steps=2, step=0.5)\nassert out['reasons'] == ['completed'] and len(out['paths'][0]) == 3"
+    }
+  ],
+  "check": [
+    "def test_trace():",
+    "    import numpy as np",
+    "    u = np.zeros((3, 4, 4, 4))",
+    "    u[0] = 1.0",
+    "    v = FieldCollection.lattice({'velocity': u, 'pressure': np.zeros((4, 4, 4)), 'density': np.ones((4, 4, 4))}, {'case': {'dx': 1.0}}, 'speed')",
+    "    out = v.trace([[1.0, 1.0, 1.0]], steps=2, step=0.5)",
+    "    assert out['reasons'] == ['completed'] and len(out['paths'][0]) == 3"
+  ],
+  "verification": {
+    "nodeId": "hawa/field_collection/FieldCollection/trace",
+    "state": "passed",
+    "timestamp": 1795818342976,
+    "sourceHash": "sha256:59a1671a5aa80b3459b72774cc867f02819b4d6b1c5763c06fd1c26dd631a0b5",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/field_collection/_prelude",
+    "hawa/field_collection/FieldCollection/lattice",
+    "hawa/field_collection/FieldCollection/sample"
+  ],
+  "code": [
+    "def trace(self, seeds: Any, steps: Any = 200, step: Any = 0.4, direction: Any = 1) -> Dict[str, Any]:",
+    "    from hawa.fields import trace_result, trace_seed",
+    "    if len(seeds) > 2000 or type(steps) is not int or not 1 <= steps <= 2000 or not 0.01 <= step <= 1 or direction not in (-1, 1):",
+    "        raise ValueError('Trace limits: 2000 seeds/steps, step .01..1, direction -1 or 1')",
+    "    h = step * min(row['dx'] for row in self.rows) / self.dx",
+    "    def tangent(p):",
+    "        _, valid, u, _ = self.sample([p], 'display')",
+    "        speed = np.linalg.norm(u[0])",
+    "        if not valid[0]:",
+    "            return 'left_flow'",
+    "        return direction * u[0] / speed if speed > 1e-10 else 'stalled'",
+    "    def colour(path):",
+    "        values, valid, _, _ = self.sample(path)",
+    "        return list(zip(values.tolist(), valid.tolist()))",
+    "    return trace_result(seeds, lambda p: trace_seed(np.asarray(p, float), steps, h, tangent, self.checkpoint), colour)"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "kind": "prelude",
+  "intent": "Module imports for multi-domain FieldCollection.",
+  "contract": "Imports geometry and lattice_weights.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "import itertools",
+    "import math",
+    "import numpy as np",
+    "from hawa.boundary_data import geometry",
+    "from hawa.fields import lattice_weights"
+  ],
+  "uses": [],
+  "code": [],
+  "order": 0
+}

@@ -1,0 +1,101 @@
+{
+  "slate": 3,
+  "name": "sample_wall_history",
+  "language": "python",
+  "intent": "Transfer parent wall-plane filter memory when ground plane, basis, sample height, and filter time match.",
+  "contract": "geometry, solid_mask, and sample_parent are ALREADY in scope. If checkpoint is None: checkpoint = lambda _n: None. If 'wall_velocity' not in arrays: return None. Compute pc = parent.get('neutral_precursor', {}); cc = child.get('neutral_precursor', {}); po, pb, pdx = geometry(parent); co, cb, cdx = geometry(child); ph = (pc.get('wall_sample_index', 0) + 0.5) * pdx; ch = (cc.get('wall_sample_index', 0) + 0.5) * cdx. If not np.allclose(pb[2], cb[2], rtol=0, atol=1e-10) or abs(((co - 0.5 * cdx * cb[2]) - (po - 0.5 * pdx * pb[2])) @ pb[2]) > 1e-9 or not np.isclose(ph, ch, rtol=0, atol=1e-10) or pc.get('wall_filter_seconds', 0.0) != cc.get('wall_filter_seconds', 0.0): return None. Set nx, ny = child['shape'][:2]; xy = np.indices((nx, ny)).reshape(2, -1).T; world = co + np.column_stack((xy, np.zeros(len(xy)))) @ cb * cdx; ground_solid = arrays.get('solid', np.zeros(parent['shape'], bool))[:, :, 0]; proxy = dict(pressure=np.zeros((*parent['shape'][:2], 3)), velocity=np.broadcast_to(arrays['wall_velocity'][..., None], (3, *parent['shape'][:2], 3)), solid=np.broadcast_to(ground_solid[..., None], (*parent['shape'][:2], 3))); world -= ((world - po) @ pb[2])[:, None] * pb[2]; child_ground = solid_mask(child)[:, :, 0].ravel(); velocity, _, _ = sample_parent(proxy, parent, world, child_ground, checkpoint); return (velocity @ cb.T).T.reshape(3, nx, ny). Keep <= 22 lines.",
+  "context": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/solid_mask",
+    "hawa/boundary_series/sample_parent"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\np = {'shape': [4, 4, 4], 'dx': 1.0, 'origin': [0.0, 0.0, 0.5]}\nc = {'shape': [3, 3, 3], 'dx': 1.0, 'origin': [0.0, 0.0, 0.5]}\narr = {'wall_velocity': np.ones((3, 4, 4))}\nout = sample_wall_history(arr, p, c)\nassert out is not None and out.shape == (3, 3, 3) and sample_wall_history({}, p, c) is None"
+    }
+  ],
+  "check": [
+    "def test_sample_wall_history():",
+    "    import numpy as np",
+    "    from typing import Dict, Any",
+    "",
+    "    # Case 1: Basic functionality",
+    "    p = {'shape': [4, 4, 4], 'dx': 1.0, 'origin': [0.0, 0.0, 0.5], 'neutral_precursor': {'wall_sample_index': 0, 'wall_filter_seconds': 0.0}}",
+    "    c = {'shape': [3, 3, 3], 'dx': 1.0, 'origin': [0.0, 0.0, 0.5], 'neutral_precursor': {'wall_sample_index': 0, 'wall_filter_seconds': 0.0}}",
+    "    arr = {'wall_velocity': np.ones((3, 4, 4))}",
+    "    out = sample_wall_history(arr, p, c)",
+    "    assert out is not None and out.shape == (3, 3, 3)",
+    "    ",
+    "    # Case 2: Missing wall_velocity",
+    "    assert sample_wall_history({}, p, c) is None",
+    "    ",
+    "    # Case 3: Mismatched wall_filter_seconds",
+    "    p2 = p.copy(); p2['neutral_precursor'] = {'wall_sample_index': 0, 'wall_filter_seconds': 1.0}",
+    "    c2 = c.copy(); c2['neutral_precursor'] = {'wall_sample_index': 0, 'wall_filter_seconds': 2.0}",
+    "    assert sample_wall_history(arr, p2, c2) is None",
+    "    ",
+    "    # Case 4: Mismatched wall_sample_index",
+    "    p3 = p.copy(); p3['neutral_precursor'] = {'wall_sample_index': 1, 'wall_filter_seconds': 0.0}",
+    "    c3 = c.copy(); c3['neutral_precursor'] = {'wall_sample_index': 0, 'wall_filter_seconds': 0.0}",
+    "    assert sample_wall_history(arr, p3, c3) is None"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/sample_wall_history",
+    "state": "passed",
+    "timestamp": 1795808103812,
+    "sourceHash": "sha256:0c03347d1a2a56eeff855aed982c3ca36a7be63fedc3830e821b2c3a80a43157",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 12,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/solid_mask",
+    "hawa/boundary_series/sample_parent"
+  ],
+  "code": [
+    "def sample_wall_history(arrays: Dict[str, Any], parent: Dict[str, Any], child: Dict[str, Any], checkpoint: Any = None) -> Any:",
+    "    if checkpoint is None:",
+    "        checkpoint = lambda _n: None",
+    "    if 'wall_velocity' not in arrays:",
+    "        return None",
+    "    pc = parent.get('neutral_precursor', {})",
+    "    cc = child.get('neutral_precursor', {})",
+    "    po, pb, pdx = geometry(parent)",
+    "    co, cb, cdx = geometry(child)",
+    "    ph = (pc.get('wall_sample_index', 0) + 0.5) * pdx",
+    "    ch = (cc.get('wall_sample_index', 0) + 0.5) * cdx",
+    "    if not np.allclose(pb[2], cb[2], rtol=0, atol=1e-10):",
+    "        return None",
+    "    if abs(((co - 0.5 * cdx * cb[2]) - (po - 0.5 * pdx * pb[2])) @ pb[2]) > 1e-9:",
+    "        return None",
+    "    if not np.isclose(ph, ch, rtol=0, atol=1e-10):",
+    "        return None",
+    "    if pc.get('wall_filter_seconds', 0.0) != cc.get('wall_filter_seconds', 0.0):",
+    "        return None",
+    "    nx, ny = child['shape'][:2]",
+    "    xy = np.indices((nx, ny)).reshape(2, -1).T",
+    "    world = co + np.column_stack((xy, np.zeros(len(xy)))) @ cb * cdx",
+    "    ground_solid = arrays.get('solid', np.zeros(parent['shape'], bool))[:, :, 0]",
+    "    proxy = dict(",
+    "        pressure=np.zeros((*parent['shape'][:2], 3)),",
+    "        velocity=np.broadcast_to(arrays['wall_velocity'][..., None], (3, *parent['shape'][:2], 3)),",
+    "        solid=np.broadcast_to(ground_solid[..., None], (*parent['shape'][:2], 3))",
+    "    )",
+    "    world -= ((world - po) @ pb[2])[:, None] * pb[2]",
+    "    child_ground = solid_mask(child)[:, :, 0].ravel()",
+    "    velocity, _, _ = sample_parent(proxy, parent, world, child_ground, checkpoint)",
+    "    return (velocity @ cb.T).T.reshape(3, nx, ny)"
+  ]
+}

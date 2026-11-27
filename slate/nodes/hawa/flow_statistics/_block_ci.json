@@ -1,0 +1,61 @@
+{
+  "slate": 3,
+  "name": "_block_ci",
+  "language": "python",
+  "intent": "Compute batch-means block count and Student-t 95% mean-velocity half-width.",
+  "contract": "Set blocks = min(8, len(u) // 4); length = len(u) // blocks; batch = np.array([u[i * length:(i + 1) * length].mean(0) for i in range(blocks)]); critical = (12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365)[blocks - 2] if blocks >= 2 else None; ci = critical * batch.std(0, ddof=1) / np.sqrt(blocks) if blocks >= 2 else None; return blocks, ci. Keep <= 10 lines. Import numpy as np INSIDE test__block_ci().",
+  "cases": [
+    {
+      "code": "import numpy as np\nu = np.ones((32, 2, 3))\nb, ci = _block_ci(u)\nassert b == 8 and ci.shape == (2, 3)"
+    }
+  ],
+  "check": [
+    "def test__block_ci():",
+    "    import numpy as np",
+    "    # Case \"case_1\"",
+    "    u = np.ones((32, 2, 3))",
+    "    b, ci = _block_ci(u)",
+    "    assert b == 8 and ci.shape == (2, 3)",
+    "    assert np.allclose(ci, 0.0)",
+    "    ",
+    "    # Additional sanity checks",
+    "    u2 = np.random.rand(16, 4)",
+    "    b2, ci2 = _block_ci(u2)",
+    "    assert b2 == 4 and ci2.shape == (4,)",
+    "    assert ci2 is not None and np.all(ci2 >= 0)",
+    "    ",
+    "    u3 = np.random.rand(8, 1)",
+    "    b3, ci3 = _block_ci(u3)",
+    "    assert b3 == 2 and ci3.shape == (1,)",
+    "    assert ci3 is not None and ci3[0] > 0"
+  ],
+  "verification": {
+    "nodeId": "hawa/flow_statistics/_block_ci",
+    "state": "passed",
+    "timestamp": 1795808317595,
+    "sourceHash": "sha256:703c2c7c31d2e2eed5be89fcd2898ce7a2ffbc907c98baad78d4cebe26aecafd",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Tuple",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _block_ci(u: np.ndarray) -> Tuple[int, Any]:",
+    "    blocks = min(8, len(u) // 4)",
+    "    length = len(u) // blocks",
+    "    batch = np.array([u[i * length:(i + 1) * length].mean(0) for i in range(blocks)])",
+    "    critical = (12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365)[blocks - 2] if blocks >= 2 else None",
+    "    ci = critical * batch.std(0, ddof=1) / np.sqrt(blocks) if blocks >= 2 else None",
+    "    return blocks, ci"
+  ]
+}

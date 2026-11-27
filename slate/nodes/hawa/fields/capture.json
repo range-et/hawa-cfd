@@ -1,0 +1,72 @@
+{
+  "slate": 3,
+  "name": "capture",
+  "language": "python",
+  "intent": "Capture immutable frame arrays and metadata under session.lock and cache via store.",
+  "contract": "store is ALREADY in scope (do NOT import). Under `with session.lock:`: arrays = session.fields(mean); meta = {'iteration': session.flow.i, 'time': session.flow.units.convert_time_to_pu(session.flow.i), 'case': {**session.spec, 'physical_dx': float(session.flow.units.convert_length_to_pu(1))}, 'mean': mean, 'samples': session.samples, 'quality': dict(session.quality)}; if hasattr(session.solver, 'moving'): meta['motion'] = session.solver.moving.metadata(). Return store(arrays, meta). Keep <= 12 lines. CRITICAL: capture(...) returns {'frame': key, **meta} ONLY (NO 'pressure' key!). In test_capture(), assert ONLY out['iteration'] == 3 and out['mean'] is True and isinstance(out['frame'], str) — NEVER access out['pressure'] or FRAMES!",
+  "context": [
+    "hawa/fields/_prelude",
+    "hawa/fields/store"
+  ],
+  "cases": [
+    {
+      "code": "import threading, types, numpy as np\nu = types.SimpleNamespace(convert_time_to_pu=lambda i: float(i), convert_length_to_pu=lambda n: float(n))\ns = types.SimpleNamespace(lock=threading.Lock(), flow=types.SimpleNamespace(i=3, units=u), spec={'dx': 1.0}, samples=1, quality={'finite': True}, solver=types.SimpleNamespace(), fields=lambda m: {'velocity': np.zeros((3,3,3,3)), 'pressure': np.zeros((3,3,3)), 'density': np.ones((3,3,3))})\nout = capture(s, mean=True)\nassert out['iteration'] == 3 and out['mean'] is True and isinstance(out['frame'], str)"
+    }
+  ],
+  "check": [
+    "def test_capture():",
+    "    import threading, types, numpy as np",
+    "    u = types.SimpleNamespace(convert_time_to_pu=lambda i: float(i), convert_length_to_pu=lambda n: float(n))",
+    "    s = types.SimpleNamespace(",
+    "        lock=threading.Lock(),",
+    "        flow=types.SimpleNamespace(i=3, units=u),",
+    "        spec={'dx': 1.0},",
+    "        samples=1,",
+    "        quality={'finite': True},",
+    "        solver=types.SimpleNamespace(),",
+    "        fields=lambda m: {'velocity': np.zeros((3,3,3,3)), 'pressure': np.zeros((3,3,3)), 'density': np.ones((3,3,3))}",
+    "    )",
+    "    out = capture(s, mean=True)",
+    "    assert out['iteration'] == 3 and out['mean'] is True and isinstance(out['frame'], str)"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/capture",
+    "state": "passed",
+    "timestamp": 1795809376559,
+    "sourceHash": "sha256:0ecf14b4869903ee73c9d3e4c516b4d2ccb121f5e683beb431bf8f655cc42241",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/fields/_prelude",
+    "hawa/fields/store"
+  ],
+  "code": [
+    "def capture(session: Any, mean: bool = False) -> Dict[str, Any]:",
+    "    with session.lock:",
+    "        arrays = session.fields(mean)",
+    "        meta = {",
+    "            'iteration': session.flow.i,",
+    "            'time': session.flow.units.convert_time_to_pu(session.flow.i),",
+    "            'case': {**session.spec, 'physical_dx': float(session.flow.units.convert_length_to_pu(1))},",
+    "            'mean': mean,",
+    "            'samples': session.samples,",
+    "            'quality': dict(session.quality)",
+    "        }",
+    "        if hasattr(session.solver, 'moving'):",
+    "            meta['motion'] = session.solver.moving.metadata()",
+    "        out = store(arrays, meta)",
+    "    return {'frame': out['frame'], **{k: v for k, v in out.items() if k != 'pressure'}}"
+  ]
+}

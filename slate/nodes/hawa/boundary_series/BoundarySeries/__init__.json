@@ -1,0 +1,82 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/boundary_series/BoundarySeries",
+  "intent": "Load attached BoundarySeries archive, validate attachment, and optionally select flat column subset.",
+  "contract": "read and validate_attachment are ALREADY in scope (do NOT import). Load ref = flow.spec['boundary_field']; self.arrays, self.meta = read(ref['path'], ref['sha256']); validate_attachment(flow.spec, self.arrays, self.meta). Set self.times = self.arrays['times']; self.flow = flow; self.cached = None. If indices is not None: flat = np.ravel_multi_index(self.arrays['indices'].T, flow.resolution); self.columns = np.searchsorted(flat, indices); if np.any(self.columns >= len(flat)) or not np.array_equal(flat[self.columns], indices): raise ValueError('Missing mapped exterior link samples'). Else: self.columns = slice(None). Keep <= 14 lines. Inside test___init__(), use `from hawa.boundary_data import digest, grid_key` and literal 'hawa-boundary-series-2' (do NOT reference bare SCHEMA/layout/geometry_key).",
+  "context": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/layout",
+    "hawa/boundary_series/geometry_key",
+    "hawa/boundary_series/read",
+    "hawa/boundary_series/validate_attachment"
+  ],
+  "cases": [
+    {
+      "code": "import hashlib, json, pathlib, tempfile, types, numpy as np\nfrom hawa.boundary_data import digest, grid_key\nspec = {'shape': [3, 3, 3], 'dx': 1.0, 'speed': 1.0, 'neutral_precursor': {'mode': 'external'}, 'boundary_set': {'patches': [{'face': 'x-', 'condition': {'type': 'open'}}]}}\nidx = np.array([[0, j, k] for j in range(3) for k in range(3)]); sol = np.zeros(9, bool); m = len(idx)\ngkey = hashlib.sha256(json.dumps({'grid': grid_key(spec), 'halo': [], 'solid': []}, sort_keys=True, separators=(',', ':')).encode()).hexdigest()\nmeta = {'schema': 'hawa-boundary-series-2', 'grid': grid_key(spec), 'child_geometry_sha256': gkey, 'faces': ['x-'], 'quality': {'policy': 'hawa-low-mach-v1', 'status': 'within-tested-envelope', 'finite': True, 'positive_density': True}, 'source': {'case': spec, 'frame_sha256': ['a', 'b'], 'absolute_start_seconds': 0.0, 'time_offset_seconds': 0.0}}\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'bs.npz'\n    np.savez_compressed(p, times=np.array([0.0, 1.0]), indices=idx, solid=sol, velocity=np.zeros((2,3,m)), pressure=np.zeros((2,m)), initial_velocity=np.zeros((3,3,3,3)), initial_pressure=np.zeros((3,3,3)), world_m=idx.astype(float), metadata=np.array(json.dumps(meta)))\n    spec['boundary_field'] = {'path': str(p), 'sha256': digest(p)}\n    bs = BoundarySeries(types.SimpleNamespace(spec=spec, resolution=(3,3,3)))\n    assert bs.cached is None"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import hashlib, json, pathlib, tempfile, types, numpy as np",
+    "    from hawa.boundary_data import digest, grid_key",
+    "    spec = {'shape': [3, 3, 3], 'dx': 1.0, 'speed': 1.0, 'neutral_precursor': {'mode': 'external'}, 'boundary_set': {'patches': [{'face': 'x-', 'condition': {'type': 'open'}}]}}",
+    "    idx = np.array([[0, j, k] for j in range(3) for k in range(3)])",
+    "    sol = np.zeros(9, bool)",
+    "    m = len(idx)",
+    "    gkey = hashlib.sha256(json.dumps({'grid': grid_key(spec), 'halo': [], 'solid': []}, sort_keys=True, separators=(',', ':')).encode()).hexdigest()",
+    "    meta = {'schema': 'hawa-boundary-series-2', 'grid': grid_key(spec), 'child_geometry_sha256': gkey, 'faces': ['x-'], 'quality': {'policy': 'hawa-low-mach-v1', 'status': 'within-tested-envelope', 'finite': True, 'positive_density': True}, 'source': {'case': spec, 'frame_sha256': ['a', 'b'], 'absolute_start_seconds': 0.0, 'time_offset_seconds': 0.0}}",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        p = pathlib.Path(td) / 'bs.npz'",
+    "        np.savez_compressed(p, times=np.array([0.0, 1.0]), indices=idx, solid=sol, velocity=np.zeros((2,3,m)), pressure=np.zeros((2,m)), initial_velocity=np.zeros((3,3,3,3)), initial_pressure=np.zeros((3,3,3)), world_m=idx.astype(float), metadata=np.array(json.dumps(meta)))",
+    "        spec['boundary_field'] = {'path': str(p), 'sha256': digest(p)}",
+    "        bs = BoundarySeries(types.SimpleNamespace(spec=spec, resolution=(3,3,3)))",
+    "        assert bs.cached is None",
+    "        assert np.array_equal(bs.times, np.array([0.0, 1.0]))",
+    "        assert bs.columns == slice(None)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/BoundarySeries/__init__",
+    "state": "passed",
+    "timestamp": 1795809608646,
+    "sourceHash": "sha256:502417c00ed69f6094434550cc4598f3b6c674ed2a6c41af8fb15044c50b01fb",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/layout",
+    "hawa/boundary_series/geometry_key",
+    "hawa/boundary_series/read",
+    "hawa/boundary_series/validate_attachment"
+  ],
+  "code": [
+    "def __init__(self, flow: Any, indices: Any = None) -> None:",
+    "    ref = flow.spec['boundary_field']",
+    "    self.arrays, self.meta = read(ref['path'], ref['sha256'])",
+    "    validate_attachment(flow.spec, self.arrays, self.meta)",
+    "    self.times = self.arrays['times']",
+    "    self.flow = flow",
+    "    self.cached = None",
+    "    if indices is not None:",
+    "        flat = np.ravel_multi_index(self.arrays['indices'].T, flow.resolution)",
+    "        self.columns = np.searchsorted(flat, indices)",
+    "        if np.any(self.columns >= len(flat)) or not np.array_equal(flat[self.columns], indices):",
+    "            raise ValueError('Missing mapped exterior link samples')",
+    "    else:",
+    "        self.columns = slice(None)"
+  ]
+}

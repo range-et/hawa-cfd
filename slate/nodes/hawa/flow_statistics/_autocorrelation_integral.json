@@ -1,0 +1,61 @@
+{
+  "slate": 3,
+  "name": "_autocorrelation_integral",
+  "language": "python",
+  "intent": "Estimate integral time scale per probe and velocity component from FFT autocorrelation.",
+  "contract": "Allocate integral = np.zeros((fluct.shape[1], 3)); autocorrelation = np.fft.irfft(np.abs(np.fft.rfft(fluct, n=2 * len(fluct), axis=0)) ** 2, n=2 * len(fluct), axis=0)[:len(fluct)]. For probe in range(fluct.shape[1]): for component in range(3): r = autocorrelation[:, probe, component]; if r[0] <= 1e-25: continue; r = r / r[0]; negative = np.flatnonzero(r <= 0); end = int(negative[0]) if len(negative) else len(r) // 2; integral[probe, component] = dt_mean * float(np.sum((r[:end] + r[1:end + 1]) * 0.5)). Return integral. Keep <= 12 lines. Import numpy as np INSIDE test__autocorrelation_integral and keep test <= 10 lines.",
+  "cases": [
+    {
+      "code": "import numpy as np\nfluct = np.zeros((32, 1, 3)); fluct[:, 0, 0] = np.sin(np.linspace(0, 4 * np.pi, 32))\nout = _autocorrelation_integral(fluct, 0.1)\nassert out.shape == (1, 3) and out[0, 0] > 0.0 and out[0, 1] == 0.0"
+    }
+  ],
+  "check": [
+    "def test__autocorrelation_integral():",
+    "    import numpy as np",
+    "    fluct = np.zeros((32, 1, 3))",
+    "    fluct[:, 0, 0] = np.sin(np.linspace(0, 4 * np.pi, 32))",
+    "    out = _autocorrelation_integral(fluct, 0.1)",
+    "    assert out.shape == (1, 3)",
+    "    assert out[0, 0] > 0.0",
+    "    assert out[0, 1] == 0.0",
+    "    assert out[0, 2] == 0.0"
+  ],
+  "verification": {
+    "nodeId": "hawa/flow_statistics/_autocorrelation_integral",
+    "state": "passed",
+    "timestamp": 1795807530629,
+    "sourceHash": "sha256:5f98fbe850e00089ff768696a2836dfeb0dee7bcf187534ef5cbda70c2b00801",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _autocorrelation_integral(fluct: np.ndarray, dt_mean: float) -> np.ndarray:",
+    "    autocorrelation = np.fft.irfft(",
+    "        np.abs(np.fft.rfft(fluct, n=2 * len(fluct), axis=0)) ** 2,",
+    "        n=2 * len(fluct),",
+    "        axis=0",
+    "    )[:len(fluct)]",
+    "    integral = np.zeros((fluct.shape[1], 3))",
+    "    for probe in range(fluct.shape[1]):",
+    "        for component in range(3):",
+    "            r = autocorrelation[:, probe, component]",
+    "            if r[0] <= 1e-25:",
+    "                continue",
+    "            r = r / r[0]",
+    "            negative = np.flatnonzero(r <= 0)",
+    "            end = int(negative[0]) if len(negative) else len(r) // 2",
+    "            integral[probe, component] = dt_mean * float(np.sum((r[:end] + r[1:end + 1]) * 0.5))",
+    "    return integral"
+  ]
+}
