@@ -1,0 +1,68 @@
+{
+  "slate": 3,
+  "name": "_completed_result",
+  "language": "python",
+  "intent": "Validate completed result schema/identity and enforce quality, window, and stationarity gates.",
+  "contract": "SweepResult is ALREADY in scope (do NOT import). Call SweepResult.model_validate(result). Let identity = result['identity'], expected = {k: candidate[k] for k in ('candidate_id', 'case_hash', 'geometry_hash')}, expected['generation'] = generation. If any(identity[k] != v for k, v in expected.items()): raise ValueError('Completed measurement identity mismatch'). If result['quality'] != 'accepted': return 'rejected', 'Measurement quality is ' + result['quality']. If not result['window_valid']: return 'rejected', 'Measurement window is invalid or insufficient'. If not result['stationarity_passed']: return 'rejected', 'Measurement stationarity criterion failed'. Return 'completed', ''. Keep <= 18 lines, test__completed_result <= 15 lines.",
+  "context": [
+    "hawa/sweeps/SweepResult"
+  ],
+  "cases": [
+    {
+      "code": "c = {'candidate_id': 'c0', 'angle_deg': 0.0, 'speed_m_s': 3.0, 'geometry_hash': 'g0', 'case_hash': 'h0'}\nr = {'identity': {'candidate_id': 'c0', 'generation': 1, 'geometry_hash': 'g0', 'case_hash': 'h0'}, 'quality': 'accepted', 'window_valid': True, 'stationarity_passed': True, 'coefficients': {'CL': 1.0, 'CD': 0.5}}\nassert _completed_result(r, c, 1) == ('completed', '')\nassert _completed_result({**r, 'quality': 'warning'}, c, 1)[0] == 'rejected'"
+    }
+  ],
+  "check": [
+    "def test__completed_result():",
+    "    c = {'candidate_id': 'c0', 'angle_deg': 0.0, 'speed_m_s': 3.0, 'geometry_hash': 'g0', 'case_hash': 'h0'}",
+    "    r = {'identity': {'candidate_id': 'c0', 'generation': 1, 'geometry_hash': 'g0', 'case_hash': 'h0'}, ",
+    "         'quality': 'accepted', 'window_valid': True, 'stationarity_passed': True, 'coefficients': {'CL': 1.0, 'CD': 0.5}}",
+    "    assert _completed_result(r, c, 1) == ('completed', '')",
+    "    assert _completed_result({**r, 'quality': 'warning'}, c, 1)[0] == 'rejected'",
+    "    assert _completed_result({**r, 'quality': 'warning'}, c, 1)[1] == 'Measurement quality is warning'",
+    "    assert _completed_result({**r, 'window_valid': False}, c, 1) == ('rejected', 'Measurement window is invalid or insufficient')",
+    "    assert _completed_result({**r, 'stationarity_passed': False}, c, 1) == ('rejected', 'Measurement stationarity criterion failed')"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/_completed_result",
+    "state": "passed",
+    "timestamp": 1795801805274,
+    "sourceHash": "sha256:2bc6981697eda348089181eb134eb58847dec75feecb76bfa4fac23eed269856",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 9,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple"
+  ],
+  "uses": [
+    "hawa/sweeps/SweepResult"
+  ],
+  "code": [
+    "def _completed_result(result: Any, candidate: Dict[str, Any], generation: int) -> Tuple[str, str]:",
+    "    SweepResult.model_validate(result)",
+    "    identity = result['identity']",
+    "    expected = {",
+    "        'candidate_id': candidate['candidate_id'],",
+    "        'case_hash': candidate['case_hash'],",
+    "        'geometry_hash': candidate['geometry_hash'],",
+    "        'generation': generation",
+    "    }",
+    "    if any(identity[k] != v for k, v in expected.items()):",
+    "        raise ValueError('Completed measurement identity mismatch')",
+    "    if result['quality'] != 'accepted':",
+    "        return 'rejected', 'Measurement quality is ' + result['quality']",
+    "    if not result['window_valid']:",
+    "        return 'rejected', 'Measurement window is invalid or insufficient'",
+    "    if not result['stationarity_passed']:",
+    "        return 'rejected', 'Measurement stationarity criterion failed'",
+    "    return 'completed', ''"
+  ]
+}

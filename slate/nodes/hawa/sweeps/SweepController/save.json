@@ -1,0 +1,45 @@
+{
+  "slate": 3,
+  "name": "save",
+  "language": "python",
+  "classOwner": "hawa/sweeps/SweepController",
+  "intent": "Return detached copy of persisted candidate descriptors (no live handles).",
+  "contract": "Return deepcopy(self._candidates). Keep <= 4 lines; test_save <= 8 lines using object.__new__(SweepController).",
+  "cases": [
+    {
+      "code": "sc = object.__new__(SweepController); sc._candidates = [{'candidate_id': 'c0'}]\ns = sc.save(); s[0]['candidate_id'] = 'x'\nassert sc._candidates[0]['candidate_id'] == 'c0'"
+    }
+  ],
+  "check": [
+    "def test_save():",
+    "    sc = object.__new__(SweepController)",
+    "    sc._candidates = [{'candidate_id': 'c0'}]",
+    "    s = sc.save()",
+    "    s[0]['candidate_id'] = 'x'",
+    "    assert sc._candidates[0]['candidate_id'] == 'c0'"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/SweepController/save",
+    "state": "passed",
+    "timestamp": 1795801875924,
+    "sourceHash": "sha256:572e5d4b558e0fa13a60fd468fdeab6607e5ebd502df4622d30b15898d176f30",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from copy import deepcopy",
+    "from typing import Any, Dict, List"
+  ],
+  "code": [
+    "def save(self) -> List[Dict[str, Any]]:",
+    "    return deepcopy(self._candidates)"
+  ]
+}

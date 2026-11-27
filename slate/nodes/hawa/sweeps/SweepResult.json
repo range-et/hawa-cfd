@@ -1,0 +1,34 @@
+{
+  "slate": 3,
+  "name": "SweepResult",
+  "language": "python",
+  "kind": "class",
+  "intent": "Completed candidate measurement result matching sweep-poll.schema.json.",
+  "contract": "Exact SweepResult fields matching sweeps.py.",
+  "context": [
+    "hawa/sweeps/_prelude",
+    "hawa/sweeps/Payload",
+    "hawa/sweeps/Identity",
+    "hawa/sweeps/Coefficients"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Literal",
+    "from pydantic import StrictBool"
+  ],
+  "uses": [
+    "hawa/sweeps/_prelude",
+    "hawa/sweeps/Payload",
+    "hawa/sweeps/Identity",
+    "hawa/sweeps/Coefficients"
+  ],
+  "code": [
+    "class SweepResult(Payload):",
+    "    identity: Identity",
+    "    quality: Literal['accepted', 'warning', 'rejected']",
+    "    window_valid: StrictBool",
+    "    stationarity_passed: StrictBool",
+    "    coefficients: Coefficients"
+  ],
+  "order": 5
+}

@@ -1,0 +1,61 @@
+{
+  "slate": 3,
+  "name": "run",
+  "language": "python",
+  "classOwner": "hawa/sweeps/SweepController",
+  "intent": "Start or resume running the sweep controller unless already stopped.",
+  "contract": "If self._mode in ('cancelled', 'disposed'): raise ValueError('Create a new controller to restart a stopped sweep'). If self._mode == 'paused': self.resume(). Else: self._mode = 'running'. Keep <= 8 lines; test_run <= 12 lines using object.__new__(SweepController) (set sc._handle = None and sc._pending = None before calling sc.run() in paused state).",
+  "cases": [
+    {
+      "code": "import pytest\nsc = object.__new__(SweepController); sc._mode = 'idle'\nsc.run(); assert sc._mode == 'running'\nsc._mode = 'disposed'\nwith pytest.raises(ValueError, match='new controller'):\n    sc.run()"
+    }
+  ],
+  "check": [
+    "def test_run():",
+    "    sc = object.__new__(SweepController)",
+    "    sc._mode = 'idle'",
+    "    sc.run()",
+    "    assert sc._mode == 'running'",
+    "    ",
+    "    sc._mode = 'paused'",
+    "    sc._handle = None",
+    "    sc._pending = None",
+    "    sc.run()",
+    "    assert sc._mode == 'running'",
+    "    ",
+    "    sc._mode = 'cancelled'",
+    "    with pytest.raises(ValueError, match='new controller'):",
+    "        sc.run()",
+    "    ",
+    "    sc._mode = 'disposed'",
+    "    with pytest.raises(ValueError, match='new controller'):",
+    "        sc.run()"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/SweepController/run",
+    "state": "passed",
+    "timestamp": 1795802571193,
+    "sourceHash": "sha256:22d763fed7b80dcb3c96318131995f88ce2f712b441d33e8d3db33010e67b3d3",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 14,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def run(self) -> None:",
+    "    if self._mode in ('cancelled', 'disposed'):",
+    "        raise ValueError('Create a new controller to restart a stopped sweep')",
+    "    if self._mode == 'paused':",
+    "        self.resume()",
+    "    else:",
+    "        self._mode = 'running'"
+  ]
+}

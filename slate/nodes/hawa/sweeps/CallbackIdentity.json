@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "CallbackIdentity",
+  "language": "python",
+  "kind": "class",
+  "intent": "Minimal executor poll callback identity matching sweep-callback.schema.json.",
+  "contract": "Exact CallbackIdentity fields matching docs/schemas/sweep-callback.schema.json.",
+  "context": [
+    "hawa/sweeps/_prelude",
+    "hawa/sweeps/Payload"
+  ],
+  "locked": true,
+  "imports": [
+    "from pydantic import Field, StrictInt, StrictStr"
+  ],
+  "uses": [
+    "hawa/sweeps/_prelude",
+    "hawa/sweeps/Payload"
+  ],
+  "code": [
+    "class CallbackIdentity(Payload):",
+    "    candidate_id: StrictStr = Field(min_length=1)",
+    "    generation: StrictInt = Field(ge=0)"
+  ],
+  "order": 6
+}

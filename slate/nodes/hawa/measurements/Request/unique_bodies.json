@@ -1,0 +1,72 @@
+{
+  "slate": 3,
+  "name": "unique_bodies",
+  "language": "python",
+  "classOwner": "hawa/measurements/Request",
+  "intent": "Ensure body IDs are unique and optional load_axis_world is a unit vector.",
+  "contract": "unit_vector is ALREADY in scope (do NOT import it). Use `@model_validator(mode='after')`. Check `ids = [body.body_id for body in self.bodies]`; `if len(set(ids)) != len(ids): raise ValueError('Body IDs must be unique')`; `if self.load_axis_world is not None: unit_vector(self.load_axis_world)`. Return self. Keep <= 10 lines; test_unique_bodies <= 16 lines.",
+  "context": [
+    "hawa/measurements/unit_vector"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nident = {'case_id': 'c', 'candidate_id': 'k', 'case_hash': 'h', 'geometry_hash': 'g', 'revision': 0, 'generation': 0}\nref = {'density_kg_m3': 1.2, 'speed_m_s': 10.0, 'area_m2': 1.0, 'chord_m': 1.0, 'pressure_pa': 0.0, 'drag_axis_world': [1.0, 0.0, 0.0], 'lift_axis_world': [0.0, 0.0, 1.0]}\nwin = {'start_s': 0.0, 'end_s': 1.0, 'minimum_samples': 4, 'stationarity_absolute_coefficient_tolerance': 0.01}\nbody = {'body_id': 'w', 'moment_origin_world_m': [0.0, 0.0, 0.0]}\nr = Request(schema='hawa-measurement-1', identity=ident, references=ref, bodies=[body], window=win)\nassert len(r.bodies) == 1\nwith pytest.raises(ValueError, match='unique'):\n    Request(schema='hawa-measurement-1', identity=ident, references=ref, bodies=[body, body], window=win)"
+    }
+  ],
+  "check": [
+    "def test_unique_bodies():",
+    "    import pytest",
+    "    import numpy as np",
+    "    ",
+    "    ident = {'case_id': 'c', 'candidate_id': 'k', 'case_hash': 'h', 'geometry_hash': 'g', 'revision': 0, 'generation': 0}",
+    "    ref = {'density_kg_m3': 1.2, 'speed_m_s': 10.0, 'area_m2': 1.0, 'chord_m': 1.0, 'pressure_pa': 0.0, 'drag_axis_world': [1.0, 0.0, 0.0], 'lift_axis_world': [0.0, 0.0, 1.0]}",
+    "    win = {'start_s': 0.0, 'end_s': 1.0, 'minimum_samples': 4, 'stationarity_absolute_coefficient_tolerance': 0.01}",
+    "    body = {'body_id': 'w', 'moment_origin_world_m': [0.0, 0.0, 0.0]}",
+    "    ",
+    "    r = Request(schema='hawa-measurement-1', identity=ident, references=ref, bodies=[body], window=win)",
+    "    assert len(r.bodies) == 1",
+    "    ",
+    "    with pytest.raises(ValueError, match='unique'):",
+    "        Request(schema='hawa-measurement-1', identity=ident, references=ref, bodies=[body, body], window=win)",
+    "    ",
+    "    # Test unit vector validation",
+    "    with pytest.raises(ValueError, match='unit'):",
+    "        Request(schema='hawa-measurement-1', identity=ident, references=ref, bodies=[body], window=win, load_axis_world=[1.0, 1.0, 0.0])",
+    "    ",
+    "    # Valid unit vector",
+    "    r2 = Request(schema='hawa-measurement-1', identity=ident, references=ref, bodies=[body], window=win, load_axis_world=[1.0, 0.0, 0.0])",
+    "    assert np.allclose(r2.load_axis_world, [1.0, 0.0, 0.0])"
+  ],
+  "verification": {
+    "nodeId": "hawa/measurements/Request/unique_bodies",
+    "state": "passed",
+    "timestamp": 1795801954979,
+    "sourceHash": "sha256:a7d1169bd74cbadceb39115e69dd0ae65d6512f29de7b16b7d3188374811d719",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from pydantic import model_validator"
+  ],
+  "uses": [
+    "hawa/measurements/unit_vector"
+  ],
+  "code": [
+    "@model_validator(mode='after')",
+    "def unique_bodies(self) -> Request:",
+    "    ids = [body.body_id for body in self.bodies]",
+    "    if len(set(ids)) != len(ids):",
+    "        raise ValueError('Body IDs must be unique')",
+    "    if self.load_axis_world is not None:",
+    "        unit_vector(self.load_axis_world)",
+    "    return self"
+  ]
+}

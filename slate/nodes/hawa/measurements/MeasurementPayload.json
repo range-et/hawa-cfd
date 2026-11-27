@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "MeasurementPayload",
+  "language": "python",
+  "kind": "class",
+  "intent": "Base Pydantic model for strict SI measurement payloads.",
+  "contract": "Forbids extras, disallows NaN/Inf, revalidates nested instances.",
+  "context": [
+    "hawa/measurements/_prelude",
+    "hawa/motion/Payload"
+  ],
+  "locked": true,
+  "imports": [
+    "from pydantic import ConfigDict"
+  ],
+  "uses": [
+    "hawa/measurements/_prelude",
+    "hawa/motion/Payload"
+  ],
+  "code": [
+    "class MeasurementPayload(Payload):",
+    "    model_config = ConfigDict(extra='forbid', allow_inf_nan=False, revalidate_instances='always')"
+  ],
+  "order": 4
+}

@@ -1,0 +1,21 @@
+{
+  "slate": 3,
+  "name": "SweepController",
+  "language": "python",
+  "kind": "class",
+  "intent": "Single-owner, poll-driven sweep state machine coordinating executor lifecycle without blocking.",
+  "contract": "Contains 15 atomic methods managing sequential candidate handles and cleanup.",
+  "context": [
+    "hawa/sweeps/_prelude"
+  ],
+  "locked": true,
+  "imports": [],
+  "uses": [
+    "hawa/sweeps/_prelude"
+  ],
+  "code": [
+    "class SweepController:",
+    "    \"\"\"Single-owner, poll-driven sweep state machine.\"\"\""
+  ],
+  "order": 10
+}

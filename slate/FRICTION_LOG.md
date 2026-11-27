@@ -226,3 +226,37 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
     - `tests/test_quality_provenance.py -k "not (session or checkpoint or dispatch or roundtrip)"`: `33 passed, 16 deselected`
     - `tests/test_lbm.py tests/test_engine.py tests/test_airfoils.py tests/test_cli.py`: `32 passed, 9 skipped` (CUDA/MPS skipped on CPU host)
   - Direct Py3.9 parity script (`verify_wave3a_parity.py`): `WAVE3A_PARITY_OK`
+
+---
+
+## Wave 3B Friction Entries
+
+### `F-27` — `pydantic.validate_call(validate_return=True)` breaks returning/passing `BaseModel` subclasses with `Field(alias=...)` + `revalidate_instances='always'`
+- **Status:** Workaround active
+- **Location:** `hawa/measurements/validate_request`, `hawa/measurements/_summarize_body`
+- **What happened:** Slate's `verification_runner.ts` wraps verified functions in `@validate_call(ConfigDict(strict=True, arbitrary_types_allowed=True), validate_return=True)`. Because `MeasurementPayload` sets `extra='forbid'` and `revalidate_instances='always'`, and `Request`/`Sample` define `schema_: Literal['hawa-measurement-1'] = Field(alias='schema')`, revalidation feeds Python field name `'schema_'` into the validator instead of alias `'schema'`, raising `ValidationError: schema Field required / schema_ Extra inputs are not permitted`.
+- **Workaround / Fix:** Annotate parameters and return types holding `Request`/`Sample` (or similar aliased `revalidate_instances='always'` models) as `Any` on Slate nodes (`validate_request(request: Any) -> Any`, `_summarize_body(req: Any, body: Any, parsed: Any)`) so `validate_call` passes instances through untouched while internal `check(...)` still performs full `model_validate`.
+
+### `F-28` — Qwen defaults to `isinstance(x, int)` despite `type(x) is int` instruction unless `bool` rejection is tested in `cases`
+- **Status:** Resolved via structured `cases`
+- **Location:** `hawa/sweeps/SweepController/__init__` (`tests/test_sweeps.py::test_generation_rejects[True]`)
+- **What happened:** Even though `contract` specified `type(generation) is int`, Qwen emitted `not isinstance(generation, int)`, allowing `generation=True` (`bool` is a subclass of `int`). `test_sweeps.py` caught it immediately after compilation (`162 passed, 1 failed`).
+- **Workaround / Fix:** Explicitly note `NEVER isinstance(..., int) — True is an int subclass` and include a `True` rejection assertion in `cases` for every strict integer validator.
+
+---
+
+## Wave 3B Telemetry Summary
+
+- **Modules ported (4):** `measurements`, `stationary_loads`, `mesh_voxel`, `sweeps` (65 new nodes: 45 atomic units + 18 class frames + 2 preludes).
+- **Cumulative repository progress:** 21 / 39 modules compiled (`168` total Slate nodes, `125 / 125` atomic units forged by `qwen/qwen3-coder-next`, `0` frontier-written implementation LOC).
+- **OpenRouter spend delta:** Daily spend `$0.374162` → `$0.437963` (**+\$0.0638** for Wave 3B across 45 atomic units + retries + `SweepController/__init__` bool fix; cumulative `$0.4432` / `$50.00`).
+- **Checks passed:**
+  - `compile-slate.js`: 21 modules compiled cleanly
+  - `slate_verify_ci.js`: `PASSED 4/4` (`[1/4 Schema] PASS` 168 nodes / 0 flows, `[2/4 Stub] PASS`, `[3/4 Code] PASS` parity=21/drift=21, `[4/4 Test] PASS` covered=125/125, missing=0)
+  - `ruff check src` (Python 3.9 target + `FA102`): `All checks passed!`
+  - Python 3.9 (`3.9.25`) & Python 3.12 (`3.12.10`) `pytest`:
+    - `tests/test_measurements.py` + `tests/test_sweeps.py`: `163 passed`
+    - `tests/test_payload_schemas.py -k "not (openfoam or every_model_with_fields)"`: `12 passed, 2 deselected` (all 8 ported JSON schema snapshots match `docs/schemas/*.json`)
+    - `tests/test_quality_provenance.py -k "not (session or checkpoint or dispatch or roundtrip)"`: `33 passed, 16 deselected`
+    - `tests/test_lbm.py tests/test_engine.py tests/test_airfoils.py tests/test_cli.py`: `32 passed, 9 skipped` (CUDA/MPS skipped on CPU host)
+  - Direct Py3.9 parity script (`verify_wave3b_parity.py`): `WAVE3B_PARITY_OK`

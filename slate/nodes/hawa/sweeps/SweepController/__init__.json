@@ -1,0 +1,70 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/sweeps/SweepController",
+  "intent": "Initialize SweepController with validated candidates and executor protocol.",
+  "contract": "validate_candidates is ALREADY in scope (do NOT import). Set self._candidates = validate_candidates(candidates). Check type(generation) is int and generation >= 0 (NEVER isinstance(generation, int), because True is an int subclass and MUST be rejected!) else raise ValueError('Generation must be a nonnegative integer'). For method in ('start', 'poll', 'pause', 'resume', 'cancel', 'close'): check callable(getattr(executor, method, None)) else ValueError('Executor requires callable ' + method). Set self._executor=executor, self.generation=generation, self._mode='idle', self._active=None, self._handle=None, self._pending=None, self._needs_cancel=False, self._records=[dict(candidate=deepcopy(c), generation=generation, state='queued', reason='', result=None) for c in self._candidates], self.cleanup_error=None. Keep <= 18 lines, test___init__ <= 15 lines.",
+  "context": [
+    "hawa/sweeps/validate_candidates"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nex = type('E', (), {m: (lambda s, *a: None) for m in ('start', 'poll', 'pause', 'resume', 'cancel', 'close')})()\nsc = SweepController([{'candidate_id': 'c0', 'angle_deg': 0.0, 'speed_m_s': 3.0, 'geometry_hash': 'g', 'case_hash': 'h'}], ex, 1)\nassert sc._mode == 'idle' and sc.generation == 1 and len(sc._records) == 1\nwith pytest.raises(ValueError, match='Generation'):\n    SweepController([{'candidate_id': 'c0', 'angle_deg': 0.0, 'speed_m_s': 3.0, 'geometry_hash': 'g', 'case_hash': 'h'}], ex, True)"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    ex = type('E', (), {m: (lambda s, *a: None) for m in ('start', 'poll', 'pause', 'resume', 'cancel', 'close')})()",
+    "    sc = SweepController([{'candidate_id': 'c0', 'angle_deg': 0.0, 'speed_m_s': 3.0, 'geometry_hash': 'g', 'case_hash': 'h'}], ex, 1)",
+    "    assert sc._mode == 'idle' and sc.generation == 1 and len(sc._records) == 1",
+    "    assert sc._records[0]['candidate']['angle_deg'] == pytest.approx(0.0)",
+    "    assert sc._records[0]['candidate']['speed_m_s'] == pytest.approx(3.0)",
+    "    with pytest.raises(ValueError, match='Generation'):",
+    "        SweepController([{'candidate_id': 'c0', 'angle_deg': 0.0, 'speed_m_s': 3.0, 'geometry_hash': 'g', 'case_hash': 'h'}], ex, True)"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/SweepController/__init__",
+    "state": "passed",
+    "timestamp": 1795802933694,
+    "sourceHash": "sha256:ee15487be69fd6285fc9bbb1fb4601271b4bb5d9980992cde37d165209ec3a6d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "from __future__ import annotations",
+    "from copy import deepcopy",
+    "from typing import Any"
+  ],
+  "uses": [
+    "hawa/sweeps/validate_candidates"
+  ],
+  "code": [
+    "def __init__(self, candidates: Any, executor: Any, generation: Any = 0) -> None:",
+    "    self._candidates = validate_candidates(candidates)",
+    "    if type(generation) is not int or generation < 0:",
+    "        raise ValueError('Generation must be a nonnegative integer')",
+    "    for method in ('start', 'poll', 'pause', 'resume', 'cancel', 'close'):",
+    "        if not callable(getattr(executor, method, None)):",
+    "            raise ValueError('Executor requires callable ' + method)",
+    "    self._executor = executor",
+    "    self.generation = generation",
+    "    self._mode = 'idle'",
+    "    self._active = None",
+    "    self._handle = None",
+    "    self._pending = None",
+    "    self._needs_cancel = False",
+    "    self._records = [",
+    "        dict(candidate=deepcopy(c), generation=generation, state='queued', reason='', result=None)",
+    "        for c in self._candidates",
+    "    ]",
+    "    self.cleanup_error = None"
+  ]
+}

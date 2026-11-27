@@ -1,0 +1,30 @@
+{
+  "slate": 3,
+  "name": "Poll",
+  "language": "python",
+  "kind": "class",
+  "intent": "Full executor poll reply payload matching sweep-poll.schema.json.",
+  "contract": "Exact Poll fields extending CallbackIdentity matching docs/schemas/sweep-poll.schema.json.",
+  "context": [
+    "hawa/sweeps/_prelude",
+    "hawa/sweeps/CallbackIdentity",
+    "hawa/sweeps/SweepResult"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Literal, Optional",
+    "from pydantic import StrictStr"
+  ],
+  "uses": [
+    "hawa/sweeps/_prelude",
+    "hawa/sweeps/CallbackIdentity",
+    "hawa/sweeps/SweepResult"
+  ],
+  "code": [
+    "class Poll(CallbackIdentity):",
+    "    state: Literal['queued', 'running', 'paused', 'completed', 'failed', 'cancelled', 'rejected']",
+    "    result: Optional[SweepResult] = None",
+    "    reason: StrictStr = ''"
+  ],
+  "order": 7
+}

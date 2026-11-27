@@ -1,0 +1,65 @@
+{
+  "slate": 3,
+  "name": "_build_links",
+  "language": "python",
+  "classOwner": "hawa/stationary_loads/StationaryLoads",
+  "intent": "Precompute fluid-facing D3Q19 link masks, moment arms, and world link vectors per body.",
+  "contract": "Build out = []. Loop number, body in enumerate(parsed, 1): links = []; for i, e in enumerate(flow.stencil.e): skip if not any(e); e = np.asarray(e, dtype=int); fluid = np.roll(owner == 0, tuple(int(v) for v in e), (0, 1, 2)); link_mask = (owner == number) & fluid; coords = np.argwhere(link_mask); world_position = origin + (coords - 0.5 * e) * self.dx @ transform; arm = torch.tensor(world_position - np.asarray(body.moment_origin_world_m), dtype=torch.float64, device='cpu'); vector = torch.tensor(e @ transform, dtype=torch.float64, device='cpu'); links.append((i, torch.tensor(link_mask, device='cpu'), arm, vector)); out.append((body.body_id, links)). Return out. Keep <= 18 lines; test__build_links <= 18 lines using object.__new__(StationaryLoads).",
+  "cases": [
+    {
+      "code": "import numpy as np, lettuce as lt\nsl = object.__new__(StationaryLoads); sl.dx = 0.5\nowner = np.zeros((5, 5, 5), dtype=np.int8); owner[2, 2, 2] = 1\nflow = type('F', (), {'stencil': lt.D3Q19()})()\nbody = type('B', (), {'body_id': 'w', 'moment_origin_world_m': [0.0, 0.0, 0.0]})()\nlinks = sl._build_links(flow, owner, [body], np.zeros(3), np.eye(3))\nassert len(links) == 1 and links[0][0] == 'w' and len(links[0][1]) == 18"
+    }
+  ],
+  "check": [
+    "def test__build_links():",
+    "    import numpy as np, lettuce as lt",
+    "    sl = object.__new__(StationaryLoads)",
+    "    sl.dx = 0.5",
+    "    owner = np.zeros((5, 5, 5), dtype=np.int8)",
+    "    owner[2, 2, 2] = 1",
+    "    flow = type('F', (), {'stencil': lt.D3Q19()})()",
+    "    body = type('B', (), {'body_id': 'w', 'moment_origin_world_m': [0.0, 0.0, 0.0]})()",
+    "    links = sl._build_links(flow, owner, [body], np.zeros(3), np.eye(3))",
+    "    assert len(links) == 1 and links[0][0] == 'w' and len(links[0][1]) == 18"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_loads/StationaryLoads/_build_links",
+    "state": "passed",
+    "timestamp": 1795801824219,
+    "sourceHash": "sha256:926fa50ab38de1ec8ebc70e46cd33290ffb29daff055ce5e2879600d144db539",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, List",
+    "import numpy as np",
+    "import torch"
+  ],
+  "code": [
+    "def _build_links(self, flow: Any, owner: np.ndarray, parsed: List[Any], origin: np.ndarray, transform: np.ndarray) -> List[Any]:",
+    "    out = []",
+    "    for number, body in enumerate(parsed, 1):",
+    "        links = []",
+    "        for i, e in enumerate(flow.stencil.e):",
+    "            if not any(e):",
+    "                continue",
+    "            e = np.asarray(e, dtype=int)",
+    "            fluid = np.roll(owner == 0, tuple(int(v) for v in e), (0, 1, 2))",
+    "            link_mask = (owner == number) & fluid",
+    "            coords = np.argwhere(link_mask)",
+    "            world_position = origin + (coords - 0.5 * e) * self.dx @ transform",
+    "            arm = torch.tensor(world_position - np.asarray(body.moment_origin_world_m), dtype=torch.float64, device='cpu')",
+    "            vector = torch.tensor(e @ transform, dtype=torch.float64, device='cpu')",
+    "            links.append((i, torch.tensor(link_mask, device='cpu'), arm, vector))",
+    "        out.append((body.body_id, links))",
+    "    return out"
+  ]
+}

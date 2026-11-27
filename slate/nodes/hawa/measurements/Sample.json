@@ -1,0 +1,37 @@
+{
+  "slate": 3,
+  "name": "Sample",
+  "language": "python",
+  "kind": "class",
+  "intent": "Per-step body load sample matching measurement-sample.schema.json.",
+  "contract": "Exact Sample fields and schema alias; validator `validity` enforces consistent force/torque/reason.",
+  "context": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/MeasurementPayload",
+    "hawa/measurements/Identity"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Literal, Optional",
+    "from pydantic import Field, StrictBool, StrictStr"
+  ],
+  "uses": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/MeasurementPayload",
+    "hawa/measurements/Identity"
+  ],
+  "code": [
+    "class Sample(MeasurementPayload):",
+    "    schema_: Literal['hawa-measurement-1'] = Field(alias='schema')",
+    "    identity: Identity",
+    "    body_id: Identifier",
+    "    step: Count",
+    "    time_s: NonNegative",
+    "    force_world_n: Optional[Vector]",
+    "    torque_world_nm: Optional[Vector]",
+    "    valid: StrictBool",
+    "    reason: StrictStr",
+    "    quality: Literal['accepted', 'warning', 'rejected']"
+  ],
+  "order": 10
+}

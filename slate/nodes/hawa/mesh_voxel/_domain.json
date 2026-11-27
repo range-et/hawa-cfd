@@ -1,0 +1,82 @@
+{
+  "slate": 3,
+  "name": "_domain",
+  "language": "python",
+  "intent": "Validate mesh voxelizer domain dictionary (shape, dx, origin_world_m).",
+  "contract": "_number and MAX_GRID_CELLS are ALREADY in scope (do NOT import MAX_GRID_CELLS). If not isinstance(domain, dict) or set(domain) != {'shape', 'dx', 'origin_world_m'}: raise ValueError('domain requires shape, dx and origin_world_m only'). Check shape is 3-int list with all >= 4 and math.prod(shape) <= MAX_GRID_CELLS else ValueError('domain requires three dimensions and at most {} cells'.format(MAX_GRID_CELLS)). Call dx = _number(domain['dx'], 'dx', True). Check domain['origin_world_m'] is 3-element list, convert origin = np.array([_number(v, 'origin_world_m') for v in domain['origin_world_m']]), upper = origin + (np.array(shape) - 1) * dx; if not np.isfinite(upper).all() or np.any(upper <= origin): raise ValueError('domain extents overflow or collapse'). Return shape, dx, origin. Keep <= 20 lines; test__domain <= 12 lines.",
+  "context": [
+    "hawa/mesh_voxel/_number"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\ns, dx, o = _domain({'shape': [8, 8, 8], 'dx': 0.25, 'origin_world_m': [0.0, 0.0, 0.0]})\nassert s == [8, 8, 8] and dx == 0.25 and o.tolist() == [0.0, 0.0, 0.0]\nwith pytest.raises(ValueError, match='three dimensions'):\n    _domain({'shape': [3, 8, 8], 'dx': 0.25, 'origin_world_m': [0.0, 0.0, 0.0]})"
+    }
+  ],
+  "check": [
+    "def test__domain():",
+    "    # Valid case",
+    "    s, dx, o = _domain({'shape': [8, 8, 8], 'dx': 0.25, 'origin_world_m': [0.0, 0.0, 0.0]})",
+    "    assert s == [8, 8, 8] and dx == pytest.approx(0.25) and o.tolist() == [0.0, 0.0, 0.0]",
+    "    ",
+    "    # Invalid shape dimension (first element < 4)",
+    "    with pytest.raises(ValueError, match='three dimensions'):",
+    "        _domain({'shape': [3, 8, 8], 'dx': 0.25, 'origin_world_m': [0.0, 0.0, 0.0]})",
+    "    ",
+    "    # Invalid domain keys",
+    "    with pytest.raises(ValueError, match='domain requires shape, dx and origin_world_m only'):",
+    "        _domain({'shape': [8, 8, 8], 'dx': 0.25})",
+    "    ",
+    "    # Invalid origin length",
+    "    with pytest.raises(ValueError, match='three dimensions'):",
+    "        _domain({'shape': [8, 8, 8], 'dx': 0.25, 'origin_world_m': [0.0, 0.0]})"
+  ],
+  "verification": {
+    "nodeId": "hawa/mesh_voxel/_domain",
+    "state": "passed",
+    "timestamp": 1795802316563,
+    "sourceHash": "sha256:53b7125541486c27a9855cd08c5c4e47fc25852019ee4bbf949c7477aadb1c22",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any, List, Tuple",
+    "import numpy as np",
+    "from hawa.stationary_loads import MAX_GRID_CELLS"
+  ],
+  "uses": [
+    "hawa/mesh_voxel/_number"
+  ],
+  "code": [
+    "def _domain(domain: Any) -> Tuple[List[int], float, np.ndarray]:",
+    "    if not isinstance(domain, dict) or set(domain) != {'shape', 'dx', 'origin_world_m'}:",
+    "        raise ValueError('domain requires shape, dx and origin_world_m only')",
+    "    ",
+    "    shape = domain['shape']",
+    "    if not (isinstance(shape, list) and len(shape) == 3 and all(isinstance(v, int) and v >= 4 for v in shape)):",
+    "        raise ValueError('domain requires three dimensions and at most {} cells'.format(MAX_GRID_CELLS))",
+    "    if math.prod(shape) > MAX_GRID_CELLS:",
+    "        raise ValueError('domain requires three dimensions and at most {} cells'.format(MAX_GRID_CELLS))",
+    "    ",
+    "    dx = _number(domain['dx'], 'dx', True)",
+    "    ",
+    "    if not (isinstance(domain['origin_world_m'], list) and len(domain['origin_world_m']) == 3):",
+    "        raise ValueError('domain requires three dimensions and at most {} cells'.format(MAX_GRID_CELLS))",
+    "    ",
+    "    origin = np.array([_number(v, 'origin_world_m') for v in domain['origin_world_m']])",
+    "    upper = origin + (np.array(shape) - 1) * dx",
+    "    ",
+    "    if not np.isfinite(upper).all() or np.any(upper <= origin):",
+    "        raise ValueError('domain extents overflow or collapse')",
+    "    ",
+    "    return shape, dx, origin"
+  ]
+}

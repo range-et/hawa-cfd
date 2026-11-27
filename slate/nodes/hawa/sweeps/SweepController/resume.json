@@ -1,0 +1,50 @@
+{
+  "slate": 3,
+  "name": "resume",
+  "language": "python",
+  "classOwner": "hawa/sweeps/SweepController",
+  "intent": "Resume a paused sweep and forward resume command if a handle is active and not draining.",
+  "contract": "If self._mode != 'paused': return. Set self._mode = 'running'. If self._handle is not None and self._pending is None: self._control('resume'). Keep <= 8 lines; test_resume <= 10 lines using object.__new__(SweepController).",
+  "cases": [
+    {
+      "code": "called = []\nsc = object.__new__(SweepController); sc._mode = 'paused'; sc._handle = 'h'; sc._pending = None\nsc._executor = type('E', (), {'resume': lambda s, h: called.append(h)})()\nsc.resume()\nassert sc._mode == 'running' and called == ['h']"
+    }
+  ],
+  "check": [
+    "def test_resume():",
+    "    called = []",
+    "    sc = object.__new__(SweepController)",
+    "    sc._mode = 'paused'",
+    "    sc._handle = 'h'",
+    "    sc._pending = None",
+    "    sc._executor = type('E', (), {'resume': lambda s, h: called.append(h)})()",
+    "    sc.resume()",
+    "    assert sc._mode == 'running' and called == ['h']"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/SweepController/resume",
+    "state": "passed",
+    "timestamp": 1795801989103,
+    "sourceHash": "sha256:79c4e04907992ead7df55f7a8527c64fd5a0abe014e2173e5f764bdafb528ef1",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 11,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def resume(self) -> None:",
+    "    if self._mode != 'paused':",
+    "        return",
+    "    self._mode = 'running'",
+    "    if self._handle is not None and self._pending is None:",
+    "        self._control('resume')"
+  ]
+}

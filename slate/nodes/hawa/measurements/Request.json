@@ -1,0 +1,39 @@
+{
+  "slate": 3,
+  "name": "Request",
+  "language": "python",
+  "kind": "class",
+  "intent": "Top-level SI measurement request matching measurement-request.schema.json.",
+  "contract": "Exact Request fields and schema alias; validator `unique_bodies` checks unique body IDs and load_axis_world.",
+  "context": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/MeasurementPayload",
+    "hawa/measurements/Identity",
+    "hawa/measurements/References",
+    "hawa/measurements/Body",
+    "hawa/measurements/Window"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Annotated, List, Literal, Optional",
+    "from pydantic import Field"
+  ],
+  "uses": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/MeasurementPayload",
+    "hawa/measurements/Identity",
+    "hawa/measurements/References",
+    "hawa/measurements/Body",
+    "hawa/measurements/Window"
+  ],
+  "code": [
+    "class Request(MeasurementPayload):",
+    "    schema_: Literal['hawa-measurement-1'] = Field(alias='schema')",
+    "    identity: Identity",
+    "    references: References",
+    "    bodies: Annotated[List[Body], Field(min_length=1, max_length=4)]",
+    "    window: Window",
+    "    load_axis_world: Optional[Vector] = None"
+  ],
+  "order": 9
+}

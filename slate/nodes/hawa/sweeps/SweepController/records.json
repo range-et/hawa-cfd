@@ -1,0 +1,46 @@
+{
+  "slate": 3,
+  "name": "records",
+  "language": "python",
+  "classOwner": "hawa/sweeps/SweepController",
+  "intent": "Return a detached deepcopy snapshot of sweep candidate records.",
+  "contract": "Use `@property`. Return deepcopy(self._records). Keep <= 4 lines; test_records <= 8 lines using object.__new__(SweepController).",
+  "cases": [
+    {
+      "code": "sc = object.__new__(SweepController); sc._records = [{'state': 'queued'}]\nsnap = sc.records; snap[0]['state'] = 'x'\nassert sc._records[0]['state'] == 'queued'"
+    }
+  ],
+  "check": [
+    "def test_records():",
+    "    sc = object.__new__(SweepController)",
+    "    sc._records = [{'state': 'queued'}]",
+    "    snap = sc.records",
+    "    snap[0]['state'] = 'x'",
+    "    assert sc._records[0]['state'] == 'queued'"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/SweepController/records",
+    "state": "passed",
+    "timestamp": 1795801876168,
+    "sourceHash": "sha256:6f852caeb140ab0573f634ffbfc825c6945c96e52d8d7d0390d2a895c06ed365",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from copy import deepcopy",
+    "from typing import Any, Dict, List"
+  ],
+  "code": [
+    "@property",
+    "def records(self) -> List[Dict[str, Any]]:",
+    "    return deepcopy(self._records)"
+  ]
+}

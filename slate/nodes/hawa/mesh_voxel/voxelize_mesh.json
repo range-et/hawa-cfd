@@ -1,0 +1,101 @@
+{
+  "slate": 3,
+  "name": "voxelize_mesh",
+  "language": "python",
+  "intent": "Classify lattice nodes inside/on a closed manifold mesh via signed X-ray winding.",
+  "contract": "_domain, _validate_mesh, _cast_x_rays are ALREADY in scope (do NOT import). Call shape, dx, origin = _domain(domain); vertices, faces = _validate_mesh(geometry, shape, dx, origin). Build 1D arrays ys = origin[1] + np.arange(shape[1]) * dx and zs = origin[2] + np.arange(shape[2]) * dx, eps = dx * 1e-8, pairs = [(j, k) for j in range(shape[1]) for k in range(shape[2]) if vertices[:, 1].min() - eps <= ys[j] <= vertices[:, 1].max() + eps and vertices[:, 2].min() - eps <= zs[k] <= vertices[:, 2].max() + eps]; require pairs else ValueError('mesh is unresolved on this grid'). Call intersections = _cast_x_rays(vertices, faces, pairs, ys, zs, dx, checkpoint). Build mask = np.zeros(shape, dtype=bool), xs = origin[0] + np.arange(shape[0]) * dx. For (j, k), crossings in zip(pairs, intersections): coalesce crossings within eps (groups), sweep winding (if winding: mark [last-eps, x+eps]; always mark abs(xs-x) <= eps; winding -= int(np.sign(sign)); last = x); if winding: raise ValueError('mesh ray did not close; repair geometry before voxelization'). Return solid = np.flatnonzero(mask).tolist(); if not solid: raise ValueError('mesh is unresolved on this grid'). Keep <= 30 lines, test_voxelize_mesh <= 18 lines.",
+  "context": [
+    "hawa/mesh_voxel/_domain",
+    "hawa/mesh_voxel/_validate_mesh",
+    "hawa/mesh_voxel/_cast_x_rays"
+  ],
+  "cases": [
+    {
+      "code": "vs = [[1.5,1.5,1.5],[3.5,1.5,1.5],[3.5,3.5,1.5],[1.5,3.5,1.5],[1.5,1.5,3.5],[3.5,1.5,3.5],[3.5,3.5,3.5],[1.5,3.5,3.5]]\nfs = [[0,3,2],[0,2,1],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[2,3,7],[2,7,6],[0,4,7],[0,7,3],[1,2,6],[1,6,5]]\nsolid = voxelize_mesh({'vertices_m': vs, 'triangles': fs}, {'shape': [10,10,10], 'dx': 0.5, 'origin_world_m': [0.0,0.0,0.0]})\nassert len(solid) > 0 and 333 in solid"
+    }
+  ],
+  "check": [
+    "def test_voxelize_mesh():",
+    "    vs = [[1.5,1.5,1.5],[3.5,1.5,1.5],[3.5,3.5,1.5],[1.5,3.5,1.5],",
+    "          [1.5,1.5,3.5],[3.5,1.5,3.5],[3.5,3.5,3.5],[1.5,3.5,3.5]]",
+    "    fs = [[0,3,2],[0,2,1],[4,5,6],[4,6,7],[0,1,5],[0,5,4],",
+    "          [2,3,7],[2,7,6],[0,4,7],[0,7,3],[1,2,6],[1,6,5]]",
+    "    solid = voxelize_mesh({'vertices_m': vs, 'triangles': fs},",
+    "                          {'shape': [10,10,10], 'dx': 0.5, 'origin_world_m': [0.0,0.0,0.0]})",
+    "    assert len(solid) > 0 and 333 in solid"
+  ],
+  "verification": {
+    "nodeId": "hawa/mesh_voxel/voxelize_mesh",
+    "state": "passed",
+    "timestamp": 1795802761142,
+    "sourceHash": "sha256:93bd533c5f04cdecf4f770d641f27ed911ed02d8440b3747c6434fafd96f253f",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, List",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/mesh_voxel/_domain",
+    "hawa/mesh_voxel/_validate_mesh",
+    "hawa/mesh_voxel/_cast_x_rays"
+  ],
+  "code": [
+    "def voxelize_mesh(geometry: Any, domain: Any, checkpoint: Any = None) -> List[int]:",
+    "    shape, dx, origin = _domain(domain)",
+    "    vertices, faces = _validate_mesh(geometry, shape, dx, origin)",
+    "    ys = origin[1] + np.arange(shape[1]) * dx",
+    "    zs = origin[2] + np.arange(shape[2]) * dx",
+    "    eps = dx * 1e-8",
+    "    pairs = [(j, k) for j in range(shape[1]) for k in range(shape[2])",
+    "             if vertices[:, 1].min() - eps <= ys[j] <= vertices[:, 1].max() + eps",
+    "             and vertices[:, 2].min() - eps <= zs[k] <= vertices[:, 2].max() + eps]",
+    "    if not pairs:",
+    "        raise ValueError('mesh is unresolved on this grid')",
+    "    intersections = _cast_x_rays(vertices, faces, pairs, ys, zs, dx, checkpoint)",
+    "    mask = np.zeros(shape, dtype=bool)",
+    "    xs = origin[0] + np.arange(shape[0]) * dx",
+    "    for (j, k), crossings in zip(pairs, intersections):",
+    "        if not crossings:",
+    "            continue",
+    "        crossings.sort()",
+    "        winding = 0",
+    "        last = None",
+    "        groups = []",
+    "        i = 0",
+    "        while i < len(crossings):",
+    "            group = [crossings[i]]",
+    "            i += 1",
+    "            while i < len(crossings) and abs(crossings[i][0] - group[-1][0]) <= eps:",
+    "                group.append(crossings[i])",
+    "                i += 1",
+    "            groups.append(group)",
+    "        for group in groups:",
+    "            x = group[0][0]",
+    "            sign = sum(s for _, s in group)",
+    "            if last is not None and abs(x - last) <= eps:",
+    "                winding += int(np.sign(sign))",
+    "                last = x",
+    "                continue",
+    "            if winding:",
+    "                mask[:, j, k] |= (xs >= last - eps) & (xs <= x + eps)",
+    "            mask[:, j, k] |= np.abs(xs - x) <= eps",
+    "            winding -= int(np.sign(sign))",
+    "            last = x",
+    "        if winding:",
+    "            raise ValueError('mesh ray did not close; repair geometry before voxelization')",
+    "    solid = np.flatnonzero(mask).tolist()",
+    "    if not solid:",
+    "        raise ValueError('mesh is unresolved on this grid')",
+    "    return solid"
+  ]
+}

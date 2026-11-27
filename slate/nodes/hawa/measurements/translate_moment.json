@@ -1,0 +1,52 @@
+{
+  "slate": 3,
+  "name": "translate_moment",
+  "language": "python",
+  "intent": "Translate a fluid-on-body moment vector between two SI world origins.",
+  "contract": "finite_vectors and finite_result are ALREADY in scope (do NOT import). Compute values = finite_vectors([force, moment, old_origin, new_origin], 4) and return finite_result((values[1] + np.cross(values[2] - values[3], values[0])).tolist()). Keep <= 8 lines; test_translate_moment <= 10 lines.",
+  "context": [
+    "hawa/measurements/finite_vectors",
+    "hawa/measurements/finite_result"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nm = translate_moment([0.0, 0.0, 2.0], [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 0.0])\nassert m == pytest.approx([0.0, -2.0, 0.0])"
+    }
+  ],
+  "check": [
+    "def test_translate_moment():",
+    "    import pytest",
+    "    m = translate_moment([0.0, 0.0, 2.0], [0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 0.0, 0.0])",
+    "    assert m == pytest.approx([0.0, -2.0, 0.0])"
+  ],
+  "verification": {
+    "nodeId": "hawa/measurements/translate_moment",
+    "state": "passed",
+    "timestamp": 1795801864030,
+    "sourceHash": "sha256:05dcf1c9107e8a79afec5b7b2d6c6cf5c75c226ea413d6c9c42b9aaf4849494d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 13,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, List",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/measurements/finite_vectors",
+    "hawa/measurements/finite_result"
+  ],
+  "code": [
+    "def translate_moment(force: Any, moment: Any, old_origin: Any, new_origin: Any) -> List[float]:",
+    "    values = finite_vectors([force, moment, old_origin, new_origin], 4)",
+    "    new_moment = values[1] + np.cross(values[2] - values[3], values[0])",
+    "    return finite_result(new_moment.tolist())"
+  ]
+}

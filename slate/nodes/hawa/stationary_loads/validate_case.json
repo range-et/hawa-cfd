@@ -1,0 +1,100 @@
+{
+  "slate": 3,
+  "name": "validate_case",
+  "language": "python",
+  "intent": "Validate CPU-only uniform BGK stationary case ownership before allocating solver/collector.",
+  "contract": "MAX_GRID_CELLS and _validate_body_ownership are ALREADY in scope (do NOT import). If device != 'cpu': raise ValueError('Stationary measurements require explicit cpu'). Let forbidden = ('example', 'wall_links', 'moving_bodies', 'boundary_set', 'neutral_precursor', 'boundary_field', 'refinement', 'refinement_patch', 'patch'). If not isinstance(spec, dict) or any(k in spec for k in forbidden) or spec.get('collision') != 'bgk': raise ValueError('Only physical uniform BGK full-way stationary cases are supported'). Check shape = spec.get('shape') is a 3-int list with all type(n) is int and n >= 4 (NEVER isinstance!) and math.prod(shape) <= MAX_GRID_CELLS else ValueError('Measurement grid requires 3 dimensions and at most {} cells'.format(MAX_GRID_CELLS)). Check each key in ('dx', 'speed', 'viscosity', 'density'): type(val) in (int, float) and math.isfinite(val) and val > 0 else ValueError('Measurement case requires positive finite ' + key). Check boundaries is 6-list with boundaries[:2] == ['inlet', 'outlet'] else ValueError('Use legacy X inlet/outlet boundaries'); for pair in (boundaries[2:4], boundaries[4:6]): if any(face not in ('wall', 'slip', 'periodic') for face in pair) or ('periodic' in pair and pair != ['periodic', 'periodic']): raise ValueError('Use paired periodic or wall/slip transverse boundaries') (note ['slip', 'slip'] and ['wall', 'slip'] ARE VALID; do NOT require periodic!). Check solid = spec.get('solid') is nonempty unique ints (type(i) is int) in [0, math.prod(shape)) else ValueError('Case solid indices must be unique, nonempty and inside the grid'). Return _validate_body_ownership(shape, solid, boundaries, body_indices). Keep <= 32 lines, test_validate_case <= 15 lines.",
+  "context": [
+    "hawa/stationary_loads/_prelude",
+    "hawa/stationary_loads/_validate_body_ownership"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np, pytest\nshape = [6, 6, 6]; idx = int(np.ravel_multi_index((2, 2, 2), shape))\nspec = {'shape': shape, 'dx': 0.5, 'speed': 1.0, 'viscosity': 0.1, 'density': 1.2, 'collision': 'bgk', 'boundaries': ['inlet', 'outlet', 'slip', 'slip', 'slip', 'slip'], 'solid': [idx]}\nassert validate_case(spec, {'b': [idx]})[2, 2, 2] == 1\nwith pytest.raises(ValueError, match='explicit cpu'):\n    validate_case(spec, {'b': [idx]}, 'cuda')"
+    }
+  ],
+  "check": [
+    "def test_validate_case():",
+    "    import numpy as np",
+    "    shape = [6, 6, 6]",
+    "    idx = int(np.ravel_multi_index((2, 2, 2), shape))",
+    "    spec = {",
+    "        'shape': shape,",
+    "        'dx': 0.5,",
+    "        'speed': 1.0,",
+    "        'viscosity': 0.1,",
+    "        'density': 1.2,",
+    "        'collision': 'bgk',",
+    "        'boundaries': ['inlet', 'outlet', 'slip', 'slip', 'slip', 'slip'],",
+    "        'solid': [idx]",
+    "    }",
+    "    owner = validate_case(spec, {'b': [idx]})",
+    "    assert owner[2, 2, 2] == 1",
+    "    ",
+    "    with pytest.raises(ValueError, match='explicit cpu'):",
+    "        validate_case(spec, {'b': [idx]}, 'cuda')"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_loads/validate_case",
+    "state": "passed",
+    "timestamp": 1795802574572,
+    "sourceHash": "sha256:f97ace23f363f7d567d37b5b0e794d11f0f15eb6f43c17f1891fcbdf597521e5",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/stationary_loads/_prelude",
+    "hawa/stationary_loads/_validate_body_ownership"
+  ],
+  "code": [
+    "def validate_case(spec: Any, body_indices: Any, device: str = 'cpu') -> np.ndarray:",
+    "    if device != 'cpu':",
+    "        raise ValueError('Stationary measurements require explicit cpu')",
+    "    ",
+    "    forbidden = ('example', 'wall_links', 'moving_bodies', 'boundary_set', 'neutral_precursor', 'boundary_field', 'refinement', 'refinement_patch', 'patch')",
+    "    if not isinstance(spec, dict) or any(k in spec for k in forbidden) or spec.get('collision') != 'bgk':",
+    "        raise ValueError('Only physical uniform BGK full-way stationary cases are supported')",
+    "    ",
+    "    shape = spec.get('shape')",
+    "    if not (isinstance(shape, list) and len(shape) == 3 and all(type(n) is int and n >= 4 for n in shape)):",
+    "        raise ValueError('Measurement grid requires 3 dimensions and at most {} cells'.format(MAX_GRID_CELLS))",
+    "    if math.prod(shape) > MAX_GRID_CELLS:",
+    "        raise ValueError('Measurement grid requires 3 dimensions and at most {} cells'.format(MAX_GRID_CELLS))",
+    "    ",
+    "    for key in ('dx', 'speed', 'viscosity', 'density'):",
+    "        val = spec.get(key)",
+    "        if not (type(val) in (int, float) and math.isfinite(val) and val > 0):",
+    "            raise ValueError('Measurement case requires positive finite ' + key)",
+    "    ",
+    "    boundaries = spec.get('boundaries')",
+    "    if not (isinstance(boundaries, list) and len(boundaries) == 6):",
+    "        raise ValueError('Use legacy X inlet/outlet boundaries')",
+    "    if boundaries[:2] != ['inlet', 'outlet']:",
+    "        raise ValueError('Use legacy X inlet/outlet boundaries')",
+    "    for pair in (boundaries[2:4], boundaries[4:6]):",
+    "        if any(face not in ('wall', 'slip', 'periodic') for face in pair):",
+    "            raise ValueError('Use paired periodic or wall/slip transverse boundaries')",
+    "        if 'periodic' in pair and pair != ['periodic', 'periodic']:",
+    "            raise ValueError('Use paired periodic or wall/slip transverse boundaries')",
+    "    ",
+    "    solid = spec.get('solid')",
+    "    count = math.prod(shape)",
+    "    if not (isinstance(solid, list) and solid and all(type(i) is int for i in solid) and len(set(solid)) == len(solid) and all(0 <= i < count for i in solid)):",
+    "        raise ValueError('Case solid indices must be unique, nonempty and inside the grid')",
+    "    ",
+    "    return _validate_body_ownership(shape, solid, boundaries, body_indices)"
+  ]
+}

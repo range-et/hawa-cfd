@@ -1,0 +1,40 @@
+{
+  "slate": 3,
+  "name": "native_available",
+  "language": "python",
+  "classOwner": "hawa/stationary_loads/StationaryLoads",
+  "intent": "Report False so native C++ bounce-back cannot bypass Python load collection.",
+  "contract": "Return False. Keep <= 3 lines; test_native_available <= 5 lines using object.__new__(StationaryLoads).",
+  "cases": [
+    {
+      "code": "assert object.__new__(StationaryLoads).native_available() is False"
+    }
+  ],
+  "check": [
+    "def test_native_available():",
+    "    obj = object.__new__(StationaryLoads)",
+    "    assert obj.native_available() is False"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_loads/StationaryLoads/native_available",
+    "state": "passed",
+    "timestamp": 1795801818616,
+    "sourceHash": "sha256:8c7acca9b6621c6927f605809476726f9053b84f3d554504488e7cb046d65990",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def native_available(self) -> bool:",
+    "    return False"
+  ]
+}

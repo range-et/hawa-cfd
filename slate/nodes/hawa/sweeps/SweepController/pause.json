@@ -1,0 +1,51 @@
+{
+  "slate": 3,
+  "name": "pause",
+  "language": "python",
+  "classOwner": "hawa/sweeps/SweepController",
+  "intent": "Pause sweep and forward pause command if a handle is active and not draining.",
+  "contract": "If self._mode in ('cancelled', 'disposed'): return. Set self._mode = 'paused'. If self._handle is not None and self._pending is None: self._control('pause'). Keep <= 8 lines; test_pause <= 10 lines using object.__new__(SweepController).",
+  "cases": [
+    {
+      "code": "called = []\nsc = object.__new__(SweepController); sc._mode = 'running'; sc._handle = 'h'; sc._pending = None\nsc._executor = type('E', (), {'pause': lambda s, h: called.append(h)})()\nsc.pause()\nassert sc._mode == 'paused' and called == ['h']"
+    }
+  ],
+  "check": [
+    "def test_pause():",
+    "    called = []",
+    "    sc = object.__new__(SweepController)",
+    "    sc._mode = 'running'",
+    "    sc._handle = 'h'",
+    "    sc._pending = None",
+    "    sc._executor = type('E', (), {'pause': lambda s, h: called.append(h)})()",
+    "    sc._control = lambda action: called.append(action)",
+    "    sc.pause()",
+    "    assert sc._mode == 'paused' and called == ['pause']"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/SweepController/pause",
+    "state": "passed",
+    "timestamp": 1795801984503,
+    "sourceHash": "sha256:48aceb16f9b0797492eec9cbb88f84f9967dc9e4d6e86ef29a550e83d9d815e1",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 10,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def pause(self) -> None:",
+    "    if self._mode in ('cancelled', 'disposed'):",
+    "        return",
+    "    self._mode = 'paused'",
+    "    if self._handle is not None and self._pending is None:",
+    "        self._control('pause')"
+  ]
+}

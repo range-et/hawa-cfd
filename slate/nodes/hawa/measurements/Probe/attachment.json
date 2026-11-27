@@ -1,0 +1,72 @@
+{
+  "slate": 3,
+  "name": "attachment",
+  "language": "python",
+  "classOwner": "hawa/measurements/Probe",
+  "intent": "Verify surface-attached probes provide all attachment fields and match surface_point + offset * normal.",
+  "contract": "unit_vector is ALREADY in scope (do NOT import it). Use `@model_validator(mode='after')`. Read attached = [self.body_id, self.surface_point_world_m, self.outward_normal_world, self.offset_m]. If any(v is not None for v in attached): if any(v is None for v in attached): raise ValueError('A surface tap requires body, surface point, normal and offset'); normal = unit_vector(self.outward_normal_world); expected = np.asarray(self.surface_point_world_m) + self.offset_m * normal; if not np.allclose(self.position_world_m, expected, rtol=0.0, atol=1e-10): raise ValueError('Tap position must match its explicit offset'). Return self. Keep <= 14 lines; in test_attachment import numpy as np and pytest inside test_attachment (or assert lists directly without np).",
+  "context": [
+    "hawa/measurements/unit_vector"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\np = Probe(probe_id='p1', position_world_m=[1.0, 0.0, 0.5], body_id='b', surface_point_world_m=[1.0, 0.0, 0.0], outward_normal_world=[0.0, 0.0, 1.0], offset_m=0.5)\nassert p.probe_id == 'p1'\nwith pytest.raises(ValueError, match='explicit offset'):\n    Probe(probe_id='p2', position_world_m=[1.0, 0.0, 0.9], body_id='b', surface_point_world_m=[1.0, 0.0, 0.0], outward_normal_world=[0.0, 0.0, 1.0], offset_m=0.5)"
+    }
+  ],
+  "check": [
+    "def test_attachment():",
+    "    import numpy as np",
+    "    import pytest",
+    "    # Case 1: valid surface tap",
+    "    p = Probe(probe_id='p1', position_world_m=[1.0, 0.0, 0.5], body_id='b',",
+    "              surface_point_world_m=[1.0, 0.0, 0.0], outward_normal_world=[0.0, 0.0, 1.0], offset_m=0.5)",
+    "    assert p.probe_id == 'p1'",
+    "    assert np.allclose(p.position_world_m, [1.0, 0.0, 0.5], rtol=0.0, atol=1e-10)",
+    "    ",
+    "    # Case 2: mismatched position should raise",
+    "    with pytest.raises(ValueError, match='explicit offset'):",
+    "        Probe(probe_id='p2', position_world_m=[1.0, 0.0, 0.9], body_id='b',",
+    "              surface_point_world_m=[1.0, 0.0, 0.0], outward_normal_world=[0.0, 0.0, 1.0], offset_m=0.5)",
+    "    ",
+    "    # Case 3: partial attachment fields should raise",
+    "    with pytest.raises(ValueError, match='surface tap requires body, surface point, normal and offset'):",
+    "        Probe(probe_id='p3', position_world_m=[1.0, 0.0, 0.5], body_id='b',",
+    "              surface_point_world_m=[1.0, 0.0, 0.0], outward_normal_world=[0.0, 0.0, 1.0])"
+  ],
+  "verification": {
+    "nodeId": "hawa/measurements/Probe/attachment",
+    "state": "passed",
+    "timestamp": 1795802561365,
+    "sourceHash": "sha256:3a0101d056236836d8a135437535f9eaa315ce4c2f2a73a5859614c57de10493",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import numpy as np",
+    "from pydantic import model_validator"
+  ],
+  "uses": [
+    "hawa/measurements/unit_vector"
+  ],
+  "code": [
+    "@model_validator(mode='after')",
+    "def attachment(self) -> Probe:",
+    "    attached = [self.body_id, self.surface_point_world_m, self.outward_normal_world, self.offset_m]",
+    "    if any(v is not None for v in attached):",
+    "        if any(v is None for v in attached):",
+    "            raise ValueError('A surface tap requires body, surface point, normal and offset')",
+    "        normal = unit_vector(self.outward_normal_world)",
+    "        expected = np.asarray(self.surface_point_world_m) + self.offset_m * normal",
+    "        if not np.allclose(self.position_world_m, expected, rtol=0.0, atol=1e-10):",
+    "            raise ValueError('Tap position must match its explicit offset')",
+    "    return self"
+  ]
+}

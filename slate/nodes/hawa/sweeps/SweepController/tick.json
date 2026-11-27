@@ -1,0 +1,77 @@
+{
+  "slate": 3,
+  "name": "tick",
+  "language": "python",
+  "classOwner": "hawa/sweeps/SweepController",
+  "intent": "Advance sweep by at most one drain cleanup, poll observation, or queued candidate start.",
+  "contract": "If self._pending is not None: self._drain(); return. If self._handle is not None: self._poll_active(); return. If self._mode != 'running': return. Find index = next((i for i, r in enumerate(self._records) if r['state'] == 'queued'), None); if index is None: return. Set self._active = index. Try handle = self._executor.start(deepcopy(self._candidates[index]), self.generation); if handle is None: raise ValueError('start must return a resource handle'); self._handle = handle; self._records[index]['state'] = 'running'; except Exception as exc: self._records[index].update(state='failed', reason='start failed: ' + str(exc)); self._active = None. Keep <= 22 lines; test_tick <= 18 lines.",
+  "cases": [
+    {
+      "code": "ex = type('E', (), {'start': lambda s, c, g: 'h1', 'poll': lambda s, h: {'candidate_id': 'c0', 'generation': 0, 'state': 'running'}, 'pause': lambda s, h: None, 'resume': lambda s, h: None, 'cancel': lambda s, h: None, 'close': lambda s, h: True})()\nsc = SweepController([{'candidate_id': 'c0', 'angle_deg': 1.0, 'speed_m_s': 3.0, 'geometry_hash': 'g', 'case_hash': 'h'}], ex)\nsc.run(); sc.tick()\nassert sc._handle == 'h1' and sc.records[0]['state'] == 'running'"
+    }
+  ],
+  "check": [
+    "def test_tick():",
+    "    ex = type('E', (), {",
+    "        'start': lambda s, c, g: 'h1',",
+    "        'poll': lambda s, h: {'candidate_id': 'c0', 'generation': 0, 'state': 'running'},",
+    "        'pause': lambda s, h: None,",
+    "        'resume': lambda s, h: None,",
+    "        'cancel': lambda s, h: None,",
+    "        'close': lambda s, h: True",
+    "    })()",
+    "    sc = SweepController([{",
+    "        'candidate_id': 'c0',",
+    "        'angle_deg': 1.0,",
+    "        'speed_m_s': 3.0,",
+    "        'geometry_hash': 'g',",
+    "        'case_hash': 'h'",
+    "    }], ex)",
+    "    sc.run()",
+    "    sc.tick()",
+    "    assert sc._handle == 'h1' and sc.records[0]['state'] == 'running'"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/SweepController/tick",
+    "state": "passed",
+    "timestamp": 1795802612375,
+    "sourceHash": "sha256:1457e8e1f86ff524a6da799ebf76906724acab1b5d4013614c2ee7b2193de3d4",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 15,
+  "imports": [
+    "from __future__ import annotations",
+    "from copy import deepcopy"
+  ],
+  "code": [
+    "def tick(self) -> None:",
+    "    if self._pending is not None:",
+    "        self._drain()",
+    "        return",
+    "    if self._handle is not None:",
+    "        self._poll_active()",
+    "        return",
+    "    if self._mode != 'running':",
+    "        return",
+    "    index = next((i for i, r in enumerate(self._records) if r['state'] == 'queued'), None)",
+    "    if index is None:",
+    "        return",
+    "    self._active = index",
+    "    try:",
+    "        handle = self._executor.start(deepcopy(self._candidates[index]), self.generation)",
+    "        if handle is None:",
+    "            raise ValueError('start must return a resource handle')",
+    "        self._handle = handle",
+    "        self._records[index]['state'] = 'running'",
+    "    except Exception as exc:",
+    "        self._records[index].update(state='failed', reason='start failed: ' + str(exc))",
+    "        self._active = None"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "slate": 3,
+  "name": "cancel",
+  "language": "python",
+  "classOwner": "hawa/sweeps/SweepController",
+  "intent": "Transition sweep to cancelled mode via _stop.",
+  "contract": "Call self._stop('cancelled'). Keep <= 3 lines; test_cancel <= 10 lines using object.__new__(SweepController).",
+  "cases": [
+    {
+      "code": "sc = object.__new__(SweepController); sc._mode = 'idle'; sc._active = None; sc._handle = None; sc._pending = None; sc._records = [{'state': 'queued', 'reason': ''}]\nsc.cancel()\nassert sc._mode == 'cancelled' and sc._records[0]['state'] == 'cancelled'"
+    }
+  ],
+  "check": [
+    "def test_cancel():",
+    "    sc = object.__new__(SweepController)",
+    "    sc._mode = 'idle'",
+    "    sc._active = None",
+    "    sc._handle = None",
+    "    sc._pending = None",
+    "    sc._records = [{'state': 'queued', 'reason': ''}]",
+    "    sc.cancel()",
+    "    assert sc._mode == 'cancelled' and sc._records[0]['state'] == 'cancelled'"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/SweepController/cancel",
+    "state": "passed",
+    "timestamp": 1795802605367,
+    "sourceHash": "sha256:f1c8cd2f781eaf80fec5fe76c6bbf44678833397bbcc3bf602482a98702a9b6b",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 12,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def cancel(self) -> None:",
+    "    self._stop('cancelled')"
+  ]
+}

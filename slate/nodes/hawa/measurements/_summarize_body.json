@@ -1,0 +1,110 @@
+{
+  "slate": 3,
+  "name": "_summarize_body",
+  "language": "python",
+  "intent": "Check per-body sample ordering, uniform window coverage, validity, and compute window statistics.",
+  "contract": "Request, Body, Sample, validate_request, and coefficients are ALREADY in scope (NEVER write `from hawa import ...` in code or test__summarize_body!). Keep exact signature `def _summarize_body(req: Any, body: Any, parsed: Any) -> Dict[str, Any]:`. Filter history = [s for s in parsed if s.body_id == body.body_id]. If len(history) > 100000: raise ValueError('Body history exceeds 100000 samples'). Check times = np.asarray([s.time_s for s in history]), steps = np.asarray([s.step for s in history]); if np.any(np.diff(times) <= 0) or np.any(np.diff(steps) <= 0): raise ValueError('Body samples must strictly increase in step and time'). Read window = req.window; select samples with (s.time_s >= window.start_s or np.isclose(s.time_s, window.start_s, rtol=1e-9, atol=1e-12)) and (s.time_s <= window.end_s or np.isclose(s.time_s, window.end_s, rtol=1e-9, atol=1e-12)). Require len(selected) >= window.minimum_samples else raise ValueError('Insufficient measurement samples'). Set times = np.asarray([s.time_s for s in selected]). Check np.allclose(times[[0, -1]], [window.start_s, window.end_s], rtol=1e-9, atol=1e-12) else raise ValueError('Measurement window endpoints are not covered'). Check np.allclose(np.diff(times), np.diff(times)[0], rtol=1e-9, atol=1e-12) else raise ValueError('Measurement samples require uniform time spacing'). Check not any(not s.valid or s.quality == 'rejected' for s in selected) else raise ValueError('Invalid or rejected samples cannot produce usable coefficients'). Compute forces, moments, rows = [coefficients(req, f, m) for f, m in zip(forces, moments)], coeffs = np.asarray([[row['CD'], row['CY'], row['CL']] for row in rows]), split = len(selected) // 2, drift = float(np.max(np.abs(coeffs[:split].mean(0) - coeffs[split:].mean(0)))), stable = drift <= window.stationarity_absolute_coefficient_tolerance. Return dict(body_id=body.body_id, count=len(selected), duration_s=float(times[-1]-times[0]), mean=coefficients(req, forces.mean(0), moments.mean(0)), force_mean_world_n=forces.mean(0).tolist(), force_std_world_n=forces.std(0).tolist(), torque_mean_world_nm=moments.mean(0).tolist(), torque_std_world_nm=moments.std(0).tolist(), coefficient_std={k: float(np.std([row[k] for row in rows])) for k in ('CD','CY','CL','Cm')}, stationarity=dict(passed=stable, absolute_coefficient_change=drift, tolerance=window.stationarity_absolute_coefficient_tolerance), usable=stable and all(s.quality == 'accepted' for s in selected), quality='warning' if any(s.quality == 'warning' for s in selected) else 'accepted'). Keep <= 42 lines, test__summarize_body <= 20 lines (use Request/Body/Sample/validate_request directly without importing from hawa).",
+  "context": [
+    "hawa/measurements/Request",
+    "hawa/measurements/Body",
+    "hawa/measurements/Sample",
+    "hawa/measurements/validate_request",
+    "hawa/measurements/coefficients"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nident = {'case_id': 'c', 'candidate_id': 'k', 'case_hash': 'h', 'geometry_hash': 'g', 'revision': 0, 'generation': 0}\nreq = validate_request({'schema': 'hawa-measurement-1', 'identity': ident, 'references': {'density_kg_m3': 2.0, 'speed_m_s': 2.0, 'area_m2': 2.0, 'chord_m': 1.0, 'pressure_pa': 0.0, 'drag_axis_world': [1.0, 0.0, 0.0], 'lift_axis_world': [0.0, 0.0, 1.0]}, 'bodies': [{'body_id': 'b', 'moment_origin_world_m': [0.0, 0.0, 0.0]}], 'window': {'start_s': 0.0, 'end_s': 3.0, 'minimum_samples': 4, 'stationarity_absolute_coefficient_tolerance': 0.01}})\nsamps = [Sample(schema='hawa-measurement-1', identity=ident, body_id='b', step=i, time_s=float(i), force_world_n=[8.0, 0.0, 16.0], torque_world_nm=[0.0, 0.0, 0.0], valid=True, reason='', quality='accepted') for i in range(4)]\nout = _summarize_body(req, req.bodies[0], samps)\nassert out['usable'] and out['count'] == 4 and out['mean']['CD'] == pytest.approx(1.0)"
+    }
+  ],
+  "check": [
+    "def test__summarize_body():",
+    "    ident = {'case_id': 'c', 'candidate_id': 'k', 'case_hash': 'h', 'geometry_hash': 'g', 'revision': 0, 'generation': 0}",
+    "    req = validate_request({",
+    "        'schema': 'hawa-measurement-1',",
+    "        'identity': ident,",
+    "        'references': {'density_kg_m3': 2.0, 'speed_m_s': 2.0, 'area_m2': 2.0, 'chord_m': 1.0, 'pressure_pa': 0.0, 'drag_axis_world': [1.0, 0.0, 0.0], 'lift_axis_world': [0.0, 0.0, 1.0]},",
+    "        'bodies': [{'body_id': 'b', 'moment_origin_world_m': [0.0, 0.0, 0.0]}],",
+    "        'window': {'start_s': 0.0, 'end_s': 3.0, 'minimum_samples': 4, 'stationarity_absolute_coefficient_tolerance': 0.01}",
+    "    })",
+    "    samps = [",
+    "        Sample(schema='hawa-measurement-1', identity=ident, body_id='b', step=i, time_s=float(i),",
+    "               force_world_n=[8.0, 0.0, 16.0], torque_world_nm=[0.0, 0.0, 0.0], valid=True, reason='', quality='accepted')",
+    "        for i in range(4)",
+    "    ]",
+    "    out = _summarize_body(req, req.bodies[0], samps)",
+    "    assert out['usable'] and out['count'] == 4 and out['mean']['CD'] == pytest.approx(1.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/measurements/_summarize_body",
+    "state": "passed",
+    "timestamp": 1795802680417,
+    "sourceHash": "sha256:b0acc1602e5a9a9aeaa35a7b3ed5f01e8af6a0174d2dd391c64776dd5faac33d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 15,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/measurements/Request",
+    "hawa/measurements/Body",
+    "hawa/measurements/Sample",
+    "hawa/measurements/validate_request",
+    "hawa/measurements/coefficients"
+  ],
+  "code": [
+    "def _summarize_body(req: Any, body: Any, parsed: Any) -> Dict[str, Any]:",
+    "    history = [s for s in parsed if s.body_id == body.body_id]",
+    "    if len(history) > 100000:",
+    "        raise ValueError('Body history exceeds 100000 samples')",
+    "    times = np.asarray([s.time_s for s in history])",
+    "    steps = np.asarray([s.step for s in history])",
+    "    if np.any(np.diff(times) <= 0) or np.any(np.diff(steps) <= 0):",
+    "        raise ValueError('Body samples must strictly increase in step and time')",
+    "    window = req.window",
+    "    selected = [",
+    "        s for s in history",
+    "        if (s.time_s >= window.start_s or np.isclose(s.time_s, window.start_s, rtol=1e-9, atol=1e-12)) and",
+    "           (s.time_s <= window.end_s or np.isclose(s.time_s, window.end_s, rtol=1e-9, atol=1e-12))",
+    "    ]",
+    "    if len(selected) < window.minimum_samples:",
+    "        raise ValueError('Insufficient measurement samples')",
+    "    times = np.asarray([s.time_s for s in selected])",
+    "    if not np.allclose(times[[0, -1]], [window.start_s, window.end_s], rtol=1e-9, atol=1e-12):",
+    "        raise ValueError('Measurement window endpoints are not covered')",
+    "    if not np.allclose(np.diff(times), np.diff(times)[0], rtol=1e-9, atol=1e-12):",
+    "        raise ValueError('Measurement samples require uniform time spacing')",
+    "    if any(not s.valid or s.quality == 'rejected' for s in selected):",
+    "        raise ValueError('Invalid or rejected samples cannot produce usable coefficients')",
+    "    forces = np.asarray([s.force_world_n for s in selected])",
+    "    moments = np.asarray([s.torque_world_nm for s in selected])",
+    "    rows = [coefficients(req, f, m) for f, m in zip(forces, moments)]",
+    "    coeffs = np.asarray([[row['CD'], row['CY'], row['CL']] for row in rows])",
+    "    split = len(selected) // 2",
+    "    drift = float(np.max(np.abs(coeffs[:split].mean(0) - coeffs[split:].mean(0))))",
+    "    stable = drift <= window.stationarity_absolute_coefficient_tolerance",
+    "    return dict(",
+    "        body_id=body.body_id,",
+    "        count=len(selected),",
+    "        duration_s=float(times[-1] - times[0]),",
+    "        mean=coefficients(req, forces.mean(0), moments.mean(0)),",
+    "        force_mean_world_n=forces.mean(0).tolist(),",
+    "        force_std_world_n=forces.std(0).tolist(),",
+    "        torque_mean_world_nm=moments.mean(0).tolist(),",
+    "        torque_std_world_nm=moments.std(0).tolist(),",
+    "        coefficient_std={k: float(np.std([row[k] for row in rows])) for k in ('CD','CY','CL','Cm')},",
+    "        stationarity=dict(passed=stable, absolute_coefficient_change=drift, tolerance=window.stationarity_absolute_coefficient_tolerance),",
+    "        usable=stable and all(s.quality == 'accepted' for s in selected),",
+    "        quality='warning' if any(s.quality == 'warning' for s in selected) else 'accepted'",
+    "    )"
+  ]
+}

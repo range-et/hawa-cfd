@@ -1,0 +1,31 @@
+{
+  "slate": 3,
+  "name": "References",
+  "language": "python",
+  "kind": "class",
+  "intent": "Physical reference quantities and orthogonal wind axes matching measurement-request.schema.json.",
+  "contract": "Exact fields on References; validator `axes` checks perpendicular unit drag/lift axes and positive finite products.",
+  "context": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/MeasurementPayload"
+  ],
+  "locked": true,
+  "imports": [
+    "from pydantic import StrictFloat"
+  ],
+  "uses": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/MeasurementPayload"
+  ],
+  "code": [
+    "class References(MeasurementPayload):",
+    "    density_kg_m3: Positive",
+    "    speed_m_s: Positive",
+    "    area_m2: Positive",
+    "    chord_m: Positive",
+    "    pressure_pa: StrictFloat",
+    "    drag_axis_world: Vector",
+    "    lift_axis_world: Vector"
+  ],
+  "order": 6
+}

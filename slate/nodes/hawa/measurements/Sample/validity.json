@@ -1,0 +1,71 @@
+{
+  "slate": 3,
+  "name": "validity",
+  "language": "python",
+  "classOwner": "hawa/measurements/Sample",
+  "intent": "Validate mutual consistency of Sample valid flag, force/torque vectors, and reason string.",
+  "contract": "Use `@model_validator(mode='after')`. If self.valid: if self.force_world_n is None or self.torque_world_nm is None or self.reason: raise ValueError('Valid samples require vectors and an empty reason'). Elif self.force_world_n is not None or self.torque_world_nm is not None or not self.reason: raise ValueError('Invalid samples require null vectors and a reason'). Return self. Keep <= 10 lines; test_validity <= 16 lines.",
+  "cases": [
+    {
+      "code": "import pytest\nident = {'case_id': 'c', 'candidate_id': 'k', 'case_hash': 'h', 'geometry_hash': 'g', 'revision': 0, 'generation': 0}\ns = Sample(schema='hawa-measurement-1', identity=ident, body_id='b', step=0, time_s=0.0, force_world_n=[1.0, 0.0, 0.0], torque_world_nm=[0.0, 0.0, 0.0], valid=True, reason='', quality='accepted')\nassert s.valid\nwith pytest.raises(ValueError, match='empty reason'):\n    Sample(schema='hawa-measurement-1', identity=ident, body_id='b', step=0, time_s=0.0, force_world_n=[1.0, 0.0, 0.0], torque_world_nm=[0.0, 0.0, 0.0], valid=True, reason='oops', quality='accepted')"
+    }
+  ],
+  "check": [
+    "def test_validity():",
+    "    ident = {'case_id': 'c', 'candidate_id': 'k', 'case_hash': 'h', 'geometry_hash': 'g', 'revision': 0, 'generation': 0}",
+    "    ",
+    "    # Valid case with vectors and empty reason",
+    "    s = Sample(schema='hawa-measurement-1', identity=ident, body_id='b', step=0, time_s=0.0,",
+    "               force_world_n=[1.0, 0.0, 0.0], torque_world_nm=[0.0, 0.0, 0.0],",
+    "               valid=True, reason='', quality='accepted')",
+    "    assert s.valid",
+    "    ",
+    "    # Invalid: valid=True but reason non-empty",
+    "    with pytest.raises(ValueError, match='empty reason'):",
+    "        Sample(schema='hawa-measurement-1', identity=ident, body_id='b', step=0, time_s=0.0,",
+    "               force_world_n=[1.0, 0.0, 0.0], torque_world_nm=[0.0, 0.0, 0.0],",
+    "               valid=True, reason='oops', quality='accepted')",
+    "    ",
+    "    # Invalid: valid=False but vectors present",
+    "    with pytest.raises(ValueError, match='null vectors'):",
+    "        Sample(schema='hawa-measurement-1', identity=ident, body_id='b', step=0, time_s=0.0,",
+    "               force_world_n=None, torque_world_nm=[0.0, 0.0, 0.0],",
+    "               valid=False, reason='some reason', quality='rejected')",
+    "    ",
+    "    # Invalid: valid=False but reason empty",
+    "    with pytest.raises(ValueError, match='a reason'):",
+    "        Sample(schema='hawa-measurement-1', identity=ident, body_id='b', step=0, time_s=0.0,",
+    "               force_world_n=None, torque_world_nm=None,",
+    "               valid=False, reason='', quality='rejected')"
+  ],
+  "verification": {
+    "nodeId": "hawa/measurements/Sample/validity",
+    "state": "passed",
+    "timestamp": 1795801810876,
+    "sourceHash": "sha256:aa29264d93cf5dec8052158654af6a224026ac73d6ddd51cf5206d568677be92",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from pydantic import model_validator"
+  ],
+  "code": [
+    "@model_validator(mode='after')",
+    "def validity(self) -> Sample:",
+    "    if self.valid:",
+    "        if self.force_world_n is None or self.torque_world_nm is None or self.reason:",
+    "            raise ValueError('Valid samples require vectors and an empty reason')",
+    "    elif self.force_world_n is not None or self.torque_world_nm is not None or not self.reason:",
+    "        raise ValueError('Invalid samples require null vectors and a reason')",
+    "    return self"
+  ]
+}
