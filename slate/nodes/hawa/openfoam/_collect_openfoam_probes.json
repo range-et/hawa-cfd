@@ -1,0 +1,86 @@
+{
+  "slate": 3,
+  "name": "_collect_openfoam_probes",
+  "language": "python",
+  "intent": "Locate latest postProcessing probe directory, parse scalar pressure & vector velocity, and compute pairs.",
+  "contract": "parse_probes_scalar, parse_probes_vector, and _pressure_pairs_from_probes are ALREADY in scope (do NOT import). Glob `probe_dirs = list((cdir / 'postProcessing' / 'probes').glob('*'))` (if empty raise RuntimeError('OpenFOAM postProcess did not write probe files for p and U')); `times = [float(path.name) for path in probe_dirs]`; require `all(math.isfinite(t) for t in times)` -> ValueError('Non-finite OpenFOAM probe directory time'); `latest = probe_dirs[int(np.argmax(times))]`; require `(latest / 'p').is_file() and (latest / 'U').is_file()` -> RuntimeError('OpenFOAM postProcess did not write matching probe files for p and U'). Set `count = len(bundle['probes'])`; parse `t_p, p_kin_vals = parse_probes_scalar((latest / 'p').read_text(encoding='utf-8'), count)` and `t_u, u_vals = parse_probes_vector((latest / 'U').read_text(encoding='utf-8'), count)`; if `t_p != t_u`: raise ValueError('OpenFOAM pressure and velocity sample times do not match'). Set `rho = float(bundle['density_kg_m3'])`; build `probes_out = {probe['id']: {'location_m': list(probe['location_m']), 'velocity_m_s': u_vec, 'pressure_kinematic_m2_s2': p_kin, 'pressure_pa': p_kin * rho} for probe, p_kin, u_vec in zip(bundle['probes'], p_kin_vals, u_vals)}`. Return `t_u, t_p, probes_out, _pressure_pairs_from_probes(bundle, probes_out)`. Keep <= 24 lines; test <= 14 lines.",
+  "context": [
+    "hawa/openfoam/parse_probes_scalar",
+    "hawa/openfoam/parse_probes_vector",
+    "hawa/openfoam/_pressure_pairs_from_probes"
+  ],
+  "cases": [
+    {
+      "code": "import pathlib, tempfile\nwith tempfile.TemporaryDirectory() as td:\n    d = pathlib.Path(td); pd = d / 'postProcessing' / 'probes' / '10'; pd.mkdir(parents=True)\n    (pd / 'p').write_text('10 0.5\\n'); (pd / 'U').write_text('10 (1 0 0)\\n')\n    tu, tp, pr, pa = _collect_openfoam_probes(d, {'density_kg_m3': 2.0, 'probes': [{'id': 'p0', 'location_m': [0.5, 0.5, 0.05]}]})\n    assert tu == 10.0 and pr['p0']['pressure_pa'] == 1.0 and pr['p0']['velocity_m_s'] == [1.0, 0.0, 0.0]"
+    }
+  ],
+  "check": [
+    "def test__collect_openfoam_probes():",
+    "    import pathlib, tempfile",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        d = pathlib.Path(td)",
+    "        pd = d / 'postProcessing' / 'probes' / '10'",
+    "        pd.mkdir(parents=True)",
+    "        (pd / 'p').write_text('10 0.5\\n')",
+    "        (pd / 'U').write_text('10 (1 0 0)\\n')",
+    "        tu, tp, pr, pa = _collect_openfoam_probes(d, {'density_kg_m3': 2.0, 'probes': [{'id': 'p0', 'location_m': [0.5, 0.5, 0.05]}]})",
+    "        assert tu == tp == 10.0",
+    "        assert pr['p0']['pressure_pa'] == pytest.approx(1.0)",
+    "        assert pr['p0']['velocity_m_s'] == pytest.approx([1.0, 0.0, 0.0])"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_collect_openfoam_probes",
+    "state": "passed",
+    "timestamp": 1795831418242,
+    "sourceHash": "sha256:afef32e20db63ab2ae16c7c57ec48f97b7a63689c6635d97743d500965a8df19",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 30,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple",
+    "import math",
+    "from pathlib import Path",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/openfoam/parse_probes_scalar",
+    "hawa/openfoam/parse_probes_vector",
+    "hawa/openfoam/_pressure_pairs_from_probes"
+  ],
+  "code": [
+    "def _collect_openfoam_probes(cdir: Path, bundle: Dict[str, Any]) -> Tuple[float, float, Dict[str, Any], Dict[str, Any]]:",
+    "    probe_dirs = list((cdir / 'postProcessing' / 'probes').glob('*'))",
+    "    if not probe_dirs:",
+    "        raise RuntimeError('OpenFOAM postProcess did not write probe files for p and U')",
+    "    times = [float(path.name) for path in probe_dirs]",
+    "    if not all(math.isfinite(t) for t in times):",
+    "        raise ValueError('Non-finite OpenFOAM probe directory time')",
+    "    latest = probe_dirs[int(np.argmax(times))]",
+    "    if not (latest / 'p').is_file() or not (latest / 'U').is_file():",
+    "        raise RuntimeError('OpenFOAM postProcess did not write matching probe files for p and U')",
+    "    count = len(bundle['probes'])",
+    "    t_p, p_kin_vals = parse_probes_scalar((latest / 'p').read_text(encoding='utf-8'), count)",
+    "    t_u, u_vals = parse_probes_vector((latest / 'U').read_text(encoding='utf-8'), count)",
+    "    if t_p != t_u:",
+    "        raise ValueError('OpenFOAM pressure and velocity sample times do not match')",
+    "    rho = float(bundle['density_kg_m3'])",
+    "    probes_out = {",
+    "        probe['id']: {",
+    "            'location_m': list(probe['location_m']),",
+    "            'velocity_m_s': u_vec,",
+    "            'pressure_kinematic_m2_s2': p_kin,",
+    "            'pressure_pa': p_kin * rho",
+    "        }",
+    "        for probe, p_kin, u_vec in zip(bundle['probes'], p_kin_vals, u_vals)",
+    "    }",
+    "    return t_u, t_p, probes_out, _pressure_pairs_from_probes(bundle, probes_out)"
+  ]
+}

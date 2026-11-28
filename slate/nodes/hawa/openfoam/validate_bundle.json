@@ -1,0 +1,71 @@
+{
+  "slate": 3,
+  "name": "validate_bundle",
+  "language": "python",
+  "intent": "Validate an OpenFOAM physical-case bundle payload in strict Python mode.",
+  "contract": "OpenFoamCaseBundle is ALREADY in scope. Return annotation MUST stay `-> Any` (S-513 validate_call compatibility with Pydantic alias schema). Lazily `import hawa.motion as _motion` and return `_motion.check(OpenFoamCaseBundle, data, 'OpenFOAM case bundle')`. Keep <= 4 lines; test <= 14 lines.",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/OpenFoamCaseBundle",
+    "hawa/openfoam/OpenFoamCaseBundle/validate_physical_contract"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\np = lambda f, t: {'id': f, 'face': f, 'condition': {'type': t}}\nd = dict(schema='hawa-openfoam-case-1', case_id='c', description='d', dimensions=2, domain_origin_m=[0.0,0.0,0.0], domain_size_m=[1.0,1.0,0.1], density_kg_m3=1.0, kinematic_viscosity_m2_s=0.1, reference_speed_m_s=1.0, reference_length_m=1.0, initial_velocity_m_s=[0.0,0.0,0.0], boundaries=[p('x-','wall'), p('x+','wall'), p('y-','wall'), p('y+','wall'), p('z-','periodic'), p('z+','periodic')], probes=[{'id':'p0','location_m':[0.5,0.5,0.05]}], mesh={'cells':[4,4,1],'p_ref_cell':0})\nassert validate_bundle(d).case_id == 'c'"
+    }
+  ],
+  "check": [
+    "def test_validate_bundle():",
+    "    p = lambda f, t: {'id': f, 'face': f, 'condition': {'type': t}}",
+    "    d = dict(",
+    "        schema='hawa-openfoam-case-1',",
+    "        case_id='c',",
+    "        description='d',",
+    "        dimensions=2,",
+    "        domain_origin_m=[0.0, 0.0, 0.0],",
+    "        domain_size_m=[1.0, 1.0, 0.1],",
+    "        density_kg_m3=1.0,",
+    "        kinematic_viscosity_m2_s=0.1,",
+    "        reference_speed_m_s=1.0,",
+    "        reference_length_m=1.0,",
+    "        initial_velocity_m_s=[0.0, 0.0, 0.0],",
+    "        boundaries=[p('x-', 'wall'), p('x+', 'wall'), p('y-', 'wall'), p('y+', 'wall'), p('z-', 'periodic'), p('z+', 'periodic')],",
+    "        probes=[{'id': 'p0', 'location_m': [0.5, 0.5, 0.05]}],",
+    "        mesh={'cells': [4, 4, 1], 'p_ref_cell': 0}",
+    "    )",
+    "    result = validate_bundle(d)",
+    "    assert result.case_id == 'c'",
+    "    assert result.dimensions == 2",
+    "    assert result.domain_origin_m == pytest.approx([0.0, 0.0, 0.0])",
+    "    assert result.domain_size_m == pytest.approx([1.0, 1.0, 0.1])"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/validate_bundle",
+    "state": "passed",
+    "timestamp": 1795827106807,
+    "sourceHash": "sha256:10323313b24e46fa64ecfebd9bd0ae2ad93b0f430e2a9d9948171887567874be",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 10,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/OpenFoamCaseBundle",
+    "hawa/openfoam/OpenFoamCaseBundle/validate_physical_contract"
+  ],
+  "code": [
+    "def validate_bundle(data: Any) -> Any:",
+    "    import hawa.motion as _motion",
+    "    return _motion.check(OpenFoamCaseBundle, data, 'OpenFOAM case bundle')"
+  ]
+}

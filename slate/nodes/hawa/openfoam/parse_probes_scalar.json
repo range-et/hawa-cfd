@@ -1,0 +1,77 @@
+{
+  "slate": 3,
+  "name": "parse_probes_scalar",
+  "language": "python",
+  "intent": "Parse latest-time OpenFOAM scalar probe data row and reject empty or non-finite values.",
+  "contract": "Filter rows = [line.strip() for line in text.splitlines() if line.strip() and not line.lstrip().startswith('#')]; if not rows: raise ValueError('OpenFOAM scalar probe output contains no data rows'). Split tokens = rows[-1].split(); if len(tokens) != expected_count + 1: raise ValueError(f'Expected {expected_count} scalar probe values, got {len(tokens) - 1}'). Parse time_val = float(tokens[0]) and values = [float(tok) for tok in tokens[1:]]; check BOTH `not math.isfinite(time_val) or not all(math.isfinite(v) for v in values)` -> raise ValueError('Non-finite value in OpenFOAM scalar probe output'). Return time_val, values. Keep <= 14 lines; test <= 10 lines.",
+  "cases": [
+    {
+      "code": "t, v = parse_probes_scalar('# header\\n5.0 0.1 0.2\\n', 2)\nassert t == 5.0 and v == [0.1, 0.2]"
+    }
+  ],
+  "check": [
+    "def test_parse_probes_scalar():",
+    "    # Case \"case_1\"",
+    "    t, v = parse_probes_scalar('# header\\n5.0 0.1 0.2\\n', 2)",
+    "    assert t == pytest.approx(5.0) and v == pytest.approx([0.1, 0.2])",
+    "    ",
+    "    # Empty data rows",
+    "    try:",
+    "        parse_probes_scalar('# header\\n', 2)",
+    "        assert False, \"Should raise ValueError\"",
+    "    except ValueError as e:",
+    "        assert 'no data rows' in str(e)",
+    "    ",
+    "    # Wrong token count",
+    "    try:",
+    "        parse_probes_scalar('1.0 2.0\\n', 2)",
+    "        assert False, \"Should raise ValueError\"",
+    "    except ValueError as e:",
+    "        assert 'Expected 2 scalar probe values, got 1' in str(e)",
+    "    ",
+    "    # Non-finite value",
+    "    try:",
+    "        parse_probes_scalar('inf 1.0 2.0\\n', 2)",
+    "        assert False, \"Should raise ValueError\"",
+    "    except ValueError as e:",
+    "        assert 'Non-finite' in str(e)"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/parse_probes_scalar",
+    "state": "passed",
+    "timestamp": 1795826892632,
+    "sourceHash": "sha256:a08d4a42d5fc4cf70186e96306696dcc4e85bf3825e4995a7bd32c1bb9156279",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 26,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import List, Tuple",
+    "import math"
+  ],
+  "code": [
+    "def parse_probes_scalar(text: str, expected_count: int) -> Tuple[float, List[float]]:",
+    "    rows = [line.strip() for line in text.splitlines() if line.strip() and not line.lstrip().startswith('#')]",
+    "    if not rows:",
+    "        raise ValueError('OpenFOAM scalar probe output contains no data rows')",
+    "    ",
+    "    tokens = rows[-1].split()",
+    "    if len(tokens) != expected_count + 1:",
+    "        raise ValueError(f'Expected {expected_count} scalar probe values, got {len(tokens) - 1}')",
+    "    ",
+    "    time_val = float(tokens[0])",
+    "    values = [float(tok) for tok in tokens[1:]]",
+    "    ",
+    "    if not math.isfinite(time_val) or not all(math.isfinite(v) for v in values):",
+    "        raise ValueError('Non-finite value in OpenFOAM scalar probe output')",
+    "    ",
+    "    return time_val, values"
+  ]
+}

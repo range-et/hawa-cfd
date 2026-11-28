@@ -1,0 +1,72 @@
+{
+  "slate": 3,
+  "name": "_channel_spec",
+  "language": "python",
+  "intent": "Build WindFlow Poiseuille channel spec dictionary and probe locations.",
+  "contract": "Build patches = [{'id': 'inlet', 'face': 'x-', 'condition': {'type': 'velocity', 'velocity': [float(u_max), 0.0, 0.0], 'profile': 'parabolic', 'profile_axis': 1}}, {'id': 'outlet', 'face': 'x+', 'condition': {'type': 'pressure', 'pressure_pa': 0.0}}, {'id': 'bottom', 'face': 'y-', 'condition': {'type': 'wall', 'velocity': [0.0, 0.0, 0.0]}}, {'id': 'top', 'face': 'y+', 'condition': {'type': 'wall', 'velocity': [0.0, 0.0, 0.0]}}, {'id': 'back', 'face': 'z-', 'condition': {'type': 'periodic'}}, {'id': 'front', 'face': 'z+', 'condition': {'type': 'periodic'}}]. Build spec = {'shape': [nx_cells + 1, ny_cells + 1, nz_nodes], 'dx': dx, 'speed': float(u_max), 'viscosity': float(nu), 'density': float(rho), 'mach': float(mach), 'collision': 'bgk', 'initial_velocity': [float(2.0 * u_max / 3.0), 0.0, 0.0], 'boundary_method': 'hawa-nee-v1', 'boundary_set': {'schema': 1, 'patches': patches}}. Return spec. Keep <= 18 lines; test <= 10 lines.",
+  "context": [
+    "hawa/openfoam/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "s = _channel_spec(4, 2, 4, 0.5, 1.0, 0.1, 1.2, 0.05)\nassert s['shape'] == [5, 3, 4] and len(s['boundary_set']['patches']) == 6"
+    }
+  ],
+  "check": [
+    "def test__channel_spec():",
+    "    s = _channel_spec(4, 2, 4, 0.5, 1.2, 0.05, 1.0, 0.1)",
+    "    assert s['shape'] == [5, 3, 4]",
+    "    assert len(s['boundary_set']['patches']) == 6",
+    "    assert s['speed'] == pytest.approx(1.2)",
+    "    assert s['viscosity'] == pytest.approx(0.05)",
+    "    assert s['density'] == pytest.approx(1.0)",
+    "    assert s['mach'] == pytest.approx(0.1)",
+    "    assert s['initial_velocity'][0] == pytest.approx(2.0 * 1.2 / 3.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_channel_spec",
+    "state": "passed",
+    "timestamp": 1795828846084,
+    "sourceHash": "sha256:9340227c48451b36711a464e716a8d6126fee6c47755d4c6a0ce32abed1590ad",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 13,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude"
+  ],
+  "code": [
+    "def _channel_spec(nx_cells: int, ny_cells: int, nz_nodes: int, dx: float, u_max: float, nu: float, rho: float, mach: float) -> Dict[str, Any]:",
+    "    patches = [",
+    "        {'id': 'inlet', 'face': 'x-', 'condition': {'type': 'velocity', 'velocity': [u_max, 0.0, 0.0], 'profile': 'parabolic', 'profile_axis': 1}},",
+    "        {'id': 'outlet', 'face': 'x+', 'condition': {'type': 'pressure', 'pressure_pa': 0.0}},",
+    "        {'id': 'bottom', 'face': 'y-', 'condition': {'type': 'wall', 'velocity': [0.0, 0.0, 0.0]}},",
+    "        {'id': 'top', 'face': 'y+', 'condition': {'type': 'wall', 'velocity': [0.0, 0.0, 0.0]}},",
+    "        {'id': 'back', 'face': 'z-', 'condition': {'type': 'periodic'}},",
+    "        {'id': 'front', 'face': 'z+', 'condition': {'type': 'periodic'}}",
+    "    ]",
+    "    spec = {",
+    "        'shape': [nx_cells + 1, ny_cells + 1, nz_nodes],",
+    "        'dx': dx,",
+    "        'speed': float(u_max),",
+    "        'viscosity': float(nu),",
+    "        'density': float(rho),",
+    "        'mach': float(mach),",
+    "        'collision': 'bgk',",
+    "        'initial_velocity': [float(2.0 * u_max / 3.0), 0.0, 0.0],",
+    "        'boundary_method': 'hawa-nee-v1',",
+    "        'boundary_set': {'schema': 1, 'patches': patches}",
+    "    }",
+    "    return spec"
+  ]
+}

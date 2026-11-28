@@ -1,0 +1,107 @@
+{
+  "slate": 3,
+  "name": "_render_solver_dicts",
+  "language": "python",
+  "intent": "Render system/controlDict, system/fvSchemes, system/fvSolution, and system/probes OpenFOAM files.",
+  "contract": "_FOAM_HEADER, _render_control_and_schemes, and _render_fv_solution are ALREADY in scope. Extract rho = bundle['density_kg_m3'], mesh = bundle['mesh'], solver = mesh.get('solver', 'simpleFoam'), max_iters = int(mesh.get('max_iterations', 1000)), delta_t = float(mesh.get('delta_t', 1.0)), res_tol = float(mesh.get('residual_tolerance', 1e-9)). Set ddt_scheme = 'steadyState' if solver == 'simpleFoam' else 'Euler'; div_u = 'bounded Gauss linearUpwind grad(U)' if solver == 'simpleFoam' else 'Gauss linear'. Call `ctrl, schemes = _render_control_and_schemes(solver, max_iters, delta_t, ddt_scheme, div_u)`. Build `p_ref_lines = ''` and if `mesh.get('p_ref_cell') is not None`: `p_ref_lines = f\"    pRefCell        {int(mesh['p_ref_cell'])};\\n    pRefValue       {float(mesh.get('p_ref_value', 0.0)) / float(rho):.12g};\\n\"` (MUST use `.get('p_ref_value', 0.0)` and divide by `float(rho)`!). Build `probe_lines = '\\n'.join(f\"    ({p['location_m'][0]:.12g} {p['location_m'][1]:.12g} {p['location_m'][2]:.12g})\" for p in bundle['probes'])`. Build `probes_dict = _FOAM_HEADER.format(cls='dictionary', obj='probes') + 'type            probes;\\nlibs            (sampling);\\nfields          (p U);\\ninterpolationScheme cellPoint;\\nprobeLocations\\n(\\n' + probe_lines + '\\n);\\n'`. Return {'system/controlDict': ctrl, 'system/fvSchemes': schemes, 'system/fvSolution': _render_fv_solution(res_tol, p_ref_lines), 'system/probes': probes_dict}. Keep <= 24 lines; test both with and without p_ref_value in <= 14 lines.",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_render_control_and_schemes",
+    "hawa/openfoam/_render_fv_solution"
+  ],
+  "cases": [
+    {
+      "code": "b = {'density_kg_m3': 2.0, 'probes': [{'id':'p0','location_m':[0.5,0.5,0.05]}], 'mesh': {'solver':'simpleFoam','max_iterations':10,'delta_t':1.0,'residual_tolerance':1e-7,'p_ref_cell':0}}\nout = _render_solver_dicts(b)\nassert 'probeLocations' in out['system/probes'] and 'pRefCell' in out['system/fvSolution']"
+    }
+  ],
+  "check": [
+    "def test__render_solver_dicts():",
+    "    # Case with p_ref_cell and default p_ref_value",
+    "    b1 = {",
+    "        'density_kg_m3': 2.0,",
+    "        'probes': [{'id': 'p0', 'location_m': [0.5, 0.5, 0.05]}],",
+    "        'mesh': {",
+    "            'solver': 'simpleFoam',",
+    "            'max_iterations': 10,",
+    "            'delta_t': 1.0,",
+    "            'residual_tolerance': 1e-7,",
+    "            'p_ref_cell': 0",
+    "        }",
+    "    }",
+    "    out1 = _render_solver_dicts(b1)",
+    "    assert 'probeLocations' in out1['system/probes']",
+    "    assert 'pRefCell' in out1['system/fvSolution']",
+    "    assert 'pRefValue' in out1['system/fvSolution']",
+    "    assert '0.0' in out1['system/fvSolution']  # p_ref_value=0.0 / rho=2.0 = 0.0",
+    "",
+    "    # Case with explicit p_ref_value",
+    "    b2 = {",
+    "        'density_kg_m3': 1.225,",
+    "        'probes': [{'id': 'p1', 'location_m': [1.0, 0.0, 0.0]}],",
+    "        'mesh': {",
+    "            'solver': 'pimpleFoam',",
+    "            'max_iterations': 50,",
+    "            'delta_t': 0.01,",
+    "            'residual_tolerance': 1e-6,",
+    "            'p_ref_cell': 5,",
+    "            'p_ref_value': 101325.0",
+    "        }",
+    "    }",
+    "    out2 = _render_solver_dicts(b2)",
+    "    assert 'probeLocations' in out2['system/probes']",
+    "    assert 'pRefCell        5;' in out2['system/fvSolution']",
+    "    expected_pref = 101325.0 / 1.225",
+    "    assert f\"pRefValue       {expected_pref:.12g};\" in out2['system/fvSolution']"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_render_solver_dicts",
+    "state": "passed",
+    "timestamp": 1795830206686,
+    "sourceHash": "sha256:dbd0d2dc036ff7f9a4ca6195cf4432a50ba108d0461691d363dc59277a4e35b4",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 20,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "from typing import Tuple",
+    "from typing import Dict",
+    "from typing import Any"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_render_control_and_schemes",
+    "hawa/openfoam/_render_fv_solution"
+  ],
+  "code": [
+    "def _render_solver_dicts(bundle: Dict[str, Any]) -> Dict[str, str]:",
+    "    rho = bundle['density_kg_m3']",
+    "    mesh = bundle['mesh']",
+    "    solver = mesh.get('solver', 'simpleFoam')",
+    "    max_iters = int(mesh.get('max_iterations', 1000))",
+    "    delta_t = float(mesh.get('delta_t', 1.0))",
+    "    res_tol = float(mesh.get('residual_tolerance', 1e-9))",
+    "    ddt_scheme = 'steadyState' if solver == 'simpleFoam' else 'Euler'",
+    "    div_u = 'bounded Gauss linearUpwind grad(U)' if solver == 'simpleFoam' else 'Gauss linear'",
+    "    ctrl, schemes = _render_control_and_schemes(solver, max_iters, delta_t, ddt_scheme, div_u)",
+    "    p_ref_lines = ''",
+    "    if mesh.get('p_ref_cell') is not None:",
+    "        p_ref_val = float(mesh.get('p_ref_value', 0.0)) / float(rho)",
+    "        p_ref_lines = f\"    pRefCell        {int(mesh['p_ref_cell'])};\\n    pRefValue       {p_ref_val:.12g};\\n\"",
+    "    probe_lines = '\\n'.join(f\"    ({p['location_m'][0]:.12g} {p['location_m'][1]:.12g} {p['location_m'][2]:.12g})\" for p in bundle['probes'])",
+    "    probes_dict = _FOAM_HEADER.format(cls='dictionary', obj='probes') + 'type            probes;\\nlibs            (sampling);\\nfields          (p U);\\ninterpolationScheme cellPoint;\\nprobeLocations\\n(\\n' + probe_lines + '\\n);\\n'",
+    "    return {",
+    "        'system/controlDict': ctrl,",
+    "        'system/fvSchemes': schemes,",
+    "        'system/fvSolution': _render_fv_solution(res_tol, p_ref_lines),",
+    "        'system/probes': probes_dict",
+    "    }"
+  ]
+}

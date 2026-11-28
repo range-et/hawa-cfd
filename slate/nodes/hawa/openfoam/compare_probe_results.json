@@ -1,0 +1,112 @@
+{
+  "slate": 3,
+  "name": "compare_probe_results",
+  "language": "python",
+  "intent": "Aggregate normalized L2/Linf probe and pressure-pair errors and apply optional comparison tolerances.",
+  "contract": "validate_bundle, _compare_probes, and _compare_pressure_pairs are ALREADY in scope (do NOT import). Call validate_bundle(bundle). Reject negative or non-finite velocity_tol/pressure_tol -> ValueError('Comparison tolerances must be finite and nonnegative'). Compute u_ref = float(bundle['reference_speed_m_s']), q_ref = 0.5 * float(bundle['density_kg_m3']) * u_ref * u_ref; require finite positive q_ref -> ValueError('Comparison pressure scale must be finite and positive'). Call `probe_entries, u_errs = _compare_probes(bundle, hawa_result, openfoam_result, analytic, u_ref)` and `pair_rows, dp_errs = _compare_pressure_pairs(bundle, hawa_result, openfoam_result, analytic, q_ref)`. Compute `u_l2 = float(math.sqrt(sum(e * e for e in u_errs) / len(u_errs)))`, `u_linf = float(max(u_errs))`, `dp_linf = float(max(dp_errs)) if dp_errs else 0.0`. Build `failures = []`: if `velocity_tol is not None`: for `row` in `probe_entries`: if `row['norm_velocity_err'] > velocity_tol`: `failures.append(f\"probe {row['id']} norm_velocity_err {row['norm_velocity_err']:.4g} > {velocity_tol}\")`; if `pressure_tol is not None`: for `row` in `pair_rows`: if `row['norm_delta_p_err'] > pressure_tol`: `failures.append(f\"pair {row['id']} norm_delta_p_err {row['norm_delta_p_err']:.4g} > {pressure_tol}\")`; if `row['norm_gradient_err'] > pressure_tol`: `failures.append(f\"pair {row['id']} norm_gradient_err {row['norm_gradient_err']:.4g} > {pressure_tol}\")` (EXACT strings containing `'norm_velocity_err'`, `'norm_delta_p_err'`, `'norm_gradient_err'`!). Build EXACT dict: `result = {'case_id': bundle['case_id'], 'velocity_l2_norm': u_l2, 'velocity_linf_norm': u_linf, 'pressure_pair_linf_norm': dp_linf, 'passed': len(failures) == 0, 'failures': failures, 'probes': probe_entries, 'pressure_pairs': pair_rows}`. Validate `json.dumps(result, allow_nan=False)` and return `result`. Keep <= 34 lines. In test_compare_probe_results(), NEVER import from `hawa.motion` or `OpenFoamCaseBundle` — call `compare_probe_results(b, h, o, velocity_tol=0.1)` with dict fixtures directly; test `failures` in <= 14 lines.",
+  "context": [
+    "hawa/openfoam/validate_bundle",
+    "hawa/openfoam/_compare_probes",
+    "hawa/openfoam/_compare_pressure_pairs"
+  ],
+  "cases": [
+    {
+      "code": "p = lambda f, t: {'id': f, 'face': f, 'condition': {'type': t}}\nb = {'schema': 'hawa-openfoam-case-1', 'case_id': 'c', 'description': 'd', 'dimensions': 2, 'domain_origin_m': [0.0,0.0,0.0], 'domain_size_m': [1.0,1.0,0.1], 'density_kg_m3': 2.0, 'kinematic_viscosity_m2_s': 0.1, 'reference_speed_m_s': 1.0, 'reference_length_m': 1.0, 'initial_velocity_m_s': [0.0,0.0,0.0], 'boundaries': [p('x-','wall'), p('x+','wall'), p('y-','wall'), p('y+','wall'), p('z-','periodic'), p('z+','periodic')], 'probes':[{'id':'p0','location_m':[0.5,0.5,0.05]}], 'mesh': {'cells': [2,2,1], 'p_ref_cell': 0}}\nh = {'probes': {'p0': {'velocity_m_s': [1.0, 0.0, 0.0], 'pressure_pa': 0.0}}, 'pressure_pairs': {}}\no = {'probes': {'p0': {'velocity_m_s': [0.5, 0.0, 0.0], 'pressure_pa': 0.0}}, 'pressure_pairs': {}}\nr = compare_probe_results(b, h, o, velocity_tol=0.1)\nassert r['passed'] is False and abs(r['velocity_l2_norm'] - 0.5) < 1e-12"
+    }
+  ],
+  "check": [
+    "def test_compare_probe_results():",
+    "    p = lambda f, t: {'id': f, 'face': f, 'condition': {'type': t}}",
+    "    b = {",
+    "        'schema': 'hawa-openfoam-case-1',",
+    "        'case_id': 'c',",
+    "        'description': 'd',",
+    "        'dimensions': 2,",
+    "        'domain_origin_m': [0.0, 0.0, 0.0],",
+    "        'domain_size_m': [1.0, 1.0, 0.1],",
+    "        'density_kg_m3': 2.0,",
+    "        'kinematic_viscosity_m2_s': 0.1,",
+    "        'reference_speed_m_s': 1.0,",
+    "        'reference_length_m': 1.0,",
+    "        'initial_velocity_m_s': [0.0, 0.0, 0.0],",
+    "        'boundaries': [p('x-', 'wall'), p('x+', 'wall'), p('y-', 'wall'), p('y+', 'wall'), p('z-', 'periodic'), p('z+', 'periodic')],",
+    "        'probes': [{'id': 'p0', 'location_m': [0.5, 0.5, 0.05]}],",
+    "        'mesh': {'cells': [2, 2, 1], 'p_ref_cell': 0}",
+    "    }",
+    "    h = {'probes': {'p0': {'velocity_m_s': [1.0, 0.0, 0.0], 'pressure_pa': 0.0}}, 'pressure_pairs': {}}",
+    "    o = {'probes': {'p0': {'velocity_m_s': [0.5, 0.0, 0.0], 'pressure_pa': 0.0}}, 'pressure_pairs': {}}",
+    "    r = compare_probe_results(b, h, o, velocity_tol=0.1)",
+    "    assert r['passed'] is False",
+    "    assert abs(r['velocity_l2_norm'] - 0.5) < 1e-12",
+    "    assert len(r['failures']) == 1",
+    "    assert 'norm_velocity_err' in r['failures'][0]"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/compare_probe_results",
+    "state": "passed",
+    "timestamp": 1795831719336,
+    "sourceHash": "sha256:ab238c6d538a15cb7d301b782003b5a5a2116188ea2f2a73906e398f29f6eb88",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 38,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import json",
+    "import math"
+  ],
+  "uses": [
+    "hawa/openfoam/validate_bundle",
+    "hawa/openfoam/_compare_probes",
+    "hawa/openfoam/_compare_pressure_pairs"
+  ],
+  "code": [
+    "def compare_probe_results(bundle: Dict[str, Any], hawa_result: Dict[str, Any], openfoam_result: Dict[str, Any], analytic: Any = None, velocity_tol: Any = None, pressure_tol: Any = None) -> Dict[str, Any]:",
+    "    validate_bundle(bundle)",
+    "    if velocity_tol is not None:",
+    "        if not (isinstance(velocity_tol, (int, float)) and math.isfinite(velocity_tol) and velocity_tol >= 0):",
+    "            raise ValueError('Comparison tolerances must be finite and nonnegative')",
+    "    if pressure_tol is not None:",
+    "        if not (isinstance(pressure_tol, (int, float)) and math.isfinite(pressure_tol) and pressure_tol >= 0):",
+    "            raise ValueError('Comparison tolerances must be finite and nonnegative')",
+    "    u_ref = float(bundle['reference_speed_m_s'])",
+    "    q_ref = 0.5 * float(bundle['density_kg_m3']) * u_ref * u_ref",
+    "    if not (math.isfinite(q_ref) and q_ref > 0):",
+    "        raise ValueError('Comparison pressure scale must be finite and positive')",
+    "    probe_entries, u_errs = _compare_probes(bundle, hawa_result, openfoam_result, analytic, u_ref)",
+    "    pair_rows, dp_errs = _compare_pressure_pairs(bundle, hawa_result, openfoam_result, analytic, q_ref)",
+    "    u_l2 = float(math.sqrt(sum(e * e for e in u_errs) / len(u_errs))) if u_errs else 0.0",
+    "    u_linf = float(max(u_errs)) if u_errs else 0.0",
+    "    dp_linf = float(max(dp_errs)) if dp_errs else 0.0",
+    "    failures = []",
+    "    if velocity_tol is not None:",
+    "        for row in probe_entries:",
+    "            if row['norm_velocity_err'] > velocity_tol:",
+    "                failures.append(f\"probe {row['id']} norm_velocity_err {row['norm_velocity_err']:.4g} > {velocity_tol}\")",
+    "    if pressure_tol is not None:",
+    "        for row in pair_rows:",
+    "            if row['norm_delta_p_err'] > pressure_tol:",
+    "                failures.append(f\"pair {row['id']} norm_delta_p_err {row['norm_delta_p_err']:.4g} > {pressure_tol}\")",
+    "            if row['norm_gradient_err'] > pressure_tol:",
+    "                failures.append(f\"pair {row['id']} norm_gradient_err {row['norm_gradient_err']:.4g} > {pressure_tol}\")",
+    "    result = {",
+    "        'case_id': bundle['case_id'],",
+    "        'velocity_l2_norm': u_l2,",
+    "        'velocity_linf_norm': u_linf,",
+    "        'pressure_pair_linf_norm': dp_linf,",
+    "        'passed': len(failures) == 0,",
+    "        'failures': failures,",
+    "        'probes': probe_entries,",
+    "        'pressure_pairs': pair_rows",
+    "    }",
+    "    json.dumps(result, allow_nan=False)",
+    "    return result"
+  ]
+}

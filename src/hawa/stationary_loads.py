@@ -20,7 +20,7 @@ MAX_GRID_CELLS = 500000
 
 # slate: nodes/hawa/stationary_loads/_validate_body_ownership
 # intent: Validate 1..4 disjoint interior body index sets, face padding, and inter-body link separation.
-# contract: Require isinstance(body_indices, dict) and 1 <= len(body_indices) <= 4 else raise ValueError('Provide 1..4 named body index sets'). Allocate owner = np.zeros(shape, dtype=np.int8), count = math.prod(shape). Loop number, (body_id, indices) in enumerate(body_indices.items(), 1): verify isinstance(body_id, str) and body_id and isinstance(indices, list) and indices and all(type(i) is int and 0 <= i < count for i in indices) and len(set(indices)) == len(indices) else ValueError('Body IDs and solid index sets must be nonempty, unique and valid'); coords = np.asarray(np.unravel_index(indices, shape)).T; if np.any(coords == 0) or np.any(coords == np.asarray(shape) - 1): raise ValueError('Bodies need one clear node layer at every domain face'); flat = owner.reshape(-1); if np.any(flat[indices]): raise ValueError('Body solid sets overlap'); flat[indices] = number. Check set(np.flatnonzero(owner)) == set(solid) else raise ValueError('Body union must equal the case obstacle set'). Build boundary_nodes = np.zeros(shape, dtype=bool) marking wall/slip faces (face // 2 axis, -1 if face % 2 else 0). Loop e in lt.D3Q19().e: skip if not any(e); offset = tuple(int(v) for v in e); if np.any((owner > 0) & np.roll(boundary_nodes, offset, (0, 1, 2))): raise ValueError('Bodies require fluid padding, not wall/slip boundary nodes'); neighbour = np.roll(owner, offset, (0, 1, 2)); if np.any((owner > 0) & (neighbour > 0) & (owner != neighbour)): raise ValueError('Differently named bodies touch along a D3Q19 link'). Return owner. Keep <= 36 lines, test__validate_body_ownership <= 15 lines.
+# contract: Require isinstance(body_indices, dict) and 1 <= len(body_indices) <= 4 else raise ValueError('Provide 1..4 named body index sets'). Allocate owner = np.zeros(shape, dtype=np.int8), count = math.prod(shape). Loop number, (body_id, indices) in enumerate(body_indices.items(), 1): verify isinstance(body_id, str) and body_id and isinstance(indices, list) and indices and all(type(i) is int and 0 <= i < count for i in indices) and len(set(indices)) == len(indices) else ValueError('Body IDs and solid index sets must be nonempty, unique and valid'); coords = np.asarray(np.unravel_index(indices, shape)).T; if np.any(coords == 0) or np.any(coords == np.asarray(shape) - 1): raise ValueError('Bodies need one clear node layer at every domain face'); flat = owner.reshape(-1); if np.any(flat[indices]): raise ValueError('Body solid sets overlap'); flat[indices] = number. Check set(np.flatnonzero(owner)) == set(solid) else raise ValueError('Body union must equal the case obstacle set'). Build boundary_nodes = np.zeros(shape, dtype=bool); for face, kind in enumerate(boundaries): if kind in ('wall', 'slip'): axis, side = face // 2, (-1 if face % 2 else 0) and mark that axis slice True (axis 0 -> [side, :, :], axis 1 -> [:, side, :], axis 2 -> [:, :, side]). Loop e in lt.D3Q19().e: skip if not any(e); offset = tuple(int(v) for v in e); if np.any((owner > 0) & np.roll(boundary_nodes, offset, (0, 1, 2))): raise ValueError('Bodies require fluid padding, not wall/slip boundary nodes'); neighbour = np.roll(owner, offset, (0, 1, 2)); if np.any((owner > 0) & (neighbour > 0) & (owner != neighbour)): raise ValueError('Differently named bodies touch along a D3Q19 link'). Return owner. Keep <= 38 lines, test__validate_body_ownership <= 15 lines.
 def _validate_body_ownership(shape: List[int], solid: List[int], boundaries: List[str], body_indices: Any) -> np.ndarray:
     if not isinstance(body_indices, dict) or not (1 <= len(body_indices) <= 4):
         raise ValueError('Provide 1..4 named body index sets')
@@ -29,8 +29,10 @@ def _validate_body_ownership(shape: List[int], solid: List[int], boundaries: Lis
     count = math.prod(shape)
     
     for number, (body_id, indices) in enumerate(body_indices.items(), 1):
-        if not (isinstance(body_id, str) and body_id and isinstance(indices, list) and indices and
-                all(type(i) is int and 0 <= i < count for i in indices) and len(set(indices)) == len(indices)):
+        if not (isinstance(body_id, str) and body_id and 
+                isinstance(indices, list) and indices and 
+                all(type(i) is int and 0 <= i < count for i in indices) and 
+                len(set(indices)) == len(indices)):
             raise ValueError('Body IDs and solid index sets must be nonempty, unique and valid')
         
         coords = np.asarray(np.unravel_index(indices, shape)).T
@@ -46,15 +48,15 @@ def _validate_body_ownership(shape: List[int], solid: List[int], boundaries: Lis
         raise ValueError('Body union must equal the case obstacle set')
     
     boundary_nodes = np.zeros(shape, dtype=bool)
-    for face in boundaries:
-        axis = ['inlet', 'outlet', 'slip'].index(face) // 2
-        side = -1 if ['inlet', 'outlet', 'slip'].index(face) % 2 else 0
-        if axis == 0:
-            boundary_nodes[side, :, :] = True
-        elif axis == 1:
-            boundary_nodes[:, side, :] = True
-        else:
-            boundary_nodes[:, :, side] = True
+    for face, kind in enumerate(boundaries):
+        if kind in ('wall', 'slip'):
+            axis, side = face // 2, (-1 if face % 2 else 0)
+            if axis == 0:
+                boundary_nodes[side, :, :] = True
+            elif axis == 1:
+                boundary_nodes[:, side, :] = True
+            else:
+                boundary_nodes[:, :, side] = True
     
     for e in lt.D3Q19().e:
         if not any(e):
@@ -151,9 +153,10 @@ class StationaryLoads(lt.BounceBackBoundary):
 
     # slate: nodes/hawa/stationary_loads/StationaryLoads/__init__
     # intent: Validate CPU case, units, solid mask, world basis, and precompute per-body bounce-back links.
-    # contract: validate_case, world_basis, Body, check are ALREADY in scope (do NOT import). Call owner = validate_case(spec, body_indices, str(flow.context.device)). Check getattr(flow, 'spec', None) == spec else ValueError('Collector case must match actual flow specification'); flow.stencil.q == 19 and flow.stencil.d == 3 and tuple(flow.resolution) == tuple(spec['shape']) else ValueError('Collector requires matching D3Q19 flow'); flow.f.dtype in (torch.float32, torch.float64) else ValueError('Collector supports CPU float32 or float64'); isinstance(bodies, list) and 1 <= len(bodies) <= 4 else ValueError('Provide body moment references'). Parse parsed = [check(Body, b, 'Body') for b in bodies]; check [b.body_id for b in parsed] == list(body_indices) else ValueError('Body reference order must match ownership IDs'); check type(capacity) is int and 1 <= capacity <= 100000 else ValueError('History capacity must be 1..100000'). Call origin, transform = world_basis(origin_world_m, basis); mask = torch.as_tensor(owner > 0, dtype=torch.bool, device='cpu'); check torch.equal(mask, flow.solid) else ValueError('Flow solid mask differs from declared ownership'). Call super().__init__(mask); set self.flow=flow, self.capacity=capacity, self.history=deque(), self.dtype=str(flow.f.dtype), self.dx=float(spec['dx']), self.dt=float(flow.units.convert_time_to_pu(1)); read rho_pu, rho_lu, actual_dx; check finite positive and close to dx/density else ValueError('Force scales or units mismatch'); compute self.scale = rho_pu / rho_lu * self.dx**4 / self.dt**2 inside try/(OverflowError, ZeroDivisionError) -> ValueError('Force conversion overflow or underflow'); check finite and > 0 else ValueError('Force conversion scale must be positive finite'). Set self.links = self._build_links(flow, owner, parsed, origin, transform). Keep <= 42 lines, test___init__ <= 22 lines.
+    # contract: validate_case, world_basis, Body, check are ALREADY in scope (do NOT import). Call owner = validate_case(spec, body_indices, str(flow.context.device)) (NEVER hardcode 'cpu'!). Check getattr(flow, 'spec', None) == spec else ValueError('Collector case must match actual flow specification'); flow.stencil.q == 19 and flow.stencil.d == 3 and tuple(flow.resolution) == tuple(spec['shape']) else ValueError('Collector requires matching D3Q19 flow'); flow.f.dtype in (torch.float32, torch.float64) else ValueError('Collector supports CPU float32 or float64'); isinstance(bodies, list) and 1 <= len(bodies) <= 4 else ValueError('Provide body moment references'). Parse parsed = [check(Body, b, 'Body') for b in bodies]; check [b.body_id for b in parsed] == list(body_indices) else ValueError('Body reference order must match ownership IDs'); check type(capacity) is int and 1 <= capacity <= 100000 else ValueError('History capacity must be 1..100000'). Call origin, transform = world_basis(origin_world_m, basis); mask = torch.as_tensor(owner > 0, dtype=torch.bool, device='cpu'); check torch.equal(mask, flow.solid) else ValueError('Flow solid mask differs from declared ownership'). Call super().__init__(mask); set self.flow=flow, self.capacity=capacity, self.history=deque(), self.dtype=str(flow.f.dtype), self.dx=float(spec['dx']), self.dt=float(flow.units.convert_time_to_pu(1)). Read rho_pu = float(flow.units.characteristic_density_pu); rho_lu = float(flow.units.characteristic_density_lu); actual_dx = float(flow.units.convert_length_to_pu(1)). Require `all(math.isfinite(v) and v > 0 for v in (self.dt, rho_pu, rho_lu, actual_dx))` -> ValueError('Force conversion scales must be positive finite'). Require `math.isclose(actual_dx, self.dx, rel_tol=1e-12) and math.isclose(rho_pu, spec['density'], rel_tol=1e-12)` -> ValueError('Flow units differ from declared physical case'). Compute self.scale = rho_pu / rho_lu * self.dx**4 / self.dt**2 inside try/(OverflowError, ZeroDivisionError) -> ValueError('Force conversion overflow or underflow'); check finite and > 0 else ValueError('Force conversion scale must be positive finite'). Set self.links = self._build_links(flow, owner, parsed, origin, transform). Keep <= 42 lines, test___init__ <= 22 lines.
     def __init__(self, flow: Any, spec: Any, body_indices: Any, bodies: Any, origin_world_m: Any = (0.0, 0.0, 0.0), basis: Any = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0)), capacity: Any = 100000) -> None:
-        owner = validate_case(spec, body_indices, 'cpu')
+        device = str(flow.context.device)
+        owner = validate_case(spec, body_indices, device)
         if getattr(flow, 'spec', None) != spec:
             raise ValueError('Collector case must match actual flow specification')
         if not (flow.stencil.q == 19 and flow.stencil.d == 3 and tuple(flow.resolution) == tuple(spec['shape'])):
@@ -178,11 +181,13 @@ class StationaryLoads(lt.BounceBackBoundary):
         self.dtype = str(flow.f.dtype)
         self.dx = float(spec['dx'])
         self.dt = float(flow.units.convert_time_to_pu(1))
-        rho_pu = flow.units.characteristic_density_pu
-        rho_lu = flow.units.characteristic_density_lu
-        actual_dx = flow.units.convert_length_to_pu(1.0)
-        if not (math.isfinite(actual_dx) and actual_dx > 0 and math.isclose(actual_dx, 1.0 / spec['density'], rel_tol=1e-6, abs_tol=1e-9)):
-            raise ValueError('Force scales or units mismatch')
+        rho_pu = float(flow.units.characteristic_density_pu)
+        rho_lu = float(flow.units.characteristic_density_lu)
+        actual_dx = float(flow.units.convert_length_to_pu(1))
+        if not all(math.isfinite(v) and v > 0 for v in (self.dt, rho_pu, rho_lu, actual_dx)):
+            raise ValueError('Force conversion scales must be positive finite')
+        if not (math.isclose(actual_dx, self.dx, rel_tol=1e-12) and math.isclose(rho_pu, spec['density'], rel_tol=1e-12)):
+            raise ValueError('Flow units differ from declared physical case')
         try:
             self.scale = rho_pu / rho_lu * self.dx**4 / self.dt**2
         except (OverflowError, ZeroDivisionError):

@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "_Run",
+  "language": "python",
+  "kind": "class",
+  "intent": "Worker execution handle state tracking pause, cancellation, session reference, and result.",
+  "contract": "class _Run:",
+  "context": [
+    "hawa/sweep_executor/_prelude"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Any",
+    "import threading"
+  ],
+  "uses": [
+    "hawa/sweep_executor/_prelude"
+  ],
+  "code": [
+    "class _Run:",
+    "    \"\"\"Per-run control and condition variable state.\"\"\""
+  ],
+  "order": 5
+}

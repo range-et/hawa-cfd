@@ -1,0 +1,49 @@
+{
+  "slate": 3,
+  "name": "_run",
+  "language": "python",
+  "classOwner": "hawa/sweep_executor/CpuSweepExecutor",
+  "intent": "Look up an active run handle under executor lock or raise ValueError.",
+  "contract": "Under `with self._lock:`: `if handle not in self._handles: raise ValueError('Unknown or closed executor handle')`; `return self._handles[handle]`. Keep <= 6 lines.",
+  "cases": [
+    {
+      "code": "import threading, pytest\nex = object.__new__(CpuSweepExecutor); ex._lock = threading.RLock(); ex._handles = {'h1': 'r1'}\nassert ex._run('h1') == 'r1'\nwith pytest.raises(ValueError, match='Unknown or closed'):\n    ex._run('missing')"
+    }
+  ],
+  "check": [
+    "def test__run():",
+    "    import threading, pytest",
+    "    ex = object.__new__(CpuSweepExecutor)",
+    "    ex._lock = threading.RLock()",
+    "    ex._handles = {'h1': 'r1'}",
+    "    assert ex._run('h1') == 'r1'",
+    "    with pytest.raises(ValueError, match='Unknown or closed'):",
+    "        ex._run('missing')"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/CpuSweepExecutor/_run",
+    "state": "passed",
+    "timestamp": 1795829268007,
+    "sourceHash": "sha256:95d3b178f942746608d9d9235bc995fb3f83d176db2ef46686b50ccb2b9db97d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def _run(self, handle: str) -> Any:",
+    "    with self._lock:",
+    "        if handle not in self._handles:",
+    "            raise ValueError('Unknown or closed executor handle')",
+    "        return self._handles[handle]"
+  ]
+}

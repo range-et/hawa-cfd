@@ -1,0 +1,95 @@
+{
+  "slate": 3,
+  "name": "run_hawa_cavity",
+  "language": "python",
+  "intent": "Run Hawa Cavity2D control case to target physical time and sample bundle probe locations.",
+  "contract": "validate_bundle, cavity_control_case, and _sample_hawa_bundle are ALREADY in scope (do NOT import). Lazily `import lettuce as lt`, `import torch`, and `import hawa.backends as _backends`. Call validate_bundle(bundle); backend = _backends.select_backend(device). Set torch_dtype = torch.float64 if dtype == 'float64' else torch.float32; if backend.device.type == 'mps': torch_dtype = torch.float32. Build ctx = lt.Context(backend.device, torch_dtype, use_native=False); n = int(hawa_config['resolution']); flow = lt.Cavity2D(ctx, resolution=n, reynolds_number=float(hawa_config['reynolds_number']), mach_number=float(hawa_config['mach_number'])); sim = lt.Simulation(flow=flow, collision=lt.BGKCollision(flow.units.relaxation_parameter_lu), reporter=[]); dt = float(flow.units.convert_time_to_pu(1)); steps = max(1, int(round(float(target_time_s) / dt))); sim(steps); backend.synchronize(). Extract u = flow.u_pu.detach().cpu().numpy(); p = flow.p_pu[0].detach().cpu().numpy(); if not np.isfinite(u).all() or not np.isfinite(p).all(): raise RuntimeError('Hawa Cavity2D produced non-finite fields'). axis = np.arange(n, dtype=float) / float(n); probes, pairs = _sample_hawa_bundle(bundle, u, p, [axis, axis]). Return dict(device=backend.info()['selected'], dtype=str(torch_dtype), steps=steps, physical_time_s=float(flow.units.convert_time_to_pu(steps)), tau=float(flow.units.relaxation_parameter_lu), resolution=n, mach_number=float(hawa_config['mach_number']), probes=probes, pressure_pairs=pairs) (MUST return `dtype=str(torch_dtype)`, e.g. `'torch.float64'`, NEVER raw `dtype` arg!). Keep <= 28 lines. In test_run_hawa_cavity(), ALWAYS put `import numpy as np` at line 1 if checking np.isfinite; keep test <= 14 lines.",
+  "context": [
+    "hawa/openfoam/cavity_control_case",
+    "hawa/openfoam/validate_bundle",
+    "hawa/openfoam/_sample_hawa_bundle"
+  ],
+  "cases": [
+    {
+      "code": "hc, cb = cavity_control_case(16)\nout = run_hawa_cavity(hc, cb, device='cpu', target_time_s=0.05)\nassert out['resolution'] == 16 and len(out['probes']) == 7"
+    }
+  ],
+  "check": [
+    "def test_run_hawa_cavity():",
+    "    import numpy as np",
+    "    hc, cb = cavity_control_case(16)",
+    "    out = run_hawa_cavity(hc, cb, device='cpu', target_time_s=0.05)",
+    "    assert out['resolution'] == 16 and len(out['probes']) == 7",
+    "    assert out['device'] == 'cpu'",
+    "    assert out['dtype'] in ('torch.float32', 'torch.float64')",
+    "    assert out['steps'] >= 1",
+    "    assert np.isfinite(out['physical_time_s'])",
+    "    assert np.isfinite(out['mach_number'])"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/run_hawa_cavity",
+    "state": "passed",
+    "timestamp": 1795831419808,
+    "sourceHash": "sha256:4ce41d5e1c888cc9edc08ac311a9c8dbe0460ad9b094e47269f660f6018d5772",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 35,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/openfoam/cavity_control_case",
+    "hawa/openfoam/validate_bundle",
+    "hawa/openfoam/_sample_hawa_bundle"
+  ],
+  "code": [
+    "def run_hawa_cavity(hawa_config: Dict[str, Any], bundle: Dict[str, Any], device: str = 'cpu', dtype: str = 'float64', target_time_s: float = 3.5) -> Dict[str, Any]:",
+    "    import lettuce as lt",
+    "    import torch",
+    "    import hawa.backends as _backends",
+    "",
+    "    validate_bundle(bundle)",
+    "    backend = _backends.select_backend(device)",
+    "    torch_dtype = torch.float64 if dtype == 'float64' else torch.float32",
+    "    if backend.device.type == 'mps':",
+    "        torch_dtype = torch.float32",
+    "",
+    "    ctx = lt.Context(backend.device, torch_dtype, use_native=False)",
+    "    n = int(hawa_config['resolution'])",
+    "    flow = lt.Cavity2D(ctx, resolution=n, reynolds_number=float(hawa_config['reynolds_number']), mach_number=float(hawa_config['mach_number']))",
+    "    sim = lt.Simulation(flow=flow, collision=lt.BGKCollision(flow.units.relaxation_parameter_lu), reporter=[])",
+    "    dt = float(flow.units.convert_time_to_pu(1))",
+    "    steps = max(1, int(round(float(target_time_s) / dt)))",
+    "    sim(steps)",
+    "    backend.synchronize()",
+    "",
+    "    u = flow.u_pu.detach().cpu().numpy()",
+    "    p = flow.p_pu[0].detach().cpu().numpy()",
+    "    if not np.isfinite(u).all() or not np.isfinite(p).all():",
+    "        raise RuntimeError('Hawa Cavity2D produced non-finite fields')",
+    "",
+    "    axis = np.arange(n, dtype=float) / float(n)",
+    "    probes, pairs = _sample_hawa_bundle(bundle, u, p, [axis, axis])",
+    "",
+    "    return dict(",
+    "        device=backend.info()['selected'],",
+    "        dtype=str(torch_dtype),",
+    "        steps=steps,",
+    "        physical_time_s=float(flow.units.convert_time_to_pu(steps)),",
+    "        tau=float(flow.units.relaxation_parameter_lu),",
+    "        resolution=n,",
+    "        mach_number=float(hawa_config['mach_number']),",
+    "        probes=probes,",
+    "        pressure_pairs=pairs",
+    "    )"
+  ]
+}

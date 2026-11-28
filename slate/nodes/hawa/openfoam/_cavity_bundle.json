@@ -1,0 +1,99 @@
+{
+  "slate": 3,
+  "name": "_cavity_bundle",
+  "language": "python",
+  "intent": "Construct raw Example 06 lid-driven 2D cavity OpenFOAM bundle dictionary.",
+  "contract": "SCHEMA and ADAPTER_VERSION are ALREADY in scope. Set nu = 1.0 / float(reynolds); zc = 0.05; probe_defs = [('c_50_25',[0.5,0.25,zc]), ('c_50_50',[0.5,0.5,zc]), ('c_50_75',[0.5,0.75,zc]), ('c_25_50',[0.25,0.5,zc]), ('c_75_50',[0.75,0.5,zc]), ('c_25_75',[0.25,0.75,zc]), ('c_75_75',[0.75,0.75,zc])]. Build walls = [{'id': i, 'face': f, 'condition': {'type': 'wall', 'velocity': u}} for i, f, u in [('left','x-',[0.0,0.0,0.0]), ('right','x+',[0.0,0.0,0.0]), ('bottom','y-',[0.0,0.0,0.0]), ('lid','y+',[1.0,0.0,0.0])]] + [{'id': i, 'face': f, 'condition': {'type': 'periodic'}} for i, f in [('back','z-'), ('front','z+')]]. Return dict with schema=SCHEMA, case_id=f'cavity_re{int(round(reynolds))}_n{n}', description=f'Lid-driven 2D cavity (Re={reynolds:g}, n={n}, Example 06 control)', dimensions=2, domain_origin_m=[0.0,0.0,0.0], domain_size_m=[1.0,1.0,0.1], density_kg_m3=1.0, kinematic_viscosity_m2_s=nu, reference_speed_m_s=1.0, reference_length_m=1.0, initial_velocity_m_s=[0.0,0.0,0.0], pressure_reference_pa=0.0, boundaries=walls, probes=[{'id':p,'location_m':loc} for p,loc in probe_defs], pressure_pairs=[{'id':'dp_upper_lr','a_probe_id':'c_75_75','b_probe_id':'c_25_75'}, {'id':'dp_mid_lr','a_probe_id':'c_75_50','b_probe_id':'c_25_50'}], mesh={'cells':[n,n,1],'solver':'simpleFoam','max_iterations':2000,'residual_tolerance':1e-7,'delta_t':1.0,'p_ref_cell':0,'p_ref_value':0.0}, provenance={'adapter_version':ADAPTER_VERSION,'control_case':'06-cavity'}. Keep <= 26 lines. CRITICAL in test__cavity_bundle(): write ONLY `assert b['case_id'] == 'cavity_re10_n16' and b['schema'] == 'hawa-openfoam-case-1' and b['provenance']['adapter_version'] == '0.1.0'` — NEVER mention the identifiers SCHEMA or ADAPTER_VERSION anywhere in test__cavity_bundle()! Keep <= 8 lines.",
+  "context": [
+    "hawa/openfoam/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "b = _cavity_bundle(16, 10.0)\nassert b['case_id'] == 'cavity_re10_n16' and 'description' in b and len(b['probes']) == 7"
+    }
+  ],
+  "check": [
+    "def test__cavity_bundle():",
+    "    b = _cavity_bundle(16, 10.0)",
+    "    assert b['case_id'] == 'cavity_re10_n16' and b['schema'] == 'hawa-openfoam-case-1' and b['provenance']['adapter_version'] == '0.1.0'",
+    "    assert 'description' in b and len(b['probes']) == 7"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_cavity_bundle",
+    "state": "passed",
+    "timestamp": 1795830189886,
+    "sourceHash": "sha256:db3fcc78ea3f3c04c28a40d4fb90d7f636f9c1341ef194991d156003a30ccdad",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 14,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude"
+  ],
+  "code": [
+    "def _cavity_bundle(n: int, reynolds: float) -> Dict[str, Any]:",
+    "    nu = 1.0 / float(reynolds)",
+    "    zc = 0.05",
+    "    probe_defs = [",
+    "        ('c_50_25', [0.5, 0.25, zc]),",
+    "        ('c_50_50', [0.5, 0.5, zc]),",
+    "        ('c_50_75', [0.5, 0.75, zc]),",
+    "        ('c_25_50', [0.25, 0.5, zc]),",
+    "        ('c_75_50', [0.75, 0.5, zc]),",
+    "        ('c_25_75', [0.25, 0.75, zc]),",
+    "        ('c_75_75', [0.75, 0.75, zc])",
+    "    ]",
+    "    walls = [",
+    "        {'id': i, 'face': f, 'condition': {'type': 'wall', 'velocity': u}}",
+    "        for i, f, u in [",
+    "            ('left', 'x-', [0.0, 0.0, 0.0]),",
+    "            ('right', 'x+', [0.0, 0.0, 0.0]),",
+    "            ('bottom', 'y-', [0.0, 0.0, 0.0]),",
+    "            ('lid', 'y+', [1.0, 0.0, 0.0])",
+    "        ]",
+    "    ] + [",
+    "        {'id': i, 'face': f, 'condition': {'type': 'periodic'}}",
+    "        for i, f in [('back', 'z-'), ('front', 'z+')]",
+    "    ]",
+    "    return {",
+    "        'schema': SCHEMA,",
+    "        'case_id': f'cavity_re{int(round(reynolds))}_n{n}',",
+    "        'description': f'Lid-driven 2D cavity (Re={reynolds:g}, n={n}, Example 06 control)',",
+    "        'dimensions': 2,",
+    "        'domain_origin_m': [0.0, 0.0, 0.0],",
+    "        'domain_size_m': [1.0, 1.0, 0.1],",
+    "        'density_kg_m3': 1.0,",
+    "        'kinematic_viscosity_m2_s': nu,",
+    "        'reference_speed_m_s': 1.0,",
+    "        'reference_length_m': 1.0,",
+    "        'initial_velocity_m_s': [0.0, 0.0, 0.0],",
+    "        'pressure_reference_pa': 0.0,",
+    "        'boundaries': walls,",
+    "        'probes': [{'id': p, 'location_m': loc} for p, loc in probe_defs],",
+    "        'pressure_pairs': [",
+    "            {'id': 'dp_upper_lr', 'a_probe_id': 'c_75_75', 'b_probe_id': 'c_25_75'},",
+    "            {'id': 'dp_mid_lr', 'a_probe_id': 'c_75_50', 'b_probe_id': 'c_25_50'}",
+    "        ],",
+    "        'mesh': {",
+    "            'cells': [n, n, 1],",
+    "            'solver': 'simpleFoam',",
+    "            'max_iterations': 2000,",
+    "            'residual_tolerance': 1e-7,",
+    "            'delta_t': 1.0,",
+    "            'p_ref_cell': 0,",
+    "            'p_ref_value': 0.0",
+    "        },",
+    "        'provenance': {'adapter_version': ADAPTER_VERSION, 'control_case': '06-cavity'}",
+    "    }"
+  ]
+}

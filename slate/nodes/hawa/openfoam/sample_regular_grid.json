@@ -1,0 +1,72 @@
+{
+  "slate": 3,
+  "name": "sample_regular_grid",
+  "language": "python",
+  "intent": "Bilinear (2D) or trilinear (3D) SI interpolation rejecting out-of-bounds or solid-touching probes.",
+  "contract": "_interp_grid_point is ALREADY in scope. Parse u = np.asarray(velocity, float), p = np.asarray(pressure, float); ndim = p.ndim; require ndim in (2, 3) and u.shape == (ndim, *p.shape) and len(axes) == ndim else ValueError('Velocity, pressure, and axes dimensions must match (2D or 3D)'). Convert axis_arrays = [np.asarray(a, float) for a in axes]; check each a.shape == (n,) and n >= 2 and np.all(np.diff(a) > 0) else ValueError('Grid axes must be strictly increasing 1D arrays matching field shape'). Set solid_mask = None if solid is None else np.asarray(solid, bool); check solid_mask is None or solid_mask.shape == p.shape else ValueError('Solid mask shape must match pressure field shape'). Return `[_interp_grid_point(u, p, axis_arrays, solid_mask, ndim, loc) for loc in probe_locations]`. Keep <= 18 lines; test <= 14 lines.",
+  "context": [
+    "hawa/openfoam/_interp_grid_point"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\nax = [np.array([0.0, 2.0]), np.array([0.0, 2.0])]\nu = np.stack([np.array([[0.0, 0.0], [2.0, 2.0]]), np.zeros((2, 2))])\np = np.array([[0.0, 2.0], [0.0, 2.0]])\ns = sample_regular_grid(u, p, ax, [[1.0, 0.5, 0.0]])\nassert abs(s[0][0][0] - 1.0) < 1e-12 and abs(s[0][1] - 0.5) < 1e-12"
+    }
+  ],
+  "check": [
+    "def test_sample_regular_grid():",
+    "    import numpy as np",
+    "    ax = [np.array([0.0, 2.0]), np.array([0.0, 2.0])]",
+    "    u = np.stack([np.array([[0.0, 0.0], [2.0, 2.0]]), np.zeros((2, 2))])",
+    "    p = np.array([[0.0, 2.0], [0.0, 2.0]])",
+    "    s = sample_regular_grid(u, p, ax, [[1.0, 0.5, 0.0]])",
+    "    assert abs(s[0][0][0] - 1.0) < 1e-12",
+    "    assert abs(s[0][1] - 0.5) < 1e-12"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/sample_regular_grid",
+    "state": "passed",
+    "timestamp": 1795830373027,
+    "sourceHash": "sha256:a31ea59365a7e616da56cc8afee690a9ce3949c8c468c970974c65d875c43101",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 31,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, List, Tuple",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/openfoam/_interp_grid_point"
+  ],
+  "code": [
+    "def sample_regular_grid(velocity: Any, pressure: Any, axes: Any, probe_locations: Any, solid: Any = None) -> List[Tuple[List[float], float]]:",
+    "    u = np.asarray(velocity, float)",
+    "    p = np.asarray(pressure, float)",
+    "    ndim = p.ndim",
+    "    if ndim not in (2, 3):",
+    "        raise ValueError('Velocity, pressure, and axes dimensions must match (2D or 3D)')",
+    "    if u.shape != (ndim, *p.shape):",
+    "        raise ValueError('Velocity, pressure, and axes dimensions must match (2D or 3D)')",
+    "    if len(axes) != ndim:",
+    "        raise ValueError('Velocity, pressure, and axes dimensions must match (2D or 3D)')",
+    "    ",
+    "    axis_arrays = [np.asarray(a, float) for a in axes]",
+    "    for a in axis_arrays:",
+    "        if a.ndim != 1 or a.shape[0] < 2 or not np.all(np.diff(a) > 0):",
+    "            raise ValueError('Grid axes must be strictly increasing 1D arrays matching field shape')",
+    "    ",
+    "    solid_mask = None if solid is None else np.asarray(solid, bool)",
+    "    if solid_mask is not None and solid_mask.shape != p.shape:",
+    "        raise ValueError('Solid mask shape must match pressure field shape')",
+    "    ",
+    "    return [_interp_grid_point(u, p, axis_arrays, solid_mask, ndim, loc) for loc in probe_locations]"
+  ]
+}

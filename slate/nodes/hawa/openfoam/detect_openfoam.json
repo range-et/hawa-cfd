@@ -1,0 +1,104 @@
+{
+  "slate": 3,
+  "name": "detect_openfoam",
+  "language": "python",
+  "intent": "Discover local OpenFOAM launcher and verify v2606 release plus all five required CLI tools.",
+  "contract": "_REQUIRED_TOOLS and _default_runner are ALREADY in scope (do NOT import). Set exe = launcher or shutil.which('openfoam2606') or shutil.which('openfoam'); if not exe: return {'available': False, 'launcher': None, 'reason': 'No openfoam2606 or openfoam launcher found on PATH'}. exec_fn = runner or _default_runner; build probe_cmd printing VERSION=, OPTIONS=, and TOOL:<t>=$(command -v <t> || true); call rc, out, err = exec_fn([exe, '-c', probe_cmd], 60). If rc != 0: return {'available': False, 'launcher': exe, 'reason': f'Launcher exited {rc}: {err.strip() or out.strip()}'}. Parse VERSION=, OPTIONS=, TOOL: lines; compute missing = [t for t in _REQUIRED_TOOLS if not tools.get(t)]. If version != 'v2606': return {'available': False, 'launcher': exe, 'version': version, 'reason': 'Unsupported OpenFOAM version; this adapter requires v2606'}. Return {'available': bool(version and not missing), 'launcher': exe, 'version': version, 'options': options, 'tools': tools, 'missing_tools': missing}. Keep <= 26 lines; test <= 14 lines.",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_default_runner"
+  ],
+  "cases": [
+    {
+      "code": "res = detect_openfoam(launcher='foam', runner=lambda c, t: (0, 'VERSION=v2606\\nOPTIONS=opt\\nTOOL:blockMesh=1\\nTOOL:checkMesh=1\\nTOOL:simpleFoam=1\\nTOOL:icoFoam=1\\nTOOL:postProcess=1\\n', ''))\nassert res['available'] is True\nbad = detect_openfoam(launcher='foam', runner=lambda c, t: (0, 'VERSION=v2312\\nOPTIONS=opt\\n', ''))\nassert bad['available'] is False"
+    }
+  ],
+  "check": [
+    "def test_detect_openfoam():",
+    "    from unittest.mock import patch",
+    "    import shutil",
+    "",
+    "    # Case 1: valid v2606 with all tools",
+    "    with patch('shutil.which', return_value='foam'):",
+    "        res = detect_openfoam(launcher='foam', runner=lambda c, t: (0, 'VERSION=v2606\\nOPTIONS=opt\\nTOOL:blockMesh=1\\nTOOL:checkMesh=1\\nTOOL:simpleFoam=1\\nTOOL:icoFoam=1\\nTOOL:postProcess=1\\n', ''))",
+    "        assert res['available'] is True",
+    "        assert res['version'] == 'v2606'",
+    "        assert res['launcher'] == 'foam'",
+    "        assert res['missing_tools'] == []",
+    "",
+    "    # Case 2: wrong version",
+    "    bad = detect_openfoam(launcher='foam', runner=lambda c, t: (0, 'VERSION=v2312\\nOPTIONS=opt\\n', ''))",
+    "    assert bad['available'] is False",
+    "    assert bad['reason'] == 'Unsupported OpenFOAM version; this adapter requires v2606'",
+    "",
+    "    # Case 3: missing launcher",
+    "    with patch('shutil.which', return_value=None):",
+    "        res = detect_openfoam()",
+    "        assert res['available'] is False",
+    "        assert res['launcher'] is None",
+    "        assert 'No openfoam2606 or openfoam launcher found' in res['reason']"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/detect_openfoam",
+    "state": "passed",
+    "timestamp": 1795826133780,
+    "sourceHash": "sha256:fd9d9bd3bf9dab0fac461d095c7f9126536bdb984ee90a2df5f2e5eb7db0ca65",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 24,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import shutil"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_default_runner"
+  ],
+  "code": [
+    "def detect_openfoam(launcher: Any = None, runner: Any = None) -> Dict[str, Any]:",
+    "    import subprocess",
+    "    from typing import List, Tuple, Dict, Any",
+    "",
+    "    exe = launcher or shutil.which('openfoam2606') or shutil.which('openfoam')",
+    "    if not exe:",
+    "        return {'available': False, 'launcher': None, 'reason': 'No openfoam2606 or openfoam launcher found on PATH'}",
+    "",
+    "    exec_fn = runner or _default_runner",
+    "    probe_cmd = (",
+    "        'echo \"VERSION=${WM_PROJECT_VERSION:-unknown}\" && '",
+    "        'echo \"OPTIONS=${WM_OPTIONS:-unknown}\" && '",
+    "        + ' && '.join(f'echo \"TOOL:{t}=$(command -v {t} || true)\"' for t in _REQUIRED_TOOLS)",
+    "    )",
+    "    rc, out, err = exec_fn([exe, '-c', probe_cmd], 60)",
+    "    if rc != 0:",
+    "        return {'available': False, 'launcher': exe, 'reason': f'Launcher exited {rc}: {err.strip() or out.strip()}'}",
+    "",
+    "    lines = out.strip().splitlines()",
+    "    version = options = None",
+    "    tools: Dict[str, str] = {}",
+    "    for line in lines:",
+    "        if line.startswith('VERSION='):",
+    "            version = line.split('=', 1)[1].strip()",
+    "        elif line.startswith('OPTIONS='):",
+    "            options = line.split('=', 1)[1].strip()",
+    "        elif line.startswith('TOOL:'):",
+    "            key_val = line[5:]",
+    "            if '=' in key_val:",
+    "                key, val = key_val.split('=', 1)",
+    "                tools[key.strip()] = val.strip()",
+    "",
+    "    missing = [t for t in _REQUIRED_TOOLS if not tools.get(t)]",
+    "    if version != 'v2606':",
+    "        return {'available': False, 'launcher': exe, 'version': version, 'reason': 'Unsupported OpenFOAM version; this adapter requires v2606'}",
+    "",
+    "    return {'available': bool(version and not missing), 'launcher': exe, 'version': version, 'options': options, 'tools': tools, 'missing_tools': missing}"
+  ]
+}

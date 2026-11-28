@@ -1,0 +1,66 @@
+{
+  "slate": 3,
+  "name": "close",
+  "language": "python",
+  "classOwner": "hawa/sweep_executor/CpuSweepExecutor",
+  "intent": "Non-blocking handle retirement: request cancellation if worker still alive, retire handle once exited.",
+  "contract": "Under `with self._lock:`: if `handle in self._closed: return True`; `run = self._run(handle)`; `if run.thread.is_alive():` under `with run.condition:` if `run.state not in ('completed', 'failed', 'rejected', 'cancelled')`: set `run.cancelled = True; run.condition.notify_all()`; `return False`; `del self._handles[handle]; self._closed.add(handle); return True`. Keep <= 14 lines; test <= 14 lines.",
+  "context": [
+    "hawa/sweep_executor/CpuSweepExecutor/_run"
+  ],
+  "cases": [
+    {
+      "code": "import threading, types\nex = object.__new__(CpuSweepExecutor); ex._lock = threading.RLock(); ex._closed = set()\nr = _Run({}, 0); r.thread = types.SimpleNamespace(is_alive=lambda: False); ex._handles = {'h': r}\nassert ex.close('h') is True and ex.close('h') is True and ex._handles == {}"
+    }
+  ],
+  "check": [
+    "def test_close():",
+    "    import threading, types",
+    "    ex = object.__new__(CpuSweepExecutor)",
+    "    ex._lock = threading.RLock()",
+    "    ex._closed = set()",
+    "    r = _Run({}, 0)",
+    "    r.thread = types.SimpleNamespace(is_alive=lambda: False)",
+    "    ex._handles = {'h': r}",
+    "    assert ex.close('h') is True",
+    "    assert ex.close('h') is True",
+    "    assert ex._handles == {}"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/CpuSweepExecutor/close",
+    "state": "passed",
+    "timestamp": 1795830028910,
+    "sourceHash": "sha256:9394d9ab94362aad40936f06239a217622647aca06652a2e814a108544d194fc",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 10,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/sweep_executor/CpuSweepExecutor/_run"
+  ],
+  "code": [
+    "def close(self, handle: str) -> bool:",
+    "    with self._lock:",
+    "        if handle in self._closed:",
+    "            return True",
+    "        run = self._run(handle)",
+    "        if run.thread.is_alive():",
+    "            with run.condition:",
+    "                if run.state not in ('completed', 'failed', 'rejected', 'cancelled'):",
+    "                    run.cancelled = True",
+    "                    run.condition.notify_all()",
+    "            return False",
+    "        del self._handles[handle]",
+    "        self._closed.add(handle)",
+    "        return True"
+  ]
+}

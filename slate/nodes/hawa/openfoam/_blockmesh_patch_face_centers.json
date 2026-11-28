@@ -1,0 +1,79 @@
+{
+  "slate": 3,
+  "name": "_blockmesh_patch_face_centers",
+  "language": "python",
+  "intent": "Compute exact blockMesh ordered face-center coordinates for a hex block patch.",
+  "contract": "Signature MUST keep exact parameters (origin, size, cells, face). Unpack nx, ny, nz = cells; x0, y0, z0 = origin; lx, ly, lz = size. Compute xs = x0 + (np.arange(nx) + 0.5) * (lx / nx); ys = y0 + (np.arange(ny) + 0.5) * (ly / ny); zs = z0 + (np.arange(nz) + 0.5) * (lz / nz); x_val = x0 if face == 'x-' else x0 + lx; y_val = y0 if face == 'y-' else y0 + ly; z_val = z0 if face == 'z-' else z0 + lz. For face in ('x-', 'x+'): k in range(nz), j in range(ny) appending (float(x_val), float(ys[j]), float(zs[k])). For ('y-', 'y+'): k in range(nz), i in range(nx) appending (float(xs[i]), float(y_val), float(zs[k])). Else: j in range(ny), i in range(nx) appending (float(xs[i]), float(ys[j]), float(z_val)). Return centers. Keep <= 26 lines; test <= 12 lines.",
+  "context": [
+    "hawa/openfoam/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "assert _blockmesh_patch_face_centers([10, 20, 30], [2, 4, 2], [2, 2, 1], 'x-') == [(10.0, 21.0, 31.0), (10.0, 23.0, 31.0)]"
+    }
+  ],
+  "check": [
+    "def test__blockmesh_patch_face_centers():",
+    "    # Case 1",
+    "    result = _blockmesh_patch_face_centers([10, 20, 30], [2, 4, 2], [2, 2, 1], 'x-')",
+    "    assert result == [(10.0, 21.0, 31.0), (10.0, 23.0, 31.0)]",
+    "    ",
+    "    # Additional sanity checks",
+    "    assert len(_blockmesh_patch_face_centers([0, 0, 0], [1, 1, 1], [2, 2, 2], 'x+')) == 4",
+    "    assert len(_blockmesh_patch_face_centers([0, 0, 0], [1, 1, 1], [2, 2, 2], 'y-')) == 4",
+    "    assert len(_blockmesh_patch_face_centers([0, 0, 0], [1, 1, 1], [2, 2, 2], 'z+')) == 4"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_blockmesh_patch_face_centers",
+    "state": "passed",
+    "timestamp": 1795826886027,
+    "sourceHash": "sha256:91c45021047281c37d9846cf441e416b5b66cded5f03a528c48b1c42111d49fc",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 15,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, List, Tuple",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude"
+  ],
+  "code": [
+    "def _blockmesh_patch_face_centers(origin: Any, size: Any, cells: Any, face: str) -> List[Tuple[float, float, float]]:",
+    "    nx, ny, nz = cells",
+    "    x0, y0, z0 = origin",
+    "    lx, ly, lz = size",
+    "    ",
+    "    xs = x0 + (np.arange(nx) + 0.5) * (lx / nx)",
+    "    ys = y0 + (np.arange(ny) + 0.5) * (ly / ny)",
+    "    zs = z0 + (np.arange(nz) + 0.5) * (lz / nz)",
+    "    ",
+    "    centers = []",
+    "    ",
+    "    if face in ('x-', 'x+'):",
+    "        x_val = x0 if face == 'x-' else x0 + lx",
+    "        for k in range(nz):",
+    "            for j in range(ny):",
+    "                centers.append((float(x_val), float(ys[j]), float(zs[k])))",
+    "    elif face in ('y-', 'y+'):",
+    "        y_val = y0 if face == 'y-' else y0 + ly",
+    "        for k in range(nz):",
+    "            for i in range(nx):",
+    "                centers.append((float(xs[i]), float(y_val), float(zs[k])))",
+    "    else:  # 'z-', 'z+'",
+    "        z_val = z0 if face == 'z-' else z0 + lz",
+    "        for j in range(ny):",
+    "            for i in range(nx):",
+    "                centers.append((float(xs[i]), float(ys[j]), float(z_val)))",
+    "    ",
+    "    return centers"
+  ]
+}

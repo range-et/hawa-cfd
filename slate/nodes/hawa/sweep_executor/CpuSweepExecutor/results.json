@@ -1,0 +1,47 @@
+{
+  "slate": 3,
+  "name": "results",
+  "language": "python",
+  "classOwner": "hawa/sweep_executor/CpuSweepExecutor",
+  "intent": "Return deeply detached detailed result dictionary for a candidate_id and generation.",
+  "contract": "Under `with self._lock: return deepcopy(self._results.get((candidate_id, generation)))`. Keep <= 4 lines.",
+  "cases": [
+    {
+      "code": "import threading\nex = object.__new__(CpuSweepExecutor); ex._lock = threading.RLock(); ex._results = {('c', 1): {'state': 'completed'}}\nassert ex.results('c', 1) == {'state': 'completed'} and ex.results('c', 2) is None"
+    }
+  ],
+  "check": [
+    "def test_results():",
+    "    import threading",
+    "    ex = object.__new__(CpuSweepExecutor)",
+    "    ex._lock = threading.RLock()",
+    "    ex._results = {('c', 1): {'state': 'completed'}}",
+    "    assert ex.results('c', 1) == {'state': 'completed'}",
+    "    assert ex.results('c', 2) is None"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/CpuSweepExecutor/results",
+    "state": "passed",
+    "timestamp": 1795829419469,
+    "sourceHash": "sha256:37ea353d1e7802c29f02773c39f1ad052ff5e1111b5439ae9f8be118fa57a7bc",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 11,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "from copy import deepcopy"
+  ],
+  "code": [
+    "def results(self, candidate_id: str, generation: int) -> Any:",
+    "    with self._lock:",
+    "        return deepcopy(self._results.get((candidate_id, generation)))"
+  ]
+}

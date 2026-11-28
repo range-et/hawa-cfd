@@ -1,0 +1,111 @@
+{
+  "slate": 3,
+  "name": "channel_poiseuille_case",
+  "language": "python",
+  "intent": "Build matched Hawa spec, OpenFOAM bundle, and analytic Poiseuille reference (Example 07).",
+  "contract": "ADAPTER_VERSION, _channel_spec, bundle_from_hawa_spec, and _channel_analytic are ALREADY in scope (do NOT import). Check `if type(ny_cells) is not int or ny_cells < 6: raise ValueError('ny_cells must be an integer >= 6')`. Compute dx = ly / float(ny_cells); nx_cells = int(round(lx / dx)); if abs(nx_cells * dx - lx) > 1e-9: raise ValueError('lx must be an exact integer multiple of ly / ny_cells'). nz_nodes = 4; lz = (nz_nodes - 1) * dx; zc = 0.5 * lz. Call spec = _channel_spec(nx_cells, ny_cells, nz_nodes, dx, u_max, nu, rho, mach). Build 7 probe_defs (`p_x1_mid` at 0.25*lx/0.5*ly, `p_x2_mid` 0.5*lx/0.5*ly, `p_x3_mid` 0.75*lx/0.5*ly, `p_x2_y20`, `p_x2_y35`, `p_x2_y65`, `p_x2_y80`), 3 pairs (`dp_x1_x3`, `dp_x1_x2`, `dp_x2_x3`), `mesh = {'cells': [nx_cells, ny_cells, 1], 'solver': 'simpleFoam', 'max_iterations': 2000, 'residual_tolerance': 1e-7, 'delta_t': 1.0}`. Call bundle = bundle_from_hawa_spec(f'channel_poiseuille_ny{ny_cells}', f'Laminar 2D Poiseuille channel (Re={u_max * ly / nu:g}, ny={ny_cells})', spec, [{'id': pid, 'location_m': loc} for pid, loc in probe_defs], pairs, mesh, dimensions=2, provenance={'adapter_version': ADAPTER_VERSION, 'control_case': '07-channel'}). Call analytic = _channel_analytic(probe_defs, pairs, lx, ly, u_max, nu, rho). Return spec, bundle, analytic. Keep <= 32 lines (NEVER > 60!); test <= 14 lines.",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_channel_spec",
+    "hawa/openfoam/bundle_from_hawa_spec",
+    "hawa/openfoam/_channel_analytic"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\ns, b, a = channel_poiseuille_case(8, lx=8.0, ly=2.0, u_max=2.0, nu=0.1, rho=3.0, mach=0.02)\nassert s['shape'] == [33, 9, 4] and b['domain_size_m'] == [8.0, 2.0, 0.75]\nwith pytest.raises(ValueError, match='ny_cells'):\n    channel_poiseuille_case(True)"
+    }
+  ],
+  "check": [
+    "def test_channel_poiseuille_case():",
+    "    s, b, a = channel_poiseuille_case(8, lx=8.0, ly=2.0, u_max=2.0, nu=0.1, rho=3.0, mach=0.02)",
+    "    assert s['shape'] == [33, 9, 4]",
+    "    assert b['domain_size_m'] == [8.0, 2.0, 0.75]",
+    "    ",
+    "    with pytest.raises(ValueError, match='ny_cells must be an integer >= 6'):",
+    "        channel_poiseuille_case(True)",
+    "    ",
+    "    with pytest.raises(ValueError, match='lx must be an exact integer multiple'):",
+    "        channel_poiseuille_case(10, lx=3.14, ly=1.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/channel_poiseuille_case",
+    "state": "passed",
+    "timestamp": 1795829867440,
+    "sourceHash": "sha256:6f2d5eba5786bf5e4ae197db0ef8b41abb208362d556d57bcdf3efb9ce6f19a0",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 13,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_channel_spec",
+    "hawa/openfoam/bundle_from_hawa_spec",
+    "hawa/openfoam/_channel_analytic"
+  ],
+  "code": [
+    "def channel_poiseuille_case(ny_cells: Any = 20, lx: float = 4.0, ly: float = 1.0, u_max: float = 0.5, nu: float = 0.025, rho: float = 1.225, mach: float = 0.05) -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any]]:",
+    "    if type(ny_cells) is not int or ny_cells < 6:",
+    "        raise ValueError('ny_cells must be an integer >= 6')",
+    "    ",
+    "    dx = ly / float(ny_cells)",
+    "    nx_cells = int(round(lx / dx))",
+    "    if abs(nx_cells * dx - lx) > 1e-9:",
+    "        raise ValueError('lx must be an exact integer multiple of ly / ny_cells')",
+    "    ",
+    "    nz_nodes = 4",
+    "    lz = (nz_nodes - 1) * dx",
+    "    zc = 0.5 * lz",
+    "    ",
+    "    spec = _channel_spec(nx_cells, ny_cells, nz_nodes, dx, u_max, nu, rho, mach)",
+    "    ",
+    "    probe_defs = [",
+    "        ('p_x1_mid', [0.25 * lx, 0.5 * ly, zc]),",
+    "        ('p_x2_mid', [0.5 * lx, 0.5 * ly, zc]),",
+    "        ('p_x3_mid', [0.75 * lx, 0.5 * ly, zc]),",
+    "        ('p_x2_y20', [0.5 * lx, 0.2 * ly, zc]),",
+    "        ('p_x2_y35', [0.5 * lx, 0.35 * ly, zc]),",
+    "        ('p_x2_y65', [0.5 * lx, 0.65 * ly, zc]),",
+    "        ('p_x2_y80', [0.5 * lx, 0.8 * ly, zc])",
+    "    ]",
+    "    ",
+    "    pairs = [",
+    "        {'id': 'dp_x1_x3', 'a_probe_id': 'p_x1_mid', 'b_probe_id': 'p_x3_mid'},",
+    "        {'id': 'dp_x1_x2', 'a_probe_id': 'p_x1_mid', 'b_probe_id': 'p_x2_mid'},",
+    "        {'id': 'dp_x2_x3', 'a_probe_id': 'p_x2_mid', 'b_probe_id': 'p_x3_mid'}",
+    "    ]",
+    "    ",
+    "    mesh = {",
+    "        'cells': [nx_cells, ny_cells, 1],",
+    "        'solver': 'simpleFoam',",
+    "        'max_iterations': 2000,",
+    "        'residual_tolerance': 1e-7,",
+    "        'delta_t': 1.0",
+    "    }",
+    "    ",
+    "    bundle = bundle_from_hawa_spec(",
+    "        f'channel_poiseuille_ny{ny_cells}',",
+    "        f'Laminar 2D Poiseuille channel (Re={u_max * ly / nu:g}, ny={ny_cells})',",
+    "        spec,",
+    "        [{'id': pid, 'location_m': loc} for pid, loc in probe_defs],",
+    "        pairs,",
+    "        mesh,",
+    "        dimensions=2,",
+    "        provenance={'adapter_version': ADAPTER_VERSION, 'control_case': '07-channel'}",
+    "    )",
+    "    ",
+    "    analytic = _channel_analytic(probe_defs, pairs, lx, ly, u_max, nu, rho)",
+    "    ",
+    "    return spec, bundle, analytic"
+  ]
+}

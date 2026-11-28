@@ -1,0 +1,109 @@
+{
+  "slate": 3,
+  "name": "run_openfoam_case",
+  "language": "python",
+  "intent": "Run fresh OpenFOAM v2606 case directory once, parse checkMesh and probes, and compute pressure pairs.",
+  "contract": "validate_bundle, detect_openfoam, _default_runner, _execute_openfoam_steps, parse_check_mesh, and _collect_openfoam_probes are ALREADY in scope (do NOT import). Call `validate_bundle(bundle)`; `info = detect_openfoam(launcher=launcher, runner=runner)`; if not info['available']: raise RuntimeError('OpenFOAM unavailable: ' + info.get('reason', 'missing required tools')). `exe = info['launcher']; exec_fn = runner or _default_runner; cdir = Path(case_dir)`. Reject prior run dirs (`(cdir / 'postProcessing').exists() or (cdir / 'constant' / 'polyMesh').exists() or any(p.is_dir() and re.fullmatch(r'[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?', p.name) and float(p.name) != 0.0 for p in cdir.iterdir())`) -> ValueError('OpenFOAM case contains previous run output; publish a fresh case directory') (MUST ignore `'0'` dir via `float(p.name) != 0.0`!). Atomically create `(cdir / '.hawa-run-started').open('x')` -> FileExistsError raises ValueError('OpenFOAM case was already run; publish a fresh case directory'). `solver = bundle['mesh'].get('solver', 'simpleFoam')`; `logs = _execute_openfoam_steps(cdir, exe, solver, exec_fn, timeout_s)`; `check_summary = parse_check_mesh(logs['checkMesh'], bundle['domain_origin_m'], bundle['domain_size_m'])`; `t_u, t_p, probes_out, pairs = _collect_openfoam_probes(cdir, bundle)`. `converged = ('SIMPLE solution converged' in logs[solver]) if solver == 'simpleFoam' else True`. Return `dict(solver=solver, openfoam_version=info['version'], openfoam_options=info['options'], converged=converged, sample_time=t_u, pressure_sample_time=t_p, check_mesh=check_summary, probes=probes_out, pressure_pairs=pairs)`. Keep <= 28 lines (NEVER > 60!); test <= 18 lines.",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/validate_bundle",
+    "hawa/openfoam/detect_openfoam",
+    "hawa/openfoam/_default_runner",
+    "hawa/openfoam/_execute_openfoam_steps",
+    "hawa/openfoam/parse_check_mesh",
+    "hawa/openfoam/_collect_openfoam_probes"
+  ],
+  "cases": [
+    {
+      "code": "import pathlib, tempfile, pytest\np = lambda f, t: {'id': f, 'face': f, 'condition': {'type': t}}\nb = {'schema': 'hawa-openfoam-case-1', 'case_id': 'c', 'description': 'd', 'dimensions': 2, 'domain_origin_m': [0.0,0.0,0.0], 'domain_size_m': [1.0,1.0,0.1], 'density_kg_m3': 2.0, 'kinematic_viscosity_m2_s': 0.1, 'reference_speed_m_s': 1.0, 'reference_length_m': 1.0, 'initial_velocity_m_s': [0.0,0.0,0.0], 'boundaries': [p('x-','wall'), p('x+','wall'), p('y-','wall'), p('y+','wall'), p('z-','periodic'), p('z+','periodic')], 'probes':[{'id':'p0','location_m':[0.5,0.5,0.05]}], 'mesh': {'cells': [2,2,1], 'p_ref_cell': 0}}\nwith tempfile.TemporaryDirectory() as td:\n    d = pathlib.Path(td)\n    def fake(cmd, t):\n        s = cmd[-1]\n        if 'command -v' in s: return 0, 'VERSION=v2606\\nOPTIONS=opt\\nTOOL:blockMesh=1\\nTOOL:checkMesh=1\\nTOOL:simpleFoam=1\\nTOOL:icoFoam=1\\nTOOL:postProcess=1\\n', ''\n        if s.endswith('checkMesh'): return 0, 'cells: 4\\nOverall domain bounding box (0 0 0) (1 1 0.1)\\nMesh OK.\\n', ''\n        if s.endswith('simpleFoam'): return 0, 'SIMPLE solution converged\\n', ''\n        if 'postProcess' in s:\n            pd = d / 'postProcessing' / 'probes' / '10'; pd.mkdir(parents=True, exist_ok=True)\n            (pd / 'p').write_text('10 0.5\\n'); (pd / 'U').write_text('10 (1 0 0)\\n')\n        return 0, '', ''\n    r = run_openfoam_case(d, b, 'foam', fake)\n    assert r['converged'] and r['probes']['p0']['pressure_pa'] == 1.0"
+    }
+  ],
+  "check": [
+    "def test_run_openfoam_case():",
+    "    import pathlib, tempfile",
+    "    p = lambda f, t: {'id': f, 'face': f, 'condition': {'type': t}}",
+    "    b = {'schema': 'hawa-openfoam-case-1', 'case_id': 'c', 'description': 'd', 'dimensions': 2,",
+    "         'domain_origin_m': [0.0,0.0,0.0], 'domain_size_m': [1.0,1.0,0.1], 'density_kg_m3': 2.0,",
+    "         'kinematic_viscosity_m2_s': 0.1, 'reference_speed_m_s': 1.0, 'reference_length_m': 1.0,",
+    "         'initial_velocity_m_s': [0.0,0.0,0.0],",
+    "         'boundaries': [p('x-','wall'), p('x+','wall'), p('y-','wall'), p('y+','wall'),",
+    "                        p('z-','periodic'), p('z+','periodic')],",
+    "         'probes':[{'id':'p0','location_m':[0.5,0.5,0.05]}],",
+    "         'mesh': {'cells': [2,2,1], 'p_ref_cell': 0}}",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        d = pathlib.Path(td)",
+    "        def fake(cmd, t):",
+    "            s = cmd[-1]",
+    "            if 'command -v' in s:",
+    "                return 0, 'VERSION=v2606\\nOPTIONS=opt\\nTOOL:blockMesh=1\\nTOOL:checkMesh=1\\nTOOL:simpleFoam=1\\nTOOL:icoFoam=1\\nTOOL:postProcess=1\\n', ''",
+    "            if s.endswith('checkMesh'):",
+    "                return 0, 'cells: 4\\nOverall domain bounding box (0 0 0) (1 1 0.1)\\nMesh OK.\\n', ''",
+    "            if s.endswith('simpleFoam'):",
+    "                return 0, 'SIMPLE solution converged\\n', ''",
+    "            if 'postProcess' in s:",
+    "                pd = d / 'postProcessing' / 'probes' / '10'",
+    "                pd.mkdir(parents=True, exist_ok=True)",
+    "                (pd / 'p').write_text('10 0.5\\n')",
+    "                (pd / 'U').write_text('10 (1 0 0)\\n')",
+    "            return 0, '', ''",
+    "        r = run_openfoam_case(d, b, 'foam', fake)",
+    "        assert r['converged'] and r['probes']['p0']['pressure_pa'] == pytest.approx(1.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/run_openfoam_case",
+    "state": "passed",
+    "timestamp": 1795831438195,
+    "sourceHash": "sha256:6aecbb1b63584fb5e2b9ccd240cdbcf3b6e0d7d378a90f3df49c1e89d40d0632",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 30,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "from pathlib import Path",
+    "import re"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/validate_bundle",
+    "hawa/openfoam/detect_openfoam",
+    "hawa/openfoam/_default_runner",
+    "hawa/openfoam/_execute_openfoam_steps",
+    "hawa/openfoam/parse_check_mesh",
+    "hawa/openfoam/_collect_openfoam_probes"
+  ],
+  "code": [
+    "def run_openfoam_case(case_dir: Any, bundle: Dict[str, Any], launcher: Any = None, runner: Any = None, timeout_s: float = 300) -> Dict[str, Any]:",
+    "    import re",
+    "    from pathlib import Path",
+    "    validate_bundle(bundle)",
+    "    info = detect_openfoam(launcher=launcher, runner=runner)",
+    "    if not info['available']:",
+    "        raise RuntimeError('OpenFOAM unavailable: ' + info.get('reason', 'missing required tools'))",
+    "    exe = info['launcher']",
+    "    exec_fn = runner or _default_runner",
+    "    cdir = Path(case_dir)",
+    "    if (cdir / 'postProcessing').exists() or (cdir / 'constant' / 'polyMesh').exists() or \\",
+    "       any(p.is_dir() and re.fullmatch(r'[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?', p.name) and float(p.name) != 0.0 for p in cdir.iterdir()):",
+    "        raise ValueError('OpenFOAM case contains previous run output; publish a fresh case directory')",
+    "    try:",
+    "        (cdir / '.hawa-run-started').open('x').close()",
+    "    except FileExistsError:",
+    "        raise ValueError('OpenFOAM case was already run; publish a fresh case directory')",
+    "    solver = bundle['mesh'].get('solver', 'simpleFoam')",
+    "    logs = _execute_openfoam_steps(cdir, exe, solver, exec_fn, timeout_s)",
+    "    check_summary = parse_check_mesh(logs['checkMesh'], bundle['domain_origin_m'], bundle['domain_size_m'])",
+    "    t_u, t_p, probes_out, pairs = _collect_openfoam_probes(cdir, bundle)",
+    "    converged = ('SIMPLE solution converged' in logs[solver]) if solver == 'simpleFoam' else True",
+    "    return dict(solver=solver, openfoam_version=info['version'], openfoam_options=info['options'],",
+    "                converged=converged, sample_time=t_u, pressure_sample_time=t_p,",
+    "                check_mesh=check_summary, probes=probes_out, pressure_pairs=pairs)"
+  ]
+}

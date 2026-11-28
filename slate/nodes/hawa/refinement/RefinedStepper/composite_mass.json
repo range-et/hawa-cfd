@@ -1,0 +1,64 @@
+{
+  "slate": 3,
+  "name": "composite_mass",
+  "language": "python",
+  "classOwner": "hawa/refinement/RefinedStepper",
+  "intent": "Compute trapezoidal composite grid fluid mass minus double-counted coarse patch interior.",
+  "contract": "Set c = self.coarse.flow; f = self.fine.flow. Define nested `def integral(rho):`: for axis in range(rho.ndim): weight = torch.ones(rho.shape[axis], device=rho.device, dtype=rho.dtype); weight[0] = weight[-1] = 0.5; shape = [1] * rho.ndim; shape[axis] = -1; rho = rho * weight.reshape(shape); return rho.sum(). Set region = tuple(slice(a, b + 1) for a, b in zip(self.lower, self.upper)); return c.rho().sum() - integral(c.rho()[0][region]) + integral(f.rho()[0]) / 2 ** self.d. Keep <= 10 lines; test <= 14 lines.",
+  "cases": [
+    {
+      "code": "import types, torch\nrs = object.__new__(RefinedStepper); rs.d = 2; rs.lower = (1, 1); rs.upper = (3, 3)\nrs.coarse = types.SimpleNamespace(flow=types.SimpleNamespace(rho=lambda: torch.ones((1, 5, 5))))\nrs.fine = types.SimpleNamespace(flow=types.SimpleNamespace(rho=lambda: torch.ones((1, 5, 5))))\nassert float(rs.composite_mass()) == 25.0"
+    }
+  ],
+  "check": [
+    "def test_composite_mass():",
+    "    import types, torch",
+    "    rs = object.__new__(RefinedStepper)",
+    "    rs.d = 2",
+    "    rs.lower = (1, 1)",
+    "    rs.upper = (3, 3)",
+    "    rs.coarse = types.SimpleNamespace(flow=types.SimpleNamespace(rho=lambda: torch.ones((1, 5, 5))))",
+    "    rs.fine = types.SimpleNamespace(flow=types.SimpleNamespace(rho=lambda: torch.ones((1, 5, 5))))",
+    "    result = rs.composite_mass()",
+    "    assert float(result) == pytest.approx(25.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/refinement/RefinedStepper/composite_mass",
+    "state": "passed",
+    "timestamp": 1795826768592,
+    "sourceHash": "sha256:43d6ac70fdbb6c7ee4a48715f02b063144f977be3c2d52103d31d4597a464aeb",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations",
+    "import torch"
+  ],
+  "code": [
+    "def composite_mass(self) -> torch.Tensor:",
+    "    c = self.coarse.flow",
+    "    f = self.fine.flow",
+    "",
+    "    def integral(rho):",
+    "        for axis in range(rho.ndim):",
+    "            weight = torch.ones(rho.shape[axis], device=rho.device, dtype=rho.dtype)",
+    "            weight[0] = weight[-1] = 0.5",
+    "            shape = [1] * rho.ndim",
+    "            shape[axis] = -1",
+    "            rho = rho * weight.reshape(shape)",
+    "        return rho.sum()",
+    "",
+    "    region = tuple(slice(a, b + 1) for a, b in zip(self.lower, self.upper))",
+    "    coarse_total = c.rho().sum()",
+    "    coarse_interior = integral(c.rho()[0][region])",
+    "    fine_total = integral(f.rho()[0]) / (2 ** self.d)",
+    "    return coarse_total - coarse_interior + fine_total"
+  ]
+}

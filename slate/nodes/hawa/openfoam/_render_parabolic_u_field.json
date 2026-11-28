@@ -1,0 +1,95 @@
+{
+  "slate": 3,
+  "name": "_render_parabolic_u_field",
+  "language": "python",
+  "intent": "Render nonuniform parabolic OpenFOAM velocity boundary block aligned with blockMesh face centers.",
+  "contract": "_blockmesh_patch_face_centers is ALREADY in scope. Call centers = _blockmesh_patch_face_centers(origin, size, cells, face). Compute ax = int(profile_axis); lo = origin[ax]; span = size[ax]. Emit lines starting with '        type            fixedValue;', '        value           nonuniform List<vector>', f'        {len(centers)}', '        (', then for each pt: eta = (pt[ax] - lo) / span; w = 4.0 * eta * (1.0 - eta); f'            ({velocity[0] * w:.12g} {velocity[1] * w:.12g} {velocity[2] * w:.12g})', end with '        );'. Return '\\n'.join(lines). Note: total lines = 5 + len(centers) (e.g. 9 lines for 4 centers!). Keep <= 14 lines; test <= 10 lines.",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_blockmesh_patch_face_centers"
+  ],
+  "cases": [
+    {
+      "code": "txt = _render_parabolic_u_field([10, 20, 30], [2, 4, 2], [2, 4, 1], 'x-', [1, 2, 3], 1)\nassert 'nonuniform List<vector>' in txt and txt.endswith(');')"
+    }
+  ],
+  "check": [
+    "def test__render_parabolic_u_field():",
+    "    # Case \"case_1\"",
+    "    txt = _render_parabolic_u_field([10, 20, 30], [2, 4, 2], [2, 4, 1], 'x-', [1, 2, 3], 1)",
+    "    lines = txt.split('\\n')",
+    "    ",
+    "    assert 'nonuniform List<vector>' in txt",
+    "    assert txt.endswith(');')",
+    "    assert len(lines) == 9  # 5 + 4 centers for [2,4,1] with 'x-' face",
+    "    assert lines[0] == '        type            fixedValue;'",
+    "    assert lines[1] == '        value           nonuniform List<vector>'",
+    "    assert lines[2] == '        4'",
+    "    assert lines[3] == '        ('",
+    "    assert lines[-1] == '        );'",
+    "    ",
+    "    # Verify parabolic profile values for y-axis (profile_axis=1)",
+    "    # origin[1]=20, size[1]=4 => lo=20, span=4",
+    "    # For y-centers: y = 20 + (j+0.5)*(4/4) = 20.5, 21.5, 22.5, 23.5",
+    "    # eta = (y-20)/4 => [0.125, 0.375, 0.625, 0.875]",
+    "    # w = 4*eta*(1-eta) => [0.4375, 0.9375, 0.9375, 0.4375]",
+    "    # velocity=[1,2,3] => scaled velocities",
+    "    expected_lines = [",
+    "        '            (0.4375 0.875 1.3125)',",
+    "        '            (0.9375 1.875 2.8125)',",
+    "        '            (0.9375 1.875 2.8125)',",
+    "        '            (0.4375 0.875 1.3125)'",
+    "    ]",
+    "    ",
+    "    for i, exp_line in enumerate(expected_lines):",
+    "        assert lines[4 + i] == exp_line"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_render_parabolic_u_field",
+    "state": "passed",
+    "timestamp": 1795828168570,
+    "sourceHash": "sha256:e91dee6bacf685dceb9dfebc3d672582da0a78e27e1ea1cd6103a2117a94f7bc",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 16,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_blockmesh_patch_face_centers"
+  ],
+  "code": [
+    "def _render_parabolic_u_field(origin: Any, size: Any, cells: Any, face: str, velocity: Any, profile_axis: int) -> str:",
+    "    centers = _blockmesh_patch_face_centers(origin, size, cells, face)",
+    "    ax = int(profile_axis)",
+    "    lo = origin[ax]",
+    "    span = size[ax]",
+    "    ",
+    "    lines = [",
+    "        '        type            fixedValue;',",
+    "        '        value           nonuniform List<vector>',",
+    "        f'        {len(centers)}',",
+    "        '        ('",
+    "    ]",
+    "    ",
+    "    for pt in centers:",
+    "        eta = (pt[ax] - lo) / span",
+    "        w = 4.0 * eta * (1.0 - eta)",
+    "        lines.append(",
+    "            f'            ({velocity[0] * w:.12g} {velocity[1] * w:.12g} {velocity[2] * w:.12g})'",
+    "        )",
+    "    ",
+    "    lines.append('        );')",
+    "    return '\\n'.join(lines)"
+  ]
+}

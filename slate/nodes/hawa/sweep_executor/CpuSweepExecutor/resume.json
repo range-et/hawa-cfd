@@ -1,0 +1,64 @@
+{
+  "slate": 3,
+  "name": "resume",
+  "language": "python",
+  "classOwner": "hawa/sweep_executor/CpuSweepExecutor",
+  "intent": "Clear pause flag and wake any waiting worker thread for a sweep handle.",
+  "contract": "Call `run = self._run(handle)`; under `with run.condition: run.paused = False; run.condition.notify_all()`. Keep <= 5 lines.",
+  "context": [
+    "hawa/sweep_executor/CpuSweepExecutor/_run"
+  ],
+  "cases": [
+    {
+      "code": "import threading\nex = object.__new__(CpuSweepExecutor); ex._lock = threading.RLock(); r = _Run({}, 0); r.paused = True; ex._handles = {'h': r}\nex.resume('h'); assert r.paused is False"
+    }
+  ],
+  "check": [
+    "def test_resume():",
+    "    import threading",
+    "    from unittest.mock import MagicMock",
+    "",
+    "    class _Run:",
+    "        def __init__(self, condition):",
+    "            self.condition = condition",
+    "            self.paused = True",
+    "",
+    "    ex = object.__new__(CpuSweepExecutor)",
+    "    ex._lock = threading.RLock()",
+    "    cond = threading.Condition()",
+    "    r = _Run(cond)",
+    "    r.paused = True",
+    "    ex._handles = {'h': r}",
+    "",
+    "    ex.resume('h')",
+    "    assert r.paused is False"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/CpuSweepExecutor/resume",
+    "state": "passed",
+    "timestamp": 1795830051270,
+    "sourceHash": "sha256:70f08535137697fd5922b7f84d767a0202cc06fbb708cf1e7e779843ac22c592",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/sweep_executor/CpuSweepExecutor/_run"
+  ],
+  "code": [
+    "def resume(self, handle: str) -> None:",
+    "    run = self._run(handle)",
+    "    with run.condition:",
+    "        run.paused = False",
+    "        run.condition.notify_all()"
+  ]
+}

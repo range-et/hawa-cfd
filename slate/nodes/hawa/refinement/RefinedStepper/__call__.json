@@ -1,0 +1,73 @@
+{
+  "slate": 3,
+  "name": "__call__",
+  "language": "python",
+  "classOwner": "hawa/refinement/RefinedStepper",
+  "intent": "Advance coupled coarse/fine solvers with half-step temporal interpolation, fine substeps, and restriction.",
+  "contract": "If checkpoint is None: checkpoint = lambda _n: None. Wrap body in `with torch.no_grad():`: loop _ in range(steps): checkpoint(self.coarse.flow.i); old = self.coarse.flow.f.clone(); self.coarse(1); new = self.coarse.flow.f; self.fine(1); self.inject((old + new) * 0.5); self.fine(1); self.inject(new); self.restrict(). Keep <= 12 lines; in test___call__() ALWAYS put `import types, torch` at line 1; test <= 14 lines.",
+  "context": [
+    "hawa/refinement/RefinedStepper/inject",
+    "hawa/refinement/RefinedStepper/restrict"
+  ],
+  "cases": [
+    {
+      "code": "import types, torch\nrs = object.__new__(RefinedStepper); seen = []\nrs.coarse = types.SimpleNamespace(flow=types.SimpleNamespace(i=0, f=torch.ones((3, 2, 2))))\ndef step_c(n): rs.coarse.flow.i += n; rs.coarse.flow.f += 1.0\nrs.coarse = types.SimpleNamespace(flow=rs.coarse.flow, __call__=lambda s, n=1: None)\nclass C: flow = rs.coarse.flow\nC.__call__ = lambda s, n: step_c(n); rs.coarse = C()\nclass F: pass\nF.__call__ = lambda s, n: seen.append('f')\nrs.fine = F(); rs.inject = lambda c: seen.append(float(c[0, 0, 0])); rs.restrict = lambda: seen.append('r')\nrs(1, lambda i: seen.append(i))\nassert seen == [0, 'f', 1.5, 'f', 2.0, 'r']"
+    }
+  ],
+  "check": [
+    "def test___call__():",
+    "    import types, torch",
+    "    rs = object.__new__(RefinedStepper)",
+    "    seen = []",
+    "    rs.coarse = types.SimpleNamespace(flow=types.SimpleNamespace(i=0, f=torch.ones((3, 2, 2))))",
+    "    def step_c(n): rs.coarse.flow.i += n; rs.coarse.flow.f += 1.0",
+    "    rs.coarse = types.SimpleNamespace(flow=rs.coarse.flow, __call__=lambda s, n=1: None)",
+    "    class C: flow = rs.coarse.flow",
+    "    C.__call__ = lambda s, n: step_c(n); rs.coarse = C()",
+    "    class F: pass",
+    "    F.__call__ = lambda s, n: seen.append('f')",
+    "    rs.fine = F(); rs.inject = lambda c: seen.append(float(c[0, 0, 0])); rs.restrict = lambda: seen.append('r')",
+    "    rs(1, lambda i: seen.append(i))",
+    "    assert seen == [0, 'f', 1.5, 'f', 2.0, 'r']"
+  ],
+  "verification": {
+    "nodeId": "hawa/refinement/RefinedStepper/__call__",
+    "state": "passed",
+    "timestamp": 1795828011336,
+    "sourceHash": "sha256:30920b0674400a58e6d88555949f973014ecea778477cad3fbff3134cd07cc9f",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/refinement/RefinedStepper/inject",
+    "hawa/refinement/RefinedStepper/restrict"
+  ],
+  "code": [
+    "def __call__(self, steps: int, checkpoint: Any = None) -> None:",
+    "    if checkpoint is None:",
+    "        checkpoint = lambda _n: None",
+    "    with torch.no_grad():",
+    "        for _ in range(steps):",
+    "            checkpoint(self.coarse.flow.i)",
+    "            old = self.coarse.flow.f.clone()",
+    "            self.coarse(1)",
+    "            new = self.coarse.flow.f",
+    "            self.fine(1)",
+    "            self.inject((old + new) * 0.5)",
+    "            self.fine(1)",
+    "            self.inject(new)",
+    "            self.restrict()"
+  ]
+}

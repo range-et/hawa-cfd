@@ -1,0 +1,56 @@
+{
+  "slate": 3,
+  "name": "audit",
+  "language": "python",
+  "classOwner": "hawa/sweep_executor/CpuSweepExecutor",
+  "intent": "Report open handles, live worker thread count, and active private session IDs.",
+  "contract": "Under `with self._lock:`: collect active `run.session.id` under `with run.condition:` for runs in `self._handles.values()`, return `dict(handles=len(self._handles), live_workers=sum(run.thread.is_alive() for run in self._handles.values()), session_ids=sessions)`. Keep <= 9 lines.",
+  "cases": [
+    {
+      "code": "import threading, types\nex = object.__new__(CpuSweepExecutor); ex._lock = threading.RLock()\nr = _Run({}, 0); r.session = types.SimpleNamespace(id='s1'); r.thread = types.SimpleNamespace(is_alive=lambda: True); ex._handles = {'h': r}\nassert ex.audit() == {'handles': 1, 'live_workers': 1, 'session_ids': ['s1']}"
+    }
+  ],
+  "check": [
+    "def test_audit():",
+    "    import threading, types",
+    "    ex = object.__new__(CpuSweepExecutor)",
+    "    ex._lock = threading.RLock()",
+    "    r = _Run({}, 0)",
+    "    r.session = types.SimpleNamespace(id='s1')",
+    "    r.thread = types.SimpleNamespace(is_alive=lambda: True)",
+    "    ex._handles = {'h': r}",
+    "    assert ex.audit() == {'handles': 1, 'live_workers': 1, 'session_ids': ['s1']}"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/CpuSweepExecutor/audit",
+    "state": "passed",
+    "timestamp": 1795829287997,
+    "sourceHash": "sha256:de59ad4bc09f6f08bba1fb1ff9ccc6b61506006a8f43554ff9cfbdbb88fed094",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 12,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "code": [
+    "def audit(self) -> Dict[str, Any]:",
+    "    with self._lock:",
+    "        sessions = []",
+    "        for run in self._handles.values():",
+    "            with run.condition:",
+    "                sessions.append(run.session.id)",
+    "        return {",
+    "            'handles': len(self._handles),",
+    "            'live_workers': sum(run.thread.is_alive() for run in self._handles.values()),",
+    "            'session_ids': sessions",
+    "        }"
+  ]
+}

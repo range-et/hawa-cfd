@@ -1,0 +1,27 @@
+{
+  "slate": 3,
+  "name": "_Capture",
+  "language": "python",
+  "kind": "class",
+  "intent": "StationaryLoads drop-in subclass capturing loads, probes, fields, and quality at exact reflection phase.",
+  "contract": "class _Capture(StationaryLoads):",
+  "context": [
+    "hawa/sweep_executor/_prelude"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Any, Dict",
+    "from copy import deepcopy",
+    "import math",
+    "import numpy as np",
+    "from hawa.stationary_loads import StationaryLoads"
+  ],
+  "uses": [
+    "hawa/sweep_executor/_prelude"
+  ],
+  "code": [
+    "class _Capture(StationaryLoads):",
+    "    \"\"\"Phase-locked load and probe sampler for CPU sweep workers.\"\"\""
+  ],
+  "order": 6
+}

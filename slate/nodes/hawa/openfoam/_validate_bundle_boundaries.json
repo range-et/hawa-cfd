@@ -1,0 +1,104 @@
+{
+  "slate": 3,
+  "name": "_validate_bundle_boundaries",
+  "language": "python",
+  "intent": "Validate OpenFoamCaseBundle boundary conditions, periodic pairing, 2D extrusion rules, and pressure reference.",
+  "contract": "Lazily `import hawa.boundary_contracts as _bc`. Build patch_dicts = [] after checking each patch.condition: if ('velocity' in cond.model_fields_set and cond.velocity is None) or ('pressure_pa' in cond.model_fields_set and cond.pressure_pa is None): raise ValueError('Boundary velocity and pressure_pa must not be explicitly null'). Extract cond dict with 'type', 'profile', plus optional velocity/pressure_pa/profile_axis, append {'id': patch.id, 'face': patch.face, 'condition': cond}. Call `ordered = _bc.conditions({'boundary_set': {'schema': 1, 'patches': patch_dicts}})`. For axis in range(3): pair = (ordered[2 * axis]['type'], ordered[2 * axis + 1]['type']); if ('periodic' in pair) and pair != ('periodic', 'periodic'): raise ValueError('Periodic boundaries must occur in opposite-face pairs'). If bundle.dimensions == 2: if any(c['profile'] == 'parabolic' and c.get('profile_axis') == 2 for c in ordered): raise ValueError('2D OpenFOAM extrusion cannot represent a Z-dependent parabolic profile; use dimensions=3 with a resolved Z mesh'); if bundle.mesh.cells[2] != 1: raise ValueError('2D OpenFOAM extrusion requires exactly 1 cell along z'); if ordered[4]['type'] != 'periodic' or ordered[5]['type'] != 'periodic': raise ValueError('2D OpenFOAM extrusion requires periodic z- and z+ faces'). Compute has_velocity = any(c['type'] == 'velocity' for c in ordered); has_pressure = any(c['type'] == 'pressure' for c in ordered); if has_velocity and not has_pressure: raise ValueError('Velocity inlets require a pressure reference patch'); if not has_pressure and bundle.mesh.p_ref_cell is None: raise ValueError('Closed-domain cases without a pressure patch require mesh.p_ref_cell'). Keep <= 36 lines; test <= 18 lines.",
+  "context": [
+    "hawa/openfoam/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import types, pytest\ndef mk_patch(f, t, **kw): return types.SimpleNamespace(id=f, face=f, condition=types.SimpleNamespace(type=t, profile=kw.get('profile', 'uniform'), velocity=kw.get('velocity'), pressure_pa=kw.get('pressure_pa'), profile_axis=kw.get('profile_axis'), model_fields_set=set(kw)))\nb = types.SimpleNamespace(dimensions=2, mesh=types.SimpleNamespace(cells=[4, 4, 1], p_ref_cell=0), boundaries=[mk_patch('x-', 'wall'), mk_patch('x+', 'wall'), mk_patch('y-', 'wall'), mk_patch('y+', 'wall'), mk_patch('z-', 'periodic'), mk_patch('z+', 'periodic')])\n_validate_bundle_boundaries(b)\nwith pytest.raises(ValueError, match='Closed-domain'):\n    _validate_bundle_boundaries(types.SimpleNamespace(dimensions=2, mesh=types.SimpleNamespace(cells=[4, 4, 1], p_ref_cell=None), boundaries=b.boundaries))"
+    }
+  ],
+  "check": [
+    "def test__validate_bundle_boundaries():",
+    "    import types, pytest",
+    "    def mk_patch(f, t, **kw):",
+    "        return types.SimpleNamespace(",
+    "            id=f, face=f,",
+    "            condition=types.SimpleNamespace(",
+    "                type=t, profile=kw.get('profile', 'uniform'),",
+    "                velocity=kw.get('velocity'), pressure_pa=kw.get('pressure_pa'),",
+    "                profile_axis=kw.get('profile_axis'),",
+    "                model_fields_set=set(kw)",
+    "            )",
+    "        )",
+    "    b = types.SimpleNamespace(",
+    "        dimensions=2,",
+    "        mesh=types.SimpleNamespace(cells=[4, 4, 1], p_ref_cell=0),",
+    "        boundaries=[",
+    "            mk_patch('x-', 'wall'), mk_patch('x+', 'wall'),",
+    "            mk_patch('y-', 'wall'), mk_patch('y+', 'wall'),",
+    "            mk_patch('z-', 'periodic'), mk_patch('z+', 'periodic')",
+    "        ]",
+    "    )",
+    "    _validate_bundle_boundaries(b)",
+    "    with pytest.raises(ValueError, match='Closed-domain'):",
+    "        _validate_bundle_boundaries(",
+    "            types.SimpleNamespace(",
+    "                dimensions=2,",
+    "                mesh=types.SimpleNamespace(cells=[4, 4, 1], p_ref_cell=None),",
+    "                boundaries=b.boundaries",
+    "            )",
+    "        )"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_validate_bundle_boundaries",
+    "state": "passed",
+    "timestamp": 1795825925916,
+    "sourceHash": "sha256:dd8bf5f36c64ddb598d64c4f860c2db9f8463f861fb54142196db4b5fec6e024",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude"
+  ],
+  "code": [
+    "def _validate_bundle_boundaries(bundle: Any) -> None:",
+    "    import hawa.boundary_contracts as _bc",
+    "    patch_dicts = []",
+    "    for patch in bundle.boundaries:",
+    "        cond = patch.condition",
+    "        if ('velocity' in cond.model_fields_set and cond.velocity is None) or ('pressure_pa' in cond.model_fields_set and cond.pressure_pa is None):",
+    "            raise ValueError('Boundary velocity and pressure_pa must not be explicitly null')",
+    "        d = {'id': patch.id, 'face': patch.face, 'condition': {'type': cond.type, 'profile': cond.profile}}",
+    "        if hasattr(cond, 'velocity') and cond.velocity is not None:",
+    "            d['condition']['velocity'] = cond.velocity",
+    "        if hasattr(cond, 'pressure_pa') and cond.pressure_pa is not None:",
+    "            d['condition']['pressure_pa'] = cond.pressure_pa",
+    "        if hasattr(cond, 'profile_axis') and cond.profile_axis is not None:",
+    "            d['condition']['profile_axis'] = cond.profile_axis",
+    "        patch_dicts.append(d)",
+    "    ordered = _bc.conditions({'boundary_set': {'schema': 1, 'patches': patch_dicts}})",
+    "    for axis in range(3):",
+    "        pair = (ordered[2 * axis]['type'], ordered[2 * axis + 1]['type'])",
+    "        if 'periodic' in pair and pair != ('periodic', 'periodic'):",
+    "            raise ValueError('Periodic boundaries must occur in opposite-face pairs')",
+    "    if bundle.dimensions == 2:",
+    "        if any(c['profile'] == 'parabolic' and c.get('profile_axis') == 2 for c in ordered):",
+    "            raise ValueError('2D OpenFOAM extrusion cannot represent a Z-dependent parabolic profile; use dimensions=3 with a resolved Z mesh')",
+    "        if bundle.mesh.cells[2] != 1:",
+    "            raise ValueError('2D OpenFOAM extrusion requires exactly 1 cell along z')",
+    "        if ordered[4]['type'] != 'periodic' or ordered[5]['type'] != 'periodic':",
+    "            raise ValueError('2D OpenFOAM extrusion requires periodic z- and z+ faces')",
+    "    has_velocity = any(c['type'] == 'velocity' for c in ordered)",
+    "    has_pressure = any(c['type'] == 'pressure' for c in ordered)",
+    "    if has_velocity and not has_pressure:",
+    "        raise ValueError('Velocity inlets require a pressure reference patch')",
+    "    if not has_pressure and bundle.mesh.p_ref_cell is None:",
+    "        raise ValueError('Closed-domain cases without a pressure patch require mesh.p_ref_cell')"
+  ]
+}

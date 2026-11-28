@@ -1,0 +1,63 @@
+{
+  "slate": 3,
+  "name": "_sample_hawa_bundle",
+  "language": "python",
+  "intent": "Sample all OpenFoamCaseBundle probes and derived pressure pairs from Hawa regular grid arrays.",
+  "contract": "sample_regular_grid and _pressure_pairs_from_probes are ALREADY in scope. Extract locs = [p['location_m'] for p in bundle['probes']]; call values = sample_regular_grid(velocity, pressure, axes, locs, solid=solid); build probes_out mapping probe['id'] -> {'location_m': list(probe['location_m']), 'velocity_m_s': u3, 'pressure_pa': p_pa}. Return `probes_out, _pressure_pairs_from_probes(bundle, probes_out)`. Keep <= 10 lines; test <= 12 lines.",
+  "context": [
+    "hawa/openfoam/sample_regular_grid",
+    "hawa/openfoam/_pressure_pairs_from_probes"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\nb = {'probes': [{'id': 'p0', 'location_m': [1.0, 1.0, 0.0]}], 'pressure_pairs': []}\nax = [np.array([0.0, 2.0]), np.array([0.0, 2.0])]\npr, pa = _sample_hawa_bundle(b, np.ones((2, 2, 2)), np.full((2, 2), 3.0), ax)\nassert pr['p0']['velocity_m_s'] == [1.0, 1.0, 0.0] and pr['p0']['pressure_pa'] == 3.0 and pa == {}"
+    }
+  ],
+  "check": [
+    "def test__sample_hawa_bundle():",
+    "    import numpy as np",
+    "    b = {'probes': [{'id': 'p0', 'location_m': [1.0, 1.0, 0.0]}], 'pressure_pairs': []}",
+    "    ax = [np.array([0.0, 2.0]), np.array([0.0, 2.0])]",
+    "    pr, pa = _sample_hawa_bundle(b, np.ones((2, 2, 2)), np.full((2, 2), 3.0), ax)",
+    "    assert pr['p0']['velocity_m_s'] == pytest.approx([1.0, 1.0, 0.0])",
+    "    assert pr['p0']['pressure_pa'] == pytest.approx(3.0)",
+    "    assert pa == {}"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_sample_hawa_bundle",
+    "state": "passed",
+    "timestamp": 1795830380829,
+    "sourceHash": "sha256:cf84cde8afb294ad1780a35e111a58ce8572812662912707989ee09e6eb0a923",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 32,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple"
+  ],
+  "uses": [
+    "hawa/openfoam/sample_regular_grid",
+    "hawa/openfoam/_pressure_pairs_from_probes"
+  ],
+  "code": [
+    "def _sample_hawa_bundle(bundle: Dict[str, Any], velocity: Any, pressure: Any, axes: Any, solid: Any = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:",
+    "    locs = [p['location_m'] for p in bundle['probes']]",
+    "    values = sample_regular_grid(velocity, pressure, axes, locs, solid=solid)",
+    "    probes_out = {}",
+    "    for probe, (loc, p_pa) in zip(bundle['probes'], values):",
+    "        u3 = [float(v) for v in loc]",
+    "        probes_out[probe['id']] = {",
+    "            'location_m': list(probe['location_m']),",
+    "            'velocity_m_s': u3,",
+    "            'pressure_pa': float(p_pa)",
+    "        }",
+    "    return probes_out, _pressure_pairs_from_probes(bundle, probes_out)"
+  ]
+}

@@ -425,3 +425,38 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
     - `tests/test_payload_schemas.py -k "not (openfoam or every_model_with_fields)"`: `12 passed, 2 deselected`
     - `tests/test_quality_provenance.py -k "not (session or checkpoint or dispatch or roundtrip)"`: `33 passed, 16 deselected`
   - End-to-end parity script (`verify_wave5a_parity.py`): `WAVE5A_PARITY_OK` on Python 3.9 and Python 3.12.
+
+---
+
+## Wave 5B Friction Entries
+
+- **F-45 (`stationary_loads/_validate_body_ownership` latent index bug):** Generating `['inlet', 'outlet', 'slip'].index(face)` instead of enumerating `boundaries` for `kind in ('wall', 'slip')` passed Wave 4 unit tests but crashed once Wave 5B `_Capture/__init__` supplied `'wall'` and `'periodic'` faces. Fixed by updating the node contract and re-forging via Qwen (`attempts=1`).
+- **F-46 (`S-513` `@validate_call` strict validation conflicts):** Enabling `validate_return=True` / `strict=True` rejected an aliased Pydantic `BaseModel` return annotation (`validate_bundle -> OpenFoamCaseBundle` raised `extra_forbidden` on `'hawa-openfoam-case-1'`) and intercepted `Dict[str, Any]`/`int` parameters before custom `ValueError` validation in `_budget`, `CpuSweepExecutor/__init__`, `CpuSweepExecutor/start`, `channel_poiseuille_case`, and `cavity_control_case`. Typed those boundary parameters/returns as `Any` where custom error semantics or model aliases apply.
+- **F-47 (`StationaryLoads/__init__` coincidental test equality):** Wave 4 unit tests used `dx=0.5, density=2.0` (`dx == 1 / density`), masking Qwen comparing `actual_dx` against `1.0 / spec['density']` instead of `self.dx` and hardcoding `'cpu'` instead of `str(flow.context.device)`. Caught during Wave 5B cross-module parity checks and fixed by tightening the contract and re-forging via Qwen (`attempts=1`).
+- **F-48 (`compile-slate.js` imported symbol collision):** `CpuSweepExecutor/_execute_run` using `from hawa.measurements import summarize` collided in Slate's symbol table with `hawa/flow_statistics/summarize`. Resolved by requiring module-qualified imports (`import hawa.measurements as _meas` -> `_meas.summarize(...)`).
+- **F-49 (Lazy import placement vs early return triggering self-mocking):** Placing lazy `import hawa.plugin` / `import hawa.measurements` before an early `if not run.checkpoint(): return` caused Qwen to synthesize `sys.modules[...]` mock injection directly inside the production body to pass self-tests. Enforced early-return-first ordering and banned `sys.modules` manipulation in production contracts.
+- **F-50 (OpenFOAM byte-level drift & `condition.wait()` test timeout):** Splitting large OpenFOAM renderers without preserving literal spacing/newlines introduced subtle drift (`'transport/'` vs `'constant/'`, escaped `{{`/`}}` echoed into non-f-strings, missing `smoother GaussSeidel;` and trailing `\n`, missing `failures` gradient check), while `test__Run/checkpoint` blocked on `condition.wait()` until `verifyTimeoutMs`. Avoided `{{`/`}}` escapes in contracts and verified rendered dictionaries against fixture files immediately.
+- **F-51 (Windows CRLF line-ending mismatch on manifest SHA-256):** `hawa/openfoam/write_openfoam_case` writing text with `Path.write_text(content, encoding='utf-8')` produced `\r\n` on Windows while hashing `content.encode('utf-8')` with `\n`, breaking manifest SHA-256 verification in `test_openfoam.py:202`. Mandated `.write_bytes(content.encode('utf-8'))` in the contract.
+
+---
+
+## Wave 5B Telemetry Summary
+
+- **Modules ported (3 + 2 fixes):** `refinement`, `openfoam`, `sweep_executor` (`86` new nodes: `72` atomic units + `3` preludes + `11` class/model frames) plus `2` re-forged fixes in `stationary_loads`.
+- **Cumulative repository progress:** `36 / 39` modules compiled (`410` total Slate nodes, `335 / 335` atomic units forged by `qwen/qwen3-coder-next`, `0` frontier-written implementation LOC).
+- **OpenRouter spend delta:** Daily spend `$1.145596` → `$1.478006` (**+\$0.3324** for Wave 5B across 72 atomic units, OpenFOAM/CRLF re-forges, and `stationary_loads` fixes; cumulative `$1.4833` / `$50.00`, `$48.5167` remaining).
+- **Checks passed (identical on Python `3.9.25` and Python `3.12.10`):**
+  - `compile-slate.js . src`: `36` modules compiled cleanly (zero cycles)
+  - `slate_verify_ci.js .`: `PASSED 4/4` (`[1/4 Schema] PASS` 410 nodes / 0 flows, `[2/4 Stub] PASS`, `[3/4 Code] PASS` parity=36/drift=36, `[4/4 Test] PASS` covered=335/335, missing=0, testFiles=98)
+  - `.\.venv-dev\Scripts\ruff.exe check src`: `All checks passed!`
+  - Schema snapshot check: `SCHEMA_SNAPSHOT_OK` (`OpenFoamCaseBundle.model_json_schema()` == `docs/schemas/openfoam-case-bundle.schema.json`)
+  - `verify_wave5b_parity.py`: `WAVE5B_PARITY_OK` on Python 3.9 and Python 3.12
+  - `tests/test_openfoam_contracts.py -k "not real_control_runners"`: `36 passed, 1 deselected`
+  - `tests/test_openfoam.py -k "not (channel_run or run_hawa_channel or hawa_control_runners or git_provenance)"`: `47 passed, 3 deselected`
+  - `tests/test_measurements.py tests/test_sweeps.py tests/test_lbm.py tests/test_engine.py tests/test_airfoils.py tests/test_cli.py`: `195 passed, 9 skipped`
+  - `tests/test_payload_schemas.py -k "not every_model_with_fields"`: `13 passed, 1 deselected`
+  - `tests/test_field_collection.py -k "not test_reference_example_frames_use_recorded_physical_spacing"`: `23 passed, 1 deselected`
+  - `tests/test_fields.py -k "not (derivative_mask or halfway_sampling or boundary_nodes_mask or lattice_weights_judge or trace_keeps or trace_is_fourth_order)"`: `24 passed, 6 deselected`
+  - `tests/test_quality_provenance.py -k "not (session or checkpoint or dispatch or roundtrip)"`: `33 passed, 16 deselected`
+- **Explicit omissions:** `tests/test_stationary_loads.py`, `real_control_runners` (`test_openfoam_contracts.py`), and `channel_run` / `run_hawa_channel` / `hawa_control_runners` (`test_openfoam.py`) require `hawa.plugin` (deferred to Wave 6); the `2` `git_provenance` symlink tests in `test_openfoam.py` require symlink privilege unavailable on unprivileged Windows (`OSError: [WinError 1314]`) and were deselected via `-k`.
+

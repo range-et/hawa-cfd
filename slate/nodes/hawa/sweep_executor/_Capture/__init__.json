@@ -1,0 +1,68 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/sweep_executor/_Capture",
+  "intent": "Initialize StationaryLoads base collector and empty sample buffers for a sweep worker.",
+  "contract": "Call `super().__init__(session.flow, entry['spec'], entry['body_indices'], entry['request']['bodies'], entry['origin_world_m'], entry['basis'], capacity=entry['steps'])`; set `self.session = session; self.entry = entry; self.load_samples = []; self.probe_samples = []; self.last_field = None; self.last_quality = None`. Keep <= 9 lines; keep test___init__() STRICTLY <= 16 lines with compact 1-line literals (NEVER > 25 lines!).",
+  "context": [
+    "hawa/sweep_executor/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import types, lettuce as lt, numpy as np, torch\nsidx = 2*36+2*6+2; spec = {'shape':[6,6,6],'dx':1.0,'speed':1.0,'viscosity':0.05,'density':1.2,'mach':0.05,'collision':'bgk','boundaries':['inlet','outlet','wall','wall','periodic','periodic'],'solid':[sidx]}\nsol = torch.zeros((6,6,6), dtype=torch.bool); sol.view(-1)[sidx] = True\nfl = types.SimpleNamespace(spec=spec, stencil=lt.D3Q19(), resolution=(6,6,6), f=torch.zeros((19,6,6,6), dtype=torch.float32), solid=sol, context=types.SimpleNamespace(device='cpu'), units=types.SimpleNamespace(convert_time_to_pu=lambda n: n*0.1, characteristic_density_pu=1.2, characteristic_density_lu=1.0, convert_length_to_pu=lambda n: float(n)))\nses = types.SimpleNamespace(flow=fl)\ncap = _Capture(ses, {'spec':spec,'body_indices':{'b':[sidx]},'request':{'bodies':[{'body_id':'b','moment_origin_world_m':[2.0,2.0,2.0]}]},'origin_world_m':[0.0,0.0,0.0],'basis':np.eye(3).tolist(),'steps':4})\nassert cap.load_samples == [] and cap.probe_samples == []"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import types, lettuce as lt, numpy as np, torch",
+    "    sidx = 2*36+2*6+2",
+    "    spec = {'shape':[6,6,6],'dx':1.0,'speed':1.0,'viscosity':0.05,'density':1.2,'mach':0.05,'collision':'bgk','boundaries':['inlet','outlet','wall','wall','periodic','periodic'],'solid':[sidx]}",
+    "    sol = torch.zeros((6,6,6), dtype=torch.bool)",
+    "    sol.view(-1)[sidx] = True",
+    "    fl = types.SimpleNamespace(spec=spec, stencil=lt.D3Q19(), resolution=(6,6,6), f=torch.zeros((19,6,6,6), dtype=torch.float32), solid=sol, context=types.SimpleNamespace(device='cpu'), units=types.SimpleNamespace(convert_time_to_pu=lambda n: n*0.1, characteristic_density_pu=1.2, characteristic_density_lu=1.0, convert_length_to_pu=lambda n: float(n)))",
+    "    ses = types.SimpleNamespace(flow=fl)",
+    "    cap = _Capture(ses, {'spec':spec,'body_indices':{'b':[sidx]},'request':{'bodies':[{'body_id':'b','moment_origin_world_m':[2.0,2.0,2.0]}]},'origin_world_m':[0.0,0.0,0.0],'basis':np.eye(3).tolist(),'steps':4})",
+    "    assert cap.load_samples == [] and cap.probe_samples == []"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/_Capture/__init__",
+    "state": "passed",
+    "timestamp": 1795829697952,
+    "sourceHash": "sha256:c336d8b89d3dc6337f1c5ad20454605b8fd15c632127c0af53347de801a5fe92",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/sweep_executor/_prelude"
+  ],
+  "code": [
+    "def __init__(self, session: Any, entry: Dict[str, Any]) -> None:",
+    "    super().__init__(",
+    "        session.flow,",
+    "        entry['spec'],",
+    "        entry['body_indices'],",
+    "        entry['request']['bodies'],",
+    "        entry['origin_world_m'],",
+    "        entry['basis'],",
+    "        capacity=entry['steps']",
+    "    )",
+    "    self.session = session",
+    "    self.entry = entry",
+    "    self.load_samples = []",
+    "    self.probe_samples = []",
+    "    self.last_field = None",
+    "    self.last_quality = None"
+  ]
+}

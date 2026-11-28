@@ -1,0 +1,69 @@
+{
+  "slate": 3,
+  "name": "_validate_patch_bounds",
+  "language": "python",
+  "intent": "Validate 2:1 refinement patch bounds, strict int corners, cubic clearance, and expected fine shape.",
+  "contract": "Build `msg = 'fine_case patch relative to parent case (lower=%s, upper=%s, parent shape=%s)' % (lower, upper, parent_shape)` (use local `msg`, NEVER `context`). Check try `dimensions_match = len(lower) == len(parent_shape) and len(upper) == len(parent_shape)` except TypeError: False; if not dimensions_match: raise ValueError(msg + ': Patch dimension mismatch'). Check `if any(type(x) is not int for x in (*lower, *upper)): raise ValueError(msg + ': Patch corners must be integer coarse indices')`. Check `if any(lo < 2 or hi > n - 3 or hi - lo < 4 for lo, hi, n in zip(lower, upper, parent_shape)): raise ValueError(msg + ': Patch needs cubic-stencil clearance and at least four coarse intervals')`. Compute `expected = tuple(2 * (b - a) + 1 for a, b in zip(lower, upper))`; if tuple(fine_shape) != expected: raise ValueError(msg + ': Fine patch resolution must be 2*(upper-lower)+1; expected %s, got %s' % (expected, fine_shape)). Note for tests: a valid patch needs hi - lo >= 4 (e.g. (2, 2) to (6, 6) -> (9, 9)). Keep <= 18 lines; test <= 14 lines.",
+  "cases": [
+    {
+      "code": "import pytest\n_validate_patch_bounds((12, 12), (9, 9), (3, 3), (7, 7))\nwith pytest.raises(ValueError, match='integer coarse indices'):\n    _validate_patch_bounds((12, 12), (9, 9), (True, 3), (7, 7))\nwith pytest.raises(ValueError, match='cubic-stencil clearance'):\n    _validate_patch_bounds((12, 12), (9, 9), (1, 3), (7, 7))"
+    }
+  ],
+  "check": [
+    "def test__validate_patch_bounds():",
+    "    # Valid case",
+    "    _validate_patch_bounds((12, 12), (9, 9), (2, 2), (6, 6))",
+    "    ",
+    "    # Invalid: non-integer corners",
+    "    with pytest.raises(ValueError, match='integer coarse indices'):",
+    "        _validate_patch_bounds((12, 12), (9, 9), (True, 3), (7, 7))",
+    "    ",
+    "    # Invalid: insufficient clearance",
+    "    with pytest.raises(ValueError, match='cubic-stencil clearance'):",
+    "        _validate_patch_bounds((12, 12), (9, 9), (1, 3), (7, 7))",
+    "    ",
+    "    # Invalid: wrong fine shape",
+    "    with pytest.raises(ValueError, match='Fine patch resolution must be'):",
+    "        _validate_patch_bounds((12, 12), (8, 8), (2, 2), (6, 6))",
+    "    ",
+    "    # Invalid: dimension mismatch",
+    "    with pytest.raises(ValueError, match='Patch dimension mismatch'):",
+    "        _validate_patch_bounds((12, 12), (9,), (2,), (6,))"
+  ],
+  "verification": {
+    "nodeId": "hawa/refinement/_validate_patch_bounds",
+    "state": "passed",
+    "timestamp": 1795826753017,
+    "sourceHash": "sha256:74607e622852dedf5f0a1249f3d3f3cfa8f45ad5b8156b8d41578cdaa4f5b4dd",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def _validate_patch_bounds(parent_shape: Any, fine_shape: Any, lower: Any, upper: Any) -> None:",
+    "    msg = 'fine_case patch relative to parent case (lower=%s, upper=%s, parent shape=%s)' % (lower, upper, parent_shape)",
+    "    try:",
+    "        dimensions_match = len(lower) == len(parent_shape) and len(upper) == len(parent_shape)",
+    "    except TypeError:",
+    "        dimensions_match = False",
+    "    if not dimensions_match:",
+    "        raise ValueError(msg + ': Patch dimension mismatch')",
+    "    if any(type(x) is not int for x in (*lower, *upper)):",
+    "        raise ValueError(msg + ': Patch corners must be integer coarse indices')",
+    "    if any(lo < 2 or hi > n - 3 or hi - lo < 4 for lo, hi, n in zip(lower, upper, parent_shape)):",
+    "        raise ValueError(msg + ': Patch needs cubic-stencil clearance and at least four coarse intervals')",
+    "    expected = tuple(2 * (b - a) + 1 for a, b in zip(lower, upper))",
+    "    if tuple(fine_shape) != expected:",
+    "        raise ValueError(msg + ': Fine patch resolution must be 2*(upper-lower)+1; expected %s, got %s' % (expected, fine_shape))"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "slate": 3,
+  "name": "RefinedStepper",
+  "language": "python",
+  "kind": "class",
+  "intent": "Lagrava et al. (2012) two-level 2:1 BGK cubic-reconstruction and filtered-restriction stepper.",
+  "contract": "class RefinedStepper:",
+  "context": [
+    "hawa/refinement/_prelude",
+    "hawa/refinement/_validate_patch_bounds"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Any",
+    "import numpy as np",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/refinement/_prelude",
+    "hawa/refinement/_validate_patch_bounds"
+  ],
+  "code": [
+    "class RefinedStepper:",
+    "    \"\"\"Experimental 2:1 fixed rectangular patch coupling.\"\"\""
+  ],
+  "order": 2
+}

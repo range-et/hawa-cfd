@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "OpenFoamProbe",
+  "language": "python",
+  "kind": "class",
+  "intent": "World-space SI probe descriptor matching openfoam-case-bundle.schema.json.",
+  "contract": "class OpenFoamProbe(OpenFoamPayload):",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/OpenFoamPayload"
+  ],
+  "locked": true,
+  "imports": [
+    "from hawa.motion import Vector"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/OpenFoamPayload"
+  ],
+  "code": [
+    "class OpenFoamProbe(OpenFoamPayload):",
+    "    id: Identifier",
+    "    location_m: Vector"
+  ],
+  "order": 4
+}

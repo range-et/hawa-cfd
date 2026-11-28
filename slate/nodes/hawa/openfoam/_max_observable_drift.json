@@ -1,0 +1,70 @@
+{
+  "slate": 3,
+  "name": "_max_observable_drift",
+  "language": "python",
+  "intent": "Compute dimensionless probe-velocity and pressure-pair drift between consecutive checkpoints.",
+  "contract": "Set `max_u = 0.0`. For `pid` in `cur_probes`: `du = np.linalg.norm(np.asarray(cur_probes[pid]['velocity_m_s']) - np.asarray(prev_probes[pid]['velocity_m_s']))`; `max_u = max(max_u, float(du) / u_scale)`. Set `max_dp = 0.0`. For `pair_id` in `cur_pairs`: `ddp = abs(cur_pairs[pair_id]['delta_p_pa'] - prev_pairs[pair_id]['delta_p_pa'])` (MUST use `'delta_p_pa'`, NEVER `'pressure'`!); `max_dp = max(max_dp, float(ddp) / p_scale)`. Return `float(max(max_u, max_dp))`. Keep <= 12 lines; test both velocity and delta_p_pa drift in `cases`.",
+  "cases": [
+    {
+      "code": "pr1 = {'a': {'velocity_m_s': [1.0, 2.0, 3.0]}}; pr2 = {'a': {'velocity_m_s': [1.0, 5.0, 7.0]}}\nassert _max_observable_drift(pr1, pr2, {'d': {'delta_p_pa': -4.0}}, {'d': {'delta_p_pa': -1.0}}, 10.0, 2.0) == 1.5"
+    }
+  ],
+  "check": [
+    "def test__max_observable_drift():",
+    "    # Case 1: velocity drift dominates",
+    "    pr1 = {'a': {'velocity_m_s': [1.0, 2.0, 3.0]}}",
+    "    pr2 = {'a': {'velocity_m_s': [1.0, 5.0, 7.0]}}",
+    "    p1 = {'d': {'delta_p_pa': -4.0}}",
+    "    p2 = {'d': {'delta_p_pa': -1.0}}",
+    "    assert _max_observable_drift(pr1, pr2, p1, p2, 10.0, 2.0) == pytest.approx(1.5)",
+    "    ",
+    "    # Case 2: pressure drift dominates",
+    "    pr3 = {'a': {'velocity_m_s': [1.0, 1.0, 1.0]}}",
+    "    pr4 = {'a': {'velocity_m_s': [1.0, 1.0, 1.0]}}",
+    "    p3 = {'d': {'delta_p_pa': 0.0}}",
+    "    p4 = {'d': {'delta_p_pa': 10.0}}",
+    "    assert _max_observable_drift(pr3, pr4, p3, p4, 100.0, 5.0) == pytest.approx(2.0)",
+    "    ",
+    "    # Case 3: both contribute equally (velocity drift = 1.0, pressure drift = 1.0)",
+    "    pr5 = {'a': {'velocity_m_s': [0.0, 0.0, 0.0]}}",
+    "    pr6 = {'a': {'velocity_m_s': [1.0, 0.0, 0.0]}}",
+    "    p5 = {'d': {'delta_p_pa': 0.0}}",
+    "    p6 = {'d': {'delta_p_pa': 5.0}}",
+    "    assert _max_observable_drift(pr5, pr6, p5, p6, 1.0, 5.0) == pytest.approx(1.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_max_observable_drift",
+    "state": "passed",
+    "timestamp": 1795831189770,
+    "sourceHash": "sha256:e36ab3ccf93eef8a99d675cdec00df35cc90c9e7c69c4f516f9c66637002cb89",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 33,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _max_observable_drift(prev_probes: Dict[str, Any], cur_probes: Dict[str, Any], prev_pairs: Dict[str, Any], cur_pairs: Dict[str, Any], u_scale: float, p_scale: float) -> float:",
+    "    max_u = 0.0",
+    "    for pid in cur_probes:",
+    "        du = np.linalg.norm(np.asarray(cur_probes[pid]['velocity_m_s']) - np.asarray(prev_probes[pid]['velocity_m_s']))",
+    "        max_u = max(max_u, float(du) / u_scale)",
+    "    ",
+    "    max_dp = 0.0",
+    "    for pair_id in cur_pairs:",
+    "        ddp = abs(cur_pairs[pair_id]['delta_p_pa'] - prev_pairs[pair_id]['delta_p_pa'])",
+    "        max_dp = max(max_dp, float(ddp) / p_scale)",
+    "    ",
+    "    return float(max(max_u, max_dp))"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "slate": 3,
+  "name": "OpenFoamBoundaryCondition",
+  "language": "python",
+  "kind": "class",
+  "intent": "Physical boundary condition entry matching openfoam-case-bundle.schema.json.",
+  "contract": "class OpenFoamBoundaryCondition(OpenFoamPayload):",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/OpenFoamPayload"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Literal, Optional",
+    "from pydantic import StrictFloat",
+    "from hawa.motion import Vector"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/OpenFoamPayload"
+  ],
+  "code": [
+    "class OpenFoamBoundaryCondition(OpenFoamPayload):",
+    "    type: Literal[\"velocity\", \"pressure\", \"wall\", \"slip\", \"periodic\"]",
+    "    velocity: Optional[Vector] = None",
+    "    pressure_pa: Optional[StrictFloat] = None",
+    "    profile: Literal[\"uniform\", \"parabolic\"] = \"uniform\"",
+    "    profile_axis: Optional[Literal[0, 1, 2]] = None"
+  ],
+  "order": 2
+}

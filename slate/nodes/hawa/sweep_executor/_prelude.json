@@ -1,0 +1,27 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "kind": "prelude",
+  "intent": "Sweep executor phase tag, required entry keys, and core runtime imports.",
+  "contract": "Expose PHASE and _KEYS.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "from copy import deepcopy",
+    "import hashlib",
+    "import json",
+    "import math",
+    "import threading",
+    "import uuid",
+    "import numpy as np",
+    "import lettuce as lt",
+    "from hawa.stationary_loads import StationaryLoads"
+  ],
+  "uses": [],
+  "code": [
+    "PHASE = 'after-collision-before-obstacle-reflection-and-stream'",
+    "_KEYS = {'candidate', 'spec', 'body_indices', 'request', 'probes', 'origin_world_m', 'basis', 'steps', 'selected_body_id', 'dtype', 'geometry'}"
+  ],
+  "order": 0
+}

@@ -1,0 +1,70 @@
+{
+  "slate": 3,
+  "name": "_channel_analytic",
+  "language": "python",
+  "intent": "Compute exact analytic Poiseuille velocity, pressure, and pressure-pair gradients.",
+  "contract": "Compute dpdx = -8.0 * rho * nu * u_max / (ly ** 2). Build analytic_probes = {}: for pid, loc in probe_defs: eta = loc[1] / ly; ux = 4.0 * u_max * eta * (1.0 - eta); p_pa = -dpdx * (lx - loc[0]); analytic_probes[pid] = {'velocity_m_s': [ux, 0.0, 0.0], 'pressure_pa': p_pa}. Build analytic_pairs = {}: loc_map = dict(probe_defs); for pair in pairs: pa = analytic_probes[pair['a_probe_id']]['pressure_pa']; pb = analytic_probes[pair['b_probe_id']]['pressure_pa']; la = np.asarray(loc_map[pair['a_probe_id']], dtype=float); lb = np.asarray(loc_map[pair['b_probe_id']], dtype=float); dist = float(np.linalg.norm(lb - la)); analytic_pairs[pair['id']] = {'delta_p_pa': pa - pb, 'gradient_pa_m': (pb - pa) / dist, 'distance_m': dist}. Return {'dp_dx_pa_m': dpdx, 'probes': analytic_probes, 'pressure_pairs': analytic_pairs}. Keep <= 18 lines; test <= 14 lines.",
+  "context": [
+    "hawa/openfoam/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "a = _channel_analytic([('a', [1.0, 0.5, 0.1]), ('b', [3.0, 0.5, 0.1])], [{'id': 'dp', 'a_probe_id': 'a', 'b_probe_id': 'b'}], 4.0, 1.0, 0.5, 0.025, 1.0)\nassert a['probes']['a']['velocity_m_s'][0] == 0.5 and a['pressure_pairs']['dp']['distance_m'] == 2.0"
+    }
+  ],
+  "check": [
+    "def test__channel_analytic():",
+    "    a = _channel_analytic(",
+    "        [('a', [1.0, 0.5, 0.1]), ('b', [3.0, 0.5, 0.1])],",
+    "        [{'id': 'dp', 'a_probe_id': 'a', 'b_probe_id': 'b'}],",
+    "        4.0, 1.0, 0.5, 0.025, 1.0",
+    "    )",
+    "    assert a['probes']['a']['velocity_m_s'][0] == pytest.approx(0.5)",
+    "    assert a['pressure_pairs']['dp']['distance_m'] == pytest.approx(2.0)",
+    "    assert a['probes']['b']['velocity_m_s'][0] == pytest.approx(0.5)",
+    "    assert a['dp_dx_pa_m'] == pytest.approx(-8.0 * 1.0 * 0.025 * 0.5 / (1.0 ** 2))"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_channel_analytic",
+    "state": "passed",
+    "timestamp": 1795825885038,
+    "sourceHash": "sha256:511971f8820dbb48d025a3077c5407f7210ed2c0afc69890922fb571b9be0050",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 12,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude"
+  ],
+  "code": [
+    "def _channel_analytic(probe_defs: Any, pairs: Any, lx: float, ly: float, u_max: float, nu: float, rho: float) -> Dict[str, Any]:",
+    "    dpdx = -8.0 * rho * nu * u_max / (ly ** 2)",
+    "    analytic_probes: Dict[str, Dict[str, Any]] = {}",
+    "    for pid, loc in probe_defs:",
+    "        eta = loc[1] / ly",
+    "        ux = 4.0 * u_max * eta * (1.0 - eta)",
+    "        p_pa = -dpdx * (lx - loc[0])",
+    "        analytic_probes[pid] = {'velocity_m_s': [ux, 0.0, 0.0], 'pressure_pa': p_pa}",
+    "    analytic_pairs: Dict[str, Dict[str, Any]] = {}",
+    "    loc_map = dict(probe_defs)",
+    "    for pair in pairs:",
+    "        pa = analytic_probes[pair['a_probe_id']]['pressure_pa']",
+    "        pb = analytic_probes[pair['b_probe_id']]['pressure_pa']",
+    "        la = np.asarray(loc_map[pair['a_probe_id']], dtype=float)",
+    "        lb = np.asarray(loc_map[pair['b_probe_id']], dtype=float)",
+    "        dist = float(np.linalg.norm(lb - la))",
+    "        analytic_pairs[pair['id']] = {'delta_p_pa': pa - pb, 'gradient_pa_m': (pb - pa) / dist, 'distance_m': dist}",
+    "    return {'dp_dx_pa_m': dpdx, 'probes': analytic_probes, 'pressure_pairs': analytic_pairs}"
+  ]
+}

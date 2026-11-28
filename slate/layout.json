@@ -783,6 +783,350 @@
     "hawa/native_data/_write_archive_file": {
       "x": 11080,
       "y": 1440
+    },
+    "hawa/refinement/_prelude": {
+      "x": 11400,
+      "y": 80
+    },
+    "hawa/refinement/_validate_patch_bounds": {
+      "x": 11400,
+      "y": 260
+    },
+    "hawa/refinement/RefinedStepper": {
+      "x": 11400,
+      "y": 440
+    },
+    "hawa/refinement/RefinedStepper/__init__": {
+      "x": 11620,
+      "y": 80
+    },
+    "hawa/refinement/RefinedStepper/interpolate": {
+      "x": 11620,
+      "y": 240
+    },
+    "hawa/refinement/RefinedStepper/equilibrium": {
+      "x": 11620,
+      "y": 400
+    },
+    "hawa/refinement/RefinedStepper/inject": {
+      "x": 11620,
+      "y": 560
+    },
+    "hawa/refinement/RefinedStepper/restrict": {
+      "x": 11620,
+      "y": 720
+    },
+    "hawa/refinement/RefinedStepper/__call__": {
+      "x": 11620,
+      "y": 880
+    },
+    "hawa/refinement/RefinedStepper/composite_mass": {
+      "x": 11620,
+      "y": 1040
+    },
+    "hawa/refinement/check_refinement": {
+      "x": 11400,
+      "y": 620
+    },
+    "hawa/refinement/_make_refined_frame": {
+      "x": 11400,
+      "y": 800
+    },
+    "hawa/refinement/run_refined": {
+      "x": 11400,
+      "y": 980
+    },
+    "hawa/openfoam/_prelude": {
+      "x": 12000,
+      "y": 80
+    },
+    "hawa/openfoam/OpenFoamPayload": {
+      "x": 12000,
+      "y": 220
+    },
+    "hawa/openfoam/OpenFoamBoundaryCondition": {
+      "x": 12000,
+      "y": 360
+    },
+    "hawa/openfoam/OpenFoamPatch": {
+      "x": 12000,
+      "y": 500
+    },
+    "hawa/openfoam/OpenFoamProbe": {
+      "x": 12000,
+      "y": 640
+    },
+    "hawa/openfoam/PressurePair": {
+      "x": 12000,
+      "y": 780
+    },
+    "hawa/openfoam/OpenFoamMeshSpec": {
+      "x": 12000,
+      "y": 920
+    },
+    "hawa/openfoam/_validate_bundle_boundaries": {
+      "x": 12000,
+      "y": 1080
+    },
+    "hawa/openfoam/_validate_bundle_probes": {
+      "x": 12000,
+      "y": 1240
+    },
+    "hawa/openfoam/OpenFoamCaseBundle": {
+      "x": 12000,
+      "y": 1400
+    },
+    "hawa/openfoam/OpenFoamCaseBundle/validate_physical_contract": {
+      "x": 12240,
+      "y": 1400
+    },
+    "hawa/openfoam/validate_bundle": {
+      "x": 12200,
+      "y": 80
+    },
+    "hawa/openfoam/bundle_from_hawa_spec": {
+      "x": 12200,
+      "y": 220
+    },
+    "hawa/openfoam/_channel_analytic": {
+      "x": 12200,
+      "y": 360
+    },
+    "hawa/openfoam/channel_poiseuille_case": {
+      "x": 12200,
+      "y": 500
+    },
+    "hawa/openfoam/cavity_control_case": {
+      "x": 12200,
+      "y": 640
+    },
+    "hawa/openfoam/_blockmesh_patch_face_centers": {
+      "x": 12200,
+      "y": 780
+    },
+    "hawa/openfoam/_render_parabolic_u_field": {
+      "x": 12200,
+      "y": 920
+    },
+    "hawa/openfoam/_foam_patch_type": {
+      "x": 12200,
+      "y": 1060
+    },
+    "hawa/openfoam/_render_boundary_blocks": {
+      "x": 12200,
+      "y": 1200
+    },
+    "hawa/openfoam/_render_mesh_and_fields": {
+      "x": 12400,
+      "y": 80
+    },
+    "hawa/openfoam/_render_solver_dicts": {
+      "x": 12400,
+      "y": 220
+    },
+    "hawa/openfoam/_render_openfoam_files": {
+      "x": 12400,
+      "y": 360
+    },
+    "hawa/openfoam/write_openfoam_case": {
+      "x": 12400,
+      "y": 500
+    },
+    "hawa/openfoam/_default_runner": {
+      "x": 12400,
+      "y": 640
+    },
+    "hawa/openfoam/detect_openfoam": {
+      "x": 12400,
+      "y": 780
+    },
+    "hawa/openfoam/parse_check_mesh": {
+      "x": 12400,
+      "y": 920
+    },
+    "hawa/openfoam/parse_probes_scalar": {
+      "x": 12400,
+      "y": 1060
+    },
+    "hawa/openfoam/parse_probes_vector": {
+      "x": 12400,
+      "y": 1200
+    },
+    "hawa/openfoam/_pressure_pairs_from_probes": {
+      "x": 12400,
+      "y": 1340
+    },
+    "hawa/openfoam/_execute_openfoam_steps": {
+      "x": 12600,
+      "y": 80
+    },
+    "hawa/openfoam/run_openfoam_case": {
+      "x": 12600,
+      "y": 220
+    },
+    "hawa/openfoam/sample_regular_grid": {
+      "x": 12600,
+      "y": 360
+    },
+    "hawa/openfoam/_sample_hawa_bundle": {
+      "x": 12600,
+      "y": 500
+    },
+    "hawa/openfoam/_max_observable_drift": {
+      "x": 12600,
+      "y": 640
+    },
+    "hawa/openfoam/run_hawa_channel": {
+      "x": 12600,
+      "y": 780
+    },
+    "hawa/openfoam/run_hawa_cavity": {
+      "x": 12600,
+      "y": 920
+    },
+    "hawa/openfoam/_compare_probes": {
+      "x": 12600,
+      "y": 1060
+    },
+    "hawa/openfoam/_compare_pressure_pairs": {
+      "x": 12600,
+      "y": 1200
+    },
+    "hawa/openfoam/compare_probe_results": {
+      "x": 12600,
+      "y": 1340
+    },
+    "hawa/sweep_executor/_prelude": {
+      "x": 12900,
+      "y": 80
+    },
+    "hawa/sweep_executor/_geometry_hash": {
+      "x": 12900,
+      "y": 220
+    },
+    "hawa/sweep_executor/_prepare_window": {
+      "x": 12900,
+      "y": 360
+    },
+    "hawa/sweep_executor/_prepare": {
+      "x": 12900,
+      "y": 500
+    },
+    "hawa/sweep_executor/_budget": {
+      "x": 12900,
+      "y": 640
+    },
+    "hawa/sweep_executor/_Run": {
+      "x": 12900,
+      "y": 780
+    },
+    "hawa/sweep_executor/_Run/__init__": {
+      "x": 13120,
+      "y": 720
+    },
+    "hawa/sweep_executor/_Run/checkpoint": {
+      "x": 13120,
+      "y": 860
+    },
+    "hawa/sweep_executor/_Capture": {
+      "x": 12900,
+      "y": 960
+    },
+    "hawa/sweep_executor/_Capture/__init__": {
+      "x": 13120,
+      "y": 1000
+    },
+    "hawa/sweep_executor/_Capture/__call__": {
+      "x": 13120,
+      "y": 1140
+    },
+    "hawa/sweep_executor/CpuSweepExecutor": {
+      "x": 12900,
+      "y": 1140
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/__init__": {
+      "x": 13360,
+      "y": 80
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/_run": {
+      "x": 13360,
+      "y": 220
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/start": {
+      "x": 13360,
+      "y": 360
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/_execute_run": {
+      "x": 13360,
+      "y": 500
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/_work": {
+      "x": 13360,
+      "y": 640
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/poll": {
+      "x": 13360,
+      "y": 780
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/pause": {
+      "x": 13360,
+      "y": 920
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/resume": {
+      "x": 13360,
+      "y": 1060
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/cancel": {
+      "x": 13360,
+      "y": 1200
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/close": {
+      "x": 13360,
+      "y": 1340
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/results": {
+      "x": 13360,
+      "y": 1480
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/audit": {
+      "x": 13360,
+      "y": 1620
+    },
+    "hawa/openfoam/_render_blockmesh": {
+      "x": 12350,
+      "y": 40
+    },
+    "hawa/openfoam/_render_fv_solution": {
+      "x": 12350,
+      "y": 180
+    },
+    "hawa/openfoam/_interp_grid_point": {
+      "x": 12550,
+      "y": 320
+    },
+    "hawa/openfoam/_hawa_spec_patches": {
+      "x": 12050,
+      "y": 180
+    },
+    "hawa/openfoam/_channel_spec": {
+      "x": 12050,
+      "y": 440
+    },
+    "hawa/openfoam/_cavity_bundle": {
+      "x": 12050,
+      "y": 580
+    },
+    "hawa/openfoam/_render_control_and_schemes": {
+      "x": 12350,
+      "y": 260
+    },
+    "hawa/openfoam/_render_boundary_patch": {
+      "x": 12050,
+      "y": 1200
+    },
+    "hawa/openfoam/_collect_openfoam_probes": {
+      "x": 12550,
+      "y": 180
     }
   },
   "notes": []

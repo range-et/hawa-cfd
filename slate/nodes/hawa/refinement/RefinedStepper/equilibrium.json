@@ -1,0 +1,57 @@
+{
+  "slate": 3,
+  "name": "equilibrium",
+  "language": "python",
+  "classOwner": "hawa/refinement/RefinedStepper",
+  "intent": "Static helper computing equilibrium from arbitrary populations on a target flow stencil.",
+  "contract": "MUST decorate `@staticmethod`. Compute rho = populations.sum(0, keepdim=True); u = torch.einsum('qd,q...->d...', flow.torch_stencil.e, populations) / rho; return flow.equilibrium(flow, rho, u). Keep <= 6 lines; test <= 14 lines.",
+  "cases": [
+    {
+      "code": "import types, lettuce as lt, torch\nst = lt.D2Q9(); ctx = lt.Context('cpu', torch.float32, use_native=False)\nfl = types.SimpleNamespace(torch_stencil=lt.TorchStencil(st, ctx), equilibrium=lambda f, r, u: torch.ones_like(r).expand(9, *r.shape[1:]))\nout = RefinedStepper.equilibrium(fl, torch.ones((9, 2, 2)) / 9.0)\nassert out.shape == (9, 2, 2)"
+    }
+  ],
+  "check": [
+    "def test_equilibrium():",
+    "    import types, lettuce as lt, torch",
+    "    ",
+    "    st = lt.D2Q9()",
+    "    ctx = lt.Context('cpu', torch.float32, use_native=False)",
+    "    fl = types.SimpleNamespace(",
+    "        torch_stencil=lt.TorchStencil(st, ctx),",
+    "        equilibrium=lambda f, r, u: torch.ones_like(r).expand(9, *r.shape[1:])",
+    "    )",
+    "    ",
+    "    populations = torch.ones((9, 2, 2)) / 9.0",
+    "    out = RefinedStepper.equilibrium(fl, populations)",
+    "    ",
+    "    assert out.shape == (9, 2, 2)",
+    "    assert torch.allclose(out, torch.ones((9, 2, 2)), atol=1e-6)"
+  ],
+  "verification": {
+    "nodeId": "hawa/refinement/RefinedStepper/equilibrium",
+    "state": "passed",
+    "timestamp": 1795826768542,
+    "sourceHash": "sha256:269eca0e5076452e794e5ed502b56cdbe60fc8b71e8f720a445ab8d3b86ad9cf",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import torch"
+  ],
+  "code": [
+    "@staticmethod",
+    "def equilibrium(flow: Any, populations: torch.Tensor) -> torch.Tensor:",
+    "    rho = populations.sum(0, keepdim=True)",
+    "    u = torch.einsum('qd,q...->d...', flow.torch_stencil.e, populations) / rho",
+    "    return flow.equilibrium(flow, rho, u)"
+  ]
+}

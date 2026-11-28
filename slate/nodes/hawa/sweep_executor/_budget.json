@@ -1,0 +1,79 @@
+{
+  "slate": 3,
+  "name": "_budget",
+  "language": "python",
+  "intent": "Enforce aggregate row, cell, vertex, and triangle budgets before deep-copying any sweep entry.",
+  "contract": "_KEYS is ALREADY in scope. Parameter `prepared` MUST stay typed `Any`. Require isinstance(prepared, dict) and prepared (else continue -> 0? Wait: loop entry in prepared.values()). For each entry: require isinstance(entry, dict) and set(entry) == _KEYS -> ValueError('Prepared candidate fields do not match the executor contract'); spec, geom = entry['spec'], entry['geometry']; require isinstance(spec, dict) and isinstance(geom, dict) -> ValueError('Case and geometry must be dictionaries'); shape = spec.get('shape'); require isinstance(shape, list) and len(shape) == 3 and all(type(n) is int and n >= 4 for n in shape) -> ValueError('Case shape must contain three integer dimensions'); require type(entry['steps']) is int and 4 <= entry['steps'] <= 100000 and isinstance(entry['body_indices'], dict) and entry['body_indices'] and isinstance(entry['probes'], list) and isinstance(geom.get('vertices_m'), list) and geom['vertices_m'] and isinstance(geom.get('triangles'), list) and geom['triangles'] -> ValueError('Prepared candidate counts must be bounded collections'). NOTE: entry['probes'] = [] empty list is VALID! Accumulate rows += entry['steps'] * (len(entry['body_indices']) + len(entry['probes'])), cells += math.prod(shape), vertices += len(geom['vertices_m']), faces += len(geom['triangles']). Check `rows > 100000 or cells > 1500000 or vertices > 200000 or faces > 400000` -> ValueError('Sweep exceeds aggregate retained-row/grid/mesh budget'). Keep <= 26 lines; test <= 16 lines.",
+  "context": [
+    "hawa/sweep_executor/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\ne = {'candidate':{}, 'spec':{'shape':[4,4,4]}, 'body_indices':{'b':[1]}, 'request':{}, 'probes':[], 'origin_world_m':[0,0,0], 'basis':[[1,0,0],[0,1,0],[0,0,1]], 'steps':4, 'selected_body_id':'b', 'dtype':'float32', 'geometry':{'vertices_m':[[0,0,0]]*4, 'triangles':[[0,1,2]]*4}}\n_budget({'c1': e})\nwith pytest.raises(ValueError, match='budget'):\n    _budget({'c1': {**e, 'steps': 100000, 'probes': [0]}})"
+    }
+  ],
+  "check": [
+    "def test__budget():",
+    "    e = {'candidate': {}, 'spec': {'shape': [4, 4, 4]}, 'body_indices': {'b': [1]}, 'request': {},",
+    "         'probes': [], 'origin_world_m': [0, 0, 0], 'basis': [[1, 0, 0], [0, 1, 0], [0, 0, 1]],",
+    "         'steps': 4, 'selected_body_id': 'b', 'dtype': 'float32',",
+    "         'geometry': {'vertices_m': [[0, 0, 0]] * 4, 'triangles': [[0, 1, 2]] * 4}}",
+    "    _budget({'c1': e})",
+    "    with pytest.raises(ValueError, match='budget'):",
+    "        _budget({'c1': {**e, 'steps': 100000, 'probes': [0]}})",
+    "    with pytest.raises(ValueError, match='fields do not match'):",
+    "        _budget({'c1': {'wrong': 'keys'}})",
+    "    with pytest.raises(ValueError, match='shape must contain'):",
+    "        _budget({'c1': {**e, 'spec': {'shape': [3, 4, 4]}}})"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/_budget",
+    "state": "passed",
+    "timestamp": 1795827261843,
+    "sourceHash": "sha256:0ff6ec9393773f0e850c1eb1005d4e9a37fd6dc8ec0c81b6c9f79d4e7a31f6f1",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import math"
+  ],
+  "uses": [
+    "hawa/sweep_executor/_prelude"
+  ],
+  "code": [
+    "def _budget(prepared: Any) -> None:",
+    "    if not isinstance(prepared, dict) or not prepared:",
+    "        return",
+    "    rows = cells = vertices = faces = 0",
+    "    for entry in prepared.values():",
+    "        if not isinstance(entry, dict) or set(entry) != _KEYS:",
+    "            raise ValueError('Prepared candidate fields do not match the executor contract')",
+    "        spec, geom = entry['spec'], entry['geometry']",
+    "        if not isinstance(spec, dict) or not isinstance(geom, dict):",
+    "            raise ValueError('Case and geometry must be dictionaries')",
+    "        shape = spec.get('shape')",
+    "        if not isinstance(shape, list) or len(shape) != 3 or not all(type(n) is int and n >= 4 for n in shape):",
+    "            raise ValueError('Case shape must contain three integer dimensions')",
+    "        if (not isinstance(entry['steps'], int) or not (4 <= entry['steps'] <= 100000) or",
+    "            not isinstance(entry['body_indices'], dict) or not entry['body_indices'] or",
+    "            not isinstance(entry['probes'], list) or",
+    "            not isinstance(geom.get('vertices_m'), list) or not geom['vertices_m'] or",
+    "            not isinstance(geom.get('triangles'), list)):",
+    "            raise ValueError('Prepared candidate counts must be bounded collections')",
+    "        rows += entry['steps'] * (len(entry['body_indices']) + len(entry['probes']))",
+    "        cells += math.prod(shape)",
+    "        vertices += len(geom['vertices_m'])",
+    "        faces += len(geom['triangles'])",
+    "    if rows > 100000 or cells > 1500000 or vertices > 200000 or faces > 400000:",
+    "        raise ValueError('Sweep exceeds aggregate retained-row/grid/mesh budget')"
+  ]
+}

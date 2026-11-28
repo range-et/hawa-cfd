@@ -1,0 +1,56 @@
+{
+  "slate": 3,
+  "name": "_execute_openfoam_steps",
+  "language": "python",
+  "intent": "Execute OpenFOAM toolchain sequence (blockMesh, checkMesh, solver, postProcess) and write logs.",
+  "contract": "Build steps = [('blockMesh', 'blockMesh'), ('checkMesh', 'checkMesh'), (solver, solver), ('probes', 'postProcess -func probes -latestTime')]; logs = {}. Loop label, cmd_str in steps: shell_cmd = f'cd {shlex.quote(str(cdir))} && {cmd_str}'; rc, out, err = exec_fn([exe, '-c', shell_cmd], timeout_s); logs[label] = out + ('\\n' + err if err else ''); (cdir / f'{label}.log').write_text(logs[label], encoding='utf-8'); if rc != 0: raise RuntimeError(f'OpenFOAM step {label} failed with exit code {rc}'). Return logs. Keep <= 14 lines; test <= 14 lines.",
+  "cases": [
+    {
+      "code": "import pathlib, tempfile\nwith tempfile.TemporaryDirectory() as td:\n    d = pathlib.Path(td)\n    logs = _execute_openfoam_steps(d, 'foam', 'simpleFoam', lambda c, t: (0, 'ok', ''), 30)\n    assert set(logs) == {'blockMesh', 'checkMesh', 'simpleFoam', 'probes'} and (d / 'simpleFoam.log').exists()"
+    }
+  ],
+  "check": [
+    "def test__execute_openfoam_steps():",
+    "    import pathlib, tempfile",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        d = pathlib.Path(td)",
+    "        logs = _execute_openfoam_steps(d, 'foam', 'simpleFoam', lambda c, t: (0, 'ok', ''), 30)",
+    "        assert set(logs) == {'blockMesh', 'checkMesh', 'simpleFoam', 'probes'}",
+    "        assert (d / 'simpleFoam.log').exists()",
+    "        assert all(logs[k] == 'ok' for k in logs)"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_execute_openfoam_steps",
+    "state": "passed",
+    "timestamp": 1795825896065,
+    "sourceHash": "sha256:e048efb457d8db9e1b6cd9882bac80e208964a6001785f060f67902f0658189a",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 29,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "from pathlib import Path",
+    "import shlex"
+  ],
+  "code": [
+    "def _execute_openfoam_steps(cdir: Path, exe: str, solver: str, exec_fn: Any, timeout_s: float) -> Dict[str, str]:",
+    "    steps = [('blockMesh', 'blockMesh'), ('checkMesh', 'checkMesh'), (solver, solver), ('probes', 'postProcess -func probes -latestTime')]",
+    "    logs: Dict[str, str] = {}",
+    "    for label, cmd_str in steps:",
+    "        shell_cmd = f'cd {shlex.quote(str(cdir))} && {cmd_str}'",
+    "        rc, out, err = exec_fn([exe, '-c', shell_cmd], timeout_s)",
+    "        logs[label] = out + ('\\n' + err if err else '')",
+    "        (cdir / f'{label}.log').write_text(logs[label], encoding='utf-8')",
+    "        if rc != 0:",
+    "            raise RuntimeError(f'OpenFOAM step {label} failed with exit code {rc}')",
+    "    return logs"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/sweep_executor/CpuSweepExecutor",
+  "intent": "Validate 1..64 prepared candidates against aggregate budgets and initialize executor locks/maps.",
+  "contract": "_budget and _prepare are ALREADY in scope. Check `if not isinstance(prepared, dict) or not 1 <= len(prepared) <= 64: raise ValueError('Executor requires 1..64 prepared candidates')`. Call `_budget(prepared); self._prepared = {key: _prepare(value) for key, value in prepared.items()}; if any(key != value['candidate']['candidate_id'] for key, value in self._prepared.items()): raise ValueError('Prepared mapping keys must match candidate IDs')`. Set `self._lock = threading.RLock(); self._handles = {}; self._closed = set(); self._seen = set(); self._results = {}`. Keep <= 14 lines. In test___init__(), test ONLY invalid collection bounds: `CpuSweepExecutor({})`, `CpuSweepExecutor({str(i): {} for i in range(65)})`, and `CpuSweepExecutor([])` all raising ValueError('1..64') — NO monkeypatching needed! Keep <= 12 lines.",
+  "context": [
+    "hawa/sweep_executor/_budget",
+    "hawa/sweep_executor/_prepare"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nwith pytest.raises(ValueError, match='1..64'):\n    CpuSweepExecutor({})"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    with pytest.raises(ValueError, match='1..64'):",
+    "        CpuSweepExecutor({})",
+    "    with pytest.raises(ValueError, match='1..64'):",
+    "        CpuSweepExecutor({str(i): {} for i in range(65)})",
+    "    with pytest.raises(ValueError, match='1..64'):",
+    "        CpuSweepExecutor([])"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/CpuSweepExecutor/__init__",
+    "state": "passed",
+    "timestamp": 1795829217209,
+    "sourceHash": "sha256:3409f396aa48b13d6dd4818a5cf32cf898ff3ce5654343cfddf6dc7068494eb4",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import threading"
+  ],
+  "uses": [
+    "hawa/sweep_executor/_budget",
+    "hawa/sweep_executor/_prepare"
+  ],
+  "code": [
+    "def __init__(self, prepared: Any) -> None:",
+    "    if not isinstance(prepared, dict) or not 1 <= len(prepared) <= 64:",
+    "        raise ValueError('Executor requires 1..64 prepared candidates')",
+    "    _budget(prepared)",
+    "    self._prepared = {key: _prepare(value) for key, value in prepared.items()}",
+    "    if any(key != value['candidate']['candidate_id'] for key, value in self._prepared.items()):",
+    "        raise ValueError('Prepared mapping keys must match candidate IDs')",
+    "    self._lock = threading.RLock()",
+    "    self._handles = {}",
+    "    self._closed = set()",
+    "    self._seen = set()",
+    "    self._results = {}"
+  ]
+}
