@@ -1,0 +1,58 @@
+{
+  "slate": 3,
+  "name": "_validate_context",
+  "language": "python",
+  "intent": "Validate caller attribution/context dictionary with strict integer stamps and return detached copy.",
+  "contract": "_freeze_json is ALREADY in scope (do NOT import). ALL keys ('case_id', 'revision', 'generation', 'version') are OPTIONAL — empty {} MUST succeed! NEVER check 'if not isinstance(value.get(\"revision\"), int)' because omitted keys are allowed; ONLY validate items present in value.items(). If not isinstance(value, dict) or set(value) - {'case_id', 'revision', 'generation', 'version'} or any((not isinstance(v, str) or not v) if k == 'case_id' else (type(v) is not int or v < 0) for k, v in value.items()): raise ValueError('Native data context requires a case ID and nonnegative integer stamps'). Return _freeze_json(value). Keep <= 7 lines; use `True` rejection check on revision and `assert _validate_context({}) == {}` in cases.",
+  "context": [
+    "hawa/native_data/_freeze_json"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nassert _validate_context({}) == {} and _validate_context({'case_id': 'c1', 'revision': 0}) == {'case_id': 'c1', 'revision': 0}\nwith pytest.raises(ValueError, match='nonnegative integer'):\n    _validate_context({'revision': True})"
+    }
+  ],
+  "check": [
+    "def test__validate_context():",
+    "    assert _validate_context({}) == {}",
+    "    assert _validate_context({'case_id': 'c1', 'revision': 0}) == {'case_id': 'c1', 'revision': 0}",
+    "    with pytest.raises(ValueError, match='nonnegative integer'):",
+    "        _validate_context({'revision': True})"
+  ],
+  "verification": {
+    "nodeId": "hawa/native_data/_validate_context",
+    "state": "passed",
+    "timestamp": 1795822260805,
+    "sourceHash": "sha256:1d16045e4b16b5d42f2c5fee272d86f6a716a40c6225acf12787bcc44d3b33c2",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/native_data/_freeze_json"
+  ],
+  "code": [
+    "def _validate_context(value: Any) -> Dict[str, Any]:",
+    "    if not isinstance(value, dict):",
+    "        raise ValueError('Native data context requires a case ID and nonnegative integer stamps')",
+    "    allowed_keys = {'case_id', 'revision', 'generation', 'version'}",
+    "    if set(value) - allowed_keys:",
+    "        raise ValueError('Native data context requires a case ID and nonnegative integer stamps')",
+    "    for k, v in value.items():",
+    "        if k == 'case_id' and (not isinstance(v, str) or not v):",
+    "            raise ValueError('Native data context requires a case ID and nonnegative integer stamps')",
+    "        if k != 'case_id' and (type(v) is not int or v < 0):",
+    "            raise ValueError('Native data context requires a case ID and nonnegative integer stamps')",
+    "    return _freeze_json(value)"
+  ]
+}

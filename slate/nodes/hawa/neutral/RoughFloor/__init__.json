@@ -1,0 +1,64 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/neutral/RoughFloor",
+  "intent": "Precompute log-law friction factor and exponential wall-filter coefficient for RoughFloor.",
+  "contract": "Lazily `import hawa.roughness as _roughness` and call `_roughness.grid(f.spec)` (avoid bare `grid`!). Set self.f = solver.flow; f = self.f; c = f.spec['neutral_precursor']; self.sample = c.get('wall_sample_index', 0); self.factor = f.context.convert_to_tensor(0.41 / np.log1p((self.sample + 0.5) * f.spec['dx'] / _roughness.grid(f.spec))); seconds = c.get('wall_filter_seconds', 0.0); self.alpha = -math.expm1(-float(f.units.convert_time_to_pu(1)) / seconds) if seconds else 1.0; self.filtered = None; self.e = np.asarray(f.stencil.e, dtype=int); self.report = {}. Keep <= 14 lines.",
+  "cases": [
+    {
+      "code": "import types, lettuce as lt, torch\nfl = types.SimpleNamespace(spec={'shape': [4, 4, 4], 'dx': 1.0, 'neutral_precursor': {'roughness_length_m': 0.01}}, context=types.SimpleNamespace(convert_to_tensor=lambda a: torch.tensor(a, dtype=torch.float32)), units=types.SimpleNamespace(convert_time_to_pu=lambda n: n * 0.1), stencil=lt.D3Q19())\nrf = RoughFloor(types.SimpleNamespace(flow=fl), 0.01)\nassert rf.alpha == 1.0 and rf.filtered is None and rf.factor.shape == (4, 4)"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import types, lettuce as lt, torch",
+    "    fl = types.SimpleNamespace(",
+    "        spec={'shape': [4, 4, 4], 'dx': 1.0, 'neutral_precursor': {'roughness_length_m': 0.01}},",
+    "        context=types.SimpleNamespace(convert_to_tensor=lambda a: torch.tensor(a, dtype=torch.float32)),",
+    "        units=types.SimpleNamespace(convert_time_to_pu=lambda n: n * 0.1),",
+    "        stencil=lt.D3Q19()",
+    "    )",
+    "    rf = RoughFloor(types.SimpleNamespace(flow=fl), 0.01)",
+    "    assert rf.alpha == 1.0",
+    "    assert rf.filtered is None",
+    "    assert rf.factor.shape == (4, 4)",
+    "    assert rf.sample == 0",
+    "    assert rf.report == {}",
+    "    assert rf.e.shape == (19, 3)"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/RoughFloor/__init__",
+    "state": "passed",
+    "timestamp": 1795821832366,
+    "sourceHash": "sha256:4ace8c30016e8f69b119c0a35f65c521c3de53e4e4b1856e8d4178375b1f7927",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import math",
+    "import numpy as np"
+  ],
+  "code": [
+    "def __init__(self, solver: Any, z0: Any) -> None:",
+    "    import hawa.roughness as _roughness",
+    "    f = self.f = solver.flow",
+    "    c = f.spec['neutral_precursor']",
+    "    self.sample = c.get('wall_sample_index', 0)",
+    "    self.factor = f.context.convert_to_tensor(0.41 / np.log1p((self.sample + 0.5) * f.spec['dx'] / _roughness.grid(f.spec)))",
+    "    seconds = c.get('wall_filter_seconds', 0.0)",
+    "    self.alpha = -math.expm1(-float(f.units.convert_time_to_pu(1)) / seconds) if seconds else 1.0",
+    "    self.filtered = None",
+    "    self.e = np.asarray(f.stencil.e, dtype=int)",
+    "    self.report = {}"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "slate": 3,
+  "name": "reset",
+  "language": "python",
+  "classOwner": "hawa/neutral_external/ExternalLinks",
+  "intent": "Reset per-step report dictionary back to static plan baseline.",
+  "contract": "Set self.report = dict(self.plan['report']). Keep <= 3 lines.",
+  "cases": [
+    {
+      "code": "el = object.__new__(ExternalLinks); el.plan = {'report': {'a': 1}}; el.report = {'a': 2}; el.reset()\nassert el.report == {'a': 1}"
+    }
+  ],
+  "check": [
+    "def test_reset():",
+    "    el = object.__new__(ExternalLinks)",
+    "    el.plan = {'report': {'a': 1}}",
+    "    el.report = {'a': 2}",
+    "    el.reset()",
+    "    assert el.report == {'a': 1}"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral_external/ExternalLinks/reset",
+    "state": "passed",
+    "timestamp": 1795821717753,
+    "sourceHash": "sha256:5091c537f1de00813172c218f2d29b75a0caf518df8633436a73bde2525ac317",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def reset(self) -> None:",
+    "    self.report = dict(self.plan['report'])"
+  ]
+}

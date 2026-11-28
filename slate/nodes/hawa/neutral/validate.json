@@ -1,0 +1,107 @@
+{
+  "slate": 3,
+  "name": "validate",
+  "language": "python",
+  "intent": "Validate neutral precursor or external shifted-regularized-sgs-v1 case spec.",
+  "contract": "MODEL, neutral_profile, and _positive are ALREADY in scope (do NOT re-import). Lazily `import hawa.roughness as _roughness` and call `_roughness.grid(spec)` (avoid bare `grid`!). Check c = spec.get('neutral_precursor'); require isinstance(c, dict) and c.get('schema') == 1 and c.get('experimental') is True else ValueError('Neutral precursor requires schema 1 and explicit experimental=true'). Require spec.get('collision') == MODEL else ValueError('Neutral precursor requires ' + MODEL). Let external = c.get('mode', 'precursor') == 'external'; require c.get('mode', 'precursor') in ('precursor', 'external') else ValueError('Unknown neutral mode'). For key in (('wall_links', 'moving_bodies', 'refinement_lower') if external else ('solid', 'solid_halo', 'wall_links', 'moving_bodies', 'boundary_field', 'boundary_set', 'refinement_lower')): if spec.get(key): raise ValueError('Neutral precursor does not support ' + key). If external and spec.get('boundary_field') and spec['boundary_field'].get('schema') != 'hawa-boundary-series-2': raise ValueError('Neutral external flow requires BoundarySeries v2; recapture the parent for this child'). Set unknown = set(c) - {'schema', 'experimental', 'reference_height_m', 'roughness_length_m', 'direction', 'smagorinsky_constant', 'perturbation_fraction', 'wall_sample_index', 'wall_filter_seconds', 'mode'}; if unknown: raise ValueError('Unknown neutral parameters: ' + ', '.join(sorted(unknown))). If not external and spec.get('boundaries') != ['periodic'] * 4 + ['wall', 'slip']: raise ValueError('Neutral precursor requires periodic X/Y, rough Z- and slip Z+ topology'). Validate z0 = _positive(c.get('roughness_length_m'), 'roughness length'), href = _positive(c.get('reference_height_m'), 'reference height'), dx = spec['dx'], height = spec['shape'][2] * dx; if not z0 < dx / 2 or not z0 < href < height: raise ValueError('Require z0 < dx/2 and z0 < reference height < channel height'). Call _roughness.grid(spec). Validate direction = np.asarray(c.get('direction', [1.0, 0.0, 0.0]), dtype=float): if direction.shape != (3,) or not np.isfinite(direction).all() or abs(direction[2]) > 1e-12 or not np.isclose(np.linalg.norm(direction), 1.0, rtol=0, atol=1e-10): raise ValueError('Neutral direction must be a horizontal unit vector'). Validate cs in [0, 0.3], amplitude in [0, 0.1] (ValueError('Require 0 <= Cs <= 0.3 and perturbation fraction <= 0.1')), strict `type(sample) is int` in 0..shape[2]-2 (ValueError('Wall sample index must be an interior Z lattice index')), nonnegative finite filter_seconds (ValueError('Wall filter seconds must be finite and nonnegative')), top_speed Mach*(1+amplitude*(2+shape[1]/shape[0])) <= 0.1 (ValueError('Neutral initial profile exceeds conservative lattice Mach 0.10 budget')). Return exact dict(method=MODEL, storage='g=f-w', experimental=True, wall_location='half cell below/above first/last Z lattice plane', height_m=height, atmospheric_validation=False, limits=...). Keep <= 46 lines; use literal `'shifted-regularized-sgs-v1'` in test_validate(), keep test <= 18 lines.",
+  "context": [
+    "hawa/neutral/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\ns = {'shape': [8, 8, 8], 'dx': 1.0, 'speed': 5.0, 'viscosity': 1.5e-5, 'mach': 0.05, 'collision': 'shifted-regularized-sgs-v1', 'boundaries': ['periodic']*4 + ['wall', 'slip'], 'neutral_precursor': {'schema': 1, 'experimental': True, 'reference_height_m': 4.0, 'roughness_length_m': 0.01}}\nrep = validate(s)\nassert rep['storage'] == 'g=f-w' and rep['height_m'] == 8.0\nwith pytest.raises(ValueError, match='interior Z'):\n    validate({**s, 'neutral_precursor': {**s['neutral_precursor'], 'wall_sample_index': True}})"
+    }
+  ],
+  "check": [
+    "def test_validate():",
+    "    s = {'shape': [8, 8, 8], 'dx': 1.0, 'speed': 5.0, 'viscosity': 1.5e-5, 'mach': 0.05, 'collision': 'shifted-regularized-sgs-v1', 'boundaries': ['periodic']*4 + ['wall', 'slip'], 'neutral_precursor': {'schema': 1, 'experimental': True, 'reference_height_m': 4.0, 'roughness_length_m': 0.01}}",
+    "    rep = validate(s)",
+    "    assert rep['storage'] == 'g=f-w' and rep['height_m'] == 8.0",
+    "    with pytest.raises(ValueError, match='interior Z'):",
+    "        validate({**s, 'neutral_precursor': {**s['neutral_precursor'], 'wall_sample_index': True}})"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/validate",
+    "state": "passed",
+    "timestamp": 1795821822372,
+    "sourceHash": "sha256:e596a13d0a5db03582b47453d7ce566c9643d420ef9cbde224c9add91e8aed75",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import math",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/neutral/_prelude"
+  ],
+  "code": [
+    "def validate(spec: Dict[str, Any]) -> Dict[str, Any]:",
+    "    from hawa import roughness as _roughness",
+    "    c = spec.get('neutral_precursor')",
+    "    if not isinstance(c, dict) or c.get('schema') != 1 or c.get('experimental') is not True:",
+    "        raise ValueError('Neutral precursor requires schema 1 and explicit experimental=true')",
+    "    if spec.get('collision') != MODEL:",
+    "        raise ValueError('Neutral precursor requires ' + MODEL)",
+    "    mode = c.get('mode', 'precursor')",
+    "    if mode not in ('precursor', 'external'):",
+    "        raise ValueError('Unknown neutral mode')",
+    "    external = mode == 'external'",
+    "    forbidden = ('wall_links', 'moving_bodies', 'refinement_lower') if external else ('solid', 'solid_halo', 'wall_links', 'moving_bodies', 'boundary_field', 'boundary_set', 'refinement_lower')",
+    "    for key in forbidden:",
+    "        if spec.get(key):",
+    "            raise ValueError('Neutral precursor does not support ' + key)",
+    "    if external and spec.get('boundary_field') and spec['boundary_field'].get('schema') != 'hawa-boundary-series-2':",
+    "        raise ValueError('Neutral external flow requires BoundarySeries v2; recapture the parent for this child')",
+    "    allowed = {'schema', 'experimental', 'reference_height_m', 'roughness_length_m', 'direction', 'smagorinsky_constant', 'perturbation_fraction', 'wall_sample_index', 'wall_filter_seconds', 'mode'}",
+    "    unknown = set(c) - allowed",
+    "    if unknown:",
+    "        raise ValueError('Unknown neutral parameters: ' + ', '.join(sorted(unknown)))",
+    "    if not external and spec.get('boundaries') != ['periodic'] * 4 + ['wall', 'slip']:",
+    "        raise ValueError('Neutral precursor requires periodic X/Y, rough Z- and slip Z+ topology')",
+    "    z0 = _positive(c.get('roughness_length_m'), 'roughness length')",
+    "    href = _positive(c.get('reference_height_m'), 'reference height')",
+    "    dx = spec['dx']",
+    "    height = spec['shape'][2] * dx",
+    "    if not (z0 < dx / 2 and z0 < href < height):",
+    "        raise ValueError('Require z0 < dx/2 and z0 < reference height < channel height')",
+    "    _roughness.grid(spec)",
+    "    direction = np.asarray(c.get('direction', [1.0, 0.0, 0.0]), dtype=float)",
+    "    if direction.shape != (3,) or not np.isfinite(direction).all() or abs(direction[2]) > 1e-12 or not np.isclose(np.linalg.norm(direction), 1.0, rtol=0, atol=1e-10):",
+    "        raise ValueError('Neutral direction must be a horizontal unit vector')",
+    "    cs = c.get('smagorinsky_constant', 0.1)",
+    "    if not (0 <= cs <= 0.3):",
+    "        raise ValueError('Require 0 <= Cs <= 0.3 and perturbation fraction <= 0.1')",
+    "    amplitude = c.get('perturbation_fraction', 0.0)",
+    "    if not (0 <= amplitude <= 0.1):",
+    "        raise ValueError('Require 0 <= Cs <= 0.3 and perturbation fraction <= 0.1')",
+    "    sample = c.get('wall_sample_index')",
+    "    if sample is not None and (type(sample) is not int or not (0 <= sample <= spec['shape'][2] - 2)):",
+    "        raise ValueError('Wall sample index must be an interior Z lattice index')",
+    "    filter_seconds = c.get('wall_filter_seconds', 0.0)",
+    "    if not (isinstance(filter_seconds, (int, float)) and filter_seconds >= 0 and np.isfinite(filter_seconds)):",
+    "        raise ValueError('Wall filter seconds must be finite and nonnegative')",
+    "    top_speed = spec['mach'] * (1 + amplitude * (2 + spec['shape'][1] / spec['shape'][0]))",
+    "    if top_speed > 0.1:",
+    "        raise ValueError('Neutral initial profile exceeds conservative lattice Mach 0.10 budget')",
+    "    return {",
+    "        'method': MODEL,",
+    "        'storage': 'g=f-w',",
+    "        'experimental': True,",
+    "        'wall_location': 'half cell below/above first/last Z lattice plane',",
+    "        'height_m': height,",
+    "        'atmospheric_validation': False,",
+    "        'limits': {'cs': cs, 'amplitude': amplitude, 'sample': sample, 'filter_seconds': filter_seconds}",
+    "    }"
+  ]
+}

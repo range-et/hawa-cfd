@@ -1,0 +1,70 @@
+{
+  "slate": 3,
+  "name": "_relaxation_state",
+  "language": "python",
+  "classOwner": "hawa/neutral/ShiftedRegularizedSGS",
+  "intent": "Compute velocity, shifted equilibrium, shear tensor, SGS margin delta, and regularized non-equilibrium part.",
+  "contract": "Compute rho = flow.rho(); u = flow.u(); eq = flow.equilibrium(flow, u=u); pi = flow.shear_tensor(flow.f - eq); magnitude = torch.sqrt(2 * (pi * pi).sum((0, 1))) / (2 * rho[0] * flow.stencil.cs ** 2); tau0 = 0.5 + self.margin; b = 12 * self.cs ** 2 * magnitude; delta = self.margin + 0.5 * b / (torch.sqrt(tau0 * tau0 + b) + tau0). If self.Q is None: e = flow.torch_stencil.e; self.Q = torch.einsum('qa,qb->qab', e, e) - torch.eye(3, device=e.device, dtype=e.dtype)[None] / 3. Compute neq = torch.einsum('q,qab,ab...->q...', flow.torch_stencil.w, self.Q, pi) * 4.5. Return u, eq, pi, delta, neq. Keep <= 14 lines; put 'import types, lettuce as lt, torch' on line 1 inside test__relaxation_state().",
+  "cases": [
+    {
+      "code": "import types, lettuce as lt, torch\nst = lt.D3Q19()\nfl = types.SimpleNamespace(f=torch.zeros((19,2,2,2)), rho=lambda: torch.ones((1,2,2,2)), u=lambda: torch.zeros((3,2,2,2)), equilibrium=lambda f, u=None: torch.zeros((19,2,2,2)), shear_tensor=lambda g: torch.zeros((3,3,2,2,2)), stencil=st, torch_stencil=types.SimpleNamespace(e=torch.tensor(st.e, dtype=torch.float32), w=torch.tensor(st.w, dtype=torch.float32)))\nsgs = ShiftedRegularizedSGS(0.1)\nu, eq, pi, d, neq = sgs._relaxation_state(fl)\nassert torch.allclose(d, torch.full((2,2,2), 0.1)) and neq.shape == (19,2,2,2)"
+    }
+  ],
+  "check": [
+    "def test__relaxation_state():",
+    "    import types, lettuce as lt, torch",
+    "    st = lt.D3Q19()",
+    "    fl = types.SimpleNamespace(",
+    "        f=torch.zeros((19,2,2,2)),",
+    "        rho=lambda: torch.ones((1,2,2,2)),",
+    "        u=lambda: torch.zeros((3,2,2,2)),",
+    "        equilibrium=lambda f, u=None: torch.zeros((19,2,2,2)),",
+    "        shear_tensor=lambda g: torch.zeros((3,3,2,2,2)),",
+    "        stencil=st,",
+    "        torch_stencil=types.SimpleNamespace(",
+    "            e=torch.tensor(st.e, dtype=torch.float32),",
+    "            w=torch.tensor(st.w, dtype=torch.float32)",
+    "        )",
+    "    )",
+    "    sgs = ShiftedRegularizedSGS(0.1)",
+    "    u, eq, pi, d, neq = sgs._relaxation_state(fl)",
+    "    assert torch.allclose(d, torch.full((2,2,2), 0.1))",
+    "    assert neq.shape == (19,2,2,2)"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/ShiftedRegularizedSGS/_relaxation_state",
+    "state": "passed",
+    "timestamp": 1795821859618,
+    "sourceHash": "sha256:83aafaf93293e154a415dd6ad0749e3cbf2e1143987c3863fe051cb78d85947a",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Tuple",
+    "import torch"
+  ],
+  "code": [
+    "def _relaxation_state(self, flow: Any) -> Tuple[Any, Any, Any, Any, Any]:",
+    "    rho = flow.rho()",
+    "    u = flow.u()",
+    "    eq = flow.equilibrium(flow, u=u)",
+    "    pi = flow.shear_tensor(flow.f - eq)",
+    "    magnitude = torch.sqrt(2 * (pi * pi).sum((0, 1))) / (2 * rho[0] * flow.stencil.cs ** 2)",
+    "    tau0 = 0.5 + self.margin",
+    "    b = 12 * self.cs ** 2 * magnitude",
+    "    delta = self.margin + 0.5 * b / (torch.sqrt(tau0 * tau0 + b) + tau0)",
+    "    if self.Q is None:",
+    "        e = flow.torch_stencil.e",
+    "        self.Q = torch.einsum('qa,qb->qab', e, e) - torch.eye(3, device=e.device, dtype=e.dtype)[None] / 3",
+    "    neq = torch.einsum('q,qab,ab...->q...', flow.torch_stencil.w, self.Q, pi) * 4.5",
+    "    return u, eq, pi, delta, neq"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "slate": 3,
+  "name": "probe_rows",
+  "language": "python",
+  "intent": "Sample probe points in bounded 1024-chunks via sample_arrays and yield probe CSV rows.",
+  "contract": "Lazily `import hawa.plugin as _plugin`. Loop start in range(0, len(points), 1024): for offset, value in enumerate(_plugin.sample_arrays(arrays, points[start:start + 1024])): point = points[start + offset]; sampled = point if arrays['pressure'].ndim == 3 else point[:2] + [0.0]; position = np.asarray(meta['origin']) + np.asarray(sampled) @ np.asarray(meta['basis']) * meta['dx']; if not np.isfinite(position).all(): raise ValueError('Export positions must be finite'); quantities = [''] * 6 if value is None else value['velocity'] + [value['pressure'], value['density'], value['speed']]; yield [start + offset] + point + position.tolist() + [int(value is not None)] + quantities. Keep <= 14 lines; inside test_probe_rows(), make mock sample_arrays return len(pts) results matching the length of points passed, use origin=[0.0,0.0,0.0], basis=np.eye(3).tolist(), dx=1.0, and assert row[4:7] == [1.0, 2.0, 0.0] for 2D point [1.0, 2.0, 9.0].",
+  "cases": [
+    {
+      "code": "import sys, types, numpy as np\nsys.modules['hawa.plugin'] = types.SimpleNamespace(sample_arrays=lambda arr, pts: [None, {'velocity': [1.0, 2.0, 3.0], 'pressure': 0.5, 'density': 1.2, 'speed': 3.7}])\ntry:\n    arr = {'pressure': np.zeros((3, 3))}\n    meta = {'origin': [0.0, 0.0, 0.0], 'basis': np.eye(3).tolist(), 'dx': 1.0}\n    rows = list(probe_rows(arr, meta, [[1.0, 1.0, 9.0], [1.0, 1.0, 0.0]]))\n    assert rows[0][6] == 0.0 and rows[0][7] == 0 and rows[0][-1] == '' and rows[1][7] == 1\nfinally:\n    sys.modules.pop('hawa.plugin', None)"
+    }
+  ],
+  "check": [
+    "def test_probe_rows():",
+    "    import types",
+    "    import numpy as np",
+    "",
+    "    # Mock hawa.plugin",
+    "    class MockPlugin:",
+    "        @staticmethod",
+    "        def sample_arrays(arr, pts):",
+    "            return [{'velocity': [1.0, 2.0, 3.0], 'pressure': 0.5, 'density': 1.2, 'speed': 3.7} for _ in pts]",
+    "",
+    "    import sys",
+    "    sys.modules['hawa.plugin'] = MockPlugin()",
+    "    try:",
+    "        arr = {'pressure': np.zeros((3, 3, 3))}",
+    "        meta = {'origin': [0.0, 0.0, 0.0], 'basis': np.eye(3).tolist(), 'dx': 1.0}",
+    "        rows = list(probe_rows(arr, meta, [[1.0, 2.0, 9.0]]))",
+    "        assert len(rows) == 1",
+    "        assert rows[0][4:7] == pytest.approx([1.0, 2.0, 9.0])",
+    "        assert rows[0][7] == 1",
+    "        assert rows[0][8:14] == pytest.approx([1.0, 2.0, 3.0, 0.5, 1.2, 3.7])",
+    "    finally:",
+    "        sys.modules.pop('hawa.plugin', None)"
+  ],
+  "verification": {
+    "nodeId": "hawa/exports/probe_rows",
+    "state": "passed",
+    "timestamp": 1795823248071,
+    "sourceHash": "sha256:d9bc27b62910de5e7abb4868fd20490e13f432b54943bba908c2f0e6aaa18f86",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List",
+    "import numpy as np"
+  ],
+  "code": [
+    "def probe_rows(arrays: Dict[str, Any], meta: Dict[str, Any], points: List[Any]) -> Any:",
+    "    import hawa.plugin as _plugin",
+    "    origin = np.asarray(meta['origin'])",
+    "    basis = np.asarray(meta['basis'])",
+    "    dx = meta['dx']",
+    "    for start in range(0, len(points), 1024):",
+    "        chunk = points[start:start + 1024]",
+    "        for offset, value in enumerate(_plugin.sample_arrays(arrays, chunk)):",
+    "            point = points[start + offset]",
+    "            sampled = point if arrays['pressure'].ndim == 3 else point[:2] + [0.0]",
+    "            position = origin + np.asarray(sampled) @ basis * dx",
+    "            if not np.isfinite(position).all():",
+    "                raise ValueError('Export positions must be finite')",
+    "            quantities = [''] * 6 if value is None else value['velocity'] + [value['pressure'], value['density'], value['speed']]",
+    "            yield [start + offset] + point + position.tolist() + [int(value is not None)] + quantities"
+  ]
+}

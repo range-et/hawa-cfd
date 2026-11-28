@@ -1,0 +1,21 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "kind": "prelude",
+  "intent": "External neutral shifted-link method identifier and shared boundary/atmosphere imports.",
+  "contract": "Expose METHOD and shared imports.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "import numpy as np",
+    "import torch",
+    "from hawa.boundary_contracts import FACES, conditions",
+    "from hawa.atmosphere import neutral_profile"
+  ],
+  "uses": [],
+  "code": [
+    "METHOD = 'shifted-links-v1'"
+  ],
+  "order": 0
+}

@@ -1,0 +1,82 @@
+{
+  "slate": 3,
+  "name": "_reconstruct_initial_stress",
+  "language": "python",
+  "intent": "Reconstruct initial shifted equilibrium plus Chapman-Enskog SGS stress from BoundarySeries v2 import.",
+  "contract": "Compute pressure = f.context.convert_to_tensor(imported['initial_pressure'][None]); velocity = f.units.convert_velocity_to_lu(f.context.convert_to_tensor(imported['initial_velocity'])); f.f = f.equilibrium(f, u=velocity, delta=f.units.convert_pressure_to_lu(pressure) / f.stencil.cs ** 2). If 'initial_strain_rate' in imported: strain = f.context.convert_to_tensor(imported['initial_strain_rate']) * float(f.units.convert_time_to_pu(1)). Else: u = f.u(); gradient = torch.stack([torch.stack(torch.gradient(u[i], dim=(0, 1, 2), edge_order=2)) for i in range(3)]); strain = (gradient + gradient.transpose(0, 1)) * 0.5. Compute magnitude = torch.sqrt(2 * (strain * strain).sum((0, 1))); tau = 0.5 + model.margin + 3 * model.cs ** 2 * magnitude; pi = -(2 / 3) * f.rho() * tau * strain; e = f.torch_stencil.e; Q = torch.einsum('qa,qb->qab', e, e) - torch.eye(3, device=e.device, dtype=e.dtype)[None] / 3; f.f += 4.5 * torch.einsum('q,qab,ab...->q...', f.torch_stencil.w, Q, pi); f.f[:, f.solid] = 0. Keep <= 18 lines; test <= 18 lines.",
+  "cases": [
+    {
+      "code": "import types, lettuce as lt, numpy as np, torch\nst = lt.D3Q19()\nf = types.SimpleNamespace(f=torch.zeros((19,4,4,4)), solid=torch.zeros((4,4,4), dtype=torch.bool), stencil=st, torch_stencil=types.SimpleNamespace(e=torch.tensor(st.e, dtype=torch.float32), w=torch.tensor(st.w, dtype=torch.float32)), context=types.SimpleNamespace(convert_to_tensor=lambda a: torch.tensor(a, dtype=torch.float32)), units=types.SimpleNamespace(convert_velocity_to_lu=lambda x: x, convert_pressure_to_lu=lambda x: x, convert_time_to_pu=lambda t: t), equilibrium=lambda fl, u=None, delta=None: torch.zeros((19,4,4,4)), rho=lambda: torch.ones((1,4,4,4)), u=lambda: torch.zeros((3,4,4,4)))\n_reconstruct_initial_stress(f, types.SimpleNamespace(margin=0.1, cs=0.17), {'initial_pressure': np.zeros((4,4,4)), 'initial_velocity': np.zeros((3,4,4,4))})\nassert torch.allclose(f.f, torch.zeros_like(f.f))"
+    }
+  ],
+  "check": [
+    "def test__reconstruct_initial_stress():",
+    "    import types, lettuce as lt, numpy as np, torch",
+    "    st = lt.D3Q19()",
+    "    f = types.SimpleNamespace(",
+    "        f=torch.zeros((19,4,4,4)),",
+    "        solid=torch.zeros((4,4,4), dtype=torch.bool),",
+    "        stencil=st,",
+    "        torch_stencil=types.SimpleNamespace(",
+    "            e=torch.tensor(st.e, dtype=torch.float32),",
+    "            w=torch.tensor(st.w, dtype=torch.float32)",
+    "        ),",
+    "        context=types.SimpleNamespace(convert_to_tensor=lambda a: torch.tensor(a, dtype=torch.float32)),",
+    "        units=types.SimpleNamespace(",
+    "            convert_velocity_to_lu=lambda x: x,",
+    "            convert_pressure_to_lu=lambda x: x,",
+    "            convert_time_to_pu=lambda t: t",
+    "        ),",
+    "        equilibrium=lambda fl, u=None, delta=None: torch.zeros((19,4,4,4)),",
+    "        rho=lambda: torch.ones((1,4,4,4)),",
+    "        u=lambda: torch.zeros((3,4,4,4))",
+    "    )",
+    "    model = types.SimpleNamespace(margin=0.1, cs=0.17)",
+    "    imported = {",
+    "        'initial_pressure': np.zeros((4,4,4)),",
+    "        'initial_velocity': np.zeros((3,4,4,4))",
+    "    }",
+    "    _reconstruct_initial_stress(f, model, imported)",
+    "    assert torch.allclose(f.f, torch.zeros_like(f.f), atol=1e-6)"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/_reconstruct_initial_stress",
+    "state": "passed",
+    "timestamp": 1795821887233,
+    "sourceHash": "sha256:b66c76d86e2b783c918af21c958fbd98bfab203213374d3b1a4aaa251bbd146f",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import torch"
+  ],
+  "code": [
+    "def _reconstruct_initial_stress(f: Any, model: Any, imported: Dict[str, Any]) -> None:",
+    "    pressure = f.context.convert_to_tensor(imported['initial_pressure'][None])",
+    "    velocity = f.units.convert_velocity_to_lu(f.context.convert_to_tensor(imported['initial_velocity']))",
+    "    feq = f.equilibrium(f, u=velocity, delta=f.units.convert_pressure_to_lu(pressure) / f.stencil.cs ** 2)",
+    "    f.f = feq",
+    "    if 'initial_strain_rate' in imported:",
+    "        strain = f.context.convert_to_tensor(imported['initial_strain_rate']) * float(f.units.convert_time_to_pu(1))",
+    "    else:",
+    "        u = f.u()",
+    "        gradient = torch.stack([torch.stack(torch.gradient(u[i], dim=(0, 1, 2), edge_order=2)) for i in range(3)])",
+    "        strain = (gradient + gradient.transpose(0, 1)) * 0.5",
+    "    magnitude = torch.sqrt(2 * (strain * strain).sum((0, 1)))",
+    "    tau = 0.5 + model.margin + 3 * model.cs ** 2 * magnitude",
+    "    pi = -(2 / 3) * f.rho() * tau * strain",
+    "    e = f.torch_stencil.e",
+    "    Q = torch.einsum('qa,qb->qab', e, e) - torch.eye(3, device=e.device, dtype=e.dtype)[None] / 3",
+    "    f.f += 4.5 * torch.einsum('q,qab,ab...->q...', f.torch_stencil.w, Q, pi)",
+    "    f.f[:, f.solid] = 0"
+  ]
+}

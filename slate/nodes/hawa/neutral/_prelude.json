@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "kind": "prelude",
+  "intent": "Shifted D3Q19 neutral precursor constants and atmosphere/PyTorch imports.",
+  "contract": "Expose MODEL and STORAGE_RATIO.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "import math",
+    "import numpy as np",
+    "import torch",
+    "import lettuce as lt",
+    "from hawa.atmosphere import neutral_profile, scaling_report, _positive"
+  ],
+  "uses": [],
+  "code": [
+    "MODEL = 'shifted-regularized-sgs-v1'",
+    "STORAGE_RATIO = 10.0"
+  ],
+  "order": 0
+}

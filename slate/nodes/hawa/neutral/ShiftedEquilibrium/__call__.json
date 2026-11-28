@@ -1,0 +1,63 @@
+{
+  "slate": 3,
+  "name": "__call__",
+  "language": "python",
+  "classOwner": "hawa/neutral/ShiftedEquilibrium",
+  "intent": "Evaluate shifted equilibrium distribution g_eq = w * (delta + rho * (3*eu + 4.5*eu^2 - 1.5*u^2)).",
+  "contract": "If delta is None: delta = flow.f.sum(0, keepdim=True) if rho is None else rho - 1. Set rho = 1 + delta; u = flow.u() if u is None else u; eu = torch.einsum('qd,d...->q...', flow.torch_stencil.e, u); uu = (u * u).sum(0); return torch.einsum('q,q...->q...', flow.torch_stencil.w, delta + rho * (3 * eu + 4.5 * eu * eu - 1.5 * uu)). Keep <= 9 lines.",
+  "cases": [
+    {
+      "code": "import types, lettuce as lt, torch\nst = lt.D3Q19()\nfl = types.SimpleNamespace(f=torch.zeros((19, 2, 2, 2)), u=lambda: torch.zeros((3, 2, 2, 2)), torch_stencil=types.SimpleNamespace(e=torch.tensor(st.e, dtype=torch.float32), w=torch.tensor(st.w, dtype=torch.float32)))\nout = ShiftedEquilibrium()(fl)\nassert out.shape == (19, 2, 2, 2) and torch.allclose(out, torch.zeros_like(out))"
+    }
+  ],
+  "check": [
+    "def test___call__():",
+    "    import types",
+    "    import lettuce as lt",
+    "    import torch",
+    "    ",
+    "    # Case 1: zero velocity and density perturbation",
+    "    st = lt.D3Q19()",
+    "    fl = types.SimpleNamespace(",
+    "        f=torch.zeros((19, 2, 2, 2)),",
+    "        u=lambda: torch.zeros((3, 2, 2, 2)),",
+    "        torch_stencil=types.SimpleNamespace(",
+    "            e=torch.tensor(st.e, dtype=torch.float32),",
+    "            w=torch.tensor(st.w, dtype=torch.float32)",
+    "        )",
+    "    )",
+    "    out = ShiftedEquilibrium()(fl)",
+    "    assert out.shape == (19, 2, 2, 2)",
+    "    assert torch.allclose(out, torch.zeros_like(out), atol=1e-6)"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/ShiftedEquilibrium/__call__",
+    "state": "passed",
+    "timestamp": 1795821789044,
+    "sourceHash": "sha256:33da9ef15d1f0bd7707bf450735c57804842d0c63451633ceb27a72e0e9d723d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import torch"
+  ],
+  "code": [
+    "def __call__(self, flow: Any, rho: Any = None, u: Any = None, delta: Any = None) -> torch.Tensor:",
+    "    if delta is None:",
+    "        delta = flow.f.sum(0, keepdim=True) if rho is None else rho - 1",
+    "    rho = 1 + delta",
+    "    u = flow.u() if u is None else u",
+    "    eu = torch.einsum('qd,d...->q...', flow.torch_stencil.e, u)",
+    "    uu = (u * u).sum(0, keepdim=True)",
+    "    return torch.einsum('q,q...->q...', flow.torch_stencil.w, delta + rho * (3 * eu + 4.5 * eu * eu - 1.5 * uu))"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "slate": 3,
+  "name": "field_rows",
+  "language": "python",
+  "intent": "Yield domain-axis field table rows with blank invalid quantities for solid or boundary_node cells.",
+  "contract": "Read shape = arrays['pressure'].shape; solid = arrays.get('solid', np.zeros(shape, dtype=bool)); boundary = arrays.get('boundary_nodes', np.zeros(shape, dtype=bool)). For index in np.ndindex(shape): ijk = list(index) + [0] * (3 - len(index)); position = np.asarray(meta['origin']) + np.asarray(ijk) @ np.asarray(meta['basis']) * meta['dx']; if not np.isfinite(position).all(): raise ValueError('Export positions must be finite'); valid = not (solid[index] or boundary[index]); quantities = [''] * 5; if valid: quantities = [float(arrays['velocity'][(axis,) + index]) for axis in range(len(shape))] + [0.0] * (3 - len(shape)) + [float(arrays['pressure'][index]), float(arrays['density'][index])]; yield ijk + position.tolist() + [int(solid[index]), int(boundary[index]), int(valid)] + quantities. Keep <= 16 lines.",
+  "cases": [
+    {
+      "code": "import numpy as np\narr = {'velocity': np.ones((2, 3, 3)), 'pressure': np.zeros((3, 3)), 'density': np.ones((3, 3)), 'solid': np.array([[True, False, False]] + [[False]*3]*2)}\nrows = list(field_rows(arr, {'origin': [0, 0, 0], 'basis': np.eye(3).tolist(), 'dx': 1.0}))\nassert len(rows) == 9 and rows[0][8] == 0 and rows[0][-1] == '' and rows[1][8] == 1 and rows[1][11] == 0.0"
+    }
+  ],
+  "check": [
+    "def test_field_rows():",
+    "    import numpy as np",
+    "    # Case 1",
+    "    arr = {",
+    "        'velocity': np.ones((2, 3, 3)),",
+    "        'pressure': np.zeros((3, 3)),",
+    "        'density': np.ones((3, 3)),",
+    "        'solid': np.array([[True, False, False]] + [[False]*3]*2)",
+    "    }",
+    "    meta = {'origin': [0, 0, 0], 'basis': np.eye(3).tolist(), 'dx': 1.0}",
+    "    rows = list(field_rows(arr, meta))",
+    "    assert len(rows) == 9",
+    "    assert rows[0][8] == 0  # solid cell",
+    "    assert rows[0][-1] == ''  # invalid quantity",
+    "    assert rows[1][8] == 1  # valid cell",
+    "    assert rows[1][11] == 0.0  # pressure value",
+    "    ",
+    "    # Additional checks for correctness",
+    "    for i, row in enumerate(rows):",
+    "        ijk, pos, solid_flag, boundary_flag, valid_flag = row[:3], row[3:6], row[6], row[7], row[8]",
+    "        assert len(pos) == 3",
+    "        assert isinstance(solid_flag, int)",
+    "        assert isinstance(boundary_flag, int)",
+    "        assert isinstance(valid_flag, int)",
+    "        assert len(row) == 14  # 3 ijk + 3 pos + 3 flags + 5 quantities",
+    "        if valid_flag:",
+    "            assert all(isinstance(q, float) for q in row[13:])",
+    "        else:",
+    "            assert all(q == '' for q in row[13:])"
+  ],
+  "verification": {
+    "nodeId": "hawa/exports/field_rows",
+    "state": "passed",
+    "timestamp": 1795820950631,
+    "sourceHash": "sha256:19ad5621baf7e98f8063a271ba8f3c2750abdac96c277a9e3ccaf352ae9a9efd",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def field_rows(arrays: Dict[str, Any], meta: Dict[str, Any]) -> Any:",
+    "    shape = arrays['pressure'].shape",
+    "    solid = arrays.get('solid', np.zeros(shape, dtype=bool))",
+    "    boundary = arrays.get('boundary_nodes', np.zeros(shape, dtype=bool))",
+    "    origin = np.asarray(meta['origin'])",
+    "    basis = np.asarray(meta['basis'])",
+    "    dx = meta['dx']",
+    "    for index in np.ndindex(shape):",
+    "        ijk = list(index) + [0] * (3 - len(index))",
+    "        position = origin + np.asarray(ijk) @ basis * dx",
+    "        if not np.isfinite(position).all():",
+    "            raise ValueError('Export positions must be finite')",
+    "        valid = not (solid[index] or boundary[index])",
+    "        quantities = [''] * 5",
+    "        if valid:",
+    "            vel = [float(arrays['velocity'][(axis,) + index]) for axis in range(len(shape))]",
+    "            vel += [0.0] * (3 - len(shape))",
+    "            quantities = vel + [float(arrays['pressure'][index]), float(arrays['density'][index])]",
+    "        yield ijk + position.tolist() + [int(solid[index]), int(boundary[index]), int(valid)] + quantities"
+  ]
+}

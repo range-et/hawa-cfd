@@ -1,0 +1,39 @@
+{
+  "slate": 3,
+  "name": "native_available",
+  "language": "python",
+  "classOwner": "hawa/neutral/ShiftedEquilibrium",
+  "intent": "Report that native CUDA generator is unavailable for ShiftedEquilibrium.",
+  "contract": "Return False. Keep <= 2 lines.",
+  "cases": [
+    {
+      "code": "assert ShiftedEquilibrium().native_available() is False"
+    }
+  ],
+  "check": [
+    "def test_native_available():",
+    "    assert ShiftedEquilibrium().native_available() is False"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/ShiftedEquilibrium/native_available",
+    "state": "passed",
+    "timestamp": 1795821788290,
+    "sourceHash": "sha256:8c7acca9b6621c6927f605809476726f9053b84f3d554504488e7cb046d65990",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def native_available(self) -> bool:",
+    "    return False"
+  ]
+}

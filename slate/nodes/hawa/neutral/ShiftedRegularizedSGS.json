@@ -1,0 +1,30 @@
+{
+  "slate": 3,
+  "name": "ShiftedRegularizedSGS",
+  "language": "python",
+  "kind": "class",
+  "intent": "Shifted regularized Smagorinsky SGS collision operator with exact-difference forcing.",
+  "contract": "class ShiftedRegularizedSGS(lt.Collision):",
+  "context": [
+    "hawa/neutral/_prelude",
+    "hawa/neutral/_relaxed_fraction",
+    "hawa/neutral/_storage_status"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Any, Dict, Tuple",
+    "import math",
+    "import torch",
+    "import lettuce as lt"
+  ],
+  "uses": [
+    "hawa/neutral/_prelude",
+    "hawa/neutral/_relaxed_fraction",
+    "hawa/neutral/_storage_status"
+  ],
+  "code": [
+    "class ShiftedRegularizedSGS(lt.Collision):",
+    "    \"\"\"Shifted regularized SGS collision operator.\"\"\""
+  ],
+  "order": 5
+}

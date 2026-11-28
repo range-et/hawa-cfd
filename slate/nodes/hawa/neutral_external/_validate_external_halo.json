@@ -1,0 +1,71 @@
+{
+  "slate": 3,
+  "name": "_validate_external_halo",
+  "language": "python",
+  "intent": "Validate 3D solid occupancy, classified one-cell solid halo, wall sample clearance, and periodic seam clearance.",
+  "contract": "Steps:\n1. shape = tuple(n); solid = np.zeros(shape, bool); solid.flat[spec.get('solid', [])] = True; hn = tuple(n + 2); halo = np.zeros(hn, bool).\n2. If spec.get('solid') and 'solid_halo' not in spec: raise ValueError('Buildings require a classified one-cell solid_halo from full closed geometry').\n3. hi = spec.get('solid_halo', []); MUST check `type(i) is not int` (NEVER use isinstance because bool is a subclass of int so True would slip through!): `if not isinstance(hi, list) or any(type(i) is not int or i < 0 or i >= np.prod(hn) for i in hi): raise ValueError('Invalid solid halo indices')`.\n4. halo.flat[hi] = True; if not np.array_equal(halo[1:-1, 1:-1, 1:-1], solid): raise ValueError('Halo interior does not match solid occupancy').\n5. sample = spec['neutral_precursor'].get('wall_sample_index', 0); if np.any((~solid[:, :, 0]) & solid[:, :, sample]): raise ValueError('Rough-wall sample lies inside a building; lower sample height or refine geometry').\n6. For a in range(2): if cs[2 * a]['type'] == 'periodic' and np.any(np.take(solid, [0, -1], axis=a)): raise ValueError('Buildings must clear periodic seams').\n7. Return solid, halo. Keep <= 22 lines; import ONLY pytest and numpy inside test__validate_external_halo(), test valid case + solid_halo=[True], keep test <= 14 lines.",
+  "cases": [
+    {
+      "code": "import pytest, numpy as np\ncs = [{'type': 'velocity'}, {'type': 'open'}, {'type': 'periodic'}, {'type': 'periodic'}, {'type': 'wall'}, {'type': 'slip'}]\ns = {'neutral_precursor': {'wall_sample_index': 0}}\nsol, halo = _validate_external_halo(s, cs, np.array([4, 4, 4]))\nassert sol.shape == (4, 4, 4) and halo.shape == (6, 6, 6)\nwith pytest.raises(ValueError, match='Invalid solid halo'):\n    _validate_external_halo({**s, 'solid_halo': [True]}, cs, np.array([4, 4, 4]))"
+    }
+  ],
+  "check": [
+    "def test__validate_external_halo():",
+    "    import pytest, numpy as np",
+    "    cs = [{'type': 'velocity'}, {'type': 'open'}, {'type': 'periodic'}, {'type': 'periodic'}, {'type': 'wall'}, {'type': 'slip'}]",
+    "    s = {'neutral_precursor': {'wall_sample_index': 0}}",
+    "    sol, halo = _validate_external_halo(s, cs, np.array([4, 4, 4]))",
+    "    assert sol.shape == (4, 4, 4) and halo.shape == (6, 6, 6)",
+    "    with pytest.raises(ValueError, match='Invalid solid halo'):",
+    "        _validate_external_halo({**s, 'solid_halo': [True]}, cs, np.array([4, 4, 4]))"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral_external/_validate_external_halo",
+    "state": "passed",
+    "timestamp": 1795822538412,
+    "sourceHash": "sha256:37b2351083adb28635dd46c8c9cbfce16b7179e1b54953f1b3830f870441eee0",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _validate_external_halo(spec: Dict[str, Any], cs: Any, n: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:",
+    "    shape = tuple(n)",
+    "    solid = np.zeros(shape, bool)",
+    "    solid.flat[spec.get('solid', [])] = True",
+    "    hn = tuple(n + 2)",
+    "    halo = np.zeros(hn, bool)",
+    "",
+    "    if spec.get('solid') and 'solid_halo' not in spec:",
+    "        raise ValueError('Buildings require a classified one-cell solid_halo from full closed geometry')",
+    "",
+    "    hi = spec.get('solid_halo', [])",
+    "    if not isinstance(hi, list) or any(type(i) is not int or i < 0 or i >= np.prod(hn) for i in hi):",
+    "        raise ValueError('Invalid solid halo indices')",
+    "",
+    "    halo.flat[hi] = True",
+    "    if not np.array_equal(halo[1:-1, 1:-1, 1:-1], solid):",
+    "        raise ValueError('Halo interior does not match solid occupancy')",
+    "",
+    "    sample = spec['neutral_precursor'].get('wall_sample_index', 0)",
+    "    if np.any((~solid[:, :, 0]) & solid[:, :, sample]):",
+    "        raise ValueError('Rough-wall sample lies inside a building; lower sample height or refine geometry')",
+    "",
+    "    for a in range(2):",
+    "        if cs[2 * a]['type'] == 'periodic' and np.any(np.take(solid, [0, -1], axis=a)):",
+    "            raise ValueError('Buildings must clear periodic seams')",
+    "",
+    "    return solid, halo"
+  ]
+}

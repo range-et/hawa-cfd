@@ -377,3 +377,51 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
     - `tests/test_payload_schemas.py -k "not (openfoam or every_model_with_fields)"`: `12 passed, 2 deselected`
     - `tests/test_quality_provenance.py -k "not (session or checkpoint or dispatch or roundtrip)"`: `33 passed, 16 deselected`
   - End-to-end parity script (`verify_wave4b_parity.py`): `WAVE4B_PARITY_OK` on reference repo (`main`), worktree Python 3.9, and worktree Python 3.12.
+
+
+---
+
+## Wave 5A Friction Entries
+
+### `F-41` — Exporting a public `context` symbol causes `identifierNames()` to auto-import it into unrelated modules
+- **Status:** Workaround active (export via `_epilogue` alias)
+- **Location:** `hawa/native_data/_validate_context`, `hawa/native_data/_epilogue`, `src/hawa/{cases,neutral,refinement}.py`
+- **What happened:** Because `context` is a pervasive parameter/variable name across solver modules, defining a public atomic node `hawa/native_data/context` would trigger Slate's workspace-wide `identifierNames()` scanner to inject `from hawa.native_data import context` into modules like `cases` and `neutral`.
+- **Workaround / Fix:** Keep the atomic node named private (`hawa/native_data/_validate_context`, omitted from workspace auto-import scanning) and expose `context = _validate_context` in `hawa/native_data/_epilogue`.
+
+### `F-42` — Retroactive workspace-wide import cycles caused by adding common public names (`save`, `frozen`)
+- **Status:** Resolved via private atomic names + `_epilogue` re-export
+- **Location:** `hawa/native_data/{_freeze_json,_save_archive,_epilogue}`, `src/hawa/recording.py`, `src/hawa/lbm.py`
+- **What happened:** Adding `hawa/native_data/save` and `hawa/native_data/frozen` caused `compile-slate.js` to retroactively inject `from hawa.native_data import save` into `src/hawa/recording.py` (which defines a nested `def save()`) and `from hawa.native_data import frozen` into `src/hawa/lbm.py`, creating a 4-hop circular import (`exports -> boundary_data -> recording -> native_data -> exports`) even though neither file imported `native_data`.
+- **Workaround / Fix:** Define private atomic nodes `_freeze_json`, `_validate_context`, and `_save_archive` and re-export `frozen = _freeze_json`, `context = _validate_context`, and `save = _save_archive` through `hawa/native_data/_epilogue`. Confirmed `git diff --name-only src/` returned zero changes to `lbm.py` and `recording.py`.
+
+### `F-43` — S-513 `pydantic.validate_call` strict return-type validation rejects `np.int64` inside `Tuple[int, ...]`
+- **Status:** Workaround active
+- **Location:** `verification_runner.js` (S-513 `ConfigDict(strict=True)` + `validate_return=True`), `hawa/neutral_external/_validate_external_spec`
+- **What happened:** Returning `shape = tuple(np.array(spec['shape']))` produced `(np.int64(6), ...)`, which passed unannotated checks but raised Pydantic `ValidationError [type=int_type, input_value=np.int64(6), input_type=int64]` under S-513 strict return validation on `Tuple[int, ...]`.
+- **Workaround / Fix:** Convert shape tuples explicitly via `tuple(int(v) for v in n)` whenever a signature declares `Tuple[int, ...]`.
+
+### `F-44` — S-513 `pydantic.validate_call` shallow-copies typed container arguments, discarding in-place mutations
+- **Status:** Workaround active (annotate mutated parameter `Any`)
+- **Location:** `verification_runner.js` (S-513 `validate_call`), `hawa/exports/_capture_load_history`
+- **What happened:** Annotating `meta: Dict[str, Any]` caused Pydantic's `validate_call` wrapper to construct and pass a fresh copied `dict` during isolated test execution, so `meta.update({...})` mutated the copy and left the caller's `meta` missing `'schema'` (`KeyError: 'schema'`) despite correct implementation logic.
+- **Workaround / Fix:** Type mutated dictionary/container output parameters as `Any` (`meta: Any`) on functions whose contract requires in-place mutation (`_capture_load_history`), plus beware of `batchForgeWorkspace(..., overwrite: true)` re-forging already-passing nodes when listed in ad-hoc retry scripts (keep retry lists restricted to un-forged nodes; `F-33` already documents skip semantics for `overwrite: true` on non-failed nodes, whereas listing a passed node with `overwrite: true` in `forge_wave5a_retry.js` still re-ran it against a stale contract if the node JSON hadn't been deleted). Also added parity checks catching `opposite[ix]`/`opposite[bi]` (cell vs direction index in `_init_link_geometry`) and out-of-branch `shape = data['pressure'].shape` on `table='loads'` in `exports/capture`.
+
+---
+
+## Wave 5A Telemetry Summary
+
+- **Modules ported (4):** `neutral_external`, `neutral`, `exports`, `native_data` (`58` new nodes: `49` atomic units + `4` preludes + `4` class frames `ExternalLinks`, `ShiftedEquilibrium`, `ShiftedRegularizedSGS`, `RoughFloor` + `1` epilogue `native_data/_epilogue`).
+- **Cumulative repository progress:** 33 / 39 modules compiled (`324` total Slate nodes, `263 / 263` atomic units forged by `qwen/qwen3-coder-next`, `0` frontier-written implementation LOC).
+- **OpenRouter spend delta:** Daily spend `$0.893144` → `$1.145596` (**+\$0.2525** for Wave 5A across 49 atomic units + retries; cumulative `$1.1508` / `$50.00`, `$48.8492` remaining).
+- **Checks passed:**
+  - `compile-slate.js`: 33 modules compiled cleanly (zero import cycles, zero diffs on pre-Wave-5A `src/` files)
+  - `slate_verify_ci.js`: `PASSED 4/4` (`[1/4 Schema] PASS` 324 nodes / 0 flows, `[2/4 Stub] PASS`, `[3/4 Code] PASS` parity=33/drift=33, `[4/4 Test] PASS` covered=263/263, missing=0)
+  - `ruff check src` (Python 3.9 target + `FA102`): `All checks passed!`
+  - Python 3.9 (`3.9.25`) & Python 3.12 (`3.12.10`) `pytest` (identical results on both runtimes):
+    - `tests/test_field_collection.py -k "not test_reference_example_frames_use_recorded_physical_spacing"`: `23 passed, 1 deselected`
+    - `tests/test_fields.py -k "not (derivative_mask or halfway_sampling or boundary_nodes_mask or lattice_weights_judge or trace_keeps or trace_is_fourth_order)"`: `24 passed, 6 deselected`
+    - `tests/test_measurements.py tests/test_sweeps.py tests/test_lbm.py tests/test_engine.py tests/test_airfoils.py tests/test_cli.py`: `195 passed, 9 skipped`
+    - `tests/test_payload_schemas.py -k "not (openfoam or every_model_with_fields)"`: `12 passed, 2 deselected`
+    - `tests/test_quality_provenance.py -k "not (session or checkpoint or dispatch or roundtrip)"`: `33 passed, 16 deselected`
+  - End-to-end parity script (`verify_wave5a_parity.py`): `WAVE5A_PARITY_OK` on Python 3.9 and Python 3.12.

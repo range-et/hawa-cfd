@@ -1,0 +1,105 @@
+{
+  "slate": 3,
+  "name": "apply",
+  "language": "python",
+  "classOwner": "hawa/neutral/RoughFloor",
+  "intent": "Reflect bottom/lid populations with tangential stress impulse and record halfway-specular report.",
+  "contract": "_wall_corrections is a sibling method on self. Call f = self.f; corrections, applied = self._wall_corrections(f). Loop side, sign in ((0, -1), (-1, 1)): source = self.saved[0 if side == 0 else 1]; for q, e in enumerate(self.e): if e[2] != sign: continue; reflect = e.copy(); reflect[2] *= -1; r = int(np.flatnonzero(np.all(self.e == reflect, axis=1))[0]); value = torch.roll(source[q], (int(e[0]), int(e[1])), (0, 1)); if side == 0: value = value + corrections.get(r, 0) if hasattr(self, 'link_masks') else value + 0.5 * (e[0] * self.impulse[0] + e[1] * self.impulse[1]); if hasattr(self, 'link_masks'): mask = self.link_masks[0 if side == 0 else 1][r]; f.f[r, :, :, side] = torch.where(mask, value, f.f[r, :, :, side]); else: f.f[r, :, :, side] = value. Compute exchanges = []: for side, sign, saved in ((0, -1, self.saved[0]), (-1, 1, self.saved[1])): outgoing = [q for q, e in enumerate(self.e) if e[2] == sign]; incoming = [q for q, e in enumerate(self.e) if e[2] == -sign]; exchanges.append(float((f.f[incoming, :, :, side].sum() - saved[outgoing].sum()).detach().cpu())). Set density_ref = f.spec.get('density', 1.225); velocity_scale = float(f.units.convert_velocity_to_pu(1.0)); traction = applied * density_ref * velocity_scale ** 2; self.report = {'method': 'halfway-specular-stress-v1', 'mean_traction_on_fluid_pa': traction.mean((1, 2)).detach().cpu().tolist(), 'wall_impulse_lu': applied.sum((1, 2)).detach().cpu().tolist(), 'wall_mass_exchange_lu': None if hasattr(self, 'link_masks') else exchanges, 'sample_height_m': (self.sample + 0.5) * f.spec['dx'], 'atmospheric_validation': False}. Keep <= 32 lines; test <= 18 lines.",
+  "context": [
+    "hawa/neutral/RoughFloor/__init__",
+    "hawa/neutral/RoughFloor/capture",
+    "hawa/neutral/RoughFloor/_wall_corrections"
+  ],
+  "cases": [
+    {
+      "code": "import types, lettuce as lt, numpy as np, torch\nst = lt.D3Q19(); rf = object.__new__(RoughFloor); rf.e = np.asarray(st.e, dtype=int); rf.sample = 0; rf.impulse = torch.zeros((3, 3, 3))\nrf.f = types.SimpleNamespace(f=torch.zeros((19, 3, 3, 3)), spec={'dx': 1.0, 'density': 1.2}, units=types.SimpleNamespace(convert_velocity_to_pu=lambda v: v))\nrf.saved = [torch.zeros((19, 3, 3)), torch.zeros((19, 3, 3))]; rf._wall_corrections = lambda fl: ({}, torch.zeros((3, 3, 3)))\nrf.apply()\nassert rf.report['method'] == 'halfway-specular-stress-v1' and rf.report['sample_height_m'] == 0.5"
+    }
+  ],
+  "check": [
+    "def test_apply():",
+    "    import types, lettuce as lt, numpy as np, torch",
+    "    st = lt.D3Q19()",
+    "    rf = object.__new__(RoughFloor)",
+    "    rf.e = np.asarray(st.e, dtype=int)",
+    "    rf.sample = 0",
+    "    rf.impulse = torch.zeros((3, 3, 3))",
+    "    rf.f = types.SimpleNamespace(",
+    "        f=torch.zeros((19, 3, 3, 3)),",
+    "        spec={'dx': 1.0, 'density': 1.2},",
+    "        units=types.SimpleNamespace(convert_velocity_to_pu=lambda v: v)",
+    "    )",
+    "    rf.saved = [torch.zeros((19, 3, 3)), torch.zeros((19, 3, 3))]",
+    "    rf._wall_corrections = lambda fl: ({}, torch.zeros((3, 3, 3)))",
+    "    rf.apply()",
+    "    assert rf.report['method'] == 'halfway-specular-stress-v1'",
+    "    assert rf.report['sample_height_m'] == pytest.approx(0.5)",
+    "    assert rf.report['atmospheric_validation'] is False",
+    "    assert rf.report['wall_mass_exchange_lu'] is not None",
+    "    assert len(rf.report['wall_mass_exchange_lu']) == 2"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/RoughFloor/apply",
+    "state": "passed",
+    "timestamp": 1795821905891,
+    "sourceHash": "sha256:f0fa5e2faa8991e0909259bba8d6e052533b3faa11541b52fa58d81f29620434",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "import numpy as np",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/neutral/RoughFloor/__init__",
+    "hawa/neutral/RoughFloor/capture",
+    "hawa/neutral/RoughFloor/_wall_corrections"
+  ],
+  "code": [
+    "def apply(self) -> None:",
+    "    f = self.f",
+    "    corrections, applied = self._wall_corrections(f)",
+    "    for side, sign in ((0, -1), (-1, 1)):",
+    "        source = self.saved[0 if side == 0 else 1]",
+    "        for q, e in enumerate(self.e):",
+    "            if e[2] != sign:",
+    "                continue",
+    "            reflect = e.copy()",
+    "            reflect[2] *= -1",
+    "            r = int(np.flatnonzero(np.all(self.e == reflect, axis=1))[0])",
+    "            value = torch.roll(source[q], (int(e[0]), int(e[1])), (0, 1))",
+    "            if side == 0:",
+    "                if hasattr(self, 'link_masks'):",
+    "                    value = value + corrections.get(r, 0)",
+    "                else:",
+    "                    value = value + 0.5 * (e[0] * self.impulse[0] + e[1] * self.impulse[1])",
+    "            if hasattr(self, 'link_masks'):",
+    "                mask = self.link_masks[0 if side == 0 else 1][r]",
+    "                f.f[r, :, :, side] = torch.where(mask, value, f.f[r, :, :, side])",
+    "            else:",
+    "                f.f[r, :, :, side] = value",
+    "    exchanges = []",
+    "    for side, sign, saved in ((0, -1, self.saved[0]), (-1, 1, self.saved[1])):",
+    "        outgoing = [q for q, e in enumerate(self.e) if e[2] == sign]",
+    "        incoming = [q for q, e in enumerate(self.e) if e[2] == -sign]",
+    "        exchanges.append(float((f.f[incoming, :, :, side].sum() - saved[outgoing].sum()).detach().cpu()))",
+    "    density_ref = f.spec.get('density', 1.225)",
+    "    velocity_scale = float(f.units.convert_velocity_to_pu(1.0))",
+    "    traction = applied * density_ref * velocity_scale ** 2",
+    "    self.report = {",
+    "        'method': 'halfway-specular-stress-v1',",
+    "        'mean_traction_on_fluid_pa': traction.mean((1, 2)).detach().cpu().tolist(),",
+    "        'wall_impulse_lu': applied.sum((1, 2)).detach().cpu().tolist(),",
+    "        'wall_mass_exchange_lu': None if hasattr(self, 'link_masks') else exchanges,",
+    "        'sample_height_m': (self.sample + 0.5) * f.spec['dx'],",
+    "        'atmospheric_validation': False",
+    "    }"
+  ]
+}

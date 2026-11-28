@@ -1,0 +1,41 @@
+{
+  "slate": 3,
+  "name": "native_generator",
+  "language": "python",
+  "classOwner": "hawa/neutral/ShiftedEquilibrium",
+  "intent": "Raise NotImplementedError for unsupported native generator on ShiftedEquilibrium.",
+  "contract": "Raise NotImplementedError. Keep <= 2 lines.",
+  "cases": [
+    {
+      "code": "import pytest\nwith pytest.raises(NotImplementedError):\n    ShiftedEquilibrium().native_generator(0)"
+    }
+  ],
+  "check": [
+    "def test_native_generator():",
+    "    with pytest.raises(NotImplementedError):",
+    "        ShiftedEquilibrium().native_generator(0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/ShiftedEquilibrium/native_generator",
+    "state": "passed",
+    "timestamp": 1795821788803,
+    "sourceHash": "sha256:5021f9dc99f1dd72e0c45bdf227ea8a5b993425187e06438dc4a8b3f506e38c9",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def native_generator(self, index: Any) -> Any:",
+    "    raise NotImplementedError('native_generator must be forged')"
+  ]
+}

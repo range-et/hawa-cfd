@@ -1,0 +1,87 @@
+{
+  "slate": 3,
+  "name": "_capture_load_history",
+  "language": "python",
+  "intent": "Validate moving-body load history snapshot and update metadata for hawa-load-csv-1 schema.",
+  "contract": "LOAD_HEADER is ALREADY in scope (do NOT reference bare LOAD_HEADER inside test!). Check moving = getattr(session.solver, 'moving', None); if moving is None: raise ValueError('Load CSV requires a moving-body session'). Let history = list(moving.history); if not history: raise ValueError('No load samples; advance the moving-body session at least one step'). If not 1 <= len(history) <= 10000 or not 1 <= len(spec.get('moving_bodies', [])) <= 4: raise ValueError('Load history exceeds 10000 samples or has invalid body count'). If any(not isinstance(record, dict) or not {'time', 'loads'}.issubset(record) for record in history): raise ValueError('Load history records require time and loads'). Let first, last = history[0]['time'], history[-1]['time']; if any(type(t) not in (int, float) or not math.isfinite(t) or t <= 0 for t in (first, last)): raise ValueError('Load history endpoints must be finite positive times'). Let dt = float(moving.dt); if not math.isfinite(dt) or dt <= 0: raise ValueError('Load history requires a positive finite time step'). Mutate `meta` IN-PLACE via `meta.update({...})` (NEVER reassign `meta = {...}`! Caller inspects `meta['schema']` after calling!) setting keys: 'schema': 'hawa-load-csv-1', 'columns': LOAD_HEADER, 'rows': len(history) * len(spec['moving_bodies']), 'units': {**meta['units'], 'force': 'N', 'torque': 'N*m', 'power': 'W'}, 'sampling': 'retained step-end load history', 'validity': 'complete finite load sample; not physical qualification', 'body_id_encoding': 'JSON string; decode each body_id cell with json.loads', 'force_axes': 'domain; force on body by fluid', 'torque_reference': 'instantaneous moving pivot', 'power_sign': 'signed fluid work on body', 'pivot_source': 'prescribed motion at row local_time', 'history': {'samples': len(history), 'capacity': 10000, 'dt': dt, 'local_start': first, 'local_end': last, 'absolute_start': time_origin + first, 'absolute_end': time_origin + last, 'starts_after_initial_step': first > dt * (1 + 1e-9), 'truncated': first > dt * (1 + 1e-9), 'truncation_basis': 'retained start is later than first step; earlier samples not supplied', 'coverage': 'retained history only; may be truncated, reset or restored'}. Return history. Keep <= 44 lines (put multiple dict keys per line); test <= 18 lines.",
+  "context": [
+    "hawa/exports/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import types\nses = types.SimpleNamespace(solver=types.SimpleNamespace(moving=types.SimpleNamespace(dt=0.5, history=[{'time': 0.5, 'loads': []}])))\nmeta = {'units': {'position': 'm'}}\nh = _capture_load_history(ses, {'moving_bodies': [{'id': 'b'}]}, meta, 1.0)\nassert len(h) == 1 and meta['schema'] == 'hawa-load-csv-1' and meta['history']['truncated'] is False"
+    }
+  ],
+  "check": [
+    "def test__capture_load_history():",
+    "    import types",
+    "    ses = types.SimpleNamespace(solver=types.SimpleNamespace(moving=types.SimpleNamespace(dt=0.5, history=[{'time': 0.5, 'loads': []}])))",
+    "    meta = {'units': {'position': 'm'}}",
+    "    h = _capture_load_history(ses, {'moving_bodies': [{'id': 'b'}]}, meta, 1.0)",
+    "    assert len(h) == 1",
+    "    assert meta['schema'] == 'hawa-load-csv-1'",
+    "    assert meta['history']['truncated'] is False",
+    "    assert meta['history']['local_start'] == pytest.approx(0.5)",
+    "    assert meta['history']['absolute_start'] == pytest.approx(1.5)",
+    "    assert meta['history']['dt'] == pytest.approx(0.5)"
+  ],
+  "verification": {
+    "nodeId": "hawa/exports/_capture_load_history",
+    "state": "passed",
+    "timestamp": 1795823624839,
+    "sourceHash": "sha256:4f6ac6e8e5d88a18153e46142e704f984156c60b50da0a7e4250e1381eed3807",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List",
+    "import math"
+  ],
+  "uses": [
+    "hawa/exports/_prelude"
+  ],
+  "code": [
+    "def _capture_load_history(session: Any, spec: Dict[str, Any], meta: Any, time_origin: float) -> List[Dict[str, Any]]:",
+    "    moving = getattr(session.solver, 'moving', None)",
+    "    if moving is None:",
+    "        raise ValueError('Load CSV requires a moving-body session')",
+    "    history = list(moving.history)",
+    "    if not history:",
+    "        raise ValueError('No load samples; advance the moving-body session at least one step')",
+    "    if not 1 <= len(history) <= 10000 or not 1 <= len(spec.get('moving_bodies', [])) <= 4:",
+    "        raise ValueError('Load history exceeds 10000 samples or has invalid body count')",
+    "    if any(not isinstance(record, dict) or not {'time', 'loads'}.issubset(record) for record in history):",
+    "        raise ValueError('Load history records require time and loads')",
+    "    first, last = history[0]['time'], history[-1]['time']",
+    "    if any(type(t) not in (int, float) or not math.isfinite(t) or t <= 0 for t in (first, last)):",
+    "        raise ValueError('Load history endpoints must be finite positive times')",
+    "    dt = float(moving.dt)",
+    "    if not math.isfinite(dt) or dt <= 0:",
+    "        raise ValueError('Load history requires a positive finite time step')",
+    "    truncated = first > dt * (1 + 1e-9)",
+    "    meta.update({",
+    "        'schema': 'hawa-load-csv-1', 'columns': LOAD_HEADER, 'rows': len(history) * len(spec['moving_bodies']),",
+    "        'units': {**meta['units'], 'force': 'N', 'torque': 'N*m', 'power': 'W'},",
+    "        'sampling': 'retained step-end load history', 'validity': 'complete finite load sample; not physical qualification',",
+    "        'body_id_encoding': 'JSON string; decode each body_id cell with json.loads',",
+    "        'force_axes': 'domain; force on body by fluid', 'torque_reference': 'instantaneous moving pivot',",
+    "        'power_sign': 'signed fluid work on body', 'pivot_source': 'prescribed motion at row local_time',",
+    "        'history': {",
+    "            'samples': len(history), 'capacity': 10000, 'dt': dt, 'local_start': first, 'local_end': last,",
+    "            'absolute_start': time_origin + first, 'absolute_end': time_origin + last,",
+    "            'starts_after_initial_step': truncated, 'truncated': truncated,",
+    "            'truncation_basis': 'retained start is later than first step; earlier samples not supplied',",
+    "            'coverage': 'retained history only; may be truncated, reset or restored'",
+    "        }",
+    "    })",
+    "    return history"
+  ]
+}

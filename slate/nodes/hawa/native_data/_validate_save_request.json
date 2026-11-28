@@ -1,0 +1,105 @@
+{
+  "slate": 3,
+  "name": "_validate_save_request",
+  "language": "python",
+  "intent": "Validate native save request options, expected stamp, and attribution before locking destination.",
+  "contract": "_freeze_json and _validate_context are ALREADY in scope (do NOT import). Check allowed = {'op', 'action', 'session', 'path', 'expected', 'native_settings', 'attribution'}; if set(request) - allowed or request.get('op') != 'data' or request.get('action') != 'save' or not isinstance(request.get('path'), str) or not request['path'].strip(): raise ValueError('Native data save requires a path and supported options'). Compute request = _freeze_json(request); expected = request.get('expected'); if not isinstance(expected, dict) or set(expected) != {'case_hash', 'iteration', 'state'} or not isinstance(expected['case_hash'], str) or not expected['case_hash'] or type(expected['iteration']) is not int or expected['iteration'] < 0 or expected['state'] not in ('ready', 'paused', 'completed'): raise ValueError('Native save requires an exact stopped source stamp'). Return request, _validate_context(request.get('attribution', {})). Keep <= 14 lines.",
+  "context": [
+    "hawa/native_data/_freeze_json",
+    "hawa/native_data/_validate_context"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nr, attr = _validate_save_request({'op': 'data', 'action': 'save', 'path': 'a.npz', 'expected': {'case_hash': 'h', 'iteration': 0, 'state': 'paused'}})\nassert attr == {}\nwith pytest.raises(ValueError, match='stopped source stamp'):\n    _validate_save_request({'op': 'data', 'action': 'save', 'path': 'a.npz', 'expected': {'case_hash': 'h', 'iteration': True, 'state': 'paused'}})"
+    }
+  ],
+  "check": [
+    "def test__validate_save_request():",
+    "    # Case \"case_1\": valid request with empty attribution",
+    "    r, attr = _validate_save_request({",
+    "        'op': 'data', 'action': 'save', 'path': 'a.npz',",
+    "        'expected': {'case_hash': 'h', 'iteration': 0, 'state': 'paused'}",
+    "    })",
+    "    assert attr == {}",
+    "    ",
+    "    # Invalid iteration type (True instead of int)",
+    "    with pytest.raises(ValueError, match='stopped source stamp'):",
+    "        _validate_save_request({",
+    "            'op': 'data', 'action': 'save', 'path': 'a.npz',",
+    "            'expected': {'case_hash': 'h', 'iteration': True, 'state': 'paused'}",
+    "        })",
+    "    ",
+    "    # Missing path",
+    "    with pytest.raises(ValueError, match='path and supported options'):",
+    "        _validate_save_request({",
+    "            'op': 'data', 'action': 'save',",
+    "            'expected': {'case_hash': 'h', 'iteration': 0, 'state': 'paused'}",
+    "        })",
+    "    ",
+    "    # Invalid path (empty string)",
+    "    with pytest.raises(ValueError, match='path and supported options'):",
+    "        _validate_save_request({",
+    "            'op': 'data', 'action': 'save', 'path': '',",
+    "            'expected': {'case_hash': 'h', 'iteration': 0, 'state': 'paused'}",
+    "        })",
+    "    ",
+    "    # Invalid expected keys",
+    "    with pytest.raises(ValueError, match='stopped source stamp'):",
+    "        _validate_save_request({",
+    "            'op': 'data', 'action': 'save', 'path': 'a.npz',",
+    "            'expected': {'case_hash': 'h', 'iteration': 0, 'state': 'paused', 'extra': 'x'}",
+    "        })",
+    "    ",
+    "    # Invalid state",
+    "    with pytest.raises(ValueError, match='stopped source stamp'):",
+    "        _validate_save_request({",
+    "            'op': 'data', 'action': 'save', 'path': 'a.npz',",
+    "            'expected': {'case_hash': 'h', 'iteration': 0, 'state': 'unknown'}",
+    "        })",
+    "    ",
+    "    # Invalid iteration negative",
+    "    with pytest.raises(ValueError, match='stopped source stamp'):",
+    "        _validate_save_request({",
+    "            'op': 'data', 'action': 'save', 'path': 'a.npz',",
+    "            'expected': {'case_hash': 'h', 'iteration': -1, 'state': 'paused'}",
+    "        })"
+  ],
+  "verification": {
+    "nodeId": "hawa/native_data/_validate_save_request",
+    "state": "passed",
+    "timestamp": 1795822291389,
+    "sourceHash": "sha256:a014cf1f4ba7726aa2ef420732452804e335d5e4e2293e9d46d39d876da11245",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple"
+  ],
+  "uses": [
+    "hawa/native_data/_freeze_json",
+    "hawa/native_data/_validate_context"
+  ],
+  "code": [
+    "def _validate_save_request(request: Dict[str, Any]) -> Tuple[Dict[str, Any], Dict[str, Any]]:",
+    "    allowed = {'op', 'action', 'session', 'path', 'expected', 'native_settings', 'attribution'}",
+    "    if set(request) - allowed or request.get('op') != 'data' or request.get('action') != 'save' or not isinstance(request.get('path'), str) or not request['path'].strip():",
+    "        raise ValueError('Native data save requires a path and supported options')",
+    "    request = _freeze_json(request)",
+    "    expected = request.get('expected')",
+    "    if not isinstance(expected, dict) or set(expected) != {'case_hash', 'iteration', 'state'} or \\",
+    "       not isinstance(expected['case_hash'], str) or not expected['case_hash'] or \\",
+    "       type(expected['iteration']) is not int or expected['iteration'] < 0 or \\",
+    "       expected['state'] not in ('ready', 'paused', 'completed'):",
+    "        raise ValueError('Native save requires an exact stopped source stamp')",
+    "    return request, _validate_context(request.get('attribution', {}))"
+  ]
+}

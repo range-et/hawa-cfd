@@ -1,0 +1,106 @@
+{
+  "slate": 3,
+  "name": "storage_resolution",
+  "language": "python",
+  "classOwner": "hawa/neutral/ShiftedRegularizedSGS",
+  "intent": "Measure dissipation-weighted survival against storage unit roundoff and classify device qualification.",
+  "contract": "STORAGE_RATIO, _relaxed_fraction, and _storage_status are ALREADY in scope (do NOT re-import). Under `with torch.no_grad():`: _, eq, pi, delta, neq = self._relaxation_state(flow); info = torch.finfo(flow.f.dtype); update = neq.abs().amax(0); floor = (eq - neq).abs().amax(0) * (info.eps / 2); scale = torch.where(update > 0, update / floor.clamp_min(info.tiny), torch.zeros_like(update)); stress = (pi * pi).sum((0, 1)); if fluid is not None: stress = stress * fluid; define share(weight, increment): total = float(weight.sum().cpu()); if not total > 0: return None; resolved = _relaxed_fraction(increment) * scale >= STORAGE_RATIO; return float((weight * resolved).sum().cpu()) / total; qualified = flow.f.device.type == 'cpu'; model = share(delta * stress, delta); molecular = share(self.margin * stress, torch.full_like(delta, self.margin)). Return exact dict: policy='hawa-storage-dissipation-v2', storage_dtype=str(flow.f.dtype).replace('torch.', ''), unit_roundoff=info.eps/2, ratio_threshold=STORAGE_RATIO, device=flow.f.device.type, arithmetic_qualified=qualified, model_resolved_share=model, model_status=_storage_status(model, qualified), molecular_resolved_share=molecular, molecular_status=_storage_status(molecular, qualified), scope='Storage representation of collision dissipation only; not accuracy or atmospheric validation'. Keep <= 24 lines; inside test_storage_resolution() assert rep['ratio_threshold'] == 10.0 using numeric literal 10.0 directly, keep test <= 18 lines.",
+  "context": [
+    "hawa/neutral/_prelude",
+    "hawa/neutral/_relaxed_fraction",
+    "hawa/neutral/_storage_status",
+    "hawa/neutral/ShiftedRegularizedSGS/__init__",
+    "hawa/neutral/ShiftedRegularizedSGS/_relaxation_state"
+  ],
+  "cases": [
+    {
+      "code": "import types, lettuce as lt, torch\nst = lt.D3Q19()\nfl = types.SimpleNamespace(f=torch.zeros((19,2,2,2)), rho=lambda: torch.ones((1,2,2,2)), u=lambda: torch.zeros((3,2,2,2)), equilibrium=lambda f, u=None: torch.zeros((19,2,2,2)), shear_tensor=lambda g: torch.zeros((3,3,2,2,2)), stencil=st, torch_stencil=types.SimpleNamespace(e=torch.tensor(st.e, dtype=torch.float32), w=torch.tensor(st.w, dtype=torch.float32)))\nsgs = ShiftedRegularizedSGS(0.1); rep = sgs.storage_resolution(fl)\nassert rep['policy'] == 'hawa-storage-dissipation-v2' and rep['model_status'] == 'no-strain'"
+    }
+  ],
+  "check": [
+    "def test_storage_resolution():",
+    "    import types, lettuce as lt, torch",
+    "    st = lt.D3Q19()",
+    "    fl = types.SimpleNamespace(",
+    "        f=torch.zeros((19, 2, 2, 2)),",
+    "        rho=lambda: torch.ones((1, 2, 2, 2)),",
+    "        u=lambda: torch.zeros((3, 2, 2, 2)),",
+    "        equilibrium=lambda f, u=None: torch.zeros((19, 2, 2, 2)),",
+    "        shear_tensor=lambda g: torch.zeros((3, 3, 2, 2, 2)),",
+    "        stencil=st,",
+    "        torch_stencil=types.SimpleNamespace(",
+    "            e=torch.tensor(st.e, dtype=torch.float32),",
+    "            w=torch.tensor(st.w, dtype=torch.float32)",
+    "        )",
+    "    )",
+    "    sgs = ShiftedRegularizedSGS(0.1)",
+    "    rep = sgs.storage_resolution(fl)",
+    "    assert rep['policy'] == 'hawa-storage-dissipation-v2'",
+    "    assert rep['ratio_threshold'] == 10.0",
+    "    assert rep['model_status'] == 'no-strain'",
+    "    assert rep['device'] == 'cpu'",
+    "    assert rep['arithmetic_qualified'] is True",
+    "    assert rep['storage_dtype'] == 'float32'"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/ShiftedRegularizedSGS/storage_resolution",
+    "state": "passed",
+    "timestamp": 1795822652378,
+    "sourceHash": "sha256:66c6e432d59bc4904a4bc36c46a358602690bd47397f442c1e2b78d5b1f9f5ed",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/neutral/_prelude",
+    "hawa/neutral/_relaxed_fraction",
+    "hawa/neutral/_storage_status",
+    "hawa/neutral/ShiftedRegularizedSGS/__init__",
+    "hawa/neutral/ShiftedRegularizedSGS/_relaxation_state"
+  ],
+  "code": [
+    "def storage_resolution(self, flow: Any, fluid: Any = None) -> Dict[str, Any]:",
+    "    with torch.no_grad():",
+    "        _, eq, pi, delta, neq = self._relaxation_state(flow)",
+    "        info = torch.finfo(flow.f.dtype)",
+    "        update = neq.abs().amax(0)",
+    "        floor = (eq - neq).abs().amax(0) * (info.eps / 2)",
+    "        scale = torch.where(update > 0, update / floor.clamp_min(info.tiny), torch.zeros_like(update))",
+    "        stress = (pi * pi).sum((0, 1))",
+    "        if fluid is not None:",
+    "            stress = stress * fluid",
+    "        def share(weight, increment):",
+    "            total = float(weight.sum().cpu())",
+    "            if not total > 0:",
+    "                return None",
+    "            resolved = _relaxed_fraction(increment) * scale >= STORAGE_RATIO",
+    "            return float((weight * resolved).sum().cpu()) / total",
+    "        qualified = flow.f.device.type == 'cpu'",
+    "        model = share(delta * stress, delta)",
+    "        molecular = share(self.margin * stress, torch.full_like(delta, self.margin))",
+    "        return {",
+    "            'policy': 'hawa-storage-dissipation-v2',",
+    "            'storage_dtype': str(flow.f.dtype).replace('torch.', ''),",
+    "            'unit_roundoff': info.eps / 2,",
+    "            'ratio_threshold': STORAGE_RATIO,",
+    "            'device': flow.f.device.type,",
+    "            'arithmetic_qualified': qualified,",
+    "            'model_resolved_share': model,",
+    "            'model_status': _storage_status(model, qualified),",
+    "            'molecular_resolved_share': molecular,",
+    "            'molecular_status': _storage_status(molecular, qualified),",
+    "            'scope': 'Storage representation of collision dissipation only; not accuracy or atmospheric validation'",
+    "        }"
+  ]
+}

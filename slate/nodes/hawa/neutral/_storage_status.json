@@ -1,0 +1,46 @@
+{
+  "slate": 3,
+  "name": "_storage_status",
+  "language": "python",
+  "intent": "Classify dissipation-weighted resolved storage precision status.",
+  "contract": "If share is None: return 'no-strain'. If share < 0.5: return 'below-storage-precision'. Return 'resolved' if qualified else 'indeterminate-device-arithmetic'. Keep <= 6 lines.",
+  "cases": [
+    {
+      "code": "assert _storage_status(None, True) == 'no-strain' and _storage_status(0.4, True) == 'below-storage-precision'\nassert _storage_status(0.8, True) == 'resolved' and _storage_status(0.8, False) == 'indeterminate-device-arithmetic'"
+    }
+  ],
+  "check": [
+    "def test__storage_status():",
+    "    assert _storage_status(None, True) == 'no-strain'",
+    "    assert _storage_status(0.4, True) == 'below-storage-precision'",
+    "    assert _storage_status(0.8, True) == 'resolved'",
+    "    assert _storage_status(0.8, False) == 'indeterminate-device-arithmetic'"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/_storage_status",
+    "state": "passed",
+    "timestamp": 1795821783179,
+    "sourceHash": "sha256:0433d1dc9183a90f20b2bffedefa1fad39a16100d83e0dcf06578ba2a269f877",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def _storage_status(share: Any, qualified: bool) -> str:",
+    "    if share is None:",
+    "        return 'no-strain'",
+    "    if share < 0.5:",
+    "        return 'below-storage-precision'",
+    "    return 'resolved' if qualified else 'indeterminate-device-arithmetic'"
+  ]
+}
