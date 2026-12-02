@@ -1,0 +1,65 @@
+{
+  "slate": 3,
+  "name": "_boundary_nodes",
+  "language": "python",
+  "intent": "Collect boolean mask of bounce-back and slip nodes outside the obstacle mask.",
+  "contract": "SlipBoundary is ALREADY in scope (NEVER import hawa.plugin or _boundary_nodes inside test__boundary_nodes!). Set `shape = [int(n) for n in flow.resolution]`; `mask = None`. For `boundary in getattr(solver, 'post_boundaries', None) or []`: if `isinstance(boundary, (lt.BounceBackBoundary, SlipBoundary))`: `part = boundary.make_no_collision_mask(shape, flow.context).detach().cpu().numpy().astype(bool)`; `mask = part if mask is None else mask | part`. If `mask is None`: return `None`. If `hasattr(flow, 'solid')`: `mask &= ~flow.solid.detach().cpu().numpy()`. Return `mask if mask.any() else None`. Keep <= 14 lines; in test__boundary_nodes() use `import types, torch, lettuce as lt` with `lt.TaylorGreenVortex(lt.Context(), [4, 4, 4], 10, 0.05)` + `lt.BounceBackBoundary(...)` and `types.SimpleNamespace(post_boundaries=[...])`, keep test <= 10 lines.",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/SlipBoundary"
+  ],
+  "cases": [
+    {
+      "code": "import types, torch, lettuce as lt\nf = lt.TaylorGreenVortex(lt.Context(), [4, 4, 4], 10, 0.05)\nm = f.context.zero_tensor([4, 4, 4], dtype=torch.bool); m[0] = True\ns = types.SimpleNamespace(post_boundaries=[lt.BounceBackBoundary(m)])\nassert int(_boundary_nodes(s, f).sum()) == 16"
+    }
+  ],
+  "check": [
+    "def test__boundary_nodes():",
+    "    import types, torch, lettuce as lt",
+    "    f = lt.TaylorGreenVortex(lt.Context(), [4, 4, 4], 10, 0.05)",
+    "    m = f.context.zero_tensor([4, 4, 4], dtype=torch.bool)",
+    "    m[0] = True",
+    "    s = types.SimpleNamespace(post_boundaries=[lt.BounceBackBoundary(m)])",
+    "    result = _boundary_nodes(s, f)",
+    "    assert result is not None and int(result.sum()) == 16"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/_boundary_nodes",
+    "state": "passed",
+    "timestamp": 1796161339651,
+    "sourceHash": "sha256:780fe222a543a96e9a6b2d820f3a61852b4a5e343c7beb0b307e57e482198458",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 12,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import lettuce as lt"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/SlipBoundary"
+  ],
+  "code": [
+    "def _boundary_nodes(solver: Any, flow: Any) -> Any:",
+    "    import torch",
+    "    shape = [int(n) for n in flow.resolution]",
+    "    mask = None",
+    "    for boundary in getattr(solver, 'post_boundaries', None) or []:",
+    "        if isinstance(boundary, (lt.BounceBackBoundary, SlipBoundary)):",
+    "            part = boundary.make_no_collision_mask(shape, flow.context).detach().cpu().numpy().astype(bool)",
+    "            mask = part if mask is None else mask | part",
+    "    if mask is None:",
+    "        return None",
+    "    if hasattr(flow, 'solid'):",
+    "        mask &= ~flow.solid.detach().cpu().numpy()",
+    "    return mask if mask.any() else None"
+  ]
+}

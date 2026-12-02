@@ -12,7 +12,18 @@ from hawa.fields import read_frame, store
 
 # slate: nodes/hawa/recording/_save_frame
 # intent: Compress and write one simulation frame .npz (including optional neutral strain/wall_velocity) and return updated size + entry.
-# contract: Call checkpoint(session.flow.i). Build meta = {'iteration': session.flow.i, 'time': session.flow.units.convert_time_to_pu(session.flow.i), 'case': case, 'mean': False, 'samples': 0, 'quality': dict(session.quality)}. If hasattr(session.solver, 'moving'): meta['motion'] = session.solver.moving.metadata(). Set name = 'frame-{:06d}.npz'.format(frame_index), fields = session.fields(). If session.spec.get('neutral_precursor'): lazily `import torch`; compute kinetic strain from pi = flow.shear_tensor(flow.f - flow.equilibrium(flow)), magnitude, tau, strain, zero on flow.solid, store fields['strain_rate']; if wall.filtered is not None store fields['wall_velocity']. Set metadata = np.array(json.dumps(meta)), size = sum(v.nbytes for v in fields.values()) + metadata.nbytes; if saved_bytes + size > 2 * 1024 ** 3: raise ValueError('Recording exceeds 2 GiB uncompressed budget'). Write `with (root / name).open('wb') as f: np.savez_compressed(f, **fields, metadata=metadata)`. Return (saved_bytes + size, {'file': name, 'time': meta['time'], 'iteration': meta['iteration']}). Keep <= 28 lines, test__save_frame <= 18 lines.
+# contract: Invoke `checkpoint(session.flow.i)`. Build `meta = {'iteration': session.flow.i, 'time': session.flow.units.convert_time_to_pu(session.flow.i), 'case': case, 'mean': False, 'samples': 0, 'quality': dict(session.quality)}`; if `hasattr(session.solver, 'moving')`: `meta['motion'] = session.solver.moving.metadata()`. Set `name = 'frame-{:06d}.npz'.format(frame_index)`, `fields = session.fields()`.
+#   If `session.spec.get('neutral_precursor')`:
+#       `import torch; flow = session.flow; model = session.solver.collision; rho = flow.rho()`
+#       `pi = flow.shear_tensor(flow.f - flow.equilibrium(flow))`
+#       `magnitude = torch.sqrt(2.0 * (pi * pi).sum((0, 1))) / (2.0 * rho[0] * flow.stencil.cs ** 2)`
+#       `tau0 = 0.5 + model.margin; b = 12.0 * model.cs ** 2 * magnitude; tau = tau0 + 0.5 * b / (torch.sqrt(tau0 * tau0 + b) + tau0)`
+#       `strain = -pi / (2.0 * rho * flow.stencil.cs ** 2 * tau * float(flow.units.convert_time_to_pu(1)))`
+#       `strain[:, :, flow.solid] = 0.0; fields['strain_rate'] = strain.detach().cpu().numpy().copy()`
+#       `wall = session.solver.rough_floor`
+#       `if wall.filtered is not None: fields['wall_velocity'] = flow.units.convert_velocity_to_pu(wall.filtered).detach().cpu().numpy().copy()`
+#   Serialize `metadata = np.array(json.dumps(meta))`; `size = sum(v.nbytes for v in fields.values()) + metadata.nbytes`; if `saved_bytes + size > 2 * 1024 ** 3`: raise `ValueError('Recording exceeds 2 GiB uncompressed budget')`. Write `(root / name).open('wb')` with `np.savez_compressed(f, **fields, metadata=metadata)`. Return `saved_bytes + size, {'file': name, 'time': meta['time'], 'iteration': meta['iteration']}`.
+#   Keep <= 36 lines, test <= 18 lines.
 def _save_frame(session: Any, root: Path, case: Dict[str, Any], frame_index: int, saved_bytes: int, checkpoint: Any) -> Tuple[int, Dict[str, Any]]:
     checkpoint(session.flow.i)
     meta = {
@@ -30,15 +41,19 @@ def _save_frame(session: Any, root: Path, case: Dict[str, Any], frame_index: int
     if session.spec.get('neutral_precursor'):
         import torch
         flow = session.flow
+        model = session.solver.collision
+        rho = flow.rho()
         pi = flow.shear_tensor(flow.f - flow.equilibrium(flow))
-        magnitude = torch.sqrt(torch.sum(pi ** 2, dim=tuple(range(1, pi.ndim))))
-        tau = torch.full_like(magnitude, 0.5)
-        strain = magnitude * (tau - 0.5)
-        strain = strain.cpu().numpy()
-        strain = np.where(flow.solid, 0.0, strain)
-        fields['strain_rate'] = strain
-        if hasattr(flow, 'wall') and flow.wall.filtered is not None:
-            fields['wall_velocity'] = flow.wall.filtered
+        magnitude = torch.sqrt(2.0 * (pi * pi).sum((0, 1))) / (2.0 * rho[0] * flow.stencil.cs ** 2)
+        tau0 = 0.5 + model.margin
+        b = 12.0 * model.cs ** 2 * magnitude
+        tau = tau0 + 0.5 * b / (torch.sqrt(tau0 * tau0 + b) + tau0)
+        strain = -pi / (2.0 * rho * flow.stencil.cs ** 2 * tau * float(flow.units.convert_time_to_pu(1)))
+        strain[:, :, flow.solid] = 0.0
+        fields['strain_rate'] = strain.detach().cpu().numpy().copy()
+        wall = session.solver.rough_floor
+        if wall.filtered is not None:
+            fields['wall_velocity'] = flow.units.convert_velocity_to_pu(wall.filtered).detach().cpu().numpy().copy()
     metadata = np.array(json.dumps(meta))
     size = sum(v.nbytes for v in fields.values()) + metadata.nbytes
     if saved_bytes + size > 2 * 1024 ** 3:

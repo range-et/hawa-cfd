@@ -1,0 +1,77 @@
+{
+  "slate": 3,
+  "name": "fields",
+  "language": "python",
+  "classOwner": "hawa/plugin/Session",
+  "intent": "Capture numpy velocity, pressure, density, optional solid/boundary_nodes, and optional snapshot provenance.",
+  "contract": "boundary_nodes is ALREADY in scope (do NOT import from hawa.plugin). Check `if mean and hasattr(self.solver, 'moving'): raise ValueError('Moving fields require instantaneous snapshots; average body loads over cycles')`. Under `with self.lock, torch.no_grad():`: set `u = self.mean_u if mean and self.mean_u is not None else self.flow.u_pu`; build `result = {'velocity': u.detach().cpu().numpy().copy(), 'pressure': (self.mean_p if mean and self.mean_u is not None else self.flow.p_pu)[0].detach().cpu().numpy().copy(), 'density': (self.mean_rho if mean and self.mean_u is not None else self.flow.rho_pu)[0].detach().cpu().numpy().copy()}`; if `hasattr(self.flow, 'solid')`: `result['solid'] = self.flow.solid.detach().cpu().numpy().copy()`; `nodes = boundary_nodes(self.solver, self.flow)`; if `nodes is not None`: `result['boundary_nodes'] = nodes`; if `with_provenance`: `result['snapshot'] = {'steps': int(self.flow.i), 'session': self.id, 'physical_time': float(self.flow.units.convert_time_to_pu(self.flow.i))}`; return `result`. Keep <= 18 lines; test <= 10 lines.",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/_boundary_nodes",
+    "hawa/plugin/_epilogue_sample"
+  ],
+  "cases": [
+    {
+      "code": "s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')\nf = s.fields(with_provenance=True)\nassert f['pressure'].shape == (8, 8) and f['snapshot']['steps'] == 0"
+    }
+  ],
+  "check": [
+    "def test_fields():",
+    "    s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')",
+    "    f = s.fields(with_provenance=True)",
+    "    assert f['pressure'].shape == (8, 8)",
+    "    assert f['snapshot']['steps'] == 0",
+    "    assert 'velocity' in f and 'density' in f and 'snapshot' in f",
+    "    assert isinstance(f['pressure'], type(__import__('numpy').array([1])))"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/Session/fields",
+    "state": "passed",
+    "timestamp": 1796161762023,
+    "sourceHash": "sha256:cdd3d07b4258d6401736fcbd48cde6c601c615560b9c8098d774757bd16b8aeb",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/_boundary_nodes"
+  ],
+  "code": [
+    "def fields(self, mean: Any = False, with_provenance: Any = False) -> Dict[str, Any]:",
+    "    if mean and hasattr(self.solver, 'moving'):",
+    "        raise ValueError('Moving fields require instantaneous snapshots; average body loads over cycles')",
+    "    with self.lock, torch.no_grad():",
+    "        u = self.mean_u if mean and self.mean_u is not None else self.flow.u_pu",
+    "        p = self.mean_p if mean and self.mean_u is not None else self.flow.p_pu",
+    "        r = self.mean_rho if mean and self.mean_u is not None else self.flow.rho_pu",
+    "        result = {",
+    "            'velocity': u.detach().cpu().numpy().copy(),",
+    "            'pressure': p[0].detach().cpu().numpy().copy(),",
+    "            'density': r[0].detach().cpu().numpy().copy()",
+    "        }",
+    "        if hasattr(self.flow, 'solid'):",
+    "            result['solid'] = self.flow.solid.detach().cpu().numpy().copy()",
+    "        nodes = boundary_nodes(self.solver, self.flow)",
+    "        if nodes is not None:",
+    "            result['boundary_nodes'] = nodes",
+    "        if with_provenance:",
+    "            result['snapshot'] = {",
+    "                'steps': int(self.flow.i),",
+    "                'session': self.id,",
+    "                'physical_time': float(self.flow.units.convert_time_to_pu(self.flow.i))",
+    "            }",
+    "        return result"
+  ]
+}

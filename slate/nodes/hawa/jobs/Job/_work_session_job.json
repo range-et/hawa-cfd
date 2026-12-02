@@ -1,0 +1,103 @@
+{
+  "slate": 3,
+  "name": "_work_session_job",
+  "language": "python",
+  "classOwner": "hawa/jobs/Job",
+  "intent": "Execute refine, native_data_import, create, motion_evaluate, record, or evaluate inside DEVICE_SLOT.",
+  "contract": "Cancelled, Session, SESSIONS, REGISTRY_LOCK, evaluate are ALREADY in scope (ALWAYS call module-level `Session` and `evaluate` — never re-import them locally!). If `self.request.get('kind') == 'refine'`: lazily `from hawa.refinement import run_refined; value = run_refined(self.request, self.checkpoint)`; under `with self.condition: if self.cancelled: raise Cancelled('Refinement cancelled'); self.result = value; self.steps = self.target; self.state = 'completed'`; return. Set `imported = self.request.get('kind') == 'native_data_import'`. If `imported`: lazily `import hawa.native_data as _nd`; check `if set(self.request) - {'kind', 'path', 'device', 'context'}: raise ValueError('Unsupported native import options')`; `caller = _nd.context(self.request.get('context', {}))`; `populations, metadata, means = _nd.read_archive(self.request['path'], self.checkpoint)`; `spec = metadata['case']`; else `spec = self.request['case']`. Create `s = Session(spec, self.request.get('device', 'auto'))`; `self.session = s`; `self.checkpoint(0)`. If `imported`: `_nd.restore(s, populations, metadata, means); self.target = s.flow.i; self.checkpoint(self.target); value = {'case': metadata['case'], 'metadata': metadata, 'context': caller}`; elif `self.request.get('kind') == 'create'`: `value = {}`; elif `self.request.get('kind') == 'motion_evaluate'`: lazily `from hawa.motion import evaluate_motion; value = evaluate_motion(s, self.request, self.checkpoint); self.target = value['steps']; s.target = self.target; s.state = 'completed'`; elif `self.request.get('kind') == 'record'`: lazily `import hawa.recording as _rec; value = _rec.record(s, self.target, self.request.get('interval', 10), self.request['directory'], self.checkpoint)`; else `value = evaluate(s, self.target, self.request.get('window', 20), float(self.request['reference_volume']), checkpoint=self.checkpoint)`. Under `with self.condition:`: if `self.cancelled`: raise `Cancelled('Evaluation cancelled')`; `with REGISTRY_LOCK: SESSIONS[s.id] = s`; `value['status'] = s.status()`; `self.result = value; self.steps = self.target; self.state = 'completed'`. Keep <= 42 lines; in test__work_session_job() import SESSIONS from hawa.plugin to pop the created session cleanly (keep test <= 10 lines).",
+  "context": [
+    "hawa/jobs/_prelude",
+    "hawa/jobs/Cancelled"
+  ],
+  "cases": [
+    {
+      "code": "from hawa.plugin import SESSIONS\nj = Job({'kind': 'create', 'case': {'example': 'tgv2d-bgk', 'size': 8}, 'device': 'cpu'})\nj._work_session_job()\nassert j.state == 'completed' and SESSIONS.pop(j.session.id) is j.session"
+    }
+  ],
+  "check": [
+    "def test__work_session_job():",
+    "    from hawa.plugin import SESSIONS",
+    "    j = Job({'kind': 'create', 'case': {'example': 'tgv2d-bgk', 'size': 8}, 'device': 'cpu'})",
+    "    j._work_session_job()",
+    "    assert j.state == 'completed' and SESSIONS.pop(j.session.id) is j.session"
+  ],
+  "verification": {
+    "nodeId": "hawa/jobs/Job/_work_session_job",
+    "state": "passed",
+    "timestamp": 1796163935253,
+    "sourceHash": "sha256:3bdc71939c77faee8e92c25d73ad9b880fdd72850506d62a30c55f5c8c0b8afe",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/jobs/_prelude",
+    "hawa/jobs/Cancelled"
+  ],
+  "code": [
+    "def _work_session_job(self) -> None:",
+    "    if self.request.get('kind') == 'refine':",
+    "        from hawa.refinement import run_refined",
+    "        value = run_refined(self.request, self.checkpoint)",
+    "        with self.condition:",
+    "            if self.cancelled:",
+    "                raise Cancelled('Refinement cancelled')",
+    "            self.result = value",
+    "            self.steps = self.target",
+    "            self.state = 'completed'",
+    "        return",
+    "",
+    "    imported = self.request.get('kind') == 'native_data_import'",
+    "    if imported:",
+    "        import hawa.native_data as _nd",
+    "        if set(self.request) - {'kind', 'path', 'device', 'context'}:",
+    "            raise ValueError('Unsupported native import options')",
+    "        caller = _nd.context(self.request.get('context', {}))",
+    "        populations, metadata, means = _nd.read_archive(self.request['path'], self.checkpoint)",
+    "        spec = metadata['case']",
+    "    else:",
+    "        spec = self.request['case']",
+    "",
+    "    s = Session(spec, self.request.get('device', 'auto'))",
+    "    self.session = s",
+    "    self.checkpoint(0)",
+    "",
+    "    if imported:",
+    "        _nd.restore(s, populations, metadata, means)",
+    "        self.target = s.flow.i",
+    "        self.checkpoint(self.target)",
+    "        value = {'case': metadata['case'], 'metadata': metadata, 'context': caller}",
+    "    elif self.request.get('kind') == 'create':",
+    "        value = {}",
+    "    elif self.request.get('kind') == 'motion_evaluate':",
+    "        from hawa.motion import evaluate_motion",
+    "        value = evaluate_motion(s, self.request, self.checkpoint)",
+    "        self.target = value['steps']",
+    "        s.target = self.target",
+    "        s.state = 'completed'",
+    "    elif self.request.get('kind') == 'record':",
+    "        import hawa.recording as _rec",
+    "        value = _rec.record(s, self.target, self.request.get('interval', 10), self.request['directory'], self.checkpoint)",
+    "    else:",
+    "        value = evaluate(s, self.target, self.request.get('window', 20), float(self.request['reference_volume']), checkpoint=self.checkpoint)",
+    "",
+    "    with self.condition:",
+    "        if self.cancelled:",
+    "            raise Cancelled('Evaluation cancelled')",
+    "        with REGISTRY_LOCK:",
+    "            SESSIONS[s.id] = s",
+    "        value['status'] = s.status()",
+    "        self.result = value",
+    "        self.steps = self.target",
+    "        self.state = 'completed'"
+  ]
+}

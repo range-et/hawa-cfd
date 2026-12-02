@@ -1,0 +1,42 @@
+{
+  "slate": 3,
+  "name": "canonical",
+  "language": "python",
+  "intent": "Serialize a case spec deterministically with compact sorted JSON and finite values only.",
+  "contract": "Return `json.dumps(spec, sort_keys=True, separators=(',', ':'), allow_nan=False)`. Keep <= 4 lines.",
+  "cases": [
+    {
+      "code": "import pytest\nassert canonical({'b': 1, 'a': 2}) == '{\"a\":2,\"b\":1}'\nwith pytest.raises(ValueError):\n    canonical({'a': float('nan')})"
+    }
+  ],
+  "check": [
+    "def test_canonical():",
+    "    assert canonical({'b': 1, 'a': 2}) == '{\"a\":2,\"b\":1}'",
+    "    with pytest.raises(ValueError):",
+    "        canonical({'a': float('nan')})"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/canonical",
+    "state": "passed",
+    "timestamp": 1796160577001,
+    "sourceHash": "sha256:131d16ac446f50e42c3e3248612c0ee9f466add1055fa060f96f22334d158434",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import json"
+  ],
+  "code": [
+    "def canonical(spec: Any) -> str:",
+    "    return json.dumps(spec, sort_keys=True, separators=(',', ':'), allow_nan=False)"
+  ]
+}

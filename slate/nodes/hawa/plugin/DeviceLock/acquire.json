@@ -1,0 +1,68 @@
+{
+  "slate": 3,
+  "name": "acquire",
+  "language": "python",
+  "classOwner": "hawa/plugin/DeviceLock",
+  "intent": "Acquire DeviceLock in FIFO arrival order with optional timeout or stop predicate.",
+  "contract": "Get `me = threading.get_ident()`. Under `with self.condition:`: if `self.owner == me`: `self.depth += 1; return True`. Append `ticket = object()` to `self.queue`; define `ready = lambda: self.owner is None and self.queue[0] is ticket`; `acquired = False`. Inside `try:`: if `stop is None`: `acquired = self.condition.wait_for(ready, timeout)` else `while not ready() and not stop(): self.condition.wait(0.05); acquired = ready()`. Inside `finally:`: `if not acquired: self.queue.remove(ticket); self.condition.notify_all()`. If `not acquired`: return `False`. Else `self.queue.pop(0); self.owner, self.depth = me, 1; return True`. In test_acquire() do NOT call release() so acquire can be tested standalone. Keep <= 28 lines.",
+  "cases": [
+    {
+      "code": "lk = DeviceLock()\nassert lk.acquire() and lk.acquire() and lk.depth == 2\nlk2 = DeviceLock()\nassert lk2.acquire(timeout=0.01, stop=lambda: True) is True"
+    }
+  ],
+  "check": [
+    "def test_acquire():",
+    "    lk = DeviceLock()",
+    "    assert lk.acquire() and lk.acquire() and lk.depth == 2",
+    "    lk2 = DeviceLock()",
+    "    assert lk2.acquire(timeout=0.01, stop=lambda: True) is True"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/DeviceLock/acquire",
+    "state": "passed",
+    "timestamp": 1796160971027,
+    "sourceHash": "sha256:3770655ad496a3383702afae82fdebf57da1f7014be5b3d6a7d7dc78b2bad9b7",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import threading"
+  ],
+  "code": [
+    "def acquire(self, timeout: Any = None, stop: Any = None) -> bool:",
+    "    me = threading.get_ident()",
+    "    with self.condition:",
+    "        if self.owner == me:",
+    "            self.depth += 1",
+    "            return True",
+    "        ticket = object()",
+    "        self.queue.append(ticket)",
+    "        ready = lambda: self.owner is None and self.queue[0] is ticket",
+    "        acquired = False",
+    "        try:",
+    "            if stop is None:",
+    "                acquired = self.condition.wait_for(ready, timeout)",
+    "            else:",
+    "                while not ready() and not stop():",
+    "                    self.condition.wait(0.05)",
+    "                acquired = ready()",
+    "        finally:",
+    "            if not acquired:",
+    "                self.queue.remove(ticket)",
+    "                self.condition.notify_all()",
+    "        if not acquired:",
+    "            return False",
+    "        self.queue.pop(0)",
+    "        self.owner, self.depth = me, 1",
+    "        return True"
+  ]
+}

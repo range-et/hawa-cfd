@@ -54,7 +54,12 @@ def _probe(device: torch.device) -> None:
 
 # slate: nodes/hawa/backends/select_backend
 # intent: Select explicit or auto PyTorch backend device and verify it via _probe.
-# contract: Lowercase requested; if 'cuda', normalize to 'cuda:0'. If not 'auto', parse device = torch.device(requested), wrapping RuntimeError/ValueError into ValueError('Use auto, cpu, mps, or cuda:<index>'). Reject if device is not None and (device.type not in ('cpu', 'mps', 'cuda') or (device.type != 'cuda' and device.index is not None)) with ValueError('Use auto, cpu, mps, or cuda:<index>'). Build candidates = [device] or [torch.device('cuda:0'), torch.device('mps'), torch.device('cpu')]. For each candidate: check cuda.is_available / backends.mps.is_available (raising RuntimeError on unavailable), call _probe(candidate), build backend = Backend(candidate, requested, notes), backend.synchronize(), return backend. On (RuntimeError, NotImplementedError), re-raise RuntimeError('Cannot use ...') if explicit device was given, else append note; if all fail raise RuntimeError('No usable backend: ' + '; '.join(notes)).
+# contract: Use in-scope `Backend` and `_probe`. Exact device parsing:
+#   1) `requested = requested.lower()`; `if requested == 'cuda': requested = 'cuda:0'`.
+#   2) Inside `try: device = None if requested == 'auto' else torch.device(requested)` except `(RuntimeError, ValueError) as exc`: `raise ValueError('Use auto, cpu, mps, or cuda:<index>') from exc`.
+#   3) `if device is not None and (device.type not in ('cpu', 'mps', 'cuda') or (device.type != 'cuda' and device.index is not None)): raise ValueError('Use auto, cpu, mps, or cuda:<index>')`.
+#   4) Loop `candidates = [device] if device is not None else [torch.device('cuda:0'), torch.device('mps'), torch.device('cpu')]`: if `candidate.type == 'cuda' and not torch.cuda.is_available()`: raise `RuntimeError('CUDA is unavailable; check GPU, driver and PyTorch build')`; if `candidate.type == 'mps' and not torch.backends.mps.is_available()`: raise `RuntimeError('MPS is unavailable; check architecture, macOS and PyTorch build')`. Call `_probe(candidate)`, construct `backend = Backend(candidate, requested, notes)`, `backend.synchronize()`, return `backend`. On `(RuntimeError, NotImplementedError) as exc:` if `device is not None`: `raise RuntimeError('Cannot use {}: {}'.format(candidate, exc)) from exc` else `notes.append('{}: {}'.format(candidate, exc))`.
+#   Put all test imports (`import pytest, torch`) inside `def test_select_backend():`. Keep <= 32 lines, test <= 14 lines.
 def select_backend(requested: str = "auto") -> Backend:
     requested = requested.lower()
     if requested == "cuda":
@@ -65,7 +70,7 @@ def select_backend(requested: str = "auto") -> Backend:
         try:
             device = torch.device(requested)
         except (RuntimeError, ValueError):
-            raise ValueError("Use auto, cpu, mps, or cuda:<index>")
+            raise ValueError("Use auto, cpu, mps, or cuda:<index>") from None
         
         if device.type not in ("cpu", "mps", "cuda") or (device.type != "cuda" and device.index is not None):
             raise ValueError("Use auto, cpu, mps, or cuda:<index>")
@@ -76,18 +81,17 @@ def select_backend(requested: str = "auto") -> Backend:
     for cand in candidates:
         try:
             if cand.type == "cuda" and not torch.cuda.is_available():
-                raise RuntimeError("CUDA not available")
+                raise RuntimeError("CUDA is unavailable; check GPU, driver and PyTorch build")
             if cand.type == "mps" and not torch.backends.mps.is_available():
-                raise RuntimeError("MPS not available")
+                raise RuntimeError("MPS is unavailable; check architecture, macOS and PyTorch build")
             
             _probe(cand)
             backend = Backend(cand, requested, notes)
             backend.synchronize()
             return backend
-        except (RuntimeError, NotImplementedError) as e:
-            msg = str(e) if str(e) else "Unknown error"
+        except (RuntimeError, NotImplementedError) as exc:
             if device is not None:
-                raise RuntimeError(f"Cannot use {cand}: {msg}")
-            notes.append(f"{cand}: {msg}")
+                raise RuntimeError(f"Cannot use {cand}: {exc}") from exc
+            notes.append(f"{cand}: {exc}")
     
     raise RuntimeError("No usable backend: " + "; ".join(notes))

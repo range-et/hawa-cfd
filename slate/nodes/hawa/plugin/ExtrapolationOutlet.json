@@ -1,0 +1,27 @@
+{
+  "slate": 3,
+  "name": "ExtrapolationOutlet",
+  "language": "python",
+  "kind": "class",
+  "intent": "Zero normal population gradient boundary at X+.",
+  "contract": "class ExtrapolationOutlet(lt.Boundary):",
+  "context": [
+    "hawa/plugin/_prelude"
+  ],
+  "locked": true,
+  "imports": [
+    "import lettuce as lt"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude"
+  ],
+  "code": [
+    "class ExtrapolationOutlet(lt.Boundary):",
+    "    \"\"\"Zero normal population gradient at X+. Requires an outgoing flow.",
+    "",
+    "    Copy all populations from the adjacent post-collision fluid plane before",
+    "    streaming. This is an approximate outflow, not a nonreflecting boundary.",
+    "    \"\"\""
+  ],
+  "order": 7
+}

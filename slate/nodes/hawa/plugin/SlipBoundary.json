@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "SlipBoundary",
+  "language": "python",
+  "kind": "class",
+  "intent": "Halfway symmetry / free-slip boundary reflecting velocity across a single axis.",
+  "contract": "class SlipBoundary(lt.Boundary):",
+  "context": [
+    "hawa/plugin/_prelude"
+  ],
+  "locked": true,
+  "imports": [
+    "import lettuce as lt"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude"
+  ],
+  "code": [
+    "class SlipBoundary(lt.Boundary):",
+    "    \"\"\"Halfway symmetry / free-slip boundary along a single axis.\"\"\""
+  ],
+  "order": 6
+}

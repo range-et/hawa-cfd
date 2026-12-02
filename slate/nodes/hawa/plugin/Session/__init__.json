@@ -1,0 +1,54 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/plugin/Session",
+  "intent": "Construct a Session inside MPS_LOCK by delegating to self.build(spec, device).",
+  "contract": "MPS_LOCK is ALREADY in scope (do NOT redefine it or import from hawa.plugin). Execute `with MPS_LOCK: self.build(spec, device)`. Keep <= 5 lines; in test___init__ use `s = object.__new__(Session); called = []; s.build = lambda sp, dv: called.append((sp, dv)); Session.__init__(s, {'x': 1}, 'cpu'); assert called == [({'x': 1}, 'cpu')]` (keep test <= 10 lines).",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/DeviceLock",
+    "hawa/plugin/_epilogue_lock"
+  ],
+  "cases": [
+    {
+      "code": "s = object.__new__(Session); called = []; s.build = lambda sp, dv: called.append((sp, dv))\nSession.__init__(s, {'x': 1}, 'cpu')\nassert called == [({'x': 1}, 'cpu')]"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    s = object.__new__(Session)",
+    "    called = []",
+    "    s.build = lambda sp, dv: called.append((sp, dv))",
+    "    Session.__init__(s, {'x': 1}, 'cpu')",
+    "    assert called == [({'x': 1}, 'cpu')]"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/Session/__init__",
+    "state": "passed",
+    "timestamp": 1796161742248,
+    "sourceHash": "sha256:530e3acfc68ac6ae96f88ed8e4a1e3511be488b0bab7ca5b4c2e65bbd2c73efc",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/DeviceLock"
+  ],
+  "code": [
+    "def __init__(self, spec: Any, device: Any) -> None:",
+    "    with MPS_LOCK:",
+    "        self.build(spec, device)"
+  ]
+}

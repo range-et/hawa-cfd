@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "StationaryStudyJob",
+  "language": "python",
+  "kind": "class",
+  "intent": "Own stationary study sweep workers and view frames until close without running physics in snapshots.",
+  "contract": "class StationaryStudyJob(Job):",
+  "context": [
+    "hawa/stationary_study/_prelude",
+    "hawa/stationary_study/prepare",
+    "hawa/stationary_study/retain_frame"
+  ],
+  "locked": true,
+  "imports": [],
+  "uses": [
+    "hawa/stationary_study/_prelude",
+    "hawa/stationary_study/prepare",
+    "hawa/stationary_study/retain_frame"
+  ],
+  "code": [
+    "class StationaryStudyJob(Job):",
+    "    \"\"\"Own sweep workers and view frames until close; snapshots never run physics.\"\"\""
+  ],
+  "order": 5
+}

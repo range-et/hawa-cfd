@@ -1,0 +1,46 @@
+{
+  "slate": 3,
+  "name": "restore",
+  "language": "python",
+  "classOwner": "hawa/plugin/DeviceLock",
+  "intent": "Reacquire DeviceLock and restore previous re-entry depth when depth > 0.",
+  "contract": "If `depth`: `self.acquire()`; under `with self.condition: self.depth = depth`. Keep <= 6 lines.",
+  "cases": [
+    {
+      "code": "lk = DeviceLock(); lk.restore(0); assert lk.owner is None\nlk.restore(3); assert lk.depth == 3"
+    }
+  ],
+  "check": [
+    "def test_restore():",
+    "    lk = DeviceLock()",
+    "    lk.restore(0)",
+    "    assert lk.owner is None",
+    "    lk.restore(3)",
+    "    assert lk.depth == 3"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/DeviceLock/restore",
+    "state": "passed",
+    "timestamp": 1796160994359,
+    "sourceHash": "sha256:91a698893cf6ef94c031a0859511e486978e31607bc4336f43b6e1124f086b7e",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def restore(self, depth: int) -> None:",
+    "    if depth > 0:",
+    "        self.acquire()",
+    "    with self.condition:",
+    "        self.depth = depth"
+  ]
+}

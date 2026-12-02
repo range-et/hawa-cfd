@@ -33,6 +33,9 @@ DESTINATION_LOCK = threading.Lock()
 # slate: nodes/hawa/exports/validate_request
 # intent: Validate and freeze CSV export request payload, table kind, expected stamp, attribution, and probe points.
 # contract: Check allowed = {'op', 'session', 'path', 'format', 'request_id', 'revision', 'table', 'points', 'expected', 'attribution'}. Reject non-dict, extra keys, format != 'csv', non-str/blank path -> ValueError('CSV export requires format=csv and a nonempty path; unsupported options'). Reject op != 'export' or non-str/empty session -> ValueError('CSV export requires op=export and a session ID'). Validate table = request.get('table', 'fields') in ('fields', 'probes', 'loads') else ValueError('CSV table must be fields, probes or loads'). Validate optional request_id (nonempty str -> ValueError('request_id must be a nonempty string')), optional non-None revision (strict `type(v) is int and v >= 0` -> ValueError('revision must be a nonnegative integer or null')). If 'expected' in request: require dict with keys {'case_hash', 'iteration', 'state'}, nonempty str case_hash, strict `type(iteration) is int and iteration >= 0`, nonempty str state else ValueError('expected requires case_hash, nonnegative integer iteration and state'). Validate attribution = request.get('attribution', {}) is dict with keys subset of {'case_id', 'revision', 'generation', 'version'} else ValueError('attribution accepts only case_id, revision, generation and version'); for each item: case_id nonempty str, others strict `type(v) is int and v >= 0` else ValueError('Invalid attribution ' + key). Check points = request.get('points'): if table == 'probes' require list length 1..10000 of length-3 lists of finite ints/floats (with `type(v) in (int, float)`) else ValueError('Probes require 1..10000 finite three-coordinate lattice points'); elif 'points' in request: raise ValueError('points is supported only for probe CSV'). Return json.loads(json.dumps({**request, 'table': table, 'attribution': attribution}, allow_nan=False)). Keep <= 34 lines; test bool True rejection on revision/expected['iteration'] in cases, keep test <= 18 lines.
+#   CRITICAL probe rules:
+#   - If `table == 'probes'` (EVEN if `'points'` is missing!): require `'points' in request` and `isinstance(points, list)` else raise `ValueError('Probes require 1..10000 finite three-coordinate lattice points')`.
+#   - For every element `v` of every point, use `type(v) not in (int, float)` (NOT `isinstance(v, (int, float))` because `bool` is an `int` subclass!) and `not math.isfinite(v)`.
 def validate_request(request: Any) -> Dict[str, Any]:
     if not isinstance(request, dict):
         raise ValueError('CSV export requires format=csv and a nonempty path; unsupported options')
@@ -81,17 +84,17 @@ def validate_request(request: Any) -> Dict[str, Any]:
             if not (type(val) is int and val >= 0):
                 raise ValueError('Invalid attribution ' + key)
     points = request.get('points')
-    if points is not None:
-        if table != 'probes':
-            raise ValueError('points is supported only for probe CSV')
-        if not isinstance(points, list) or not (1 <= len(points) <= 10000):
+    if table == 'probes':
+        if points is None or not isinstance(points, list) or not (1 <= len(points) <= 10000):
             raise ValueError('Probes require 1..10000 finite three-coordinate lattice points')
         for pt in points:
             if not isinstance(pt, list) or len(pt) != 3:
                 raise ValueError('Probes require 1..10000 finite three-coordinate lattice points')
             for v in pt:
-                if not isinstance(v, (int, float)) or (isinstance(v, float) and (math.isinf(v) or math.isnan(v))):
+                if type(v) not in (int, float) or not math.isfinite(v):
                     raise ValueError('Probes require 1..10000 finite three-coordinate lattice points')
+    elif points is not None:
+        raise ValueError('points is supported only for probe CSV')
     return json.loads(json.dumps({**request, 'table': table, 'attribution': attr}, allow_nan=False))
 
 
@@ -327,7 +330,18 @@ def load_rows(history: List[Dict[str, Any]], meta: Dict[str, Any]) -> Any:
 
 # slate: nodes/hawa/exports/export_csv
 # intent: Reserve destination path, freeze source snapshot, write complete CSV atomically, and publish.
-# contract: DESTINATIONS, DESTINATION_LOCK, validate_request, capture, field_rows, probe_rows, and load_rows are ALREADY in scope (do NOT re-import). MUST REASSIGN `request = validate_request(request)` (validate_request returns a NEW normalized dict with default 'table' and 'attribution'; ignoring its return value causes KeyError in capture!). path = Path(request['path']); destination = str(path.resolve()).casefold(). Under `with DESTINATION_LOCK:`: if destination in DESTINATIONS: raise ValueError('CSV destination is already being exported; wait or choose another path'); DESTINATIONS.add(destination). Set temporary = None. Inside try / finally (unlink temporary if not None inside inner try/finally removing destination from DESTINATIONS): if checkpoint is not None: checkpoint(0); data, meta = capture(session, request); table = request['table']; rows = field_rows(data, meta) if table == 'fields' else probe_rows(data, meta, request['points']) if table == 'probes' else load_rows(data, meta); path.parent.mkdir(parents=True, exist_ok=True); open `with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', newline='', dir=path.parent, prefix='.hawa-export.', suffix='.tmp', delete=False) as out:`: temporary = Path(out.name); writer = csv.writer(out); writer.writerow([meta['schema'], json.dumps(meta, allow_nan=False)]); writer.writerow(meta['columns']); written = 0; for number, row in enumerate(rows): if checkpoint is not None and number % 1024 == 0: checkpoint(number); writer.writerow(row); written += 1; if written != meta['rows']: raise ValueError('CSV row count changed during export'); out.flush(); os.fsync(out.fileno()). After exiting `with`: if checkpoint is not None: checkpoint(meta['rows']); os.replace(temporary, path). Set keys = ('table', 'rows', 'artifact_id', 'session', 'case_hash', 'iteration', 'local_time', 'time_origin', 'absolute_time', 'source_state', 'attribution'); return {'path': str(path), 'format': 'csv', **{key: meta[key] for key in keys}}. Keep <= 34 lines; do NOT reference bare DESTINATIONS inside test_export_csv(), keep test <= 22 lines.
+# contract: Use in-scope `DESTINATION_LOCK`, `DESTINATIONS`, `validate_request`, `capture`, `field_rows`, `probe_rows`, `load_rows`.
+#   Normalize `destination = str(path.resolve()).casefold()`, reserve under `with DESTINATION_LOCK:` (raise `ValueError('CSV destination is already being exported; wait or choose another path')` if already present, else `DESTINATIONS.add(destination)`).
+#   Inside `try:`: optional `checkpoint(0)`, `data, meta = capture(session, request)`, select rows iterator, `path.parent.mkdir(parents=True, exist_ok=True)`, stream CSV rows to `NamedTemporaryFile(mode='w', encoding='utf-8', newline='', dir=path.parent, prefix='.hawa-export.', suffix='.tmp', delete=False)`, flush+fsync, verify `written == meta['rows']`, optional `checkpoint(meta['rows'])`, `os.replace(temporary, path)`, return summary dict.
+#   Use this EXACT `finally:` block so `DESTINATIONS.discard(destination)` ALWAYS executes even when `temporary is None`:
+#       finally:
+#           try:
+#               if temporary is not None:
+#                   temporary.unlink(missing_ok=True)
+#           finally:
+#               with DESTINATION_LOCK:
+#                   DESTINATIONS.discard(destination)
+#   Keep `export_csv` <= 42 lines and `test_export_csv` <= 16 lines.
 def export_csv(session: Any, request: Dict[str, Any], checkpoint: Any = None) -> Dict[str, Any]:
     import csv
     import json
@@ -380,8 +394,9 @@ def export_csv(session: Any, request: Dict[str, Any], checkpoint: Any = None) ->
         keys = ('table', 'rows', 'artifact_id', 'session', 'case_hash', 'iteration', 'local_time', 'time_origin', 'absolute_time', 'source_state', 'attribution')
         return {'path': str(path), 'format': 'csv', **{key: meta[key] for key in keys}}
     finally:
-        if temporary is not None:
-            try:
+        try:
+            if temporary is not None:
                 temporary.unlink(missing_ok=True)
-            finally:
+        finally:
+            with DESTINATION_LOCK:
                 DESTINATIONS.discard(destination)

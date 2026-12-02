@@ -1,0 +1,100 @@
+{
+  "slate": 3,
+  "name": "work",
+  "language": "python",
+  "classOwner": "hawa/stationary_study/StationaryStudyJob",
+  "intent": "Prepare candidates, run SweepController under CpuSweepExecutor, retain frames, and audit cleanup.",
+  "contract": "Use already-in-scope `prepare`, `CpuSweepExecutor`, `SweepController`, `plot_segments`, `Cancelled`, `time`.\n1) `controller = executor = None`\n2) Inside `try:`:\n   - `self.checkpoint(0, 'preparing')`\n   - `entries = prepare(self.request, self.checkpoint)`\n   - `self.checkpoint(0)`\n   - `executor = CpuSweepExecutor(entries)`\n   - `controller = SweepController([entry['candidate'] for entry in entries.values()], executor, generation=self.request['generation'])`\n   - `controller.run()`\n   - Loop `while controller.state not in ('completed', 'cancelled', 'disposed'):`:\n       Under `with self.condition:`:\n           `if self.cancelled: controller.cancel()`\n           `elif self.paused: controller.pause()`\n           `else: controller.resume()`\n           `controller.tick()` (MUST run unconditionally after the if/elif/else!)\n           `records = controller.records`\n           `for record in records: record['CM'] = None`\n           `self.steps = sum(r['state'] in ('completed', 'failed', 'rejected', 'cancelled') for r in records)`\n           `paused = self.paused and all(r['state'] != 'running' for r in records)`\n           `self.state = 'cancelling' if self.cancelled else ('paused' if paused else 'pausing' if self.paused else 'running')`\n           `self.progress = dict(records=records, plots={name: plot_segments(records, name) for name in ('cl_alpha', 'cd_alpha', 'cl_cd')})`\n       Outside `with self.condition:` (still inside `while` loop!): `time.sleep(0.01)`\n   - After loop: `self._collect_results(entries, executor)`\n   - Under `with self.condition:`:\n       `if self.cancelled: raise Cancelled('Stationary study cancelled')`\n       `self.result = self.progress`\n       `self.state = 'completed'`\n3) `except Cancelled:` under `with self.condition: self.state = 'cancelled'`\n4) `except Exception as exc:` under `with self.condition: self.error, self.state = str(exc), 'failed'`\n5) `finally:`\n   - `if controller is not None: controller.dispose(); while controller.state == 'draining': controller.tick(); time.sleep(0.01)`\n   - `with self.condition: self.cleanup = None if executor is None else executor.audit(); if self.state != 'completed' or self.disposed: self._release_frames(); self.result = None`\nKeep `work` <= 48 lines and `test_work()` <= 8 lines.",
+  "context": [
+    "hawa/stationary_study/_prelude",
+    "hawa/stationary_study/prepare",
+    "hawa/stationary_study/retain_frame"
+  ],
+  "cases": [
+    {
+      "code": "j = StationaryStudyJob({'operating_points': [{'angle_deg': 0.0, 'speed_m_s': 1.0}], 'generation': 0}); j.cancelled = True\nj.work()\nassert j.state == 'cancelled' and j.result is None"
+    }
+  ],
+  "check": [
+    "def test_work():",
+    "    j = StationaryStudyJob({'operating_points': [{'angle_deg': 0.0, 'speed_m_s': 1.0}], 'generation': 0})",
+    "    j.cancelled = True",
+    "    j.work()",
+    "    assert j.state == 'cancelled' and j.result is None"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_study/StationaryStudyJob/work",
+    "state": "passed",
+    "timestamp": 1796165484607,
+    "sourceHash": "sha256:bebd3f683041da60f471edad12ebbfce83eae305e37715a6474ed37ac4e6d800",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "import time"
+  ],
+  "uses": [
+    "hawa/stationary_study/_prelude",
+    "hawa/stationary_study/prepare",
+    "hawa/stationary_study/retain_frame"
+  ],
+  "code": [
+    "def work(self) -> None:",
+    "    controller = executor = None",
+    "    try:",
+    "        self.checkpoint(0, 'preparing')",
+    "        entries = prepare(self.request, self.checkpoint)",
+    "        self.checkpoint(0)",
+    "        executor = CpuSweepExecutor(entries)",
+    "        controller = SweepController([entry['candidate'] for entry in entries.values()], executor, generation=self.request['generation'])",
+    "        controller.run()",
+    "        while controller.state not in ('completed', 'cancelled', 'disposed'):",
+    "            with self.condition:",
+    "                if self.cancelled:",
+    "                    controller.cancel()",
+    "                elif self.paused:",
+    "                    controller.pause()",
+    "                else:",
+    "                    controller.resume()",
+    "                controller.tick()",
+    "                records = controller.records",
+    "                for record in records:",
+    "                    record['CM'] = None",
+    "                self.steps = sum(r['state'] in ('completed', 'failed', 'rejected', 'cancelled') for r in records)",
+    "                paused = self.paused and all(r['state'] != 'running' for r in records)",
+    "                self.state = 'cancelling' if self.cancelled else ('paused' if paused else 'pausing' if self.paused else 'running')",
+    "                self.progress = dict(records=records, plots={name: plot_segments(records, name) for name in ('cl_alpha', 'cd_alpha', 'cl_cd')})",
+    "            time.sleep(0.01)",
+    "        self._collect_results(entries, executor)",
+    "        with self.condition:",
+    "            if self.cancelled:",
+    "                raise Cancelled('Stationary study cancelled')",
+    "            self.result = self.progress",
+    "            self.state = 'completed'",
+    "    except Cancelled:",
+    "        with self.condition:",
+    "            self.state = 'cancelled'",
+    "    except Exception as exc:",
+    "        with self.condition:",
+    "            self.error, self.state = str(exc), 'failed'",
+    "    finally:",
+    "        if controller is not None:",
+    "            controller.dispose()",
+    "            while controller.state == 'draining':",
+    "                controller.tick()",
+    "                time.sleep(0.01)",
+    "        with self.condition:",
+    "            self.cleanup = None if executor is None else executor.audit()",
+    "            if self.state != 'completed' or self.disposed:",
+    "                self._release_frames()",
+    "                self.result = None"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "slate": 3,
+  "name": "make_solver",
+  "language": "python",
+  "intent": "Validate spec, select backend, construct WindFlow/example/neutral flow, collision, and boundary extensions.",
+  "contract": "check_case and WindFlow are ALREADY in scope (do NOT import from hawa.plugin; always use `from hawa...`, NEVER relative `from .`; NEVER write `import hawa.plugin` or `from hawa.plugin import ...` inside make_solver or test_make_solver()!). Call `check_case(spec)`; `backend = select_backend(device)`; `context = lt.Context(backend.device, torch.float32, use_native=False)`. Branch flow/solver: if `spec.get('neutral_precursor')`: lazily `import hawa.neutral as _neutral; flow, solver = _neutral.make(spec, context)`; elif `'example' in spec`: `flow, solver = make_case(spec['example'], context, spec.get('size'))`; else `flow = WindFlow(context, spec)`; lazily `from hawa.collision import SmagorinskyV1`; select `model` dict `{'smagorinsky-v1': SmagorinskyV1, 'bgk': lt.BGKCollision, 'trt': lt.TRTCollision, 'regularized': lt.RegularizedCollision, 'smagorinsky': lt.SmagorinskyCollision}[spec.get('collision', 'regularized')]`; `solver = lt.Simulation(flow, model(flow.units.relaxation_parameter_lu), [])`. Next handle extensions in exact order: if `spec.get('boundary_field') and not spec.get('boundary_set')`: lazily `from hawa.boundary_data import FieldInlet`, `from hawa.step import coordinator`, `inlet = next(b for b in solver.post_boundaries if isinstance(b, FieldInlet))`, define `def mapped_step(): values = inlet(flow); flow.f[:, 0] = values[:, 0]`. Next if `spec.get('wall_links')`: lazily `from hawa.walls import install_interpolated_walls; install_interpolated_walls(solver, spec['wall_links'])`. Next AFTER wall_links, if `spec.get('boundary_field') and not spec.get('boundary_set')`: `coordinator(solver).register('legacy-mapped-inlet', after_stream=mapped_step)`. If `spec.get('boundary_set') and not spec.get('neutral_precursor')`: lazily `from hawa.boundaries import compile_plan, NEEBoundary`, `from hawa.step import coordinator`, `solver.general_boundary = NEEBoundary(solver, compile_plan(spec))`, `coordinator(solver).register('nee-boundaries', after_stream=solver.general_boundary.reconstruct)`. If `spec.get('moving_bodies')`: lazily `from hawa.moving_boundaries import MovingBoundaries; solver.moving = MovingBoundaries(solver, spec)`. Return `backend, flow, solver`. Keep <= 42 lines; test <= 8 lines using make_solver({'example': 'tgv2d-bgk', 'size': 8}, 'cpu').",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/_case_key",
+    "hawa/plugin/_epilogue_key",
+    "hawa/plugin/_check_example_case",
+    "hawa/plugin/_check_case_boundaries",
+    "hawa/plugin/_check_case",
+    "hawa/plugin/_epilogue_check",
+    "hawa/plugin/WindFlow"
+  ],
+  "cases": [
+    {
+      "code": "backend, flow, solver = make_solver({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')\nassert flow.resolution == [8, 8] and solver.flow is flow"
+    }
+  ],
+  "check": [
+    "def test_make_solver():",
+    "    backend, flow, solver = make_solver({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')",
+    "    assert flow.resolution == [8, 8]",
+    "    assert solver.flow is flow",
+    "    assert backend.device.type == 'cpu'"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/make_solver",
+    "state": "passed",
+    "timestamp": 1796161098483,
+    "sourceHash": "sha256:9223dcd7ace6181d4265d3ff58cde3ae542ff2e7fad31f9096607d072531a916",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 9,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import torch",
+    "import lettuce as lt"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/_check_case",
+    "hawa/plugin/WindFlow"
+  ],
+  "code": [
+    "def make_solver(spec: Any, device: Any) -> Any:",
+    "    check_case(spec)",
+    "    backend = select_backend(device)",
+    "    context = lt.Context(backend.device, torch.float32, use_native=False)",
+    "    ",
+    "    if spec.get('neutral_precursor'):",
+    "        import hawa.neutral as _neutral",
+    "        flow, solver = _neutral.make(spec, context)",
+    "    elif 'example' in spec:",
+    "        from hawa.cases import make_case",
+    "        flow, solver = make_case(spec['example'], context, spec.get('size'))",
+    "    else:",
+    "        flow = WindFlow(context, spec)",
+    "        from hawa.collision import SmagorinskyV1",
+    "        model = {",
+    "            'smagorinsky-v1': SmagorinskyV1,",
+    "            'bgk': lt.BGKCollision,",
+    "            'trt': lt.TRTCollision,",
+    "            'regularized': lt.RegularizedCollision,",
+    "            'smagorinsky': lt.SmagorinskyCollision",
+    "        }[spec.get('collision', 'regularized')]",
+    "        solver = lt.Simulation(flow, model(flow.units.relaxation_parameter_lu), [])",
+    "    ",
+    "    if spec.get('boundary_field') and not spec.get('boundary_set'):",
+    "        from hawa.boundary_data import FieldInlet",
+    "        from hawa.step import coordinator",
+    "        inlet = next(b for b in solver.post_boundaries if isinstance(b, FieldInlet))",
+    "        def mapped_step():",
+    "            values = inlet(flow)",
+    "            flow.f[:, 0] = values[:, 0]",
+    "    ",
+    "    if spec.get('wall_links'):",
+    "        from hawa.walls import install_interpolated_walls",
+    "        install_interpolated_walls(solver, spec['wall_links'])",
+    "    ",
+    "    if spec.get('boundary_field') and not spec.get('boundary_set'):",
+    "        coordinator(solver).register('legacy-mapped-inlet', after_stream=mapped_step)",
+    "    ",
+    "    if spec.get('boundary_set') and not spec.get('neutral_precursor'):",
+    "        from hawa.boundaries import compile_plan, NEEBoundary",
+    "        from hawa.step import coordinator",
+    "        solver.general_boundary = NEEBoundary(solver, compile_plan(spec))",
+    "        coordinator(solver).register('nee-boundaries', after_stream=solver.general_boundary.reconstruct)",
+    "    ",
+    "    if spec.get('moving_bodies'):",
+    "        from hawa.moving_boundaries import MovingBoundaries",
+    "        solver.moving = MovingBoundaries(solver, spec)",
+    "    ",
+    "    return backend, flow, solver"
+  ]
+}

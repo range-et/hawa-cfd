@@ -45,7 +45,14 @@ def _block_ci(u: np.ndarray) -> Tuple[int, Any]:
 
 # slate: nodes/hawa/flow_statistics/summarize
 # intent: Compute probe mean, Reynolds covariance, resolved TKE, Student-t CI, Hann PSD, integral time, and sampling warnings.
-# contract: _autocorrelation_integral and _block_ci are ALREADY in scope (do NOT import). Convert t = np.asarray(times, float); u = np.asarray(velocity, float); p = np.asarray(pressure, float). Check `t.ndim != 1 or len(t) < 4 or not np.isfinite(t).all() or u.ndim != 3 or u.shape[0] != len(t) or u.shape[-1] != 3 or u.shape[1] < 1 or p.shape != u.shape[:2] or not np.isfinite(u).all() or not np.isfinite(p).all() or np.any(np.diff(t) <= 0)` -> ValueError('Statistics need at least four finite increasing samples and matching probe arrays'). Set dt = np.diff(t); require `np.allclose(dt, dt.mean(), rtol=1e-5, atol=1e-10)` else ValueError('Statistics require uniformly timed frames; select a window excluding a shorter final interval'). Compute mean = u.mean(0); fluct = u - mean; cov = np.einsum('tpi,tpj->pij', fluct, fluct) / len(t); variance = np.diagonal(cov, axis1=1, axis2=2); half = len(t) // 2; scale = max(float(np.linalg.norm(mean)), 1e-12); drift = float(np.linalg.norm(u[half:].mean(0) - u[:half].mean(0)) / scale); blocks, ci = _block_ci(u). Compute window = np.hanning(len(t)); spectrum = np.abs(np.fft.rfft(fluct * window[:, None, None], axis=0)) ** 2 * dt.mean() / sum(window * window); spectrum[1:-1 if len(t) % 2 == 0 else None] *= 2; frequencies = np.fft.rfftfreq(len(t), dt.mean()); integral = _autocorrelation_integral(fluct, float(dt.mean())). Collect exact warnings: len(t)<64, drift>0.05, blocks<8, `np.any(integral > 0) and t[-1] - t[0] < 20 * float(integral.max())`. Return exact dict with samples, duration_seconds, frame_interval_seconds, mean_velocity, mean_pressure, reynolds_covariance, resolved_tke, rms_velocity, mean_velocity_95_half_width, integral_time_seconds, frequency_hz, velocity_psd, stationarity_relative_change, blocks, warnings, status, scope. Keep <= 36 lines (STRICT <= 50 lines!). Import numpy as np INSIDE test_summarize().
+# contract: _autocorrelation_integral and _block_ci are ALREADY in scope. Validate `t, u, p` shapes/finiteness/increasing/uniform `dt` (`Statistics need at least four finite increasing samples and matching probe arrays`, `Statistics require uniformly timed frames; select a window excluding a shorter final interval`). Compute `mean = u.mean(0)`, `fluct = u - mean`, `cov = np.einsum('tpi,tpj->pij', fluct, fluct) / len(t)`, `variance = np.diagonal(cov, axis1=1, axis2=2)`, `half = len(t) // 2`, `scale = max(float(np.linalg.norm(mean)), 1e-12)`, `drift = float(np.linalg.norm(u[half:].mean(0) - u[:half].mean(0)) / scale)`, `blocks, ci = _block_ci(u)`, Hann PSD `spectrum`, `frequencies`, `integral = _autocorrelation_integral(fluct, float(dt.mean()))`.
+#   Build exact `warnings` list:
+#   - if `len(t) < 64`: `'Fewer than 64 snapshots; turbulence statistics and uncertainty are poorly sampled'`
+#   - if `drift > 0.05`: `'First/second-half mean change exceeds 5%; increase spin-up or averaging'`
+#   - if `blocks < 8`: `'Fewer than eight time blocks for the approximate 95% mean interval'`
+#   - if `np.any(integral > 0.0) and t[-1] - t[0] < 20.0 * float(integral.max())`: `'Window shorter than 20 estimated integral times'`
+#   Return dict with `resolved_tke=(0.5 * variance.sum(1)).tolist()`, `rms_velocity=np.sqrt(np.maximum(variance, 0.0)).tolist()`, `mean_velocity_95_half_width=ci.tolist() if ci is not None else None`, `status='sampling-checks-met' if not warnings else 'insufficient-statistical-evidence'`, `scope='Resolved probe statistics; block interval is approximate and does not include grid or model error'` (exact types & strings!).
+#   Keep <= 36 lines, test <= 14 lines. In `test_summarize()` copy exact structured case (`t = np.arange(32) * 0.1`, `assert r['blocks'] == 8 and r['mean_pressure'] == [4.0] and 'Fewer than 64 snapshots' in r['warnings'][0] and len(r['resolved_tke']) == 1`), keep test <= 10 lines.
 def summarize(times: Any, velocity: Any, pressure: Any) -> Dict[str, Any]:
     import numpy as np
     t = np.asarray(times, float)
@@ -78,14 +85,14 @@ def summarize(times: Any, velocity: Any, pressure: Any) -> Dict[str, Any]:
     integral = _autocorrelation_integral(fluct, float(dt.mean()))
     warnings = []
     if len(t) < 64:
-        warnings.append('insufficient-samples')
+        warnings.append('Fewer than 64 snapshots; turbulence statistics and uncertainty are poorly sampled')
     if drift > 0.05:
-        warnings.append('drift-exceeds-5percent')
+        warnings.append('First/second-half mean change exceeds 5%; increase spin-up or averaging')
     if blocks < 8:
-        warnings.append('insufficient-blocks')
-    if np.any(integral > 0) and t[-1] - t[0] < 20 * float(integral.max()):
-        warnings.append('insufficient-duration')
-    status = 'insufficient-statistical-evidence' if warnings else 'sufficient-statistical-evidence'
+        warnings.append('Fewer than eight time blocks for the approximate 95% mean interval')
+    if np.any(integral > 0.0) and t[-1] - t[0] < 20.0 * float(integral.max()):
+        warnings.append('Window shorter than 20 estimated integral times')
+    status = 'sampling-checks-met' if not warnings else 'insufficient-statistical-evidence'
     return {
         'samples': len(t),
         'duration_seconds': float(t[-1] - t[0]),
@@ -93,9 +100,9 @@ def summarize(times: Any, velocity: Any, pressure: Any) -> Dict[str, Any]:
         'mean_velocity': mean.tolist(),
         'mean_pressure': p.mean(0).tolist(),
         'reynolds_covariance': cov.tolist(),
-        'resolved_tke': float(0.5 * variance.sum()),
-        'rms_velocity': float(np.sqrt(variance).mean()),
-        'mean_velocity_95_half_width': ci.tolist() if ci is not None else [],
+        'resolved_tke': (0.5 * variance.sum(1)).tolist(),
+        'rms_velocity': np.sqrt(np.maximum(variance, 0.0)).tolist(),
+        'mean_velocity_95_half_width': ci.tolist() if ci is not None else None,
         'integral_time_seconds': integral.tolist(),
         'frequency_hz': frequencies.tolist(),
         'velocity_psd': spectrum.tolist(),
@@ -103,7 +110,7 @@ def summarize(times: Any, velocity: Any, pressure: Any) -> Dict[str, Any]:
         'blocks': blocks,
         'warnings': warnings,
         'status': status,
-        'scope': 'probe'
+        'scope': 'Resolved probe statistics; block interval is approximate and does not include grid or model error'
     }
 
 

@@ -1,0 +1,70 @@
+{
+  "slate": 3,
+  "name": "_collect_results",
+  "language": "python",
+  "classOwner": "hawa/stationary_study/StationaryStudyJob",
+  "intent": "Collect finished candidate results, retain last field frame, and populate CM onto completed records.",
+  "contract": "retain_frame is ALREADY in scope. Call `self.checkpoint(self.steps)`. For `key, entry in entries.items()`: call `self.checkpoint(self.steps)`; `detail = executor.results(key, self.request['generation'])`; if `detail is not None`: `frame = retain_frame(detail, entry)`; under ONE `with self.condition:` block put ALL of: `if frame is not None: self.frames.add(frame['frame'])`; `detail.update(frame=frame, geometry=entry['geometry'])`; `self.details[key] = detail`; `record = next(r for r in self.progress['records'] if r['candidate']['candidate_id'] == key)`; `if record['state'] == 'completed': record['CM'] = detail['summary']['bodies'][0]['mean']['Cm']`. Keep <= 18 lines.",
+  "context": [
+    "hawa/stationary_study/_prelude",
+    "hawa/stationary_study/retain_frame"
+  ],
+  "cases": [
+    {
+      "code": "import types\nj = StationaryStudyJob({'operating_points': [{'angle_deg': 0.0, 'speed_m_s': 1.0}], 'generation': 0})\nj.progress = {'records': [{'candidate': {'candidate_id': 'c0'}, 'state': 'completed', 'CM': None}]}\nex = types.SimpleNamespace(results=lambda k, g: None)\nj._collect_results({'c0': {}}, ex)\nassert j.details == {}"
+    }
+  ],
+  "check": [
+    "def test__collect_results():",
+    "    import types",
+    "    j = StationaryStudyJob({'operating_points': [{'angle_deg': 0.0, 'speed_m_s': 1.0}], 'generation': 0})",
+    "    j.progress = {'records': [{'candidate': {'candidate_id': 'c0'}, 'state': 'completed', 'CM': None}]}",
+    "    j.frames = set()",
+    "    j.details = {}",
+    "    j.condition = type('Condition', (), {'__enter__': lambda self: None, '__exit__': lambda self, *args: None})()",
+    "    ex = types.SimpleNamespace(results=lambda k, g: None)",
+    "    j._collect_results({'c0': {}}, ex)",
+    "    assert j.details == {}"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_study/StationaryStudyJob/_collect_results",
+    "state": "passed",
+    "timestamp": 1796164672690,
+    "sourceHash": "sha256:ab6969bc481e15b34d2634e8ef982046e809f87ff9e8a79a33a7f72af3ff3ab6",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "uses": [
+    "hawa/stationary_study/_prelude",
+    "hawa/stationary_study/retain_frame"
+  ],
+  "code": [
+    "def _collect_results(self, entries: Any, executor: Any) -> None:",
+    "    self.checkpoint(self.steps)",
+    "    for key, entry in entries.items():",
+    "        self.checkpoint(self.steps)",
+    "        detail = executor.results(key, self.request['generation'])",
+    "        if detail is not None:",
+    "            frame = retain_frame(detail, entry)",
+    "            with self.condition:",
+    "                if frame is not None:",
+    "                    self.frames.add(frame['frame'])",
+    "                detail.update(frame=frame, geometry=entry['geometry'])",
+    "                self.details[key] = detail",
+    "                record = next(r for r in self.progress['records'] if r['candidate']['candidate_id'] == key)",
+    "                if record['state'] == 'completed':",
+    "                    record['CM'] = detail['summary']['bodies'][0]['mean']['Cm']"
+  ]
+}

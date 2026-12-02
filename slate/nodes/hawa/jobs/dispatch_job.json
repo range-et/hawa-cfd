@@ -1,0 +1,83 @@
+{
+  "slate": 3,
+  "name": "dispatch_job",
+  "language": "python",
+  "intent": "Submit, control, or poll cancellable evaluation jobs in JOBS.",
+  "contract": "Job, LOCK, JOBS, Session, REGISTRY_LOCK are ALREADY in scope. When `request['op'] == 'evaluate_submit'`: if `request.get('kind') == 'refine'`: lazily `from hawa.refinement import check_refinement; check_refinement(request)`. ALWAYS call `from hawa.admission import preflight_job; preflight_job(request)` for EVERY `'evaluate_submit'` request (UNINDENTED from `if kind == 'refine'`!). Then construct `payload`, `StationaryStudyJob(payload)` vs `Job(payload)`, register under `LOCK` (`len(JOBS) < 32`), start `job.thread`, return `job.snapshot()`.\nFor `evaluate_control`, `evaluate_poll`, `evaluate_wait`: delegate under `LOCK` cleanly. Keep <= 34 lines, test <= 10 lines.",
+  "context": [
+    "hawa/jobs/_prelude",
+    "hawa/jobs/Job"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nassert dispatch_job({'op': 'evaluate_control', 'action': 'close', 'job': 'missing'}) == {'closed': True}\nwith pytest.raises(KeyError):\n    dispatch_job({'op': 'bad', 'job': 'missing'})"
+    }
+  ],
+  "check": [
+    "def test_dispatch_job():",
+    "    import pytest",
+    "    assert dispatch_job({'op': 'evaluate_control', 'action': 'close', 'job': 'missing'}) == {'closed': True}",
+    "    with pytest.raises(KeyError):",
+    "        dispatch_job({'op': 'bad', 'job': 'missing'})"
+  ],
+  "verification": {
+    "nodeId": "hawa/jobs/dispatch_job",
+    "state": "passed",
+    "timestamp": 1796166628343,
+    "sourceHash": "sha256:49118c980fa48de1f675c5998c7d37ca291cf8404a4291b0e54e2bf6b6c1fe14",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/jobs/_prelude",
+    "hawa/jobs/Job"
+  ],
+  "code": [
+    "def dispatch_job(request: Any) -> Dict[str, Any]:",
+    "    if request['op'] == 'evaluate_submit':",
+    "        if request.get('kind') == 'refine':",
+    "            from hawa.refinement import check_refinement",
+    "            check_refinement(request)",
+    "        from hawa.admission import preflight_job",
+    "        preflight_job(request)",
+    "        payload = {k: v for k, v in request.items() if k != 'op'}",
+    "        if request.get('kind') == 'stationary_study':",
+    "            import hawa.stationary_study as _ss",
+    "            _ss.validate_submission(payload)",
+    "            job = _ss.StationaryStudyJob(payload)",
+    "        else:",
+    "            job = Job(payload)",
+    "        with LOCK:",
+    "            if len(JOBS) >= 32:",
+    "                raise ValueError('Close unused evaluation jobs before submitting more')",
+    "            JOBS[job.id] = job",
+    "        job.thread.start()",
+    "        return job.snapshot()",
+    "    with LOCK:",
+    "        if request['op'] == 'evaluate_control' and request.get('action') == 'close' and request['job'] not in JOBS:",
+    "            return {'closed': True}",
+    "        job = JOBS[request['job']]",
+    "    if request['op'] == 'evaluate_control':",
+    "        action = request['action']",
+    "        job.control(action)",
+    "        if action == 'close' and job.request.get('kind') == 'stationary_study':",
+    "            with LOCK:",
+    "                JOBS.pop(job.id, None)",
+    "    elif request['op'] != 'evaluate_poll' and request['op'] != 'evaluate_wait':",
+    "        raise ValueError('Unknown evaluation operation')",
+    "    if job.request.get('kind') == 'stationary_study':",
+    "        return job.snapshot(request.get('selected_candidate'))",
+    "    return job.snapshot()"
+  ]
+}

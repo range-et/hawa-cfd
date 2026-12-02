@@ -4,10 +4,10 @@
   "language": "python",
   "classOwner": "hawa/sweep_executor/CpuSweepExecutor",
   "intent": "Report open handles, live worker thread count, and active private session IDs.",
-  "contract": "Under `with self._lock:`: collect active `run.session.id` under `with run.condition:` for runs in `self._handles.values()`, return `dict(handles=len(self._handles), live_workers=sum(run.thread.is_alive() for run in self._handles.values()), session_ids=sessions)`. Keep <= 9 lines.",
+  "contract": "Under `with self._lock:`: for `run` in `self._handles.values()`, under `with run.condition:`, if `run.session is not None`: append `run.session.id` to `sessions`. Return `dict(handles=len(self._handles), live_workers=sum(run.thread.is_alive() for run in self._handles.values()), session_ids=sessions)`. Keep <= 10 lines; in test_audit() test BOTH a run with `session=None` and a run with a `SimpleNamespace(id='s1')`.",
   "cases": [
     {
-      "code": "import threading, types\nex = object.__new__(CpuSweepExecutor); ex._lock = threading.RLock()\nr = _Run({}, 0); r.session = types.SimpleNamespace(id='s1'); r.thread = types.SimpleNamespace(is_alive=lambda: True); ex._handles = {'h': r}\nassert ex.audit() == {'handles': 1, 'live_workers': 1, 'session_ids': ['s1']}"
+      "code": "import threading, types\nex = object.__new__(CpuSweepExecutor); ex._lock = threading.RLock()\nr1 = _Run({}, 0); r1.session = types.SimpleNamespace(id='s1'); r1.thread = types.SimpleNamespace(is_alive=lambda: True)\nr2 = _Run({}, 0); r2.session = None; r2.thread = types.SimpleNamespace(is_alive=lambda: False)\nex._handles = {'h1': r1, 'h2': r2}\nassert ex.audit() == {'handles': 2, 'live_workers': 1, 'session_ids': ['s1']}"
     }
   ],
   "check": [
@@ -15,17 +15,20 @@
     "    import threading, types",
     "    ex = object.__new__(CpuSweepExecutor)",
     "    ex._lock = threading.RLock()",
-    "    r = _Run({}, 0)",
-    "    r.session = types.SimpleNamespace(id='s1')",
-    "    r.thread = types.SimpleNamespace(is_alive=lambda: True)",
-    "    ex._handles = {'h': r}",
-    "    assert ex.audit() == {'handles': 1, 'live_workers': 1, 'session_ids': ['s1']}"
+    "    r1 = _Run({}, 0)",
+    "    r1.session = types.SimpleNamespace(id='s1')",
+    "    r1.thread = types.SimpleNamespace(is_alive=lambda: True)",
+    "    r2 = _Run({}, 0)",
+    "    r2.session = None",
+    "    r2.thread = types.SimpleNamespace(is_alive=lambda: False)",
+    "    ex._handles = {'h1': r1, 'h2': r2}",
+    "    assert ex.audit() == {'handles': 2, 'live_workers': 1, 'session_ids': ['s1']}"
   ],
   "verification": {
     "nodeId": "hawa/sweep_executor/CpuSweepExecutor/audit",
     "state": "passed",
-    "timestamp": 1795829287997,
-    "sourceHash": "sha256:de59ad4bc09f6f08bba1fb1ff9ccc6b61506006a8f43554ff9cfbdbb88fed094",
+    "timestamp": 1796164731719,
+    "sourceHash": "sha256:a1e71acd9403b41e6a073ca2f2fd7cf7a5a45c907e55992625ece4b26adba219",
     "pydanticValid": true,
     "testsPassed": 2,
     "testsTotal": 2,
@@ -46,7 +49,8 @@
     "        sessions = []",
     "        for run in self._handles.values():",
     "            with run.condition:",
-    "                sessions.append(run.session.id)",
+    "                if run.session is not None:",
+    "                    sessions.append(run.session.id)",
     "        return {",
     "            'handles': len(self._handles),",
     "            'live_workers': sum(run.thread.is_alive() for run in self._handles.values()),",

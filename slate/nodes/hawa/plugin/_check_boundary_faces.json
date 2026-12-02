@@ -1,0 +1,77 @@
+{
+  "slate": 3,
+  "name": "_check_boundary_faces",
+  "language": "python",
+  "intent": "Validate collision, 6-face domain boundary types, periodic pairs, and initial velocity Mach bound.",
+  "contract": "Check collision: `if spec.get('collision', 'regularized') not in ('bgk', 'trt', 'regularized', 'smagorinsky', 'smagorinsky-v1', 'shifted-regularized-sgs-v1'): raise ValueError('Wind collision must be bgk, trt, regularized, smagorinsky or smagorinsky-v1')`; `if spec.get('collision') == 'shifted-regularized-sgs-v1' and not neutral: raise ValueError('Shifted SGS requires the explicit experimental neutral precursor contract')`. Set `general = bool(spec.get('boundary_set'))`; `allowed = {'inlet', 'outlet', 'wall', 'slip', 'periodic'}`; `boundaries = spec.get('boundaries', ['inlet', 'outlet', 'periodic', 'periodic', 'wall', 'slip'])`; check `len(boundaries) != 6 or any(b not in allowed for b in boundaries)` -> ValueError('Six face boundary types are required'); check `not general and not neutral and (boundaries[:2] != ['inlet', 'outlet'] or any(b in ('inlet', 'outlet') for b in boundaries[2:]))` -> ValueError('This release uses inlet at X- and outlet at X+; rotate the domain for another wind direction'). For `axis in range(3)`: `pair = boundaries[2 * axis:2 * axis + 2]`; if `('periodic' in pair) and pair != ['periodic', 'periodic']`: ValueError('Periodic boundaries must occur in opposite-face pairs'). Set `initial = np.asarray(spec.get('initial_velocity', [speed, 0.0, 0.0]), dtype=float)`; check shape `(3,)`, `np.isfinite(initial).all()`, `np.linalg.norm(initial) * mach / speed <= 0.15` else ValueError('Initial velocity requires three finite components within lattice Mach 0.15'). Return `general`. Keep <= 26 lines; test <= 10 lines.",
+  "context": [
+    "hawa/plugin/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nassert _check_boundary_faces({'speed': 1.0, 'boundaries': ['inlet', 'outlet', 'wall', 'wall', 'wall', 'slip']}, 1.0, 0.05, False) is False\nwith pytest.raises(ValueError, match='Periodic boundaries'):\n    _check_boundary_faces({'boundaries': ['inlet', 'outlet', 'periodic', 'wall', 'wall', 'wall']}, 1.0, 0.05, False)"
+    }
+  ],
+  "check": [
+    "def test__check_boundary_faces():",
+    "    assert _check_boundary_faces({'speed': 1.0, 'boundaries': ['inlet', 'outlet', 'wall', 'wall', 'wall', 'slip']}, 1.0, 0.05, False) is False",
+    "    with pytest.raises(ValueError, match='Periodic boundaries'):",
+    "        _check_boundary_faces({'boundaries': ['inlet', 'outlet', 'periodic', 'wall', 'wall', 'wall']}, 1.0, 0.05, False)",
+    "    with pytest.raises(ValueError, match='Six face boundary types'):",
+    "        _check_boundary_faces({'boundaries': ['inlet', 'outlet', 'wall', 'wall', 'wall']}, 1.0, 0.05, False)",
+    "    with pytest.raises(ValueError, match='Initial velocity'):",
+    "        _check_boundary_faces({'initial_velocity': [1.0, 0.0, 0.0]}, 1.0, 0.2, False)"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/_check_boundary_faces",
+    "state": "passed",
+    "timestamp": 1796160586974,
+    "sourceHash": "sha256:389fcdefb155b92ea517c38a7e855da77ab546b940f81ec2ec470cc888daa3d8",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude"
+  ],
+  "code": [
+    "def _check_boundary_faces(spec: Any, speed: float, mach: float, neutral: bool) -> bool:",
+    "    collision = spec.get('collision', 'regularized')",
+    "    if collision not in ('bgk', 'trt', 'regularized', 'smagorinsky', 'smagorinsky-v1', 'shifted-regularized-sgs-v1'):",
+    "        raise ValueError('Wind collision must be bgk, trt, regularized, smagorinsky or smagorinsky-v1')",
+    "    if spec.get('collision') == 'shifted-regularized-sgs-v1' and not neutral:",
+    "        raise ValueError('Shifted SGS requires the explicit experimental neutral precursor contract')",
+    "    ",
+    "    general = bool(spec.get('boundary_set'))",
+    "    allowed = {'inlet', 'outlet', 'wall', 'slip', 'periodic'}",
+    "    boundaries = spec.get('boundaries', ['inlet', 'outlet', 'periodic', 'periodic', 'wall', 'slip'])",
+    "    ",
+    "    if len(boundaries) != 6 or any(b not in allowed for b in boundaries):",
+    "        raise ValueError('Six face boundary types are required')",
+    "    ",
+    "    if not general and not neutral and (boundaries[:2] != ['inlet', 'outlet'] or any(b in ('inlet', 'outlet') for b in boundaries[2:])):",
+    "        raise ValueError('This release uses inlet at X- and outlet at X+; rotate the domain for another wind direction')",
+    "    ",
+    "    for axis in range(3):",
+    "        pair = boundaries[2 * axis:2 * axis + 2]",
+    "        if 'periodic' in pair and pair != ['periodic', 'periodic']:",
+    "            raise ValueError('Periodic boundaries must occur in opposite-face pairs')",
+    "    ",
+    "    initial = np.asarray(spec.get('initial_velocity', [speed, 0.0, 0.0]), dtype=float)",
+    "    if initial.shape != (3,) or not np.isfinite(initial).all() or np.linalg.norm(initial) * mach / speed > 0.15:",
+    "        raise ValueError('Initial velocity requires three finite components within lattice Mach 0.15')",
+    "    ",
+    "    return general"
+  ]
+}

@@ -95,7 +95,7 @@ class MovingBoundaries:
 
     # slate: nodes/hawa/moving_boundaries/MovingBoundaries/distance
     # intent: Evaluate signed distance grid for sphere, cylinder, or trilinear-interpolated SDF body.
-    # contract: _rotate and _radial_distance are ALREADY in scope. Branch body['geometry']['type']: 'sphere' transforms g['center'] into current pose and calls _radial_distance(self.points - center, g['radius']); else compute p = _rotate(self.points - self.tensor(state['pivot']), self.tensor(state['rotation'])) + self.tensor(body['pivot']). For 'cylinder': subtract g['center'], compute a = _radial_distance(p[..., :2], g['radius']), b = torch.abs(p[..., 2]) - g['length'] / 2.0, return torch.sqrt(torch.clamp(a, min=0)**2 + torch.clamp(b, min=0)**2) + torch.minimum(torch.maximum(a, b), torch.zeros_like(a)). For 'sdf': normalized x = (p - origin)/spacing, clamp lo in [0, n-2], trilinearly interpolate self.sdfs[body['id']] over corners in itertools.product((0, 1), repeat=3), return torch.where(valid, value, torch.full_like(value, 2.0 * self.dx)). In test_distance, construct via `mb = object.__new__(MovingBoundaries)` (NO __init__ call!), import torch and pytest inside test, and keep test_distance STRICTLY <= 25 lines testing ONLY sphere distance (do NOT duplicate SDF/cylinder setups in test_distance).
+    # contract: _rotate and _radial_distance are ALREADY in scope. Branch body['geometry']['type']: 'sphere' transforms g['center'] into current pose and calls _radial_distance(self.points - center, g['radius']); else compute p = _rotate(self.points - self.tensor(state['pivot']), self.tensor(state['rotation'])) + self.tensor(body['pivot']). For 'cylinder': subtract g['center'], compute a = _radial_distance(p[..., :2], g['radius']), b = torch.abs(p[..., 2]) - g['length'] / 2.0, return torch.sqrt(torch.clamp(a, min=0)**2 + torch.clamp(b, min=0)**2) + torch.minimum(torch.maximum(a, b), torch.zeros_like(a)). For 'sdf': normalized x = (p - origin)/spacing, clamp lo in [0, n-2], trilinearly interpolate self.sdfs[body['id']] over corners in itertools.product((0, 1), repeat=3), return torch.where(valid, value, torch.full_like(value, 2.0 * self.dx)). In test_distance, construct via `mb = object.__new__(MovingBoundaries)` (NO __init__ call!), import torch and pytest inside test, and keep test_distance STRICTLY <= 25 lines testing ONLY sphere distance (do NOT duplicate SDF/cylinder setups in test_distance). CRITICAL for SDF branch: NEVER call `torch.clamp(..., min=0, max=tensor)` (mixing scalar min and Tensor max raises TypeError in PyTorch!). Compute `n_t = torch.tensor(g['shape'], device=x.device)`, `lo = torch.floor(x).long()`, `lo = torch.maximum(torch.minimum(lo, n_t - 2), torch.zeros_like(lo))`! Also test an `'sdf'` geometry case or keep `test_distance()` <= 16 lines.
     def distance(self, body: Dict[str, Any], state: Dict[str, Any]) -> torch.Tensor:
         g = body['geometry']
         if g['type'] == 'sphere':
@@ -117,13 +117,16 @@ class MovingBoundaries:
             origin = self.tensor(g['origin'])
             spacing = g['spacing']
             n = list(sdf_tensor.shape[:3])
+            n_t = torch.tensor(n, device=p.device)
             p_norm = (p - origin) / spacing
-            lo = torch.clamp(torch.floor(p_norm).long(), min=0, max=torch.tensor([n[0]-2, n[1]-2, n[2]-2], device=p.device))
+            lo = torch.floor(p_norm).long()
+            lo = torch.maximum(torch.minimum(lo, n_t - 2), torch.zeros_like(lo))
             hi = lo + 1
             
-            valid = (lo >= 0).all() and (hi < torch.tensor(n, device=lo.device)).all()
-            if not valid:
-                return torch.full(p.shape[:-1], 2.0 * self.dx, dtype=torch.float32, device=p.device)
+            valid_mask = (
+                (lo[..., 0] >= 0) & (lo[..., 1] >= 0) & (lo[..., 2] >= 0) &
+                (hi[..., 0] < n[0]) & (hi[..., 1] < n[1]) & (hi[..., 2] < n[2])
+            )
             
             frac = p_norm - lo.float()
             w0 = (1 - frac[..., 0]) * (1 - frac[..., 1]) * (1 - frac[..., 2])
@@ -146,12 +149,8 @@ class MovingBoundaries:
                 w7 * sdf_tensor[hi[..., 0], hi[..., 1], hi[..., 2]]
             )
             
-            return torch.where(
-                (lo[..., 0] >= 0) & (lo[..., 1] >= 0) & (lo[..., 2] >= 0) &
-                (hi[..., 0] < n[0]) & (hi[..., 1] < n[1]) & (hi[..., 2] < n[2]),
-                value,
-                torch.full_like(value, 2.0 * self.dx)
-            )
+            out = torch.where(valid_mask, value, torch.full_like(value, 2.0 * self.dx))
+            return out
         
         raise ValueError(f"Unsupported geometry type: {g['type']}")
 
@@ -275,7 +274,12 @@ class MovingBoundaries:
 
     # slate: nodes/hawa/moving_boundaries/MovingBoundaries/step
     # intent: Advance moving bodies, collide, reconstruct Bouzidi links, stream, and record physical loads/power.
-    # contract: Call f = self.flow; self.update((f.i + 1) * self.dt); self.sim._collide(); post = f.f; rho = f.rho()[0]. Initialize forces, torques, corrections = [], [], [] and gap = torch.zeros((), dtype=torch.bool, device=f.context.device) (NEVER self.tensor.device!). Loop k, (sdf, mask, state) in enumerate(zip(self.distances, self.masks, self.poses)): call f_k, t_k, g_k, body_corrs = self._step_body(k, sdf, mask, state, post, rho); append f_k, t_k; extend corrections; gap |= g_k. If bool(gap.cpu()): raise ValueError('Moving wall has an unresolved narrow gap; refine the grid'). Call self.sim._stream(). For op, msk, value in corrections: f.f[op][msk] = value. Compute scale = self.spec.get('density', 1.225) * self.dx ** 4 / self.dt ** 2, build loads from zip(self.bodies, self.poses, forces, torques) with force = force_k.cpu().numpy() * scale, torque = torque_k.cpu().numpy() * scale * self.dx, power = float(force @ np.asarray(s['velocity']) + torque @ np.asarray(s['omega'])), append dict(time=(f.i + 1) * self.dt, loads=loads) to self.history. Keep <= 30 lines, MUST preserve exact signature `def step(self, *args: Any) -> None:`, and keep test_step <= 25 lines calling `mb = MovingBoundaries(sim, spec)` (NEVER `lt.MovingBoundaries`!) and asserting `len(mb.history) == 1 and mb.history[0]['loads'][0]['id'] == 'b1' and mb.history[0]['time'] > 0.0` (NEVER hardcode `time == 0.05`!).
+    # contract: Call `f = self.flow; self.update((f.i + 1) * self.dt); self.sim._collide(); post = f.f; rho = f.rho()[0]`.
+    #   Allocate `forces, torques, corrections = [], [], []` and `gap = torch.zeros((), dtype=torch.bool, device=f.context.device)`.
+    #   Loop `k, (sdf, mask, state) in enumerate(zip(self.distances, self.masks, self.poses))`: accumulate `_step_body`, `gap |= g_k`; if `bool(gap.cpu())`: raise `ValueError('Moving wall has an unresolved narrow gap; refine the grid')`.
+    #   Call `self.sim._stream()`; apply `for op, msk, value in corrections: f.f[op][msk] = value`.
+    #   Compute `scale = self.spec.get('density', 1.225) * self.dx ** 4 / self.dt ** 2`, build `loads` with `force = force_k.cpu().numpy() * scale`, `torque = torque_k.cpu().numpy() * scale * self.dx`, `power = float(force @ np.asarray(pose['velocity']) + torque @ np.asarray(pose['omega']))`, and append JSON-serializable `{'id': body['id'], 'force': force.tolist(), 'torque': torque.tolist(), 'power': power}` to `loads`! Append `{'time': (f.i + 1) * self.dt, 'loads': loads}` to `self.history`.
+    #   Keep signature `def step(self, *args: Any) -> None:`, keep <= 30 lines, keep test_step <= 22 lines.
     def step(self, *args: Any) -> None:
         f = self.flow
         self.update((f.i + 1) * self.dt)
@@ -301,7 +305,7 @@ class MovingBoundaries:
             force = force_k.cpu().numpy() * scale
             torque = torque_k.cpu().numpy() * scale * self.dx
             power = float(force @ np.asarray(pose['velocity']) + torque @ np.asarray(pose['omega']))
-            loads.append({'id': body['id'], 'force': force, 'torque': torque, 'power': power})
+            loads.append({'id': body['id'], 'force': force.tolist(), 'torque': torque.tolist(), 'power': power})
         self.history.append({'time': (f.i + 1) * self.dt, 'loads': loads})
 
     # slate: nodes/hawa/moving_boundaries/MovingBoundaries/metadata

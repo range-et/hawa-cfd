@@ -4,7 +4,7 @@
   "language": "python",
   "kind": "prelude",
   "intent": "Sweep executor phase tag, required entry keys, and core runtime imports.",
-  "contract": "Expose PHASE and _KEYS.",
+  "contract": "Expose PHASE, _KEYS, and top-level imports (including Session, check_case, case_key, sample_arrays, summarize, assess) so caller monkeypatches resolve on hawa.sweep_executor.",
   "context": [],
   "locked": true,
   "imports": [
@@ -16,7 +16,12 @@
     "import uuid",
     "import numpy as np",
     "import lettuce as lt",
-    "from hawa.stationary_loads import StationaryLoads"
+    "from hawa.measurements import Probe, SCHEMA, sample_probes, summarize, validate_request",
+    "from hawa.plugin import Session, case_key, check_case, sample_arrays",
+    "from hawa.quality import assess",
+    "from hawa.stationary_loads import StationaryLoads, validate_case, world_basis",
+    "from hawa.boundary_data import geometry as domain_geometry",
+    "from hawa.sweeps import validate_candidates"
   ],
   "uses": [],
   "code": [

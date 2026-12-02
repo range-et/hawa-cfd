@@ -1,0 +1,49 @@
+{
+  "slate": 3,
+  "name": "_case_key",
+  "language": "python",
+  "intent": "Return SHA-256 hex digest of the canonical JSON representation of a case spec.",
+  "contract": "canonical is ALREADY in scope. Return `hashlib.sha256(canonical(spec).encode()).hexdigest()`. In test__case_key() import hashlib inside the test if referencing hashlib; keep test <= 6 lines. Keep <= 4 lines.",
+  "context": [
+    "hawa/plugin/canonical"
+  ],
+  "cases": [
+    {
+      "code": "import hashlib\nk1 = _case_key({'a': 1, 'b': 2}); k2 = _case_key({'b': 2, 'a': 1})\nassert len(k1) == 64 and k1 == k2 and k1 == hashlib.sha256(b'{\"a\":1,\"b\":2}').hexdigest()"
+    }
+  ],
+  "check": [
+    "def test__case_key():",
+    "    import hashlib",
+    "    k1 = _case_key({'a': 1, 'b': 2})",
+    "    k2 = _case_key({'b': 2, 'a': 1})",
+    "    assert len(k1) == 64 and k1 == k2 and k1 == hashlib.sha256(b'{\"a\":1,\"b\":2}').hexdigest()"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/_case_key",
+    "state": "passed",
+    "timestamp": 1796160662676,
+    "sourceHash": "sha256:7740279611d504b8b3efee6c3ac1e230ed2a5d52148481324caa03b4f13d6579",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import hashlib"
+  ],
+  "uses": [
+    "hawa/plugin/canonical"
+  ],
+  "code": [
+    "def _case_key(spec: Any) -> str:",
+    "    return hashlib.sha256(canonical(spec).encode()).hexdigest()"
+  ]
+}

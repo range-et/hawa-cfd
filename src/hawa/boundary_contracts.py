@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import copy
 from typing import Any, Dict, Set, Tuple, List
+import copy
 import numpy as np
 
 
@@ -13,13 +13,39 @@ import numpy as np
 FACES = ('x-', 'x+', 'y-', 'y+', 'z-', 'z+')
 
 
+# slate: nodes/hawa/boundary_contracts/_validate_profile
+# intent: Validate patch profile compatibility, parabolic axis, and BoundarySeries v1/v2 attachment rules.
+# contract: FACES is ALREADY in scope. Set `profile = c.get('profile', 'uniform')`. Check `if profile not in ('uniform', 'parabolic', 'mapped', 'neutral') or (profile != 'uniform' and c['type'] != 'velocity' and not (profile in ('neutral', 'mapped') and c['type'] == 'open' and spec.get('neutral_precursor'))): raise ValueError('Only velocity supports parabolic or mapped profiles')`. Check `if profile == 'neutral' and not spec.get('neutral_precursor'): raise ValueError('Neutral profile requires the neutral model contract')`. If `profile == 'parabolic'`: `a = c.get('profile_axis')`; `if type(a) is not int or a not in (0, 1, 2) or a == FACES.index(p['face']) // 2: raise ValueError('Parabolic profile requires a tangential profile_axis')`. If `profile == 'mapped'`: `ref = spec.get('boundary_field', {})`; if `ref.get('schema') == 'hawa-boundary-series-2'`: `if not spec.get('neutral_precursor') or p['face'] not in ref.get('faces', []): raise ValueError('Mapped v2 face is not present in the attached field')`; elif `p['face'] != 'x-' or not ref`: raise `ValueError('Mapped v1 data requires an attached X- field')`. Keep <= 18 lines; test <= 14 lines.
+def _validate_profile(p: Dict[str, Any], spec: Dict[str, Any], c: Dict[str, Any]) -> None:
+    profile = c.get('profile', 'uniform')
+    if profile not in ('uniform', 'parabolic', 'mapped', 'neutral') or (
+        profile != 'uniform' and c['type'] != 'velocity' and not (
+            profile in ('neutral', 'mapped') and c['type'] == 'open' and spec.get('neutral_precursor')
+        )
+    ):
+        raise ValueError('Only velocity supports parabolic or mapped profiles')
+    if profile == 'neutral' and not spec.get('neutral_precursor'):
+        raise ValueError('Neutral profile requires the neutral model contract')
+    if profile == 'parabolic':
+        a = c.get('profile_axis')
+        if type(a) is not int or a not in (0, 1, 2) or a == FACES.index(p['face']) // 2:
+            raise ValueError('Parabolic profile requires a tangential profile_axis')
+    if profile == 'mapped':
+        ref = spec.get('boundary_field', {})
+        if ref.get('schema') == 'hawa-boundary-series-2':
+            if not spec.get('neutral_precursor') or p['face'] not in ref.get('faces', []):
+                raise ValueError('Mapped v2 face is not present in the attached field')
+        elif p['face'] != 'x-' or not ref:
+            raise ValueError('Mapped v1 data requires an attached X- field')
+
+
 # slate: nodes/hawa/boundary_contracts/_validate_patch
 # intent: Validate and normalize one patch entry against the six-face SI boundary contract.
-# contract: PURE function (do NOT mutate external dicts/sets). Require isinstance(p, dict), p.get('face') in FACES, isinstance(p.get('id'), str), bool(p['id']) else ValueError('Patch requires a name and an oriented face'). Require p['face'] not in seen_faces and p['id'] not in seen_names else ValueError('Duplicate patch name or face'). Deepcopy c = copy.deepcopy(p.get('condition', {})); require isinstance(c, dict) else ValueError('Patch condition must be an object'). Check c.get('type') in ('velocity', 'pressure', 'open', 'wall', 'slip', 'periodic') else ValueError('Unsupported boundary condition'). Validate backflow_mode (default 'velocity') in ('velocity', 'pressure') and only non-'velocity' on 'open' else ValueError('Backflow mode must be velocity or pressure on an open face'). If type in ('velocity', 'wall', 'open'): parse v = np.asarray(c.get('velocity', [0.0, 0.0, 0.0]), dtype=float), shape == (3,) and finite else ValueError('Boundary velocity requires three finite m/s components'); check wall zero normal (abs(v[axis]) <= 1e-12), open non-outward normal (v[axis]*outward <= 1e-12), pressure-backflow zero normal; set c['velocity'] = v.tolist(). If type in ('open', 'pressure'): check pvalue = c.get('pressure_pa', 0.0) finite int/float and store float(pvalue). Check profile (default 'uniform') in ('uniform', 'parabolic', 'mapped', 'neutral'), allowed combination, neutral requires spec.get('neutral_precursor'), parabolic requires valid tangential int profile_axis, mapped checks hawa-boundary-series-2 or x- field. Return (p['face'], p['id'], c). Keep <= 52 lines, no blank lines inside function, keep test <= 35 lines.
+# contract: PURE function (do NOT mutate external dicts/sets). FACES and _validate_profile are ALREADY in scope. Require `isinstance(p, dict) and p.get('face') in FACES and isinstance(p.get('id'), str) and bool(p['id'])` else ValueError('Patch requires a name and an oriented face'). Require `p['face'] not in seen_faces and p['id'] not in seen_names` else ValueError('Duplicate patch name or face'). Deepcopy `c = copy.deepcopy(p.get('condition', {}))`; require `isinstance(c, dict)` else ValueError('Patch condition must be an object'). Check `c.get('type') in ('velocity', 'pressure', 'open', 'wall', 'slip', 'periodic')` else ValueError('Unsupported boundary condition'). Validate `backflow = c.get('backflow_mode', 'velocity')`; if `backflow not in ('velocity', 'pressure') or (backflow != 'velocity' and c['type'] != 'open')`: raise ValueError('Backflow mode must be velocity or pressure on an open face'). If `c['type'] in ('velocity', 'wall', 'open')`: parse `v = np.asarray(c.get('velocity', [0.0, 0.0, 0.0]), dtype=float)`, shape `(3,)` and finite else ValueError('Boundary velocity requires three finite m/s components'); `axis = FACES.index(p['face']) // 2`; `outward = 1 if FACES.index(p['face']) % 2 else -1`; if `c['type'] == 'wall' and abs(v[axis]) > 1e-12`: raise ValueError('A fixed domain wall cannot have normal velocity'); if `c['type'] == 'open' and v[axis] * outward > 1e-12`: raise ValueError('Open exterior velocity must be incoming or tangential'); if `c['type'] == 'open' and backflow == 'pressure' and abs(v[axis]) > 1e-12`: raise ValueError('Pressure backflow derives normal velocity; prescribe only tangential exterior velocity'); set `c['velocity'] = v.tolist()`. If `c['type'] in ('open', 'pressure')`: check `pvalue = c.get('pressure_pa', 0.0)` finite int/float else ValueError('Pressure must be finite gauge Pa'); set `c['pressure_pa'] = float(pvalue)`. Call `_validate_profile(p, spec, c)`. Return `(p['face'], p['id'], c)`. Keep <= 42 lines; keep test <= 25 lines.
 def _validate_patch(p: Any, spec: Dict[str, Any], seen_faces: Set[str], seen_names: Set[str]) -> Tuple[str, str, Dict[str, Any]]:
     if not isinstance(p, dict):
-        raise ValueError('Patch must be a dictionary')
-    if p.get('face') not in ('x+', 'x-', 'y+', 'y-', 'z+', 'z-'):
+        raise ValueError('Patch requires a name and an oriented face')
+    if p.get('face') not in FACES:
         raise ValueError('Patch requires a name and an oriented face')
     if not isinstance(p.get('id'), str) or not p['id']:
         raise ValueError('Patch requires a name and an oriented face')
@@ -31,40 +57,30 @@ def _validate_patch(p: Any, spec: Dict[str, Any], seen_faces: Set[str], seen_nam
     bc_type = c.get('type')
     if bc_type not in ('velocity', 'pressure', 'open', 'wall', 'slip', 'periodic'):
         raise ValueError('Unsupported boundary condition')
-    backflow_mode = c.get('backflow_mode', 'velocity')
-    if backflow_mode not in ('velocity', 'pressure'):
+    backflow = c.get('backflow_mode', 'velocity')
+    if backflow not in ('velocity', 'pressure'):
         raise ValueError('Backflow mode must be velocity or pressure on an open face')
-    if bc_type != 'open' and backflow_mode != 'velocity':
+    if backflow != 'velocity' and bc_type != 'open':
         raise ValueError('Backflow mode must be velocity or pressure on an open face')
-    axis = 'xyz'.index(p['face'][0])
-    outward = 1 if p['face'][1] == '+' else -1
+    axis = FACES.index(p['face']) // 2
+    outward = 1 if FACES.index(p['face']) % 2 else -1
     if bc_type in ('velocity', 'wall', 'open'):
         v = np.asarray(c.get('velocity', [0.0, 0.0, 0.0]), dtype=float)
         if v.shape != (3,) or not np.all(np.isfinite(v)):
             raise ValueError('Boundary velocity requires three finite m/s components')
         if bc_type == 'wall' and abs(v[axis]) > 1e-12:
-            raise ValueError('fixed domain wall cannot have normal velocity')
+            raise ValueError('A fixed domain wall cannot have normal velocity')
         if bc_type == 'open' and v[axis] * outward > 1e-12:
-            raise ValueError('open face must not have outward normal velocity')
-        if bc_type == 'pressure' and abs(v[axis]) > 1e-12:
-            raise ValueError('pressure-backflow must have zero normal velocity')
+            raise ValueError('Open exterior velocity must be incoming or tangential')
+        if bc_type == 'open' and backflow == 'pressure' and abs(v[axis]) > 1e-12:
+            raise ValueError('Pressure backflow derives normal velocity; prescribe only tangential exterior velocity')
         c['velocity'] = v.tolist()
     if bc_type in ('open', 'pressure'):
         pvalue = c.get('pressure_pa', 0.0)
         if not isinstance(pvalue, (int, float)) or not np.isfinite(pvalue):
-            raise ValueError('Pressure must be a finite scalar')
+            raise ValueError('Pressure must be finite gauge Pa')
         c['pressure_pa'] = float(pvalue)
-    profile = c.get('profile', 'uniform')
-    if profile not in ('uniform', 'parabolic', 'mapped', 'neutral'):
-        raise ValueError('Invalid profile type')
-    if profile == 'neutral' and not spec.get('neutral_precursor'):
-        raise ValueError('Neutral profile requires neutral_precursor in spec')
-    if profile == 'parabolic':
-        if 'profile_axis' not in c or not isinstance(c['profile_axis'], int):
-            raise ValueError('Parabolic profile requires integer profile_axis')
-    if profile == 'mapped':
-        if 'hawa-boundary-series-2' not in spec and 'x-' not in spec.get('fields', []):
-            raise ValueError('Mapped profile requires hawa-boundary-series-2 or x- field')
+    _validate_profile(p, spec, c)
     return (p['face'], p['id'], c)
 
 

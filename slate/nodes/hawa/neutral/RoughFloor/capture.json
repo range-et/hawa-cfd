@@ -4,13 +4,13 @@
   "language": "python",
   "classOwner": "hawa/neutral/RoughFloor",
   "intent": "Capture pre-stream bottom/lid populations and compute filtered tangential floor stress impulse.",
-  "contract": "Set f = self.f; self.saved = [f.f[:, :, :, 0].clone(), f.f[:, :, :, -1].clone()]; u = f.units.convert_velocity_to_pu(f.u_pu[:, :, :, self.sample]).clone(); u[2] = 0. If self.filtered is None: self.filtered = u.clone(); else: self.filtered.add_(self.alpha * (u - self.filtered)). Set u = self.filtered; rho = f.rho()[0, :, :, 0]; self.impulse = -rho[None] * self.factor ** 2 * torch.linalg.vector_norm(u, dim=0)[None] * u. Keep <= 12 lines; RoughFloor is ALREADY in scope inside test_capture() — import ONLY types and torch inside test_capture(), call object.__new__(RoughFloor), and assert rf.impulse.shape == (3, 3, 3) and torch.allclose(rf.impulse[2], torch.zeros((3, 3))) and rf.filtered is not None (do NOT expect uniform 0.1).",
+  "contract": "Set f = self.f; self.saved = [f.f[:, :, :, 0].clone(), f.f[:, :, :, -1].clone()]; u = f.units.convert_velocity_to_lu(f.u_pu[:, :, :, self.sample]).clone(); u[2] = 0.0. If self.filtered is None: self.filtered = u.clone(); else: self.filtered.add_(self.alpha * (u - self.filtered)). Set u = self.filtered; rho = f.rho()[0, :, :, 0]; self.impulse = -rho[None] * self.factor ** 2 * torch.linalg.vector_norm(u, dim=0)[None] * u. Keep <= 12 lines; RoughFloor is ALREADY in scope inside test_capture() — import ONLY types and torch inside test_capture(), call object.__new__(RoughFloor), mock convert_velocity_to_lu=lambda x: x * 0.1, and assert rf.impulse.shape == (3, 3, 3) and torch.allclose(rf.impulse[2], torch.zeros((3, 3))) and rf.filtered is not None.",
   "context": [
     "hawa/neutral/RoughFloor/__init__"
   ],
   "cases": [
     {
-      "code": "import types, torch\nrf = object.__new__(RoughFloor); rf.sample = 0; rf.alpha = 1.0; rf.filtered = None; rf.factor = torch.full((3, 3), 0.1)\nrf.f = types.SimpleNamespace(f=torch.zeros((19, 3, 3, 3)), u_pu=torch.ones((3, 3, 3, 3)), rho=lambda: torch.ones((1, 3, 3, 3)), units=types.SimpleNamespace(convert_velocity_to_pu=lambda x: x * 0.1))\nrf.capture()\nassert rf.impulse.shape == (3, 3, 3) and rf.filtered is not None"
+      "code": "import types, torch\nrf = object.__new__(RoughFloor); rf.sample = 0; rf.alpha = 1.0; rf.filtered = None; rf.factor = torch.full((3, 3), 0.1)\nrf.f = types.SimpleNamespace(f=torch.zeros((19, 3, 3, 3)), u_pu=torch.ones((3, 3, 3, 3)), rho=lambda: torch.ones((1, 3, 3, 3)), units=types.SimpleNamespace(convert_velocity_to_lu=lambda x: x * 0.1))\nrf.capture()\nassert rf.impulse.shape == (3, 3, 3) and rf.filtered is not None"
     }
   ],
   "check": [
@@ -25,7 +25,7 @@
     "        f=torch.zeros((19, 3, 3, 3)),",
     "        u_pu=torch.ones((3, 3, 3, 3)),",
     "        rho=lambda: torch.ones((1, 3, 3, 3)),",
-    "        units=types.SimpleNamespace(convert_velocity_to_pu=lambda x: x * 0.1)",
+    "        units=types.SimpleNamespace(convert_velocity_to_lu=lambda x: x * 0.1)",
     "    )",
     "    rf.capture()",
     "    assert rf.impulse.shape == (3, 3, 3)",
@@ -35,8 +35,8 @@
   "verification": {
     "nodeId": "hawa/neutral/RoughFloor/capture",
     "state": "passed",
-    "timestamp": 1795822645966,
-    "sourceHash": "sha256:515cee055a23f920caf8da8b58a0181a9f18b2b82aff9701acf29f49f8b5a96e",
+    "timestamp": 1796163273616,
+    "sourceHash": "sha256:c9e7a64cc955956c346b07c373cfa72b9fa0df36f2843f515b7a62be0d548419",
     "pydanticValid": true,
     "testsPassed": 2,
     "testsTotal": 2,
@@ -58,7 +58,7 @@
     "def capture(self) -> None:",
     "    f = self.f",
     "    self.saved = [f.f[:, :, :, 0].clone(), f.f[:, :, :, -1].clone()]",
-    "    u = f.units.convert_velocity_to_pu(f.u_pu[:, :, :, self.sample]).clone()",
+    "    u = f.units.convert_velocity_to_lu(f.u_pu[:, :, :, self.sample]).clone()",
     "    u[2] = 0.0",
     "    if self.filtered is None:",
     "        self.filtered = u.clone()",

@@ -1,0 +1,57 @@
+{
+  "slate": 3,
+  "name": "initial_pu",
+  "language": "python",
+  "classOwner": "hawa/plugin/WindFlow",
+  "intent": "Return initial physical pressure and velocity tensors masking out solid nodes.",
+  "contract": "Set `p = self.context.zero_tensor([1, *self.resolution])`, `u = self.context.zero_tensor([3, *self.resolution])`, `initial = self.spec.get('initial_velocity', [self.spec['speed'], 0.0, 0.0])`. Loop `for axis in range(3): u[axis] = initial[axis] * (~self.solid)`. Return `p, u`. In test_initial_pu() construct `f = object.__new__(WindFlow)` setting `f.context = lt.Context(); f.resolution = [6, 6, 6]; f.spec = {'speed': 2.0}; f.solid = f.context.zero_tensor([6, 6, 6], dtype=torch.bool); f.solid.view(-1)[0] = True` so it does not invoke WindFlow.__init__. Keep <= 10 lines.",
+  "cases": [
+    {
+      "code": "import torch, lettuce as lt\nf = object.__new__(WindFlow); f.context = lt.Context(); f.resolution = [6, 6, 6]; f.spec = {'speed': 2.0}; f.solid = f.context.zero_tensor([6, 6, 6], dtype=torch.bool); f.solid.view(-1)[0] = True\np, u = f.initial_pu()\nassert p.shape == (1, 6, 6, 6) and float(u[0].view(-1)[0]) == 0.0 and float(u[0].view(-1)[1]) == 2.0"
+    }
+  ],
+  "check": [
+    "def test_initial_pu():",
+    "    import torch",
+    "    import lettuce as lt",
+    "    f = object.__new__(WindFlow)",
+    "    f.context = lt.Context()",
+    "    f.resolution = [6, 6, 6]",
+    "    f.spec = {'speed': 2.0}",
+    "    f.solid = f.context.zero_tensor([6, 6, 6], dtype=torch.bool)",
+    "    f.solid.view(-1)[0] = True",
+    "    p, u = f.initial_pu()",
+    "    assert p.shape == (1, 6, 6, 6)",
+    "    assert float(u[0].view(-1)[0]) == 0.0",
+    "    assert float(u[0].view(-1)[1]) == pytest.approx(2.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/WindFlow/initial_pu",
+    "state": "passed",
+    "timestamp": 1796161708710,
+    "sourceHash": "sha256:d862e7c33ca63f5f6445642520da061407b6195408e97b85b236a04d73ace719",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def initial_pu(self) -> Any:",
+    "    import torch",
+    "    p = self.context.zero_tensor([1, *self.resolution])",
+    "    u = self.context.zero_tensor([3, *self.resolution])",
+    "    initial = self.spec.get('initial_velocity', [self.spec['speed'], 0.0, 0.0])",
+    "    for axis in range(3):",
+    "        u[axis] = initial[axis] * (~self.solid)",
+    "    return p, u"
+  ]
+}

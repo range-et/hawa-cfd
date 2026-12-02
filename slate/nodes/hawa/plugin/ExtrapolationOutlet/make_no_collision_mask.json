@@ -1,0 +1,43 @@
+{
+  "slate": 3,
+  "name": "make_no_collision_mask",
+  "language": "python",
+  "classOwner": "hawa/plugin/ExtrapolationOutlet",
+  "intent": "Return the boolean X+ outlet mask.",
+  "contract": "Return `self.mask`. Keep <= 4 lines.",
+  "cases": [
+    {
+      "code": "b = object.__new__(ExtrapolationOutlet); m = object(); b.mask = m\nassert b.make_no_collision_mask((4, 4, 4), None) is m"
+    }
+  ],
+  "check": [
+    "def test_make_no_collision_mask():",
+    "    b = object.__new__(ExtrapolationOutlet)",
+    "    m = object()",
+    "    b.mask = m",
+    "    assert b.make_no_collision_mask((4, 4, 4), None) is m"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/ExtrapolationOutlet/make_no_collision_mask",
+    "state": "passed",
+    "timestamp": 1796160651631,
+    "sourceHash": "sha256:1acc9ecb9f74cc9dd86b51cb930385876109d46259010d6fd4300ba5027e5ece",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def make_no_collision_mask(self, shape: Any, context: Any) -> Any:",
+    "    return self.mask"
+  ]
+}

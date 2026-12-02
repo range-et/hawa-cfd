@@ -1,0 +1,47 @@
+{
+  "slate": 3,
+  "name": "__call__",
+  "language": "python",
+  "classOwner": "hawa/plugin/ExtrapolationOutlet",
+  "intent": "Clone flow.f and copy adjacent plane -2 onto outlet plane -1.",
+  "contract": "Set `value = flow.f.clone()`; `value[:, -1] = flow.f[:, -2]`; return `value`. Keep <= 5 lines.",
+  "cases": [
+    {
+      "code": "import lettuce as lt\nf = lt.TaylorGreenVortex(lt.Context(), [4, 4, 4], 10, 0.05)\nb = ExtrapolationOutlet(f); f.f[:, -2] = 7.0\nassert float(b(f)[:, -1].min()) == 7.0"
+    }
+  ],
+  "check": [
+    "def test___call__():",
+    "    import lettuce as lt",
+    "    f = lt.TaylorGreenVortex(lt.Context(), [4, 4, 4], 10, 0.05)",
+    "    b = ExtrapolationOutlet(f)",
+    "    f.f[:, -2] = 7.0",
+    "    result = b(f)",
+    "    assert float(result[:, -1].min()) == pytest.approx(7.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/ExtrapolationOutlet/__call__",
+    "state": "passed",
+    "timestamp": 1796160647498,
+    "sourceHash": "sha256:12df42242f7a2976fd8129d91222ffdb216d7bb0aa2edd0155adf7d2214b4707",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def __call__(self, flow: Any) -> Any:",
+    "    value = flow.f.clone()",
+    "    value[:, -1] = flow.f[:, -2]",
+    "    return value"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/plugin/DeviceLock",
+  "intent": "Initialize DeviceLock condition, owner, depth, and FIFO waiter queue.",
+  "contract": "Set `self.condition = threading.Condition(threading.Lock())`, `self.owner = None`, `self.depth = 0`, `self.queue = []`. Keep <= 6 lines.",
+  "cases": [
+    {
+      "code": "lk = DeviceLock()\nassert lk.owner is None and lk.depth == 0 and lk.queue == []"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    lk = DeviceLock()",
+    "    assert lk.owner is None and lk.depth == 0 and lk.queue == []"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/DeviceLock/__init__",
+    "state": "passed",
+    "timestamp": 1796160582921,
+    "sourceHash": "sha256:f3be6aebaaa9aaec071d02a8dcfd49ef6c3df241903aa555490e7ed6eb667bbb",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "from __future__ import annotations",
+    "import threading"
+  ],
+  "code": [
+    "def __init__(self) -> None:",
+    "    self.condition = threading.Condition(threading.Lock())",
+    "    self.owner = None",
+    "    self.depth = 0",
+    "    self.queue = []"
+  ]
+}

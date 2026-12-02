@@ -195,7 +195,8 @@ def validate_payload(populations: np.ndarray, meta: Any, means: Dict[str, Any]) 
 
 # slate: nodes/hawa/native_data/read_archive
 # intent: Verify ZIP expansion and NPY array headers before loading native checkpoint populations, meta, and means.
-# contract: MAX_BYTES, MAX_METADATA, and validate_payload are ALREADY in scope (do NOT import). If checkpoint is None: checkpoint = lambda _n: None. Call checkpoint(0). Open `with zipfile.ZipFile(path) as archive:`: entries = archive.infolist(); names = {e.filename for e in entries}; base = {'metadata.npy', 'populations.npy'}; if len(entries) != len(names) or names not in (base, base | {'mean_u.npy', 'mean_p.npy', 'mean_rho.npy'}): raise ValueError('Native data requires metadata, populations and complete optional means'). If sum(e.file_size for e in entries) > MAX_BYTES: raise ValueError('Native data exceeds 256 MiB expanded budget'). For entry in entries: open `with archive.open(entry) as stream:`, version = np.lib.format.read_magic(stream); if version == (1, 0): shp, _, dt = np.lib.format.read_array_header_1_0(stream); elif version == (2, 0): shp, _, dt = np.lib.format.read_array_header_2_0(stream); else: raise ValueError('Unsupported native NPY version'); size = math.prod(shp) * dt.itemsize; if dt.hasobject or dt.fields is not None or size + stream.tell() != entry.file_size or (entry.filename == 'metadata.npy' and (shp != () or dt.kind != 'U' or size > MAX_METADATA)) or (entry.filename != 'metadata.npy' and (len(shp) != 4 or dt != np.dtype('float32'))): raise ValueError('Invalid or oversized native NPY header'). Call checkpoint(0). Load meta = json.loads(str(np.load(stream, allow_pickle=False))), populations, and present mean arrays (via `with archive.open(...) as stream:`). Call validate_payload(populations, meta, means); checkpoint(0); return populations, meta, means. Keep <= 32 lines; mock hawa.plugin and use literal `'hawa-native-data-1'` in test_read_archive(), keep <= 22 lines.
+# contract: MAX_BYTES, MAX_METADATA, and validate_payload are ALREADY in scope. Validate path exists/readable and zip expanded size <= MAX_BYTES, validate NPY headers (`metadata.npy` and `populations.npy` required, optional `mean_u.npy`, `mean_p.npy`, `mean_rho.npy`), load `meta`, `populations`, and `means` via `for name in ('mean_u.npy', 'mean_p.npy', 'mean_rho.npy'): if name in names: with archive.open(name) as stream: means[name[:-4]] = np.load(stream, allow_pickle=False)` (KEY MUST BE `'mean_u'`, `'mean_p'`, `'mean_rho'` via `name[:-4]`, NEVER `name[5:-4]`!).
+#   Call `validate_payload(populations, meta, means)` and return `(populations, meta, means)`. Keep <= 36 lines, test <= 18 lines.
 def read_archive(path: Any, checkpoint: Any = None) -> Tuple[np.ndarray, Dict[str, Any], Dict[str, Any]]:
     if checkpoint is None:
         checkpoint = lambda _n: None
@@ -236,7 +237,7 @@ def read_archive(path: Any, checkpoint: Any = None) -> Tuple[np.ndarray, Dict[st
         for name in ('mean_u.npy', 'mean_p.npy', 'mean_rho.npy'):
             if name in names:
                 with archive.open(name) as stream:
-                    means[name[5:-4]] = np.load(stream, allow_pickle=False)
+                    means[name[:-4]] = np.load(stream, allow_pickle=False)
 
         validate_payload(populations, meta, means)
         checkpoint(0)

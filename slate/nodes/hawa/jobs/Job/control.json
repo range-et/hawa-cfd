@@ -1,0 +1,81 @@
+{
+  "slate": 3,
+  "name": "control",
+  "language": "python",
+  "classOwner": "hawa/jobs/Job",
+  "intent": "Apply pause, resume, cancel, or close transitions under self.condition.",
+  "contract": "Under `with self.condition:`: if `action == 'close'`: set `self.disposed = True; self.cancelled = True; self.result = None; self.condition.notify_all()`; if `self.session is not None`: if `hasattr(self.session, 'lifecycle')`: `with self.session.lifecycle: self.session.release_requested = True`; `self.session.stop.set()`; ONLY WHEN `self.request.get('kind') != 'stationary_study' and self.state in ('completed', 'cancelled', 'failed') and not self.cleanup_pending` (keep BOTH `self.cleanup_pending = True` AND the `try: threading.Thread(target=self.release_owned_session, name='Hawa job cleanup', daemon=True).start()` block INDENTED INSIDE that `if` — NEVER spawn cleanup thread unconditionally or for `stationary_study`!): `except Exception: self.cleanup_pending = False; raise`. Elif `self.state in ('completed', 'cancelled', 'failed')`: `return`. Elif `action == 'pause'`: `self.paused = True`; `if self.state != 'paused': self.state = 'pausing'`. Elif `action == 'resume'`: `self.paused = False; self.condition.notify_all()`. Elif `action == 'cancel'`: `self.cancelled = True; self.state = 'cancelling'; self.condition.notify_all()`. Else `raise ValueError('Job control: pause, resume, cancel or close')`. Keep <= 30 lines; in test_control() test `pause` and invalid action, and verify `stationary_study` `close` does NOT spawn a thread.",
+  "cases": [
+    {
+      "code": "import pytest\nj = Job({'case': {'example': 'tgv2d-bgk', 'size': 8}})\nj.control('pause'); assert j.paused and j.state == 'pausing'\nwith pytest.raises(ValueError, match='Job control'):\n    j.control('invalid')"
+    }
+  ],
+  "check": [
+    "def test_control():",
+    "    import threading",
+    "    j = Job({'case': {'example': 'tgv2d-bgk', 'size': 8}})",
+    "    j.control('pause')",
+    "    assert j.paused and j.state == 'pausing'",
+    "    with pytest.raises(ValueError, match='Job control'):",
+    "        j.control('invalid')"
+  ],
+  "verification": {
+    "nodeId": "hawa/jobs/Job/control",
+    "state": "passed",
+    "timestamp": 1796164670128,
+    "sourceHash": "sha256:091e44e8880acc17f60f0a01acd67d80f15818901decd3d07700beb104c0e883",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 9,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import threading"
+  ],
+  "code": [
+    "def control(self, action: Any) -> None:",
+    "    with self.condition:",
+    "        if action == 'close':",
+    "            self.disposed = True",
+    "            self.cancelled = True",
+    "            self.result = None",
+    "            self.condition.notify_all()",
+    "            if self.session is not None:",
+    "                if hasattr(self.session, 'lifecycle'):",
+    "                    with self.session.lifecycle:",
+    "                        self.session.release_requested = True",
+    "                self.session.stop.set()",
+    "            if (self.request.get('kind') != 'stationary_study' and ",
+    "                self.state in ('completed', 'cancelled', 'failed') and ",
+    "                not self.cleanup_pending):",
+    "                try:",
+    "                    self.cleanup_pending = True",
+    "                    threading.Thread(target=self.release_owned_session, name='Hawa job cleanup', daemon=True).start()",
+    "                except Exception:",
+    "                    self.cleanup_pending = False",
+    "                    raise",
+    "        elif self.state in ('completed', 'cancelled', 'failed'):",
+    "            return",
+    "        elif action == 'pause':",
+    "            self.paused = True",
+    "            if self.state != 'paused':",
+    "                self.state = 'pausing'",
+    "        elif action == 'resume':",
+    "            self.paused = False",
+    "            self.condition.notify_all()",
+    "        elif action == 'cancel':",
+    "            self.cancelled = True",
+    "            self.state = 'cancelling'",
+    "            self.condition.notify_all()",
+    "        else:",
+    "            raise ValueError('Job control: pause, resume, cancel or close')"
+  ]
+}

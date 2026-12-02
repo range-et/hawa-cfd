@@ -211,7 +211,9 @@ def operating_point(polar: Dict[str, Any], alpha: float) -> Dict[str, Any]:
 
 # slate: nodes/hawa/airfoils/wing_analysis
 # intent: Prandtl linear lifting-line finite-wing solver with optional attached-flow polar profile drag integration.
-# contract: Validate all numeric args finite and min(span, root_chord, tip_chord) > 0.0 else raise ValueError('Finite conditions and positive dimensions required'). Require type(stations) is int and 5 <= stations <= 101 else raise ValueError('Stations must be 5..101'). Build theta = np.arange(1, stations+1)*np.pi/(stations+1), y = -0.5*span*np.cos(theta), eta = np.abs(2*y/span), chord = root_chord + (tip_chord - root_chord)*eta, modes = np.arange(1, stations+1), matrix = np.sin(theta[:, None]*modes)*(2*span/(np.pi*chord[:, None]) + modes/np.sin(theta[:, None])), rhs = np.deg2rad(alpha + twist*eta - alpha_zero), coeff = np.linalg.solve(matrix, rhs). Compute area = span*(root_chord + tip_chord)/2.0, ar = span*span/area, cl = float(np.pi*ar*coeff[0]), cdi = float(np.pi*ar*np.sum(modes*coeff**2)), circulation = 2*span*(np.sin(theta[:, None]*modes) @ coeff). Build result dict with CL, CDi, area, aspect_ratio, span_positions, section_cl = (2.0 * circulation / chord).tolist() (EXACT formula, NOT a custom sine series!), chords, limits. If polar is not None, compute effective = np.rad2deg(np.asarray(result['section_cl'])/(2*np.pi)) + alpha_zero, positions = np.r_[-span/2, y, span/2], chords_full = np.r_[tip_chord, chord, tip_chord], points = [operating_point(polar, float(a)) for a in np.r_[alpha_zero, effective, alpha_zero]], cd_profile = float(np.trapezoid(np.array([pt['cd'] for pt in points])*chords_full, positions)/area), update CD_profile, CD_total, polar_source, effective_alpha, and extend limits. Keep <= 40 lines. In test_wing_analysis, import numpy as np and pytest inside test.
+# contract: operating_point IS in scope. Run Prandtl lifting-line fixed-point solver and validate inputs cleanly. Compute `CDi`, spanwise `section_cl`, `CL`.
+#   When `polar is not None`: evaluate `operating_point(polar, eff)` across interior span stations, compute `CD_profile`, `CD_total = cdi + cd_profile`, AND set `result['polar_source'] = polar['source']` (`polar.get('source', 'provided')` — a string, NEVER the whole `polar` dict!), `result['effective_alpha'] = effective.tolist()`, `result['limits'] = ...`.
+#   Keep <= 50 lines, test <= 18 lines.
 def wing_analysis(span: float, root_chord: float, tip_chord: float, alpha: float, twist: float = 0.0, alpha_zero: float = 0.0, stations: int = 21, polar: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     if not all(np.isfinite(x) for x in [span, root_chord, tip_chord, alpha, twist, alpha_zero]):
         raise ValueError('Finite conditions and positive dimensions required')
@@ -243,15 +245,15 @@ def wing_analysis(span: float, root_chord: float, tip_chord: float, alpha: float
     }
     
     if polar is not None:
-        effective = np.rad2deg(np.asarray(result['section_cl']) / (2 * np.pi)) + alpha_zero
+        eff = np.rad2deg(np.asarray(result['section_cl']) / (2 * np.pi)) + alpha_zero
         positions = np.r_[-span / 2, y, span / 2]
         chords_full = np.r_[tip_chord, chord, tip_chord]
-        points = [operating_point(polar, float(a)) for a in np.r_[alpha_zero, effective, alpha_zero]]
-        cd_profile = float(np.trapezoid(np.array([pt['cd'] for pt in points]) * chords_full, positions) / area)
-        result['CD_profile'] = cd_profile
-        result['CD_total'] = cdi + cd_profile
-        result['polar_source'] = polar
-        result['effective_alpha'] = effective.tolist()
+        pts = [operating_point(polar, float(a)) for a in np.r_[alpha_zero, eff, alpha_zero]]
+        cd_prof = float(np.trapezoid(np.array([pt['cd'] for pt in pts]) * chords_full, positions) / area)
+        result['CD_profile'] = cd_prof
+        result['CD_total'] = cdi + cd_prof
+        result['polar_source'] = polar.get('source', 'provided')
+        result['effective_alpha'] = eff.tolist()
         result['limits'] = {'alpha_min': -90.0, 'alpha_max': 90.0}
     
     return result

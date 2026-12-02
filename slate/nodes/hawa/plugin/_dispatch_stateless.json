@@ -1,0 +1,102 @@
+{
+  "slate": 3,
+  "name": "_dispatch_stateless",
+  "language": "python",
+  "intent": "Dispatch non-session-bound and session-creating plugin JSON operations.",
+  "contract": "_dispatch_query_op, check_case, Session, SESSIONS, REGISTRY_LOCK are ALREADY module globals in scope.\n- `op in ('data', 'statistics', 'wall_roughness', 'boundary', 'recording', 'field', 'airfoil')` -> `return _dispatch_query_op(op, request)`\n- `op.startswith('evaluate_')` -> `import hawa.jobs as _jobs; return _jobs.dispatch_job(request)`\n- `op == 'info'` -> return info dict (`python`, `numpy`, `torch`, `pid`, `engine`, `mps`, `cuda`)\n- `op == 'check'` -> `return check_case(request['case'])`\n- `op == 'evaluate'` -> `import hawa.optimization as _opt; session = Session(request['case'], request.get('device', 'auto')); result = _opt.evaluate(session, request.get('steps', 200), request.get('window', 20), float(request['reference_volume']))`; ONLY AFTER `evaluate` SUCCEEDS do `with REGISTRY_LOCK: SESSIONS[session.id] = session`; `result['status'] = session.status(); return result`\n- `op == 'create'` -> `session = Session(request['case'], request.get('device', 'auto')); with REGISTRY_LOCK: SESSIONS[session.id] = session; return session.status()`\n- Else `raise ValueError('Unknown stateless operation: ' + op)`. Keep <= 32 lines, test `op='info'` <= 10 lines.",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/_check_case",
+    "hawa/plugin/_epilogue_check",
+    "hawa/plugin/Session",
+    "hawa/plugin/_dispatch_query_op"
+  ],
+  "cases": [
+    {
+      "code": "info = _dispatch_stateless('info', {'op': 'info'})\nassert 'python' in info and 'torch' in info and 'engine' in info"
+    }
+  ],
+  "check": [
+    "def test__dispatch_stateless():",
+    "    info = _dispatch_stateless('info', {'op': 'info'})",
+    "    assert 'python' in info",
+    "    assert 'numpy' in info",
+    "    assert 'torch' in info",
+    "    assert 'pid' in info",
+    "    assert 'engine' in info",
+    "    assert isinstance(info['mps'], bool)",
+    "    assert isinstance(info['cuda'], bool)"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/_dispatch_stateless",
+    "state": "passed",
+    "timestamp": 1796166688532,
+    "sourceHash": "sha256:c383e524c4186daa7d99738358e92dd5000de1b806536e8166074dc0f076c964",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 23,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import os",
+    "import sys",
+    "import numpy as np",
+    "import torch",
+    "import lettuce as lt"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/_check_case",
+    "hawa/plugin/Session",
+    "hawa/plugin/_dispatch_query_op"
+  ],
+  "code": [
+    "def _dispatch_stateless(op: str, request: Any) -> Any:",
+    "    if op in ('data', 'statistics', 'wall_roughness', 'boundary', 'recording', 'field', 'airfoil'):",
+    "        return _dispatch_query_op(op, request)",
+    "    if op.startswith('evaluate_'):",
+    "        import hawa.jobs as _jobs",
+    "        return _jobs.dispatch_job(request)",
+    "    if op == 'info':",
+    "        return {",
+    "            'python': sys.version,",
+    "            'numpy': np.__version__,",
+    "            'torch': torch.__version__,",
+    "            'pid': os.getpid(),",
+    "            'engine': lt.__version__,",
+    "            'mps': torch.backends.mps.is_available(),",
+    "            'cuda': torch.cuda.is_available()",
+    "        }",
+    "    if op == 'check':",
+    "        return check_case(request['case'])",
+    "    if op == 'evaluate':",
+    "        import hawa.optimization as _opt",
+    "        session = Session(request['case'], request.get('device', 'auto'))",
+    "        try:",
+    "            result = _opt.evaluate(",
+    "                session,",
+    "                request.get('steps', 200),",
+    "                request.get('window', 20),",
+    "                float(request['reference_volume'])",
+    "            )",
+    "            with REGISTRY_LOCK:",
+    "                SESSIONS[session.id] = session",
+    "            result['status'] = session.status()",
+    "            return result",
+    "        except Exception:",
+    "            raise",
+    "    if op == 'create':",
+    "        session = Session(request['case'], request.get('device', 'auto'))",
+    "        with REGISTRY_LOCK:",
+    "            SESSIONS[session.id] = session",
+    "        return session.status()",
+    "    raise ValueError(f\"Unknown stateless operation: {op}\")"
+  ]
+}

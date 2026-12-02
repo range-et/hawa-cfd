@@ -1,0 +1,29 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "kind": "prelude",
+  "intent": "Asynchronous CPU-only stationary mesh study imports and contract key set.",
+  "contract": "Expose deepcopy, math, time, np, Job, Cancelled, _domain, _number, voxelize_mesh, Probe, validate_request, case_key, check_case, CpuSweepExecutor, _geometry_hash, SweepController, plot_segments, _KEYS.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "from copy import deepcopy",
+    "import math",
+    "import time",
+    "import numpy as np",
+    "from hawa.jobs import Job, Cancelled",
+    "from hawa.mesh_voxel import _domain, _number, voxelize_mesh",
+    "from hawa.measurements import Probe, validate_request",
+    "from hawa.plugin import case_key, check_case",
+    "from hawa.sweep_executor import CpuSweepExecutor, _geometry_hash",
+    "from hawa.sweeps import SweepController, plot_segments"
+  ],
+  "uses": [],
+  "code": [
+    "_KEYS = {'kind', 'device', 'case', 'geometry', 'operating_points', 'references',",
+    "         'pivot_world_m', 'probes', 'settling_steps', 'sample_steps',",
+    "         'stationarity_tolerance', 'case_id', 'generation'}"
+  ],
+  "order": 0
+}

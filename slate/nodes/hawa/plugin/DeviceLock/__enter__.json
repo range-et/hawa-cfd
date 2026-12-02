@@ -1,0 +1,41 @@
+{
+  "slate": 3,
+  "name": "__enter__",
+  "language": "python",
+  "classOwner": "hawa/plugin/DeviceLock",
+  "intent": "Acquire DeviceLock on context-manager entry.",
+  "contract": "Call `self.acquire(); return self`. In test___enter__() call `lk.__enter__()` directly (never `with lk:`). Keep <= 4 lines.",
+  "cases": [
+    {
+      "code": "lk = DeviceLock()\nassert lk.__enter__() is lk and lk.depth == 1"
+    }
+  ],
+  "check": [
+    "def test___enter__():",
+    "    lk = DeviceLock()",
+    "    assert lk.__enter__() is lk and lk.depth == 1"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/DeviceLock/__enter__",
+    "state": "passed",
+    "timestamp": 1796160994202,
+    "sourceHash": "sha256:e76c99e6652dd455ebb223f4bafc7acb6303f89d0b089ece9e5a169d31f712cf",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def __enter__(self) -> DeviceLock:",
+    "    self.acquire()",
+    "    return self"
+  ]
+}

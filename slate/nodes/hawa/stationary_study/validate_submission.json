@@ -1,0 +1,74 @@
+{
+  "slate": 3,
+  "name": "validate_submission",
+  "language": "python",
+  "intent": "Bound stationary study request schema, CPU requirement, base case, geometry, and budgets before admission.",
+  "contract": "_KEYS, _number, _domain, _geometry_hash, _validate_study_params, check_case are ALREADY in scope. Check `if not isinstance(request, dict) or set(request) != _KEYS: raise ValueError('Stationary study fields do not match the contract')`. Check `if request['kind'] != 'stationary_study' or request['device'] != 'cpu': raise ValueError('Stationary studies require explicit CPU')`. Set `case = request['case']`; check `isinstance(case, dict) and case.get('solid', []) == []` else ValueError('Stationary study requires an empty-solid base case'). Set `allowed = {'shape', 'dx', 'spacing', 'speed', 'viscosity', 'density', 'mach', 'collision', 'boundaries', 'solid', 'origin', 'basis', 'initial_velocity', 'memory_limit_mb', 'reference_pressure'}`; check `set(case) - allowed or case.get('collision', 'bgk') != 'bgk'` -> ValueError('Stationary study supports physical uniform BGK cases only'). For `key in ('dx', 'speed', 'viscosity', 'density')`: `_number(case.get(key), key, True)`. Call `_domain(dict(shape=case.get('shape'), dx=case.get('dx'), origin_world_m=case.get('origin', [0.0, 0.0, 0.0])))`. Check `case.get('basis', np.eye(3).tolist()) == np.eye(3).tolist()` else ValueError('Stationary study requires a world-axis-aligned domain'). Check `_number(case.get('spacing', case['dx']), 'spacing', True) == case['dx']` else ValueError('Stationary study case spacing must equal dx in world metres'). Set `geometry = request['geometry']; _geometry_hash(geometry)`; check `len(geometry['vertices_m']) <= 26000 and len(geometry['triangles']) <= 52000` else ValueError('Stationary voxelization mesh budget exceeded'). Call `_validate_study_params(request); check_case(case)`. Keep <= 28 lines; test invalid kind/device raises ValueError.",
+  "context": [
+    "hawa/stationary_study/_prelude",
+    "hawa/stationary_study/_validate_study_params"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nwith pytest.raises(ValueError, match='contract'):\n    validate_submission({})"
+    }
+  ],
+  "check": [
+    "def test_validate_submission():",
+    "    with pytest.raises(ValueError, match='contract'):",
+    "        validate_submission({})",
+    "    with pytest.raises(ValueError, match='CPU'):",
+    "        validate_submission({'kind': 'stationary_study', 'device': 'gpu', 'case': {}, 'geometry': {}, 'operating_points': [], 'references': {}, 'pivot_world_m': [], 'settling_steps': 0, 'sample_steps': 4, 'stationarity_tolerance': 0.0, 'case_id': 'c1', 'generation': 0, 'probes': []})"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_study/validate_submission",
+    "state": "passed",
+    "timestamp": 1796164059997,
+    "sourceHash": "sha256:c82f1edcc596128e53e5a251c7ba0fcb525f58587486e3e7d296f43ecb68ee5a",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/stationary_study/_prelude",
+    "hawa/stationary_study/_validate_study_params"
+  ],
+  "code": [
+    "def validate_submission(request: Any) -> None:",
+    "    if not isinstance(request, dict) or set(request) != _KEYS:",
+    "        raise ValueError('Stationary study fields do not match the contract')",
+    "    if request['kind'] != 'stationary_study' or request['device'] != 'cpu':",
+    "        raise ValueError('Stationary studies require explicit CPU')",
+    "    case = request['case']",
+    "    if not isinstance(case, dict) or case.get('solid', []) != []:",
+    "        raise ValueError('Stationary study requires an empty-solid base case')",
+    "    allowed = {'shape', 'dx', 'spacing', 'speed', 'viscosity', 'density', 'mach', 'collision', 'boundaries', 'solid', 'origin', 'basis', 'initial_velocity', 'memory_limit_mb', 'reference_pressure'}",
+    "    if set(case) - allowed or case.get('collision', 'bgk') != 'bgk':",
+    "        raise ValueError('Stationary study supports physical uniform BGK cases only')",
+    "    for key in ('dx', 'speed', 'viscosity', 'density'):",
+    "        _number(case.get(key), key, True)",
+    "    _domain(dict(shape=case.get('shape'), dx=case.get('dx'), origin_world_m=case.get('origin', [0.0, 0.0, 0.0])))",
+    "    if case.get('basis', np.eye(3).tolist()) != np.eye(3).tolist():",
+    "        raise ValueError('Stationary study requires a world-axis-aligned domain')",
+    "    spacing = case.get('spacing', case['dx'])",
+    "    if _number(spacing, 'spacing', True) != case['dx']:",
+    "        raise ValueError('Stationary study case spacing must equal dx in world metres')",
+    "    geometry = request['geometry']",
+    "    _geometry_hash(geometry)",
+    "    if len(geometry['vertices_m']) > 26000 or len(geometry['triangles']) > 52000:",
+    "        raise ValueError('Stationary voxelization mesh budget exceeded')",
+    "    _validate_study_params(request)",
+    "    check_case(case)"
+  ]
+}

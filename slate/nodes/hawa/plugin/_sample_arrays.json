@@ -1,0 +1,78 @@
+{
+  "slate": 3,
+  "name": "_sample_arrays",
+  "language": "python",
+  "intent": "Fluid-only trilinear interpolation of velocity, pressure, and density on regular grid arrays.",
+  "contract": "Lazily `from hawa.fields import display_solid, lattice_weights` inside the function. Set `shape = fields['pressure'].shape`, `ndim = len(shape)`, `rows = [np.asarray(p, dtype=float)[:ndim] for p in points]`, `usable = [len(p) == ndim for p in rows]`, `coords = np.array([p if ok else np.full(ndim, np.nan) for p, ok in zip(rows, usable)]).reshape(len(rows), ndim)`. Call `corners, weights, valid = lattice_weights(display_solid(fields), coords)`. Loop `i in range(len(rows))`: if `not valid[i]`: append `None`; continue; initialize `v, p, rho = np.zeros(ndim), 0.0, 0.0`; for `c, w in enumerate(weights[i])`: `index = tuple(int(x) for x in corners[c, i])`, `v += w * fields['velocity'][(slice(None), *index)]`, `p += w * float(fields['pressure'][index])`, `rho += w * float(fields['density'][index])`; append `{'velocity': list(v) + [0.0] * (3 - len(v)), 'pressure': p, 'density': rho, 'speed': float(np.linalg.norm(v))}`. Return `results`. Note `fields['velocity']` ALWAYS has leading component axis `ndim` (`(2, nx, ny)` for 2D or `(3, nx, ny, nz)` for 3D), so `(slice(None), *index)` ALWAYS indexes it identically in 2D and 3D! Keep <= 24 lines; test both 2D and 3D in <= 12 lines.",
+  "context": [
+    "hawa/plugin/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\nf2 = {'velocity': np.ones((2, 4, 4)), 'pressure': np.full((4, 4), 2.0), 'density': np.full((4, 4), 1.0)}\nf3 = {'velocity': np.ones((3, 4, 4, 4)), 'pressure': np.full((4, 4, 4), 3.0), 'density': np.full((4, 4, 4), 1.0)}\nassert _sample_arrays(f2, [[1.5, 1.5, 0.0]])[0]['pressure'] == 2.0 and _sample_arrays(f3, [[1.5, 1.5, 1.5]])[0]['velocity'] == [1.0, 1.0, 1.0]"
+    }
+  ],
+  "check": [
+    "def test__sample_arrays():",
+    "    import numpy as np",
+    "    f2 = {'velocity': np.ones((2, 4, 4)), 'pressure': np.full((4, 4), 2.0), 'density': np.full((4, 4), 1.0)}",
+    "    f3 = {'velocity': np.ones((3, 4, 4, 4)), 'pressure': np.full((4, 4, 4), 3.0), 'density': np.full((4, 4, 4), 1.0)}",
+    "    r2 = _sample_arrays(f2, [[1.5, 1.5, 0.0]])",
+    "    r3 = _sample_arrays(f3, [[1.5, 1.5, 1.5]])",
+    "    assert r2[0]['pressure'] == pytest.approx(2.0)",
+    "    assert r3[0]['velocity'] == pytest.approx([1.0, 1.0, 1.0])",
+    "    assert r2[0]['speed'] == pytest.approx(np.sqrt(2.0))",
+    "    assert r3[0]['speed'] == pytest.approx(np.sqrt(3.0))"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/_sample_arrays",
+    "state": "passed",
+    "timestamp": 1796162150322,
+    "sourceHash": "sha256:e2d34a6f91e89e19f9d0379a261ce95845074a9cab6aa9184de46856752e6be9",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 13,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, List",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude"
+  ],
+  "code": [
+    "def _sample_arrays(fields: Any, points: Any) -> List[Any]:",
+    "    from hawa.fields import display_solid, lattice_weights",
+    "    shape = fields['pressure'].shape",
+    "    ndim = len(shape)",
+    "    rows = [np.asarray(p, dtype=float)[:ndim] for p in points]",
+    "    usable = [len(p) == ndim for p in rows]",
+    "    coords = np.array([p if ok else np.full(ndim, np.nan) for p, ok in zip(rows, usable)]).reshape(len(rows), ndim)",
+    "    corners, weights, valid = lattice_weights(display_solid(fields), coords)",
+    "    results = []",
+    "    for i in range(len(rows)):",
+    "        if not valid[i]:",
+    "            results.append(None)",
+    "            continue",
+    "        v, p, rho = np.zeros(ndim), 0.0, 0.0",
+    "        for c, w in enumerate(weights[i]):",
+    "            index = tuple(int(x) for x in corners[c, i])",
+    "            v += w * fields['velocity'][(slice(None), *index)]",
+    "            p += w * float(fields['pressure'][index])",
+    "            rho += w * float(fields['density'][index])",
+    "        results.append({",
+    "            'velocity': list(v) + [0.0] * (3 - len(v)),",
+    "            'pressure': p,",
+    "            'density': rho,",
+    "            'speed': float(np.linalg.norm(v))",
+    "        })",
+    "    return results"
+  ]
+}

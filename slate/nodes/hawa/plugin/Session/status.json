@@ -1,0 +1,64 @@
+{
+  "slate": 3,
+  "name": "status",
+  "language": "python",
+  "classOwner": "hawa/plugin/Session",
+  "intent": "Return JSON-safe session status dictionary from Python scalars or released_status.",
+  "contract": "Set `flow = self.flow`. If `flow is None`: return `dict(self.released_status, state=self.state, error=self.error)`. Otherwise return `{'session': self.id, 'state': self.state, 'steps': flow.i, 'target': self.target, 'error': self.error, 'backend': self.backend.info(), 'case_hash': self.key, 'resolution': flow.resolution, 'physical_time': flow.units.convert_time_to_pu(flow.i), 'relative_mass_change': self.relative_mass_change, 'averaging_samples': self.samples, 'updated': self.updated, 'quality': self.quality}`. CRITICAL: `'quality': self.quality` MUST return the raw dict `self.quality` unchanged (do NOT convert or coerce it to float/0.0!). Note for TaylorGreenVortex size=8, `status()['resolution'] == [8, 8]`. Keep <= 16 lines.",
+  "cases": [
+    {
+      "code": "s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')\nst = s.status()\nassert st['session'] == s.id and st['steps'] == 0 and st['state'] == 'ready' and isinstance(st['quality'], dict) and st['quality']['policy'] == 'hawa-low-mach-v1'"
+    }
+  ],
+  "check": [
+    "def test_status():",
+    "    s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')",
+    "    st = s.status()",
+    "    assert st['session'] == s.id",
+    "    assert st['steps'] == 0",
+    "    assert st['state'] == 'ready'",
+    "    assert isinstance(st['quality'], dict)",
+    "    assert st['quality']['policy'] == 'hawa-low-mach-v1'",
+    "    assert st['resolution'] == [8, 8]"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/Session/status",
+    "state": "passed",
+    "timestamp": 1796163531466,
+    "sourceHash": "sha256:b3f24ee98e72b07518c468ec05c8bb5db9184d1e8db2038b813a01a04d1d9063",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "code": [
+    "def status(self) -> Dict[str, Any]:",
+    "    flow = self.flow",
+    "    if flow is None:",
+    "        return dict(self.released_status, state=self.state, error=self.error)",
+    "    return {",
+    "        'session': self.id,",
+    "        'state': self.state,",
+    "        'steps': flow.i,",
+    "        'target': self.target,",
+    "        'error': self.error,",
+    "        'backend': self.backend.info(),",
+    "        'case_hash': self.key,",
+    "        'resolution': flow.resolution,",
+    "        'physical_time': flow.units.convert_time_to_pu(flow.i),",
+    "        'relative_mass_change': self.relative_mass_change,",
+    "        'averaging_samples': self.samples,",
+    "        'updated': self.updated,",
+    "        'quality': self.quality",
+    "    }"
+  ]
+}

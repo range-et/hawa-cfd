@@ -51,115 +51,117 @@ def _normal(value: Any) -> np.ndarray:
 
 # slate: nodes/hawa/atmosphere/neutral_profile
 # intent: Shifted neutral log velocity profile U(h).
-# contract: 1) z0=_positive(roughness_length_m,'z0'); href=_positive(reference_height_m,'href'); if href<=z0: raise ValueError('above'). 2) h,v=np.asarray(height_m,float),np.asarray(reference_velocity,float); n=_normal(normal). 3) nonfinite/<0 h->ValueError('nonnegative'); v.shape!=(3,) or nonfinite->ValueError('finite'); abs(v@n)>1e-10*max(1.0,np.linalg.norm(v))->ValueError('tangential'). 4) with np.errstate(over='ignore',invalid='ignore'): r=_log_height_ratio(h,z0)[...,None]/_log_height_ratio(href,z0)*v; nonfinite->ValueError('numerical range'). NEVER call np.log. In test_neutral_profile, import numpy as np and assert h=0.0->[0.0,0.0,0.0] and h=href->v.
+# contract: Use in-scope `_positive`, `_log_height_ratio`, `_normal`. Write float literals as `0.0`/`1.0`.
+#   1) `z0 = _positive(roughness_length_m, 'roughness length')`; `href = _positive(reference_height_m, 'reference height')`
+#   2) `if href <= z0: raise ValueError('Reference height must be above the roughness length')`
+#   3) `h = np.asarray(height_m, dtype=float)`; `velocity = np.asarray(reference_velocity, dtype=float)`; `n = _normal(normal)`
+#   4) `if not np.isfinite(h).all() or np.any(h < 0.0): raise ValueError('Profile heights must be finite and nonnegative')`
+#   5) `if velocity.shape != (3,) or not np.isfinite(velocity).all(): raise ValueError('Reference velocity must contain three finite components')`
+#   6) `if abs(velocity @ n) > 1e-10 * max(1.0, np.linalg.norm(velocity)): raise ValueError('Reference velocity must be tangential to the surface')`
+#   7) Under `with np.errstate(over='ignore', invalid='ignore'): result = _log_height_ratio(h, z0)[..., None] / _log_height_ratio(href, z0) * velocity`; `if not np.isfinite(result).all(): raise ValueError('Profile parameters exceed numerical range')`; return `result`.
+#   Keep <= 20 lines, test <= 14 lines.
 def neutral_profile(height_m: Any, reference_velocity: Any, reference_height_m: Any, roughness_length_m: Any, normal: Any = (0.0, 0.0, 1.0)) -> np.ndarray:
-    z0 = _positive(roughness_length_m, 'z0')
-    href = _positive(reference_height_m, 'href')
+    z0 = _positive(roughness_length_m, 'roughness length')
+    href = _positive(reference_height_m, 'reference height')
     if href <= z0:
-        raise ValueError('above')
+        raise ValueError('Reference height must be above the roughness length')
     
-    h = np.asarray(height_m, float)
-    v = np.asarray(reference_velocity, float)
+    h = np.asarray(height_m, dtype=float)
+    velocity = np.asarray(reference_velocity, dtype=float)
     n = _normal(normal)
     
-    if np.any(np.isnan(h)) or np.any(np.isinf(h)) or np.any(h < 0):
-        raise ValueError('nonnegative')
-    if v.shape != (3,):
-        raise ValueError('finite')
-    if np.any(np.isnan(v)) or np.any(np.isinf(v)):
-        raise ValueError('finite')
-    
-    if abs(v @ n) > 1e-10 * max(1.0, np.linalg.norm(v)):
-        raise ValueError('tangential')
+    if not np.isfinite(h).all() or np.any(h < 0.0):
+        raise ValueError('Profile heights must be finite and nonnegative')
+    if velocity.shape != (3,) or not np.isfinite(velocity).all():
+        raise ValueError('Reference velocity must contain three finite components')
+    if abs(velocity @ n) > 1e-10 * max(1.0, np.linalg.norm(velocity)):
+        raise ValueError('Reference velocity must be tangential to the surface')
     
     with np.errstate(over='ignore', invalid='ignore'):
-        ratio = _log_height_ratio(h, z0)[..., None] / _log_height_ratio(href, z0)
-        r = ratio * v
-        
-        if np.any(np.isnan(r)) or np.any(np.isinf(r)):
-            raise ValueError('numerical range')
-    
-    return r
+        result = _log_height_ratio(h, z0)[..., None] / _log_height_ratio(href, z0) * velocity
+        if not np.isfinite(result).all():
+            raise ValueError('Profile parameters exceed numerical range')
+    return result
 
 
 # slate: nodes/hawa/atmosphere/neutral_wall_traction
 # intent: Rough-wall fluid traction (Pa) and friction velocity u*.
-# contract: Call in-scope _positive, _log_height_ratio, _normal directly (do NOT define nested helpers). Validate z0,h,rho,k via _positive; if h<=z0: raise ValueError('above'). u=np.asarray(velocity_m_s,dtype=float) ndim>=1 shape[-1]==3 finite; n=_normal(normal). t=u-np.sum(u*n,axis=-1)[...,None]*n; s=np.linalg.norm(t,axis=-1); f=k/_log_height_ratio(h,z0). Under np.errstate(over='ignore',invalid='ignore'): tr=-rho*f**2*s[...,None]*t; nonfinite tr or f*s->ValueError('numerical range'). Return {'traction_on_fluid_pa':tr,'friction_velocity_m_s':f*s}. Use full float literals like 1.0, 0.0 (never 1. or 0.).
+# contract: Use in-scope `_positive`, `_log_height_ratio`, `_normal`. Write float literals cleanly as `0.0`/`1.0`.
+#   `z0 = _positive(roughness_length_m, 'roughness length')`; `h = _positive(sample_height_m, 'sample height')`; `rho = _positive(density_kg_m3, 'density')`; `k = _positive(kappa, 'von Karman constant')`.
+#   `if h <= z0: raise ValueError('Wall sample must be above the roughness length')`.
+#   `u = np.asarray(velocity_m_s, dtype=float)`; `n = _normal(normal)`.
+#   `if u.ndim < 1 or u.shape[-1] != 3 or not np.isfinite(u).all(): raise ValueError('Wall velocity must have finite trailing vector components')`.
+#   `tangent = u - np.sum(u * n, axis=-1)[..., None] * n`; `speed = np.linalg.norm(tangent, axis=-1)`; `factor = k / _log_height_ratio(h, z0)`.
+#   Under `with np.errstate(over='ignore', invalid='ignore'): traction = -rho * factor ** 2 * speed[..., None] * tangent`; `if not np.isfinite(traction).all() or not np.isfinite(factor * speed).all(): raise ValueError('Wall parameters exceed numerical range')`.
+#   Return `{'traction_on_fluid_pa': traction, 'friction_velocity_m_s': factor * speed}`. Keep <= 22 lines, test <= 12 lines.
 def neutral_wall_traction(velocity_m_s: Any, sample_height_m: Any, roughness_length_m: Any, density_kg_m3: Any = 1.225, normal: Any = (0.0, 0.0, 1.0), kappa: Any = 0.41) -> Dict[str, Any]:
-    z0 = _positive(roughness_length_m, 'roughness_length_m')
-    h = _positive(sample_height_m, 'sample_height_m')
-    rho = _positive(density_kg_m3, 'density_kg_m3')
-    k = _positive(kappa, 'kappa')
+    z0 = _positive(roughness_length_m, 'roughness length')
+    h = _positive(sample_height_m, 'sample height')
+    rho = _positive(density_kg_m3, 'density')
+    k = _positive(kappa, 'von Karman constant')
     
     if h <= z0:
-        raise ValueError('above')
+        raise ValueError('Wall sample must be above the roughness length')
     
     u = np.asarray(velocity_m_s, dtype=float)
-    if u.ndim < 1 or u.shape[-1] != 3:
-        raise ValueError('velocity_m_s must be array-like with shape[..., 3]')
-    if not np.all(np.isfinite(u)):
-        raise ValueError('velocity_m_s must be finite')
-    
     n = _normal(normal)
-    t = u - np.sum(u * n, axis=-1)[..., None] * n
-    s = np.linalg.norm(t, axis=-1)
-    f = k / _log_height_ratio(h, z0)
+    
+    if u.ndim < 1 or u.shape[-1] != 3 or not np.isfinite(u).all():
+        raise ValueError('Wall velocity must have finite trailing vector components')
+    
+    tangent = u - np.sum(u * n, axis=-1)[..., None] * n
+    speed = np.linalg.norm(tangent, axis=-1)
+    factor = k / _log_height_ratio(h, z0)
     
     with np.errstate(over='ignore', invalid='ignore'):
-        tr = -rho * f ** 2 * s[..., None] * t
-        if not (np.all(np.isfinite(tr)) and np.all(np.isfinite(f * s))):
-            raise ValueError('numerical range')
+        traction = -rho * factor ** 2 * speed[..., None] * tangent
+        if not np.isfinite(traction).all() or not np.isfinite(factor * speed).all():
+            raise ValueError('Wall parameters exceed numerical range')
     
-    return {'traction_on_fluid_pa': tr, 'friction_velocity_m_s': f * s}
+    return {'traction_on_fluid_pa': traction, 'friction_velocity_m_s': factor * speed}
 
 
 # slate: nodes/hawa/atmosphere/scaling_report
 # intent: Compute LBM relaxation tau and FP32 representation diagnostics.
-# contract: Call _positive directly for dx, speed, viscosity, mach (no nested defs/isinstance). dt=mach*dx/(math.sqrt(3)*speed); m=3*viscosity*dt/dx**2 (OverflowError/ZeroDivisionError or nonfinite/<=0 -> ValueError 'numerical range'). tau=0.5+m (>np.finfo(np.float32).max -> ValueError 'FP32 numerical range'). tau32=float(np.float32(tau)); rep=tau32-0.5. Keys: time_step_seconds:dt, tau:tau, tau_minus_half:m, tau_fp32:tau32, tau_minus_half_fp32:rep, relative_margin_rounding_error:abs(rep-m)/m, fp32_rounds_to_half:tau32==0.5, production_supported:tau>0.500001 and mach<=0.15, policy:'hawa-fp32-relaxation-v1', qualification:'scaling only; no turbulence or wall-model validation'.
+# contract: Use in-scope `_positive`. Call `dx = _positive(dx, 'cell width'); speed = _positive(speed, 'speed'); viscosity = _positive(viscosity, 'viscosity'); mach = _positive(mach, 'Mach')`.
+#   Under `try: dt = mach * dx / (math.sqrt(3.0) * speed); margin = 3.0 * viscosity * dt / dx ** 2` catch `(OverflowError, ZeroDivisionError)`: `raise ValueError('Scaling parameters exceed numerical range') from None`.
+#   `if not math.isfinite(dt) or not math.isfinite(margin) or dt <= 0.0 or margin <= 0.0: raise ValueError('Scaling parameters exceed numerical range')`.
+#   `tau = 0.5 + margin`; `if tau > np.finfo(np.float32).max: raise ValueError('Relaxation exceeds FP32 numerical range')`.
+#   `tau32 = float(np.float32(tau)); represented = tau32 - 0.5`.
+#   Return dict (`time_step_seconds, tau, tau_minus_half, tau_fp32, tau_minus_half_fp32, relative_margin_rounding_error: abs(represented - margin) / margin, fp32_rounds_to_half: tau32 == 0.5, production_supported: tau > 0.500001 and mach <= 0.15, policy: 'hawa-fp32-relaxation-v1', qualification: 'scaling only; no turbulence or wall-model validation'`).
+#   Keep <= 24 lines, test <= 12 lines matching structured cases.
 def scaling_report(dx: Any, speed: Any, viscosity: Any, mach: Any = 0.05) -> Dict[str, Any]:
-    # Input validation
-    if not all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in [dx, speed, viscosity, mach]):
-        raise ValueError("numerical range")
-    if any(x <= 0 for x in [dx, speed, viscosity]):
-        raise ValueError("numerical range")
-    if mach < 0:
-        raise ValueError("numerical range")
+    dx = _positive(dx, 'cell width')
+    speed = _positive(speed, 'speed')
+    viscosity = _positive(viscosity, 'viscosity')
+    mach = _positive(mach, 'Mach')
     
-    # Compute dt and m
     try:
-        dt = mach * dx / (math.sqrt(3) * speed)
-        m = 3 * viscosity * dt / dx ** 2
+        dt = mach * dx / (math.sqrt(3.0) * speed)
+        margin = 3.0 * viscosity * dt / dx ** 2
     except (OverflowError, ZeroDivisionError):
-        raise ValueError("numerical range")
+        raise ValueError('Scaling parameters exceed numerical range') from None
     
-    # Check finiteness
-    if not (math.isfinite(dt) and math.isfinite(m)):
-        raise ValueError("numerical range")
+    if not math.isfinite(dt) or not math.isfinite(margin) or dt <= 0.0 or margin <= 0.0:
+        raise ValueError('Scaling parameters exceed numerical range')
     
-    # Compute tau
-    tau = 0.5 + m
+    tau = 0.5 + margin
     if tau > np.finfo(np.float32).max:
-        raise ValueError("FP32 numerical range")
+        raise ValueError('Relaxation exceeds FP32 numerical range')
     
-    # FP32 conversion and diagnostics
     tau32 = float(np.float32(tau))
-    rep = tau32 - 0.5
-    
-    # Relative margin rounding error
-    rel_margin = abs(rep - m) / m if m != 0 else 0.0
-    
-    # Production support check
-    production_supported = tau > 0.500001 and mach <= 0.15
+    represented = tau32 - 0.5
+    rel_err = abs(represented - margin) / margin if margin != 0.0 else 0.0
     
     return {
         "time_step_seconds": dt,
         "tau": tau,
-        "tau_minus_half": m,
+        "tau_minus_half": margin,
         "tau_fp32": tau32,
-        "tau_minus_half_fp32": rep,
-        "relative_margin_rounding_error": rel_margin,
+        "tau_minus_half_fp32": represented,
+        "relative_margin_rounding_error": rel_err,
         "fp32_rounds_to_half": tau32 == 0.5,
-        "production_supported": production_supported,
+        "production_supported": tau > 0.500001 and mach <= 0.15,
         "policy": "hawa-fp32-relaxation-v1",
         "qualification": "scaling only; no turbulence or wall-model validation"
     }

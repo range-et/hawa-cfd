@@ -1,0 +1,91 @@
+{
+  "slate": 3,
+  "name": "start",
+  "language": "python",
+  "classOwner": "hawa/plugin/Session",
+  "intent": "Start or resume background solver thread toward `target` total iterations.",
+  "contract": "Validate `if type(target) is not int or target < 0: raise ValueError('Target steps must be a nonnegative integer')`. Under `with self.lifecycle:`: check `if self.release_requested or self.flow is None: raise ValueError('Session is closing or closed')`; check `if self.spec.get('boundary_field') and float(self.flow.units.convert_time_to_pu(target)) > self.spec['boundary_field']['end_time'] + 1e-10: raise ValueError('Target exceeds boundary time coverage')`; check `if self.state == 'resetting': raise ValueError('Wait for reset to finish before resuming')`; set `self.target = target; self.stop.clear(); self.error = None; self.state = 'running'`; if `self.thread is not None and self.thread.is_alive(): return`. Define nested `def work():` trying loop while `True`: under `with self.lifecycle:`: if `self.stop.is_set() or self.flow.i >= self.target`: if `self.state != 'resetting'`: `self.state = 'completed' if self.flow.i >= self.target else 'paused'`; `self.thread = None; return`; `count = min(5, self.target - self.flow.i)`; outside lock call `self.advance(count)`; except `Exception as exc:` under `with self.lifecycle: self.error = str(exc); self.state = 'failed'; self.thread = None`. Set `self.thread = threading.Thread(target=work, name='Hawa ' + self.id[:8], daemon=True); self.thread.start()`. Keep <= 38 lines; in test_start(), NEVER assume s.thread is still non-None after start(5) — poll `t = s.thread; if t is not None: t.join(timeout=5)` or `while s.state == 'running': time.sleep(0.01)`.",
+  "context": [
+    "hawa/plugin/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import pytest, time\ns = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')\nwith pytest.raises(ValueError, match='nonnegative integer'):\n    s.start(-1)\ns.start(5)\nwhile s.state == 'running':\n    time.sleep(0.01)\nassert s.state == 'completed' and s.flow.i == 5"
+    }
+  ],
+  "check": [
+    "def test_start():",
+    "    import pytest, time",
+    "    s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')",
+    "    with pytest.raises(ValueError, match='nonnegative integer'):",
+    "        s.start(-1)",
+    "    s.start(5)",
+    "    t = s.thread",
+    "    if t is not None:",
+    "        t.join(timeout=5)",
+    "    while s.state == 'running':",
+    "        time.sleep(0.01)",
+    "    assert s.state == 'completed' and s.flow.i == 5"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/Session/start",
+    "state": "passed",
+    "timestamp": 1796163379253,
+    "sourceHash": "sha256:f54effc4eaf3ac55ba211486622436419498d3dae40eed8a7eb8249cecc61dcc",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import threading"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude"
+  ],
+  "code": [
+    "def start(self, target: Any) -> None:",
+    "    if type(target) is not int or target < 0:",
+    "        raise ValueError('Target steps must be a nonnegative integer')",
+    "    with self.lifecycle:",
+    "        if self.release_requested or self.flow is None:",
+    "            raise ValueError('Session is closing or closed')",
+    "        if self.spec.get('boundary_field') and float(self.flow.units.convert_time_to_pu(target)) > self.spec['boundary_field']['end_time'] + 1e-10:",
+    "            raise ValueError('Target exceeds boundary time coverage')",
+    "        if self.state == 'resetting':",
+    "            raise ValueError('Wait for reset to finish before resuming')",
+    "        self.target = target",
+    "        self.stop.clear()",
+    "        self.error = None",
+    "        self.state = 'running'",
+    "        if self.thread is not None and self.thread.is_alive():",
+    "            return",
+    "",
+    "    def work():",
+    "        try:",
+    "            while True:",
+    "                with self.lifecycle:",
+    "                    if self.stop.is_set() or self.flow.i >= self.target:",
+    "                        if self.state != 'resetting':",
+    "                            self.state = 'completed' if self.flow.i >= self.target else 'paused'",
+    "                        self.thread = None",
+    "                        return",
+    "                    count = min(5, self.target - self.flow.i)",
+    "                self.advance(count)",
+    "        except Exception as exc:",
+    "            with self.lifecycle:",
+    "                self.error = str(exc)",
+    "                self.state = 'failed'",
+    "                self.thread = None",
+    "",
+    "    self.thread = threading.Thread(target=work, name='Hawa ' + self.id[:8], daemon=True)",
+    "    self.thread.start()"
+  ]
+}

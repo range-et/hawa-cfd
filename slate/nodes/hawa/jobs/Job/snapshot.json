@@ -1,0 +1,60 @@
+{
+  "slate": 3,
+  "name": "snapshot",
+  "language": "python",
+  "classOwner": "hawa/jobs/Job",
+  "intent": "Return a deep-copied JSON-safe status snapshot dict for this Job.",
+  "contract": "Under `with self.condition:`: return `{'job': self.id, 'key': self.key, 'state': self.state, 'steps': self.steps, 'target': self.target, 'error': self.error, 'result': copy.deepcopy(self.result)}`. Keep <= 6 lines.",
+  "cases": [
+    {
+      "code": "j = Job({'case': {'example': 'tgv2d-bgk', 'size': 8}, 'steps': 5})\nassert j.snapshot()['state'] == 'queued'"
+    }
+  ],
+  "check": [
+    "def test_snapshot():",
+    "    import copy",
+    "    j = Job({'case': {'example': 'tgv2d-bgk', 'size': 8}, 'steps': 5})",
+    "    snap = j.snapshot()",
+    "    assert snap['state'] == 'queued'",
+    "    assert snap['job'] == j.id",
+    "    assert snap['key'] == j.key",
+    "    assert snap['steps'] == j.steps",
+    "    assert snap['target'] == j.target",
+    "    assert snap['error'] == j.error",
+    "    assert snap['result'] == copy.deepcopy(j.result)"
+  ],
+  "verification": {
+    "nodeId": "hawa/jobs/Job/snapshot",
+    "state": "passed",
+    "timestamp": 1796163892834,
+    "sourceHash": "sha256:25482d4840704a8d6e92479e2518d7c75026f74e71a2f20ef3ff7b9320fe6b1f",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import copy"
+  ],
+  "code": [
+    "def snapshot(self) -> Dict[str, Any]:",
+    "    with self.condition:",
+    "        return {",
+    "            'job': self.id,",
+    "            'key': self.key,",
+    "            'state': self.state,",
+    "            'steps': self.steps,",
+    "            'target': self.target,",
+    "            'error': self.error,",
+    "            'result': copy.deepcopy(self.result)",
+    "        }"
+  ]
+}

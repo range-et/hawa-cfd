@@ -1,0 +1,43 @@
+{
+  "slate": 3,
+  "name": "__exit__",
+  "language": "python",
+  "classOwner": "hawa/plugin/DeviceLock",
+  "intent": "Release DeviceLock on context-manager exit.",
+  "contract": "Call `self.release()`. In test___exit__() call `lk.acquire(); lk.__exit__(None, None, None)`. Keep <= 4 lines.",
+  "cases": [
+    {
+      "code": "lk = DeviceLock(); lk.acquire(); lk.__exit__(None, None, None)\nassert lk.owner is None"
+    }
+  ],
+  "check": [
+    "def test___exit__():",
+    "    lk = DeviceLock()",
+    "    lk.acquire()",
+    "    lk.__exit__(None, None, None)",
+    "    assert lk.owner is None"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/DeviceLock/__exit__",
+    "state": "passed",
+    "timestamp": 1796161376943,
+    "sourceHash": "sha256:cd22556b006655ed058dd270886242c07261ad8402ddd4b4c7a6a63dfa12a7fc",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def __exit__(self, *exc: Any) -> None:",
+    "    self.release()"
+  ]
+}

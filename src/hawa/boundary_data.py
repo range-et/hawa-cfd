@@ -35,22 +35,25 @@ def digest(path: Any) -> str:
 
 # slate: nodes/hawa/boundary_data/geometry
 # intent: Validate and extract physical origin, right-handed orthonormal basis, and grid dx from case spec.
-# contract: Compute spacing = float(spec.get('spacing', spec['dx'])), dx = float(spec['dx']), basis = np.asarray(spec.get('basis', np.eye(3)), float), origin = np.asarray(spec.get('origin', [0, 0, 0]), float) * dx / spacing. Check all np.isfinite([spacing, dx]).all(), min(spacing, dx) > 0, basis.shape == (3, 3), np.isfinite(basis).all(), origin.shape == (3,), np.isfinite(origin).all(), np.allclose(basis @ basis.T, np.eye(3), atol=1e-7), np.linalg.det(basis) >= 0.999999 else raise ValueError('Boundary mapping requires a finite right-handed orthonormal basis and positive spacing'). Return origin, basis, dx. Keep <= 14 lines; in test_geometry import numpy as np and pytest inside test_geometry.
+# contract: Compute `spacing = float(spec.get('spacing', spec['dx']))`, `dx = float(spec['dx'])`, `basis = np.asarray(spec.get('basis', np.eye(3)), float)`, `origin = np.asarray(spec.get('origin', [0.0, 0.0, 0.0]), float) * dx / spacing`.
+#   Use ONE combined validation raising exact message `'Boundary mapping requires a finite right-handed orthonormal basis and positive spacing'` whenever ANY fails:
+#   `not np.isfinite([spacing, dx]).all() or min(spacing, dx) <= 0 or basis.shape != (3, 3) or not np.isfinite(basis).all() or origin.shape != (3,) or not np.isfinite(origin).all() or not np.allclose(basis @ basis.T, np.eye(3), atol=1e-7) or np.linalg.det(basis) < 0.999999`.
+#   Return `origin, basis, dx`. Keep <= 14 lines; in test_geometry import numpy as np and pytest inside test_geometry. In `test_geometry()`, compare against literal `[2.0, 4.0, 6.0]` (never multiply Python list by float).
 def geometry(spec: Dict[str, Any]) -> Tuple[np.ndarray, np.ndarray, float]:
     dx = float(spec['dx'])
     spacing = float(spec.get('spacing', dx))
     
     if not np.isfinite([spacing, dx]).all() or min(spacing, dx) <= 0:
-        raise ValueError('Boundary mapping requires finite positive spacing')
+        raise ValueError('Boundary mapping requires a finite right-handed orthonormal basis and positive spacing')
     
-    basis = np.asarray(spec.get('basis', np.eye(3)), dtype=float)
+    basis = np.asarray(spec.get('basis', np.eye(3)), float)
     if basis.shape != (3, 3) or not np.isfinite(basis).all():
         raise ValueError('Boundary mapping requires a finite right-handed orthonormal basis and positive spacing')
     
     if not np.allclose(basis @ basis.T, np.eye(3), atol=1e-7) or np.linalg.det(basis) < 0.999999:
         raise ValueError('Boundary mapping requires a finite right-handed orthonormal basis and positive spacing')
     
-    origin = np.asarray(spec.get('origin', [0.0, 0.0, 0.0]), dtype=float) * dx / spacing
+    origin = np.asarray(spec.get('origin', [0.0, 0.0, 0.0]), float) * dx / spacing
     if origin.shape != (3,) or not np.isfinite(origin).all():
         raise ValueError('Boundary mapping requires a finite right-handed orthonormal basis and positive spacing')
     
@@ -208,46 +211,66 @@ def _sample_inlet_frames(entries: List[Dict[str, Any]], root: Path, source: Dict
 
 # slate: nodes/hawa/boundary_data/capture
 # intent: Capture BoundarySeries v1 inlet velocity planes from a completed parent recording (or dispatch v2).
-# contract: MAX_BYTES, SCHEMA, digest, geometry, grid_key, _sample_inlet_frames, attach are ALREADY in scope (do NOT import). FIRST check: if spec.get('neutral_precursor', {}).get('mode') == 'external': lazily `from hawa.boundary_series import capture as capture_v2`; return capture_v2(manifest, spec, path, checkpoint or (lambda n: None), start_time, end_time) BEFORE importing hawa.plugin/admission/recording! SECOND check: if start_time != 0 or end_time is not None: raise ValueError('Time-window selection requires BoundarySeries v2 neutral external mode') BEFORE lazy imports! Only AFTER those checks: if checkpoint is None: checkpoint = lambda n: None; lazily import check_capture_budget, validate_new_output_file (`hawa.admission`), read_manifest (`hawa.recording`), check_case (`hawa.plugin`). Validate path, budgets, case, complete manifest, `2 <= len(entries)` and frame array size <= MAX_BYTES // 2 else ValueError('Boundary capture requires 2..1000 frames within 32 MiB velocity budget'). Compute world coords on X=0 face, sample frames via _sample_inlet_frames, verify digest(root) == source_hash else ValueError('Parent recording changed during capture'), shift times so times[0] == 0.0, write compressed archive via open('xb') (unlinking on BaseException), return attach(path, spec) (unlinking on BaseException). Keep <= 35 lines; in ### Unit Check write ONLY `def test_capture() -> None:` (<= 15 lines, NO top-level imports above def!) with `import sys, pytest` and `from types import SimpleNamespace` INSIDE test_capture, and ALWAYS write 1.0/0.0 float literals (NEVER trailing-dot 1.!).
+# contract: MAX_BYTES, SCHEMA, digest, geometry, grid_key, _sample_inlet_frames, attach are ALREADY in scope.
+#   1) If `spec.get('neutral_precursor', {}).get('mode') == 'external'`: lazily `from hawa.boundary_series import capture as capture_v2` and return `capture_v2(manifest, spec, path, checkpoint or (lambda _n: None), start_time, end_time)`.
+#   2) If `start_time != 0.0 or end_time is not None`: raise `ValueError('Time-window selection requires BoundarySeries v2 neutral external mode')`.
+#   3) `if checkpoint is None: checkpoint = lambda _n: None`. Lazily import `check_capture_budget, validate_new_output_file` (`hawa.admission`), `read_manifest` (`hawa.recording`), `check_case` (`hawa.plugin`).
+#   4) `path = validate_new_output_file(path)`; `check_capture_budget(spec, 64)`; `check_case(spec)`; `root, source, _ = read_manifest(manifest)`.
+#   5) `if not source.get('complete'): raise ValueError('Parent recording must be complete')`. Read `entries = source['frames']` (KEY IS `'frames'`, NOT `'entries'`!), `n = spec['shape']`; if `len(entries) < 2 or len(entries) * 3 * n[1] * n[2] * 4 > MAX_BYTES // 2`: raise `ValueError('Boundary capture requires 2..1000 frames within 32 MiB velocity budget')`.
+#   6) `origin, basis, dx = geometry(spec)`; `indices = np.array([(0, y, z) for y in range(n[1]) for z in range(n[2])])`; `world = origin + indices @ basis * dx`; `source_hash = digest(root)`; `velocities, times, hashes, q = _sample_inlet_frames(entries, root, source, world, basis, n, checkpoint)` (PASS `world`, NOT `dx`!); `if digest(root) != source_hash: raise ValueError('Parent recording changed during capture')`.
+#   7) `times = np.asarray(times); offset = float(times[0]); times -= offset`; `meta = {'schema': SCHEMA, 'grid': grid_key(spec), 'units': 'm/s; seconds; metres', 'interpolation': 'trilinear space, linear time; no extrapolation', 'boundary': 'X- equilibrium velocity, legacy Hawa formulation', 'source': {'manifest_sha256': source_hash, 'frame_sha256': hashes, 'case': source['case'], 'time_offset_seconds': offset}, 'quality': q}`; `checkpoint(len(entries))`; write compressed archive to `Path(path).open('xb')` (`times=times, velocity=np.asarray(velocities, np.float32), metadata=np.array(json.dumps(meta))`, unlinking on `BaseException`), return `attach(path, spec)` (unlinking on `BaseException`).
+#   Keep `capture` <= 42 lines (zero blank lines inside), write `1.0`/`0.0`, keep `test_capture()` <= 14 lines matching cases. Copy structured case in `test_capture()` ONLY (`sys.modules['hawa.boundary_series'] = SimpleNamespace(capture=lambda *a: {'v2': True})`, test external dispatch and `start_time=1.0` ValueError; do NOT call real check_case on invalid manifest). Keep test <= 14 lines.
+#   CRITICAL on final line: ALWAYS wrap `attach(path, spec)` so any error after writing `p` deletes `p`:
+#       try:
+#           return attach(p, spec)
+#       except BaseException:
+#           p.unlink(missing_ok=True)
+#           raise Write `test_capture()` <= 8 lines matching structured cases (`start_time=1.0` for ValueError test, NEVER `capture('m', {}, 'out.npz')`).
 def capture(manifest: Any, spec: Dict[str, Any], path: Any, checkpoint: Any = None, start_time: float = 0.0, end_time: Optional[float] = None) -> Dict[str, Any]:
     if spec.get('neutral_precursor', {}).get('mode') == 'external':
         from hawa.boundary_series import capture as capture_v2
-        return capture_v2(manifest, spec, path, checkpoint or (lambda n: None), start_time, end_time)
+        return capture_v2(manifest, spec, path, checkpoint or (lambda _n: None), start_time, end_time)
     if start_time != 0.0 or end_time is not None:
         raise ValueError('Time-window selection requires BoundarySeries v2 neutral external mode')
     if checkpoint is None:
-        checkpoint = lambda n: None
+        checkpoint = lambda _n: None
     from hawa.admission import check_capture_budget, validate_new_output_file
     from hawa.recording import read_manifest
     from hawa.plugin import check_case
-    validate_new_output_file(path)
-    check_capture_budget(spec)
-    manifest = read_manifest(manifest)
+    path = validate_new_output_file(path)
+    check_capture_budget(spec, 64)
     check_case(spec)
-    entries = manifest.get('entries', [])
-    if not (2 <= len(entries) <= 1000):
+    root, source, _ = read_manifest(manifest)
+    if not source.get('complete'):
+        raise ValueError('Parent recording must be complete')
+    entries = source['frames']
+    n = spec['shape']
+    if len(entries) < 2 or len(entries) * 3 * n[1] * n[2] * 4 > MAX_BYTES // 2:
         raise ValueError('Boundary capture requires 2..1000 frames within 32 MiB velocity budget')
-    velocities, times, hashes, q = _sample_inlet_frames(
-        entries, Path(manifest['root']), manifest['source'],
-        *geometry(spec)[:2], spec['shape'], checkpoint
-    )
-    if len(velocities) < 2:
-        raise ValueError('Boundary capture requires 2..1000 frames within 32 MiB velocity budget')
-    total_bytes = sum(v.nbytes for v in velocities)
-    if total_bytes > MAX_BYTES // 2:
-        raise ValueError('Boundary capture requires 2..1000 frames within 32 MiB velocity budget')
-    root = Path(manifest['root'])
-    if digest(root) != manifest.get('source', {}).get('hash'):
+    origin, basis, dx = geometry(spec)
+    indices = np.array([(0, y, z) for y in range(n[1]) for z in range(n[2])])
+    world = origin + indices @ basis * dx
+    source_hash = digest(root)
+    velocities, times, hashes, q = _sample_inlet_frames(entries, root, source, world, basis, n, checkpoint)
+    if digest(root) != source_hash:
         raise ValueError('Parent recording changed during capture')
-    times = [t - times[0] for t in times]
-    archive = {'times': np.array(times, dtype=np.float32), 'velocity': np.stack(velocities, axis=0)}
+    times = np.asarray(times)
+    offset = float(times[0])
+    times -= offset
+    meta = {'schema': SCHEMA, 'grid': grid_key(spec), 'units': 'm/s; seconds; metres', 'interpolation': 'trilinear space, linear time; no extrapolation', 'boundary': 'X- equilibrium velocity, legacy Hawa formulation', 'source': {'manifest_sha256': source_hash, 'frame_sha256': hashes, 'case': source['case'], 'time_offset_seconds': offset}, 'quality': q}
+    checkpoint(len(entries))
+    p = Path(path)
     try:
-        with open(path, 'xb') as f:
-            np.savez_compressed(f, **archive)
+        with p.open('xb') as f:
+            np.savez_compressed(f, times=times, velocity=np.asarray(velocities, np.float32), metadata=np.array(json.dumps(meta)))
     except BaseException:
-        Path(path).unlink(missing_ok=True)
+        p.unlink(missing_ok=True)
         raise
-    return attach(path, spec)
+    try:
+        return attach(path, spec)
+    except BaseException:
+        p.unlink(missing_ok=True)
+        raise
 
 
 # slate: nodes/hawa/boundary_data/FieldInlet

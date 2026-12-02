@@ -1,0 +1,63 @@
+{
+  "slate": 3,
+  "name": "release",
+  "language": "python",
+  "classOwner": "hawa/plugin/Session",
+  "intent": "Break cyclic solver references, snapshot final status, and reclaim MPS cache if active.",
+  "contract": "MPS_LOCK is ALREADY in scope. Lock in strict order `with MPS_LOCK, self.lock, self.release_lock:`: if `self.flow is not None`: `self.released_status = self.status()`. Read `device_type = self.backend.device.type if self.backend is not None else None`; clear `self.flow = self.solver = self.initial_f = self.initial_wall_velocity = None`; `self.mean_u = self.mean_p = self.mean_rho = None`; `gc.collect()`; if `device_type == 'mps' and torch.backends.mps.is_available()`: `torch.mps.synchronize(); torch.mps.empty_cache()`. Keep <= 14 lines.",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/DeviceLock",
+    "hawa/plugin/_epilogue_lock"
+  ],
+  "cases": [
+    {
+      "code": "s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')\ns.release()\nassert s.flow is None and s.released_status['case_hash'] == s.key"
+    }
+  ],
+  "check": [
+    "def test_release():",
+    "    s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')",
+    "    s.release()",
+    "    assert s.flow is None",
+    "    assert 'case_hash' in s.released_status",
+    "    assert s.released_status['case_hash'] == s.key"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/Session/release",
+    "state": "passed",
+    "timestamp": 1796162198133,
+    "sourceHash": "sha256:8199bab0114011a5fe682ff36562dc22c580615b27e3a638f8d55a4a7c2e7d11",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "import gc",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/DeviceLock"
+  ],
+  "code": [
+    "def release(self) -> None:",
+    "    with MPS_LOCK, self.lock, self.release_lock:",
+    "        if self.flow is not None:",
+    "            self.released_status = self.status()",
+    "        device_type = self.backend.device.type if self.backend is not None else None",
+    "        self.flow = self.solver = self.initial_f = self.initial_wall_velocity = None",
+    "        self.mean_u = self.mean_p = self.mean_rho = None",
+    "        gc.collect()",
+    "        if device_type == 'mps' and torch.backends.mps.is_available():",
+    "            torch.mps.synchronize()",
+    "            torch.mps.empty_cache()"
+  ]
+}

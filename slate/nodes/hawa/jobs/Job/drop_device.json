@@ -1,0 +1,49 @@
+{
+  "slate": 3,
+  "name": "drop_device",
+  "language": "python",
+  "classOwner": "hawa/jobs/Job",
+  "intent": "Release MPS_LOCK if currently held by this Job and return whether it was held.",
+  "contract": "MPS_LOCK is ALREADY in scope (do NOT import). Execute `held, self.holds_device = self.holds_device, False`; if `held`: `MPS_LOCK.release()`; return `held`. Keep <= 6 lines.",
+  "context": [
+    "hawa/jobs/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "j = Job({'case': {'example': 'tgv2d-bgk', 'size': 8}})\nassert j.drop_device() is False"
+    }
+  ],
+  "check": [
+    "def test_drop_device():",
+    "    j = Job({'case': {'example': 'tgv2d-bgk', 'size': 8}})",
+    "    assert j.drop_device() is False"
+  ],
+  "verification": {
+    "nodeId": "hawa/jobs/Job/drop_device",
+    "state": "passed",
+    "timestamp": 1796163871249,
+    "sourceHash": "sha256:34a61339ea29412882d80a7fa420b46dbccac1a1453954b150f88c7dfb1c7994",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/jobs/_prelude"
+  ],
+  "code": [
+    "def drop_device(self) -> bool:",
+    "    held, self.holds_device = self.holds_device, False",
+    "    if held:",
+    "        MPS_LOCK.release()",
+    "    return held"
+  ]
+}

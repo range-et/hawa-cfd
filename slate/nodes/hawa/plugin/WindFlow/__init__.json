@@ -1,0 +1,82 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/plugin/WindFlow",
+  "intent": "Construct D3Q19 QuadraticEquilibrium WindFlow, UnitConversion, and boolean solid mask.",
+  "contract": "Set `self.spec = spec`, `shape = spec['shape']`, `dx, speed, viscosity = spec['dx'], spec['speed'], spec['viscosity']`, `length = dx * (shape[0] - 1)`, `units = lt.UnitConversion(speed * length / viscosity, mach_number=spec.get('mach', 0.05), characteristic_length_pu=length, characteristic_velocity_pu=speed, characteristic_length_lu=shape[0] - 1, characteristic_density_pu=spec.get('density', 1.225))`. Build `self.solid = context.zero_tensor(shape, dtype=torch.bool)`; if `indices := spec.get('solid', [])`: `self.solid.view(-1)[torch.tensor(indices, device=context.device, dtype=torch.long)] = True`. Call `super().__init__(context, shape, units, lt.D3Q19(), lt.QuadraticEquilibrium())`. Keep <= 16 lines.",
+  "context": [
+    "hawa/plugin/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import lettuce as lt\nf = WindFlow(lt.Context(), {'shape': [6, 6, 6], 'dx': 0.1, 'speed': 1.0, 'viscosity': 0.05, 'solid': [0]})\nassert f.resolution == [6, 6, 6] and bool(f.solid.view(-1)[0])"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import pytest",
+    "    import lettuce as lt",
+    "    ",
+    "    # Case 1",
+    "    f = WindFlow(lt.Context(), {'shape': [6, 6, 6], 'dx': 0.1, 'speed': 1.0, 'viscosity': 0.05, 'solid': [0]})",
+    "    assert f.resolution == [6, 6, 6]",
+    "    assert bool(f.solid.view(-1)[0])",
+    "    ",
+    "    # Additional checks for contract compliance",
+    "    spec = {'shape': [6, 6, 6], 'dx': 0.1, 'speed': 1.0, 'viscosity': 0.05}",
+    "    f2 = WindFlow(lt.Context(), spec)",
+    "    dx, speed, viscosity = spec['dx'], spec['speed'], spec['viscosity']",
+    "    length = dx * (spec['shape'][0] - 1)",
+    "    re = speed * length / viscosity",
+    "    assert f2.units.reynolds_number == pytest.approx(re)",
+    "    assert f2.units.mach_number == pytest.approx(0.05)",
+    "    assert f2.units.characteristic_length_pu == pytest.approx(length)",
+    "    assert f2.units.characteristic_velocity_pu == pytest.approx(speed)",
+    "    assert f2.units.characteristic_length_lu == pytest.approx(spec['shape'][0] - 1)",
+    "    assert f2.units.characteristic_density_pu == pytest.approx(1.225)"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/WindFlow/__init__",
+    "state": "passed",
+    "timestamp": 1796161753002,
+    "sourceHash": "sha256:9fd42770c41e12db6d218615583bc45355e3df834d70251c9fda8bca1289de52",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import torch",
+    "import lettuce as lt"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude"
+  ],
+  "code": [
+    "def __init__(self, context: Any, spec: Any) -> None:",
+    "    self.spec = spec",
+    "    shape = spec['shape']",
+    "    dx, speed, viscosity = spec['dx'], spec['speed'], spec['viscosity']",
+    "    length = dx * (shape[0] - 1)",
+    "    units = lt.UnitConversion(",
+    "        speed * length / viscosity,",
+    "        mach_number=spec.get('mach', 0.05),",
+    "        characteristic_length_pu=length,",
+    "        characteristic_velocity_pu=speed,",
+    "        characteristic_length_lu=shape[0] - 1,",
+    "        characteristic_density_pu=spec.get('density', 1.225)",
+    "    )",
+    "    self.solid = context.zero_tensor(shape, dtype=torch.bool)",
+    "    if indices := spec.get('solid', []):",
+    "        self.solid.view(-1)[torch.tensor(indices, device=context.device, dtype=torch.long)] = True",
+    "    super().__init__(context, shape, units, lt.D3Q19(), lt.QuadraticEquilibrium())"
+  ]
+}

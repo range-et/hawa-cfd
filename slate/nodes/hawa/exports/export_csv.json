@@ -3,7 +3,7 @@
   "name": "export_csv",
   "language": "python",
   "intent": "Reserve destination path, freeze source snapshot, write complete CSV atomically, and publish.",
-  "contract": "DESTINATIONS, DESTINATION_LOCK, validate_request, capture, field_rows, probe_rows, and load_rows are ALREADY in scope (do NOT re-import). MUST REASSIGN `request = validate_request(request)` (validate_request returns a NEW normalized dict with default 'table' and 'attribution'; ignoring its return value causes KeyError in capture!). path = Path(request['path']); destination = str(path.resolve()).casefold(). Under `with DESTINATION_LOCK:`: if destination in DESTINATIONS: raise ValueError('CSV destination is already being exported; wait or choose another path'); DESTINATIONS.add(destination). Set temporary = None. Inside try / finally (unlink temporary if not None inside inner try/finally removing destination from DESTINATIONS): if checkpoint is not None: checkpoint(0); data, meta = capture(session, request); table = request['table']; rows = field_rows(data, meta) if table == 'fields' else probe_rows(data, meta, request['points']) if table == 'probes' else load_rows(data, meta); path.parent.mkdir(parents=True, exist_ok=True); open `with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', newline='', dir=path.parent, prefix='.hawa-export.', suffix='.tmp', delete=False) as out:`: temporary = Path(out.name); writer = csv.writer(out); writer.writerow([meta['schema'], json.dumps(meta, allow_nan=False)]); writer.writerow(meta['columns']); written = 0; for number, row in enumerate(rows): if checkpoint is not None and number % 1024 == 0: checkpoint(number); writer.writerow(row); written += 1; if written != meta['rows']: raise ValueError('CSV row count changed during export'); out.flush(); os.fsync(out.fileno()). After exiting `with`: if checkpoint is not None: checkpoint(meta['rows']); os.replace(temporary, path). Set keys = ('table', 'rows', 'artifact_id', 'session', 'case_hash', 'iteration', 'local_time', 'time_origin', 'absolute_time', 'source_state', 'attribution'); return {'path': str(path), 'format': 'csv', **{key: meta[key] for key in keys}}. Keep <= 34 lines; do NOT reference bare DESTINATIONS inside test_export_csv(), keep test <= 22 lines.",
+  "contract": "Use in-scope `DESTINATION_LOCK`, `DESTINATIONS`, `validate_request`, `capture`, `field_rows`, `probe_rows`, `load_rows`.\nNormalize `destination = str(path.resolve()).casefold()`, reserve under `with DESTINATION_LOCK:` (raise `ValueError('CSV destination is already being exported; wait or choose another path')` if already present, else `DESTINATIONS.add(destination)`).\nInside `try:`: optional `checkpoint(0)`, `data, meta = capture(session, request)`, select rows iterator, `path.parent.mkdir(parents=True, exist_ok=True)`, stream CSV rows to `NamedTemporaryFile(mode='w', encoding='utf-8', newline='', dir=path.parent, prefix='.hawa-export.', suffix='.tmp', delete=False)`, flush+fsync, verify `written == meta['rows']`, optional `checkpoint(meta['rows'])`, `os.replace(temporary, path)`, return summary dict.\nUse this EXACT `finally:` block so `DESTINATIONS.discard(destination)` ALWAYS executes even when `temporary is None`:\n    finally:\n        try:\n            if temporary is not None:\n                temporary.unlink(missing_ok=True)\n        finally:\n            with DESTINATION_LOCK:\n                DESTINATIONS.discard(destination)\nKeep `export_csv` <= 42 lines and `test_export_csv` <= 16 lines.",
   "context": [
     "hawa/exports/_prelude",
     "hawa/exports/validate_request",
@@ -27,11 +27,7 @@
     "    import types",
     "    import numpy as np",
     "",
-    "    arr = {",
-    "        'velocity': np.ones((3, 3, 3, 3)),",
-    "        'pressure': np.zeros((3, 3, 3)),",
-    "        'density': np.ones((3, 3, 3))",
-    "    }",
+    "    arr = {'velocity': np.ones((3, 3, 3, 3)), 'pressure': np.zeros((3, 3, 3)), 'density': np.ones((3, 3, 3))}",
     "    ses = types.SimpleNamespace(",
     "        id='s', key='k', state='paused', lock=threading.RLock(),",
     "        fields=lambda: arr,",
@@ -58,8 +54,8 @@
   "verification": {
     "nodeId": "hawa/exports/export_csv",
     "state": "passed",
-    "timestamp": 1795823312584,
-    "sourceHash": "sha256:e1ba95ff6029f31396bd2e7467d1df9d439203f8a431623e61cef1d45d36bb15",
+    "timestamp": 1796167087829,
+    "sourceHash": "sha256:e616c1e6d6e7151e28953cf8223fe68ab4b3dfaea4b10daacfe853a5ce2ad29d",
     "pydanticValid": true,
     "testsPassed": 2,
     "testsTotal": 2,
@@ -140,10 +136,11 @@
     "        keys = ('table', 'rows', 'artifact_id', 'session', 'case_hash', 'iteration', 'local_time', 'time_origin', 'absolute_time', 'source_state', 'attribution')",
     "        return {'path': str(path), 'format': 'csv', **{key: meta[key] for key in keys}}",
     "    finally:",
-    "        if temporary is not None:",
-    "            try:",
+    "        try:",
+    "            if temporary is not None:",
     "                temporary.unlink(missing_ok=True)",
-    "            finally:",
+    "        finally:",
+    "            with DESTINATION_LOCK:",
     "                DESTINATIONS.discard(destination)"
   ]
 }

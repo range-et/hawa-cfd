@@ -1,0 +1,89 @@
+{
+  "slate": 3,
+  "name": "post_boundaries",
+  "language": "python",
+  "classOwner": "hawa/plugin/WindFlow",
+  "intent": "Property constructing post-streaming domain and obstacle boundary conditions.",
+  "contract": "MUST decorate `@property`. SlipBoundary and ExtrapolationOutlet are ALREADY globals in scope. If `self.spec.get('boundary_set')`: return `[lt.BounceBackBoundary(self.solid)]`. Set `types = self.spec.get('boundaries', ['inlet', 'outlet', 'periodic', 'periodic', 'wall', 'slip'])`; build `result = []`. For `face, kind in enumerate(types)`: if `kind == 'periodic'`: continue; `axis, side = face // 2, face % 2`; `mask = self.context.zero_tensor(self.resolution, dtype=torch.bool)`; `index = [slice(None)] * 3`; `index[axis] = -1 if side else 0`; `mask[tuple(index)] = True`. Branch `kind`: `'inlet'` -> if `self.spec.get('boundary_field')`: lazily `from hawa.boundary_data import FieldInlet; result.append(FieldInlet(self, mask))` else `result.append(lt.EquilibriumBoundaryPU(self.context, self, mask, [self.spec['speed'], 0, 0]))`; `'outlet'` -> `result.append(ExtrapolationOutlet(self))`; `'slip'` -> `result.append(SlipBoundary(self, mask, axis))`; else `result.append(lt.BounceBackBoundary(mask))`. Finally `result.append(lt.BounceBackBoundary(self.solid))`; return `result`. In test_post_boundaries() use `f = object.__new__(WindFlow); f.context = lt.Context(); f.resolution = [6, 6, 6]; f.stencil = lt.D3Q19(); f.spec = {'speed': 1.0, 'boundaries': ['wall', 'outlet', 'slip', 'wall', 'wall', 'wall']}; f.solid = f.context.zero_tensor([6, 6, 6], dtype=torch.bool)` (keep test <= 10 lines). Keep <= 28 lines.",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/SlipBoundary",
+    "hawa/plugin/ExtrapolationOutlet"
+  ],
+  "cases": [
+    {
+      "code": "import torch, lettuce as lt\nf = object.__new__(WindFlow); f.context = lt.Context(); f.resolution = [6, 6, 6]; f.stencil = lt.D3Q19(); f.spec = {'speed': 1.0, 'boundaries': ['wall', 'outlet', 'slip', 'wall', 'wall', 'wall']}; f.solid = f.context.zero_tensor([6, 6, 6], dtype=torch.bool)\nassert any(isinstance(b, ExtrapolationOutlet) for b in f.post_boundaries) and any(isinstance(b, SlipBoundary) for b in f.post_boundaries)"
+    }
+  ],
+  "check": [
+    "def test_post_boundaries():",
+    "    import torch",
+    "    import lettuce as lt",
+    "    f = object.__new__(WindFlow)",
+    "    f.context = lt.Context()",
+    "    f.resolution = [6, 6, 6]",
+    "    f.stencil = lt.D3Q19()",
+    "    f.spec = {'speed': 1.0, 'boundaries': ['wall', 'outlet', 'slip', 'wall', 'wall', 'wall']}",
+    "    f.solid = f.context.zero_tensor([6, 6, 6], dtype=torch.bool)",
+    "    boundaries = f.post_boundaries",
+    "    assert any(isinstance(b, ExtrapolationOutlet) for b in boundaries)",
+    "    assert any(isinstance(b, SlipBoundary) for b in boundaries)"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/WindFlow/post_boundaries",
+    "state": "passed",
+    "timestamp": 1796162173876,
+    "sourceHash": "sha256:e99ef37c20604c7065f3f1b6aa46f99994551921cc44335da0faf9f1062473cd",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 3
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import torch",
+    "import lettuce as lt"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/SlipBoundary",
+    "hawa/plugin/ExtrapolationOutlet"
+  ],
+  "code": [
+    "@property",
+    "def post_boundaries(self) -> Any:",
+    "    if self.spec.get('boundary_set'):",
+    "        return [lt.BounceBackBoundary(self.solid)]",
+    "    types = self.spec.get('boundaries', ['inlet', 'outlet', 'periodic', 'periodic', 'wall', 'slip'])",
+    "    result = []",
+    "    for face, kind in enumerate(types):",
+    "        if kind == 'periodic':",
+    "            continue",
+    "        axis, side = face // 2, face % 2",
+    "        mask = self.context.zero_tensor(self.resolution, dtype=torch.bool)",
+    "        index = [slice(None)] * 3",
+    "        index[axis] = -1 if side else 0",
+    "        mask[tuple(index)] = True",
+    "        if kind == 'inlet':",
+    "            if self.spec.get('boundary_field'):",
+    "                from hawa.boundary_data import FieldInlet",
+    "                result.append(FieldInlet(self, mask))",
+    "            else:",
+    "                result.append(lt.EquilibriumBoundaryPU(self.context, self, mask, [self.spec['speed'], 0, 0]))",
+    "        elif kind == 'outlet':",
+    "            result.append(ExtrapolationOutlet(self))",
+    "        elif kind == 'slip':",
+    "            result.append(SlipBoundary(self, mask, axis))",
+    "        else:",
+    "            result.append(lt.BounceBackBoundary(mask))",
+    "    result.append(lt.BounceBackBoundary(self.solid))",
+    "    return result"
+  ]
+}

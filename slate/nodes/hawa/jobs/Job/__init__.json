@@ -1,0 +1,78 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/jobs/Job",
+  "intent": "Initialize Job metadata, threading.Condition, case key, and daemon worker thread.",
+  "contract": "Set `self.request = copy.deepcopy(request)`; `self.id = str(uuid.uuid4())`; `self.condition = threading.Condition()`; `self.cancelled = False; self.paused = False; self.disposed = False; self.cleanup_pending = False`; `self.session = None; self.result = None; self.error = None; self.state = 'queued'; self.steps = 0`; `self.target = request.get('steps', 200)`; `self.key = case_key(request)`; `self.holds_device = False`; `self.thread = threading.Thread(target=self.work, name='Hawa evaluation ' + self.id[:8], daemon=True)`. Keep <= 18 lines; in test___init__() ALWAYS put `import threading` on line 1 if referencing `threading`.",
+  "context": [
+    "hawa/jobs/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "j = Job({'case': {'example': 'tgv2d-bgk', 'size': 8}, 'steps': 10})\nassert j.state == 'queued' and j.target == 10 and not j.holds_device"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import threading",
+    "    j = Job({'case': {'example': 'tgv2d-bgk', 'size': 8}, 'steps': 10})",
+    "    assert j.state == 'queued' and j.target == 10 and not j.holds_device",
+    "    assert isinstance(j.id, str) and len(j.id) == 36",
+    "    assert isinstance(j.condition, type(threading.Condition()))",
+    "    assert j.cancelled is False",
+    "    assert j.paused is False",
+    "    assert j.disposed is False",
+    "    assert j.cleanup_pending is False",
+    "    assert j.session is None",
+    "    assert j.result is None",
+    "    assert j.error is None",
+    "    assert j.steps == 0",
+    "    assert isinstance(j.thread, threading.Thread) and j.thread.daemon is True",
+    "    assert j.thread.name.startswith('Hawa evaluation ')"
+  ],
+  "verification": {
+    "nodeId": "hawa/jobs/Job/__init__",
+    "state": "passed",
+    "timestamp": 1796163864647,
+    "sourceHash": "sha256:62f394bea2eaa6f22082d8705dc9790de001989dc956e63eaf76673ad38cfad8",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import copy",
+    "import threading",
+    "import uuid"
+  ],
+  "uses": [
+    "hawa/jobs/_prelude"
+  ],
+  "code": [
+    "def __init__(self, request: Any) -> None:",
+    "    self.request = copy.deepcopy(request)",
+    "    self.id = str(uuid.uuid4())",
+    "    self.condition = threading.Condition()",
+    "    self.cancelled = False",
+    "    self.paused = False",
+    "    self.disposed = False",
+    "    self.cleanup_pending = False",
+    "    self.session = None",
+    "    self.result = None",
+    "    self.error = None",
+    "    self.state = 'queued'",
+    "    self.steps = 0",
+    "    self.target = request.get('steps', 200)",
+    "    self.key = case_key(request)",
+    "    self.holds_device = False",
+    "    self.thread = threading.Thread(target=self.work, name='Hawa evaluation ' + self.id[:8], daemon=True)"
+  ]
+}

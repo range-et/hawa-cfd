@@ -653,9 +653,11 @@ def trace(fields: Dict[str, Any], seeds: Any, steps: Any = 200, step: Any = 0.4,
 
 # slate: nodes/hawa/fields/_save_frame_file
 # intent: Atomically write frame arrays and JSON metadata to compressed NPZ via sibling temp file and os.replace.
-# contract: Call checkpoint(0). Set metadata = np.array(json.dumps(meta)); path = Path(path_val); path.parent.mkdir(parents=True, exist_ok=True); temporary = None. Inside try/finally (unlink temporary with missing_ok=True if not None and temporary.exists()): open `with tempfile.NamedTemporaryFile(mode='wb', dir=path.parent, prefix='.hawa-frame.', suffix='.tmp', delete=False) as output:` set temporary = Path(output.name); `np.savez_compressed(output, **fields, metadata=metadata)`; `output.flush()`; `os.fsync(output.fileno())`. AFTER exiting the `with` block (file closed for Windows!), call `checkpoint(0)` and `os.replace(temporary, path)`. Return {'path': str(path)}. Keep <= 18 lines; in test__save_frame_file close any np.load with `with` before TemporaryDirectory exits.
+# contract: CRITICAL: Line 1 of `_save_frame_file` MUST be `checkpoint(0)` BEFORE `metadata = np.array(json.dumps(meta))`!
+#   Call checkpoint(0). Set metadata = np.array(json.dumps(meta)); path = Path(path_val); path.parent.mkdir(parents=True, exist_ok=True); temporary = None. Inside try/finally (unlink temporary with missing_ok=True if not None and temporary.exists()): open `with tempfile.NamedTemporaryFile(mode='wb', dir=path.parent, prefix='.hawa-frame.', suffix='.tmp', delete=False) as output:` set temporary = Path(output.name); `np.savez_compressed(output, **fields, metadata=metadata)`; `output.flush()`; `os.fsync(output.fileno())`. AFTER exiting the `with` block (file closed for Windows!), call `checkpoint(0)` and `os.replace(temporary, path)`. Return {'path': str(path)}. Keep <= 18 lines; in test__save_frame_file close any np.load with `with` before TemporaryDirectory exits.
+#   CRITICAL: There MUST be TWO `checkpoint(0)` calls total: first before writing temp file, second right after closing temp file and before `os.replace(temporary, path)`.
 def _save_frame_file(fields: Dict[str, Any], meta: Dict[str, Any], path_val: Any, checkpoint: Any) -> Dict[str, str]:
-    import json
+    checkpoint(0)
     metadata = np.array(json.dumps(meta))
     path = Path(path_val)
     path.parent.mkdir(parents=True, exist_ok=True)

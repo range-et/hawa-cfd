@@ -1,0 +1,78 @@
+{
+  "slate": 3,
+  "name": "_check_entry_contract",
+  "language": "python",
+  "intent": "Verify prepared entry frame, hashes, reference values, drag axis, and body ownership.",
+  "contract": "Use module-level `domain_geometry`, `case_key`, `_geometry_hash`, and `np` directly with zero import statements inside `_check_entry_contract`. Write float literals as `0.0`.\n1) `case_origin, case_basis, _ = domain_geometry(spec)`\n2) `if not np.allclose(origin, case_origin, rtol=0.0, atol=1e-10) or not np.allclose(basis, case_basis, rtol=0.0, atol=1e-10): raise ValueError('Measurement frame must match the case physical origin and basis')`\n3) `if (case_key(spec) != candidate['case_hash'] or _geometry_hash(value['geometry']) != candidate['geometry_hash'] or any(getattr(req.identity, key) != candidate[key] for key in ('candidate_id', 'case_hash', 'geometry_hash'))): raise ValueError('Prepared geometry/case/measurement identity mismatch')`\n4) `if candidate['speed_m_s'] != spec['speed'] or req.references.speed_m_s != spec['speed'] or req.references.density_kg_m3 != spec['density']: raise ValueError('Coefficient reference speed/density must match the physical case')`\n5) `if not np.allclose(req.references.drag_axis_world, basis[0], rtol=0.0, atol=1e-10): raise ValueError('Drag axis must follow the actual +X inlet direction')`\n6) `if [body.body_id for body in req.bodies] != list(value['body_indices']) or value['selected_body_id'] not in value['body_indices']: raise ValueError('Measurement body ownership/selection mismatch')`\nKeep `_check_entry_contract` <= 20 lines and `test__check_entry_contract()` <= 14 lines; inside `test__check_entry_contract()` import `hashlib, json, types, numpy as np, pytest` and `from hawa.plugin import case_key`, compute `gh` via `hashlib.sha256`.",
+  "context": [
+    "hawa/sweep_executor/_prelude",
+    "hawa/sweep_executor/_geometry_hash"
+  ],
+  "cases": [
+    {
+      "code": "import hashlib, json, types, numpy as np, pytest\nfrom hawa.plugin import case_key\ngeom = {'vertices_m': [[0,0,0],[1,0,0],[0,1,0],[0,0,1]], 'triangles': [[0,1,2],[0,1,3],[0,2,3],[1,2,3]]}\ngh = hashlib.sha256(json.dumps(geom, sort_keys=True, separators=(',',':'), allow_nan=False).encode()).hexdigest()\nsidx = 2*36+2*6+2\nspec = {'shape':[6,6,6],'dx':1.0,'speed':1.0,'viscosity':0.05,'density':1.2,'mach':0.05,'collision':'bgk','boundaries':['inlet','outlet','wall','wall','periodic','periodic'],'solid':[sidx]}\nck = case_key(spec)\ncand = {'candidate_id':'c1','speed_m_s':1.0,'case_hash':ck,'geometry_hash':gh}\nreq = types.SimpleNamespace(identity=types.SimpleNamespace(candidate_id='c1',case_hash=ck,geometry_hash=gh), references=types.SimpleNamespace(speed_m_s=1.0,density_kg_m3=1.2,drag_axis_world=[1.0,0.0,0.0]), bodies=[types.SimpleNamespace(body_id='b')])\nval = {'geometry':geom,'body_indices':{'b':[sidx]},'selected_body_id':'b'}\n_check_entry_contract(val, cand, spec, req, np.zeros(3), np.eye(3))\nreq.references.drag_axis_world = [0.0, 1.0, 0.0]\nwith pytest.raises(ValueError, match='Drag axis'):\n    _check_entry_contract(val, cand, spec, req, np.zeros(3), np.eye(3))"
+    }
+  ],
+  "check": [
+    "def test__check_entry_contract():",
+    "    import hashlib, json, types, numpy as np, pytest",
+    "    from hawa.plugin import case_key",
+    "    geom = {'vertices_m': [[0,0,0],[1,0,0],[0,1,0],[0,0,1]], 'triangles': [[0,1,2],[0,1,3],[0,2,3],[1,2,3]]}",
+    "    gh = hashlib.sha256(json.dumps(geom, sort_keys=True, separators=(',',':'), allow_nan=False).encode()).hexdigest()",
+    "    sidx = 2*36+2*6+2",
+    "    spec = {'shape':[6,6,6],'dx':1.0,'speed':1.0,'viscosity':0.05,'density':1.2,'mach':0.05,'collision':'bgk','boundaries':['inlet','outlet','wall','wall','periodic','periodic'],'solid':[sidx]}",
+    "    ck = case_key(spec)",
+    "    cand = {'candidate_id':'c1','speed_m_s':1.0,'case_hash':ck,'geometry_hash':gh}",
+    "    req = types.SimpleNamespace(identity=types.SimpleNamespace(candidate_id='c1',case_hash=ck,geometry_hash=gh),",
+    "                                references=types.SimpleNamespace(speed_m_s=1.0,density_kg_m3=1.2,drag_axis_world=[1.0,0.0,0.0]),",
+    "                                bodies=[types.SimpleNamespace(body_id='b')])",
+    "    val = {'geometry':geom,'body_indices':{'b':[sidx]},'selected_body_id':'b'}",
+    "    _check_entry_contract(val, cand, spec, req, np.zeros(3), np.eye(3))",
+    "    req.references.drag_axis_world = [0.0, 1.0, 0.0]",
+    "    with pytest.raises(ValueError, match='Drag axis'):",
+    "        _check_entry_contract(val, cand, spec, req, np.zeros(3), np.eye(3))"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/_check_entry_contract",
+    "state": "passed",
+    "timestamp": 1796165369900,
+    "sourceHash": "sha256:247ef66c1d80f997f119119f534bd539200246c6a9ccf1b64976ee3cdb44fbdd",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import numpy as np",
+    "from hawa.boundary_data import geometry as domain_geometry",
+    "from hawa.plugin import case_key"
+  ],
+  "uses": [
+    "hawa/sweep_executor/_prelude",
+    "hawa/sweep_executor/_geometry_hash"
+  ],
+  "code": [
+    "def _check_entry_contract(value: dict, candidate: dict, spec: dict, req: Any, origin: Any, basis: Any) -> None:",
+    "    case_origin, case_basis, _ = domain_geometry(spec)",
+    "    if not np.allclose(origin, case_origin, rtol=0.0, atol=1e-10) or not np.allclose(basis, case_basis, rtol=0.0, atol=1e-10):",
+    "        raise ValueError('Measurement frame must match the case physical origin and basis')",
+    "    if (case_key(spec) != candidate['case_hash'] or _geometry_hash(value['geometry']) != candidate['geometry_hash'] or",
+    "        any(getattr(req.identity, key) != candidate[key] for key in ('candidate_id', 'case_hash', 'geometry_hash'))):",
+    "        raise ValueError('Prepared geometry/case/measurement identity mismatch')",
+    "    if (candidate['speed_m_s'] != spec['speed'] or req.references.speed_m_s != spec['speed'] or",
+    "        req.references.density_kg_m3 != spec['density']):",
+    "        raise ValueError('Coefficient reference speed/density must match the physical case')",
+    "    if not np.allclose(req.references.drag_axis_world, case_basis[0], rtol=0.0, atol=1e-10):",
+    "        raise ValueError('Drag axis must follow the actual +X inlet direction')",
+    "    body_ids = [body.body_id for body in req.bodies]",
+    "    if body_ids != list(value['body_indices']) or value['selected_body_id'] not in value['body_indices']:",
+    "        raise ValueError('Measurement body ownership/selection mismatch')"
+  ]
+}

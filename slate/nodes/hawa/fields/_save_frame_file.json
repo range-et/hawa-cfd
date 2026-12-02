@@ -3,7 +3,7 @@
   "name": "_save_frame_file",
   "language": "python",
   "intent": "Atomically write frame arrays and JSON metadata to compressed NPZ via sibling temp file and os.replace.",
-  "contract": "Call checkpoint(0). Set metadata = np.array(json.dumps(meta)); path = Path(path_val); path.parent.mkdir(parents=True, exist_ok=True); temporary = None. Inside try/finally (unlink temporary with missing_ok=True if not None and temporary.exists()): open `with tempfile.NamedTemporaryFile(mode='wb', dir=path.parent, prefix='.hawa-frame.', suffix='.tmp', delete=False) as output:` set temporary = Path(output.name); `np.savez_compressed(output, **fields, metadata=metadata)`; `output.flush()`; `os.fsync(output.fileno())`. AFTER exiting the `with` block (file closed for Windows!), call `checkpoint(0)` and `os.replace(temporary, path)`. Return {'path': str(path)}. Keep <= 18 lines; in test__save_frame_file close any np.load with `with` before TemporaryDirectory exits.",
+  "contract": "CRITICAL: Line 1 of `_save_frame_file` MUST be `checkpoint(0)` BEFORE `metadata = np.array(json.dumps(meta))`!\nCall checkpoint(0). Set metadata = np.array(json.dumps(meta)); path = Path(path_val); path.parent.mkdir(parents=True, exist_ok=True); temporary = None. Inside try/finally (unlink temporary with missing_ok=True if not None and temporary.exists()): open `with tempfile.NamedTemporaryFile(mode='wb', dir=path.parent, prefix='.hawa-frame.', suffix='.tmp', delete=False) as output:` set temporary = Path(output.name); `np.savez_compressed(output, **fields, metadata=metadata)`; `output.flush()`; `os.fsync(output.fileno())`. AFTER exiting the `with` block (file closed for Windows!), call `checkpoint(0)` and `os.replace(temporary, path)`. Return {'path': str(path)}. Keep <= 18 lines; in test__save_frame_file close any np.load with `with` before TemporaryDirectory exits.\nCRITICAL: There MUST be TWO `checkpoint(0)` calls total: first before writing temp file, second right after closing temp file and before `os.replace(temporary, path)`.",
   "cases": [
     {
       "code": "import pathlib, tempfile, numpy as np\nwith tempfile.TemporaryDirectory() as td:\n    out = _save_frame_file({'pressure': np.zeros((3,3,3))}, {'case': {}}, pathlib.Path(td) / 'out.npz', lambda _n: None)\n    assert pathlib.Path(out['path']).exists()"
@@ -11,26 +11,38 @@
   ],
   "check": [
     "def test__save_frame_file():",
-    "    import pathlib, tempfile, numpy as np",
+    "    import pathlib",
+    "    import tempfile",
+    "    import numpy as np",
+    "    ",
+    "    def dummy_checkpoint(_n):",
+    "        pass",
+    "    ",
     "    with tempfile.TemporaryDirectory() as td:",
-    "        out = _save_frame_file({'pressure': np.zeros((3,3,3))}, {'case': {}}, pathlib.Path(td) / 'out.npz', lambda _n: None)",
+    "        out = _save_frame_file(",
+    "            {'pressure': np.zeros((3, 3, 3))},",
+    "            {'case': {}},",
+    "            pathlib.Path(td) / 'out.npz',",
+    "            dummy_checkpoint",
+    "        )",
     "        assert pathlib.Path(out['path']).exists()",
     "        with np.load(out['path']) as data:",
     "            assert 'pressure' in data",
-    "            assert np.allclose(data['pressure'], np.zeros((3,3,3)))"
+    "            assert 'metadata' in data",
+    "            assert np.allclose(data['pressure'], np.zeros((3, 3, 3)))"
   ],
   "verification": {
     "nodeId": "hawa/fields/_save_frame_file",
     "state": "passed",
-    "timestamp": 1795806994950,
-    "sourceHash": "sha256:d2400d89a1feeff5342851a1fe9c86e8d3efd738086f091e981602ee8b736cef",
+    "timestamp": 1796168128210,
+    "sourceHash": "sha256:cd296dd83b28feff3a608f1eff9ef95213632c839e37069c61fc5aef39f7bbdb",
     "pydanticValid": true,
     "testsPassed": 2,
     "testsTotal": 2,
     "diagnostics": [
       "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
     ],
-    "retryCount": 1
+    "retryCount": 2
   },
   "describedBy": "human",
   "locked": false,
@@ -46,7 +58,7 @@
   ],
   "code": [
     "def _save_frame_file(fields: Dict[str, Any], meta: Dict[str, Any], path_val: Any, checkpoint: Any) -> Dict[str, str]:",
-    "    import json",
+    "    checkpoint(0)",
     "    metadata = np.array(json.dumps(meta))",
     "    path = Path(path_val)",
     "    path.parent.mkdir(parents=True, exist_ok=True)",

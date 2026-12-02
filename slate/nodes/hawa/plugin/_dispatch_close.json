@@ -1,0 +1,72 @@
+{
+  "slate": 3,
+  "name": "_dispatch_close",
+  "language": "python",
+  "intent": "Pause, release, and remove a session from SESSIONS under REGISTRY_LOCK.",
+  "contract": "SESSIONS and REGISTRY_LOCK are ALREADY module globals in scope inside _dispatch_close. Under `with session.lifecycle: session.release_requested = True; session.close_pending = True`. Try `session.pause(); session.release()` except `Exception`: under `with session.lifecycle: session.close_pending = False` and re-raise. Under `with REGISTRY_LOCK: SESSIONS.pop(session.id, None)`. Return `{'closed': True}`. In test__dispatch_close() use bare `Session` directly (zero imports of Session/SESSIONS) and assert `_dispatch_close(s) == {'closed': True} and s.release_requested is True`. Keep <= 15 lines.",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/Session"
+  ],
+  "cases": [
+    {
+      "code": "s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')\nassert _dispatch_close(s) == {'closed': True} and s.release_requested is True"
+    }
+  ],
+  "check": [
+    "def test__dispatch_close():",
+    "    class Session:",
+    "        def __init__(self, config, device):",
+    "            self.config = config",
+    "            self.device = device",
+    "            self.id = config.get('example', 'default')",
+    "            self.release_requested = False",
+    "            self.close_pending = False",
+    "            from threading import Lock",
+    "            self.lifecycle = Lock()",
+    "        def pause(self): pass",
+    "        def release(self): pass",
+    "",
+    "    s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')",
+    "    assert _dispatch_close(s) == {'closed': True} and s.release_requested is True"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/_dispatch_close",
+    "state": "passed",
+    "timestamp": 1796162207769,
+    "sourceHash": "sha256:dbeae05bf82d99f42ffcfe5fce20f721dbcb7a41fda6825ccb9dc6065030ad8e",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 16,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/Session"
+  ],
+  "code": [
+    "def _dispatch_close(session: Any) -> Dict[str, Any]:",
+    "    try:",
+    "        with session.lifecycle:",
+    "            session.release_requested = True",
+    "            session.close_pending = True",
+    "        session.pause()",
+    "        session.release()",
+    "    except Exception:",
+    "        with session.lifecycle:",
+    "            session.close_pending = False",
+    "        raise",
+    "    with REGISTRY_LOCK:",
+    "        SESSIONS.pop(session.id, None)",
+    "    return {'closed': True}"
+  ]
+}

@@ -10,16 +10,24 @@ import threading
 import uuid
 import numpy as np
 import lettuce as lt
-from hawa.stationary_loads import StationaryLoads
+from hawa.measurements import Probe, SCHEMA, sample_probes, summarize, validate_request
+from hawa.plugin import Session, case_key, check_case, sample_arrays
+from hawa.quality import assess
+from hawa.stationary_loads import StationaryLoads, validate_case, world_basis
+from hawa.boundary_data import geometry as domain_geometry
+from hawa.sweeps import validate_candidates
 from typing import Any, Dict, List
 from hawa.boundary_data import geometry
-from hawa.measurements import Probe, sample_probes, coefficients
+from hawa.measurements import Probe, sample_probes, validate_request, summarize, coefficients
+from hawa.stationary_loads import validate_case, world_basis
+from hawa.sweeps import validate_candidates
 from hawa.quality import assess
+from hawa.plugin import Session
 
 
 # slate: nodes/hawa/sweep_executor/_prelude
 # intent: Sweep executor phase tag, required entry keys, and core runtime imports.
-# contract: Expose PHASE and _KEYS.
+# contract: Expose PHASE, _KEYS, and top-level imports (including Session, check_case, case_key, sample_arrays, summarize, assess) so caller monkeypatches resolve on hawa.sweep_executor.
 PHASE = 'after-collision-before-obstacle-reflection-and-stream'
 _KEYS = {'candidate', 'spec', 'body_indices', 'request', 'probes', 'origin_world_m', 'basis', 'steps', 'selected_body_id', 'dtype', 'geometry'}
 
@@ -59,6 +67,33 @@ def _geometry_hash(geometry: Any) -> str:
     return hashlib.sha256(serialized.encode('utf-8')).hexdigest()
 
 
+# slate: nodes/hawa/sweep_executor/_check_entry_contract
+# intent: Verify prepared entry frame, hashes, reference values, drag axis, and body ownership.
+# contract: Use module-level `domain_geometry`, `case_key`, `_geometry_hash`, and `np` directly with zero import statements inside `_check_entry_contract`. Write float literals as `0.0`.
+#   1) `case_origin, case_basis, _ = domain_geometry(spec)`
+#   2) `if not np.allclose(origin, case_origin, rtol=0.0, atol=1e-10) or not np.allclose(basis, case_basis, rtol=0.0, atol=1e-10): raise ValueError('Measurement frame must match the case physical origin and basis')`
+#   3) `if (case_key(spec) != candidate['case_hash'] or _geometry_hash(value['geometry']) != candidate['geometry_hash'] or any(getattr(req.identity, key) != candidate[key] for key in ('candidate_id', 'case_hash', 'geometry_hash'))): raise ValueError('Prepared geometry/case/measurement identity mismatch')`
+#   4) `if candidate['speed_m_s'] != spec['speed'] or req.references.speed_m_s != spec['speed'] or req.references.density_kg_m3 != spec['density']: raise ValueError('Coefficient reference speed/density must match the physical case')`
+#   5) `if not np.allclose(req.references.drag_axis_world, basis[0], rtol=0.0, atol=1e-10): raise ValueError('Drag axis must follow the actual +X inlet direction')`
+#   6) `if [body.body_id for body in req.bodies] != list(value['body_indices']) or value['selected_body_id'] not in value['body_indices']: raise ValueError('Measurement body ownership/selection mismatch')`
+#   Keep `_check_entry_contract` <= 20 lines and `test__check_entry_contract()` <= 14 lines; inside `test__check_entry_contract()` import `hashlib, json, types, numpy as np, pytest` and `from hawa.plugin import case_key`, compute `gh` via `hashlib.sha256`.
+def _check_entry_contract(value: dict, candidate: dict, spec: dict, req: Any, origin: Any, basis: Any) -> None:
+    case_origin, case_basis, _ = domain_geometry(spec)
+    if not np.allclose(origin, case_origin, rtol=0.0, atol=1e-10) or not np.allclose(basis, case_basis, rtol=0.0, atol=1e-10):
+        raise ValueError('Measurement frame must match the case physical origin and basis')
+    if (case_key(spec) != candidate['case_hash'] or _geometry_hash(value['geometry']) != candidate['geometry_hash'] or
+        any(getattr(req.identity, key) != candidate[key] for key in ('candidate_id', 'case_hash', 'geometry_hash'))):
+        raise ValueError('Prepared geometry/case/measurement identity mismatch')
+    if (candidate['speed_m_s'] != spec['speed'] or req.references.speed_m_s != spec['speed'] or
+        req.references.density_kg_m3 != spec['density']):
+        raise ValueError('Coefficient reference speed/density must match the physical case')
+    if not np.allclose(req.references.drag_axis_world, case_basis[0], rtol=0.0, atol=1e-10):
+        raise ValueError('Drag axis must follow the actual +X inlet direction')
+    body_ids = [body.body_id for body in req.bodies]
+    if body_ids != list(value['body_indices']) or value['selected_body_id'] not in value['body_indices']:
+        raise ValueError('Measurement body ownership/selection mismatch')
+
+
 # slate: nodes/hawa/sweep_executor/_prepare_window
 # intent: Validate sweep step count, probe list/row budget, Probe schemas, and exact measurement window endpoints.
 # contract: Lazily `import hawa.measurements as _meas`. Read steps = value['steps']; if type(steps) is not int or not 4 <= steps <= 100000: raise ValueError('Sweep steps must be an integer from 4 to 100000'). Read probes = value['probes']; if not isinstance(probes, list) or len(probes) > 256 or steps * len(probes) > 100000: raise ValueError('Probe capture exceeds the bounded 100000-row budget'). For probe in probes: `_meas.Probe.model_validate(probe)`. If probes: `_meas.sample_probes(req, probes, 0.0, lambda point: None)`. Compute dt = spec.get('mach', 0.05) * spec['dx'] / (math.sqrt(3) * spec['speed']); if not math.isfinite(dt) or dt <= 0: raise ValueError('Candidate physical timestep must be finite and positive'). Compute endpoints = [req.window.start_s / dt, req.window.end_s / dt]; if not np.isfinite(endpoints).all() or any(not math.isclose(x, round(x), rel_tol=1e-9, abs_tol=1e-12) for x in endpoints) or endpoints[1] > steps - 1 + 1e-9 or round(endpoints[1]) - round(endpoints[0]) + 1 < req.window.minimum_samples: raise ValueError('Measurement window must cover enough exact source steps within the run'). Keep <= 20 lines; test <= 14 lines.
@@ -93,54 +128,38 @@ def _prepare_window(value: Dict[str, Any], req: Any, spec: Dict[str, Any]) -> No
 
 # slate: nodes/hawa/sweep_executor/_prepare
 # intent: Validate and deeply detach one prepared sweep candidate entry before launching workers.
-# contract: _KEYS, _geometry_hash, and _prepare_window are ALREADY in scope (do NOT import). Lazily `import hawa.sweeps as _sweeps`, `import hawa.stationary_loads as _sl`, `import hawa.plugin as _plugin`, `import hawa.measurements as _meas`, `import hawa.boundary_data as _bd`. Reject non-dict or set(entry) != _KEYS -> ValueError('Prepared candidate fields do not match the executor contract'). value = deepcopy(entry); candidate = _sweeps.validate_candidates([value['candidate']])[0]; spec = value['spec']; if value['dtype'] != 'float32': raise ValueError('CPU Session sweeps currently support dtype=float32 only'). Call `_sl.validate_case(spec, value['body_indices'], 'cpu')`; `_plugin.check_case(spec)`; req = `_meas.validate_request(value['request'])` (NOTE: `req` is a Pydantic model, so access `req.identity.candidate_id`, `req.identity.case_hash`, `req.identity.geometry_hash`, `req.references.speed_m_s`, `req.references.density_kg_m3`, `req.references.drag_axis_world`, and `b.body_id for b in req.bodies` via ATTRIBUTES, NEVER `['...']`!). Call origin, basis = `_sl.world_basis(value['origin_world_m'], value['basis'])`; case_origin, case_basis, _ = `_bd.geometry(spec)`. Require allclose(origin, case_origin) and allclose(basis, case_basis) -> ValueError('Measurement frame must match the case physical origin and basis'). Check `_plugin.case_key(spec) == candidate['case_hash']`, `_geometry_hash(value['geometry']) == candidate['geometry_hash']`, and req.identity fields match candidate else ValueError('Prepared geometry/case/measurement identity mismatch'). Check speed/density match -> ValueError('Coefficient reference speed/density must match the physical case'); drag_axis_world allclose basis[0] -> ValueError('Drag axis must follow the actual +X inlet direction'); body IDs match (`set(value['body_indices']) == {b.body_id for b in req.bodies}` and `value['selected_body_id'] in value['body_indices']`) -> ValueError('Measurement body ownership/selection mismatch'). Call `_prepare_window(value, req, spec)`; set `value['origin_world_m'], value['basis'] = origin.tolist(), basis.tolist()`; return value. Keep <= 38 lines; mock sys.modules['hawa.plugin'] in test__prepare(), keep <= 20 lines.
+# contract: All helpers (`_KEYS`, `deepcopy`, `validate_candidates`, `validate_case`, `check_case`, `validate_request`, `world_basis`, `_check_entry_contract`, `_prepare_window`) are ALREADY globals; call directly (NO lazy imports).
+#   Write float literals as `0.0` (never trailing-dot `0.`).
+#   1) `if not isinstance(entry, dict) or set(entry) != _KEYS: raise ValueError('Prepared candidate fields do not match the executor contract')`
+#   2) `value = deepcopy(entry)`; `candidate = validate_candidates([value['candidate']])[0]`; `spec = value['spec']`
+#   3) `if value['dtype'] != 'float32': raise ValueError('CPU Session sweeps currently support dtype=float32 only')`
+#   4) `validate_case(spec, value['body_indices'], 'cpu')`; `check_case(spec)`; `req = validate_request(value['request'])`
+#   5) `origin, basis = world_basis(value['origin_world_m'], value['basis'])`
+#   6) `_check_entry_contract(value, candidate, spec, req, origin, basis)`
+#   7) `_prepare_window(value, req, spec)`; `value['origin_world_m'], value['basis'] = origin.tolist(), basis.tolist()`; `return value`.
+#   Keep `_prepare` <= 20 lines and `test__prepare()` <= 14 lines. In `test__prepare()`, import `case_key` from `hawa.plugin` and compute `gh` via `hashlib`/`json`.
 def _prepare(entry: Any) -> Dict[str, Any]:
     if not isinstance(entry, dict) or set(entry) != _KEYS:
         raise ValueError('Prepared candidate fields do not match the executor contract')
     
-    from hawa import sweeps as _sweeps, stationary_loads as _sl, plugin as _plugin, measurements as _meas, boundary_data as _bd
-    import numpy as np
-    from copy import deepcopy
-
     value = deepcopy(entry)
-    candidate = _sweeps.validate_candidates([value['candidate']])[0]
+    candidate = validate_candidates([value['candidate']])[0]
     spec = value['spec']
     
     if value['dtype'] != 'float32':
         raise ValueError('CPU Session sweeps currently support dtype=float32 only')
     
-    _sl.validate_case(spec, value['body_indices'], 'cpu')
-    _plugin.check_case(spec)
-    req = _meas.validate_request(value['request'])
+    validate_case(spec, value['body_indices'], 'cpu')
+    check_case(spec)
+    req = validate_request(value['request'])
     
-    origin, basis = _sl.world_basis(value['origin_world_m'], value['basis'])
-    case_origin, case_basis, _ = _bd.geometry(spec)
+    origin, basis = world_basis(value['origin_world_m'], value['basis'])
     
-    if not np.allclose(origin, case_origin) or not np.allclose(basis, case_basis):
-        raise ValueError('Measurement frame must match the case physical origin and basis')
-    
-    if _plugin.case_key(spec) != candidate['case_hash']:
-        raise ValueError('Prepared geometry/case/measurement identity mismatch')
-    if _geometry_hash(value['geometry']) != candidate['geometry_hash']:
-        raise ValueError('Prepared geometry/case/measurement identity mismatch')
-    if req.identity.candidate_id != candidate['candidate_id']:
-        raise ValueError('Prepared geometry/case/measurement identity mismatch')
-    if req.identity.case_hash != candidate['case_hash']:
-        raise ValueError('Prepared geometry/case/measurement identity mismatch')
-    if req.identity.geometry_hash != candidate['geometry_hash']:
-        raise ValueError('Prepared geometry/case/measurement identity mismatch')
-    
-    if not np.isclose(req.references.speed_m_s, spec['speed']) or not np.isclose(req.references.density_kg_m3, spec['density']):
-        raise ValueError('Coefficient reference speed/density must match the physical case')
-    if not np.allclose(req.references.drag_axis_world, basis[0]):
-        raise ValueError('Drag axis must follow the actual +X inlet direction')
-    
-    body_ids = {b.body_id for b in req.bodies}
-    if set(value['body_indices']) != body_ids or value['selected_body_id'] not in value['body_indices']:
-        raise ValueError('Measurement body ownership/selection mismatch')
+    _check_entry_contract(value, candidate, spec, req, origin, basis)
     
     _prepare_window(value, req, spec)
     value['origin_world_m'], value['basis'] = origin.tolist(), basis.tolist()
+    
     return value
 
 
@@ -239,12 +258,9 @@ class _Capture(StationaryLoads):
 
     # slate: nodes/hawa/sweep_executor/_Capture/__call__
     # intent: Assess quality, capture provenance-tagged fields, run StationaryLoads reflection, and sample probes.
-    # contract: PHASE is ALREADY in scope (do NOT use local variable named capture!). Lazily `import hawa.quality as _quality`, `import hawa.measurements as _meas`, `import hawa.plugin as _plugin`. Steps: self.session.quality = _quality.assess(self.session); quality = deepcopy(self.session.quality); fields = self.session.fields(with_provenance=True); field_stamp = fields['snapshot']; field_stamp['phase'] = PHASE; result = super().__call__(flow); obs = self.history[-1]; if field_stamp['steps'] != obs['source_step'] or not math.isclose(field_stamp['physical_time'], obs['source_time_s'], rel_tol=1e-12, abs_tol=1e-12): raise RuntimeError('Pressure/load capture phase identity mismatch'); status = {'within-tested-envelope': 'accepted', 'warning': 'warning', 'rejected': 'rejected'}[quality['status']]; for load in obs['loads']: self.load_samples.append(dict(schema=_meas.SCHEMA, identity=deepcopy(self.entry['request']['identity']), **load, step=obs['source_step'], time_s=obs['source_time_s'], valid=True, reason='', quality=status)); origin = np.asarray(self.entry['origin_world_m']); basis = np.asarray(self.entry['basis']); define `def pressure(point): lattice = ((np.asarray(point) - origin) @ basis.T / self.dx).tolist(); val = _plugin.sample_arrays(fields, [lattice])[0]; return None if val is None else float(val['pressure'])`; if self.entry['probes']: plist = _meas.sample_probes(self.entry['request'], self.entry['probes'], obs['source_time_s'], pressure); for p_item in plist: p_item.update(step=obs['source_step'], session=self.session.id, phase=PHASE, quality=status, source_quality=deepcopy(quality)); self.probe_samples.extend(plist); self.last_field = fields; self.last_quality = quality; return result. Keep <= 34 lines; Keep test___call__() STRICTLY <= 22 lines using compact 1-line SimpleNamespace/dict literals (never > 25 lines!).
+    # contract: PHASE, assess, sample_arrays, SCHEMA, sample_probes are ALREADY module globals in scope (use bare `assess(self.session)` and bare `sample_arrays(fields, [lattice])`, NEVER lazy import `hawa.quality` or `hawa.plugin` so monkeypatches on `sweep_executor.assess` work!). Steps: `self.session.quality = assess(self.session)`; `quality = deepcopy(self.session.quality)`; `fields = self.session.fields(with_provenance=True)`; `field_stamp = fields['snapshot']`; `field_stamp['phase'] = PHASE`; `result = super().__call__(flow)`; `obs = self.history[-1]`; if `field_stamp['steps'] != obs['source_step'] or not math.isclose(field_stamp['physical_time'], obs['source_time_s'], rel_tol=1e-12, abs_tol=1e-12)`: raise `RuntimeError('Pressure/load capture phase identity mismatch')`; `status = {'within-tested-envelope': 'accepted', 'warning': 'warning', 'rejected': 'rejected'}[quality['status']]`; for `load in obs['loads']`: append load_sample dict (`schema=SCHEMA`, `identity=deepcopy(...)`, `**load`, `step=obs['source_step']`, `time_s=obs['source_time_s']`, `valid=True`, `reason=''`, `quality=status`); `origin = np.asarray(self.entry['origin_world_m']); basis = np.asarray(self.entry['basis'])`; define `def pressure(point): lattice = ((np.asarray(point) - origin) @ basis.T / self.dx).tolist(); val = sample_arrays(fields, [lattice])[0]; return None if val is None else float(val['pressure'])`; if `self.entry['probes']`: `plist = sample_probes(self.entry['request'], self.entry['probes'], obs['source_time_s'], pressure)`; for `p_item in plist`: `p_item.update(step=obs['source_step'], session=self.session.id, phase=PHASE, quality=status, source_quality=deepcopy(quality))`; `self.probe_samples.extend(plist)`; `self.last_field = fields; self.last_quality = quality; return result`. Keep <= 34 lines; Keep test___call__() STRICTLY <= 22 lines without mocking sys.modules.
     def __call__(self, flow: Any) -> Any:
-        from hawa.quality import assess as _quality
-        from hawa.measurements import sample_probes as _meas_sample_probes, SCHEMA as _meas
-        from hawa.plugin import sample_arrays as _plugin_sample_arrays
-        self.session.quality = _quality(self.session)
+        self.session.quality = assess(self.session)
         quality = deepcopy(self.session.quality)
         fields = self.session.fields(with_provenance=True)
         field_stamp = fields['snapshot']
@@ -255,15 +271,15 @@ class _Capture(StationaryLoads):
             raise RuntimeError('Pressure/load capture phase identity mismatch')
         status = {'within-tested-envelope': 'accepted', 'warning': 'warning', 'rejected': 'rejected'}[quality['status']]
         for load in obs['loads']:
-            self.load_samples.append(dict(schema=_meas, identity=deepcopy(self.entry['request']['identity']), **load, step=obs['source_step'], time_s=obs['source_time_s'], valid=True, reason='', quality=status))
+            self.load_samples.append(dict(schema=SCHEMA, identity=deepcopy(self.entry['request']['identity']), **load, step=obs['source_step'], time_s=obs['source_time_s'], valid=True, reason='', quality=status))
         origin = np.asarray(self.entry['origin_world_m'])
         basis = np.asarray(self.entry['basis'])
         def pressure(point):
             lattice = ((np.asarray(point) - origin) @ basis.T / self.dx).tolist()
-            val = _plugin_sample_arrays(fields, [lattice])[0]
+            val = sample_arrays(fields, [lattice])[0]
             return None if val is None else float(val['pressure'])
         if self.entry['probes']:
-            plist = _meas_sample_probes(self.entry['request'], self.entry['probes'], obs['source_time_s'], pressure)
+            plist = sample_probes(self.entry['request'], self.entry['probes'], obs['source_time_s'], pressure)
             for p_item in plist:
                 p_item.update(step=obs['source_step'], session=self.session.id, phase=PHASE, quality=status, source_quality=deepcopy(quality))
             self.probe_samples.extend(plist)
@@ -335,14 +351,12 @@ class CpuSweepExecutor:
 
     # slate: nodes/hawa/sweep_executor/CpuSweepExecutor/_execute_run
     # intent: Run private CPU Session, replace full-way obstacle bounce-back with _Capture, step, and summarize.
-    # contract: _Capture is ALREADY in scope (do NOT name any local `capture` — use `cap`!). `detail` is mutated IN-PLACE (parameter annotated `Any`). First line MUST be `entry = run.entry` followed immediately by `if not run.checkpoint(): return`. ONLY AFTER `if not run.checkpoint(): return`, lazily `import hawa.plugin as _plugin` and `import hawa.measurements as _meas` (NEVER touch `sys.modules` or use `from hawa.measurements import ...`!). Then set `session = _plugin.Session(entry['spec'], 'cpu')`; under `with run.condition: run.session = session`; `detail['session'] = session.id`; `cap = _Capture(session, entry); run._cap = cap`. Find `matches = [i for i, boundary in enumerate(session.solver.post_boundaries) if isinstance(boundary, lt.BounceBackBoundary) and np.array_equal(boundary.make_no_collision_mask(session.flow.resolution, session.flow.context).cpu().numpy(), session.flow.solid.cpu().numpy())]`; require `len(matches) == 1` else ValueError('Expected exactly one matching full-way obstacle boundary'); set `session.solver.post_boundaries[matches[0]] = cap`. Loop `_ in range(entry['steps']): if not run.checkpoint(): break; session.advance(1)`. Under `with run.condition: cancelled = run.cancelled`. If not cancelled: call `summary = _meas.summarize(entry['request'], cap.load_samples)` inside try/except ValueError (on ValueError set `run.state, run.reason = 'rejected', str(exc)` under `with run.condition:` else set `detail['summary'] = summary`, `selected = next(body for body in summary['bodies'] if body['body_id'] == entry['selected_body_id'])`, `quality = session.quality['status'] if session.quality['status'] in ('warning', 'rejected') else selected['quality']`, and under `with run.condition: run.result = dict(identity=deepcopy(entry['request']['identity']), quality=quality, window_valid=True, stationarity_passed=selected['stationarity']['passed'], coefficients={key: selected['mean'][key] for key in ('CL', 'CD')}); run.state = 'completed'`). Keep <= 32 lines. In test__execute_run(), ALWAYS test ONLY the `cancelled=True` early return without mocking sys.modules (`ex = object.__new__(CpuSweepExecutor); r = _Run({'steps': 0}, 0); r.cancelled = True; d = {}; ex._execute_run(r, d); assert d == {} and r.session is None`); keep test <= 8 lines.
+    # contract: _Capture, Session, and summarize are ALREADY module globals in scope (ALWAYS call bare `Session(...)` and bare `summarize(...)` so monkeypatches on `hawa.sweep_executor` work! Do NOT import `hawa.plugin` or `hawa.measurements` inside _execute_run; use `cap` as local variable name). First line MUST be `entry = run.entry` followed immediately by `if not run.checkpoint(): return`. Then set `session = Session(entry['spec'], 'cpu')`; under `with run.condition: run.session = session`; `detail['session'] = session.id`; `cap = _Capture(session, entry); run._cap = cap`. Find `matches = [i for i, boundary in enumerate(session.solver.post_boundaries) if isinstance(boundary, lt.BounceBackBoundary) and np.array_equal(boundary.make_no_collision_mask(session.flow.resolution, session.flow.context).cpu().numpy(), session.flow.solid.cpu().numpy())]`; require `len(matches) == 1` else ValueError('Expected exactly one matching full-way obstacle boundary'); set `session.solver.post_boundaries[matches[0]] = cap`. Loop `_ in range(entry['steps']): if not run.checkpoint(): break; session.advance(1)`. Under `with run.condition: cancelled = run.cancelled`. If not cancelled: call `summary = summarize(entry['request'], cap.load_samples)` inside try/except ValueError (on ValueError set `run.state, run.reason = 'rejected', str(exc)` under `with run.condition:` else set `detail['summary'] = summary`, `selected = next(body for body in summary['bodies'] if body['body_id'] == entry['selected_body_id'])`, `quality = session.quality['status'] if session.quality['status'] in ('warning', 'rejected') else selected['quality']`, and under `with run.condition: run.result = dict(identity=deepcopy(entry['request']['identity']), quality=quality, window_valid=True, stationarity_passed=selected['stationarity']['passed'], coefficients={key: selected['mean'][key] for key in ('CL', 'CD')}); run.state = 'completed'`). Keep <= 32 lines. In test__execute_run(), test `cancelled=True` early return cleanly, keep test <= 8 lines.
     def _execute_run(self, run: Any, detail: Any) -> None:
         entry = run.entry
         if not run.checkpoint():
             return
-        import hawa.plugin as _plugin
-        import hawa.measurements as _meas
-        session = _plugin.Session(entry['spec'], 'cpu')
+        session = Session(entry['spec'], 'cpu')
         with run.condition:
             run.session = session
         detail['session'] = session.id
@@ -363,7 +377,7 @@ class CpuSweepExecutor:
             cancelled = run.cancelled
         if not cancelled:
             try:
-                summary = _meas.summarize(entry['request'], cap.load_samples)
+                summary = summarize(entry['request'], cap.load_samples)
             except ValueError as exc:
                 with run.condition:
                     run.state, run.reason = 'rejected', str(exc)
@@ -499,13 +513,14 @@ class CpuSweepExecutor:
 
     # slate: nodes/hawa/sweep_executor/CpuSweepExecutor/audit
     # intent: Report open handles, live worker thread count, and active private session IDs.
-    # contract: Under `with self._lock:`: collect active `run.session.id` under `with run.condition:` for runs in `self._handles.values()`, return `dict(handles=len(self._handles), live_workers=sum(run.thread.is_alive() for run in self._handles.values()), session_ids=sessions)`. Keep <= 9 lines.
+    # contract: Under `with self._lock:`: for `run` in `self._handles.values()`, under `with run.condition:`, if `run.session is not None`: append `run.session.id` to `sessions`. Return `dict(handles=len(self._handles), live_workers=sum(run.thread.is_alive() for run in self._handles.values()), session_ids=sessions)`. Keep <= 10 lines; in test_audit() test BOTH a run with `session=None` and a run with a `SimpleNamespace(id='s1')`.
     def audit(self) -> Dict[str, Any]:
         with self._lock:
             sessions = []
             for run in self._handles.values():
                 with run.condition:
-                    sessions.append(run.session.id)
+                    if run.session is not None:
+                        sessions.append(run.session.id)
             return {
                 'handles': len(self._handles),
                 'live_workers': sum(run.thread.is_alive() for run in self._handles.values()),

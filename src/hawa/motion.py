@@ -148,6 +148,17 @@ class MotionEvaluation(Payload):
     body_id: Optional[Annotated[StrictStr, Field(min_length=1)]] = Field(None, description='Default: the first moving body')
 
 
+# slate: nodes/hawa/motion/_rodrigues
+# intent: Compute 3x3 Rodrigues rotation matrix from a unit axis and rotation angle.
+# contract: If `angle == 0.0`: return `np.eye(3)`. Set `x, y, z = axis`; `K = np.array([[0.0, -z, y], [z, 0.0, -x], [-y, x, 0.0]])`; return `np.eye(3) + math.sin(angle) * K + (1.0 - math.cos(angle)) * (K @ K)`. Keep `_rodrigues` <= 10 lines and `test__rodrigues()` <= 8 lines (import `math, numpy as np` inside test).
+def _rodrigues(axis: np.ndarray, angle: float) -> np.ndarray:
+    if angle == 0.0:
+        return np.eye(3)
+    x, y, z = axis
+    K = np.array([[0.0, -z, y], [z, 0.0, -x], [-y, x, 0.0]])
+    return np.eye(3) + math.sin(angle) * K + (1.0 - math.cos(angle)) * (K @ K)
+
+
 # slate: nodes/hawa/motion/check
 # intent: Validate payload against a Pydantic model in Python mode and raise a single concise ValueError.
 # contract: Try returning model.model_validate(payload); except ValidationError as error: extract first = error.errors()[0], where = '.'.join(str(part) for part in first['loc']), reason = str(first['ctx']['error']) if first['type'] == 'value_error' else first['msg'], raise ValueError(label + (' ' + where if where else '') + ': ' + reason) from error. Keep <= 8 lines; in test_check pass a real Payload subclass like Motion, test valid dict and ValueError.
@@ -163,15 +174,26 @@ def check(model: Any, payload: Any, label: str) -> Any:
 
 # slate: nodes/hawa/motion/pose
 # intent: Compute rigid-body pivot, Rodrigues rotation matrix, linear velocity, and angular velocity at time t.
-# contract: Read m = body.get('motion', {}), kind = m.get('type', 'fixed'), axis = np.asarray(m.get('axis', [1.0, 0.0, 0.0]), float); normalize axis /= np.linalg.norm(axis). Let ramp = float(m.get('ramp', 0.0)), t = max(0.0, float(time)). EXACT ramp formula: if ramp > 0.0 and t < ramp: r = 0.5 * (1.0 - math.cos(math.pi * t / ramp)); dr = 0.5 * math.pi / ramp * math.sin(math.pi * t / ramp); integral = 0.5 * (t - ramp / math.pi * math.sin(math.pi * t / ramp)); else: r = 1.0; dr = 0.0; integral = t - ramp / 2.0 (so when ramp == 0.0, integral == t, NOT t/2!). Modes: 'translation' sets displacement=axis*float(m.get('speed', 0.0))*integral, velocity=axis*float(m.get('speed', 0.0))*r; 'rotation' sets omega=float(m.get('rpm', 0.0))*2.0*math.pi/60.0, angle=omega*integral, omega*=r; 'oscillation' reads 'frequency' and 'amplitude' (NOT 'freq'/'speed'!): w=2.0*math.pi*float(m.get('frequency', 0.0)), a=float(m.get('amplitude', 0.0)), x=a*(math.sin(w*t+phase)-math.sin(phase)), v=a*w*math.cos(w*t+phase); mode=='rotation' sets angle=r*x, omega=dr*x+r*v else displacement=axis*r*x, velocity=axis*(dr*x+r*v). Build K=[[0,-z,y],[z,0,-x],[-y,x,0]], rotation=np.eye(3)+sin(angle)*K+(1-cos(angle))*(K@K). Return dict(id=body['id'], time=t, pivot=(np.asarray(body['pivot'])+displacement).tolist(), rotation=rotation.tolist(), velocity=velocity.tolist(), omega=(axis*omega).tolist()). Keep pose <= 25 lines and test_pose <= 15 lines (use compact dicts; import math and pytest inside test_pose; verify oscillation using keys 'frequency', 'amplitude' where velocity[0] at t=0,phase=0,ramp=0 equals 2*math.pi*frequency*amplitude).
+# contract: `_rodrigues` is ALREADY in scope (do NOT import it). Read `m = body.get('motion', {})`, `kind = m.get('type', 'fixed')`, `axis = np.asarray(m.get('axis', [1.0, 0.0, 0.0]), float); axis /= np.linalg.norm(axis)`, `ramp = float(m.get('ramp', 0.0))`, `t = max(0.0, float(time))`.
+#   If `ramp > 0.0 and t < ramp`: `r = 0.5 * (1.0 - math.cos(math.pi * t / ramp))`; `dr = 0.5 * math.pi / ramp * math.sin(math.pi * t / ramp)`; `integral = 0.5 * (t - ramp / math.pi * math.sin(math.pi * t / ramp))` else `r = 1.0; dr = 0.0; integral = t - ramp / 2.0`.
+#   Initialize `displacement = np.zeros(3); velocity = np.zeros(3); angle = 0.0; omega = 0.0`:
+#   - `kind == 'translation'`: `displacement = axis * float(m.get('speed', 0.0)) * integral; velocity = axis * float(m.get('speed', 0.0)) * r`
+#   - `kind == 'rotation'`: `omega = float(m.get('rpm', 0.0)) * 2.0 * math.pi / 60.0; angle = omega * integral; omega *= r`
+#   - `kind == 'oscillation'`: `w = 2.0 * math.pi * float(m.get('frequency', 0.0)); phase = float(m.get('phase', 0.0)); a = float(m.get('amplitude', 0.0)); x = a * (math.sin(w * t + phase) - math.sin(phase)); v = a * w * math.cos(w * t + phase)`; if `m.get('mode', 'translation') == 'rotation'`: `angle = r * x; omega = dr * x + r * v` else: `displacement = axis * r * x; velocity = axis * (dr * x + r * v)`
+#   Set `rotation = _rodrigues(axis, angle)`.
+#   Return `{'id': body['id'], 'time': t, 'pivot': (np.asarray(body['pivot']) + displacement).tolist(), 'rotation': rotation.tolist(), 'velocity': velocity.tolist(), 'omega': (axis * omega).tolist()}`.
+#   Keep `pose` <= 34 lines and `test_pose()` <= 10 lines.
 def pose(body: Dict[str, Any], time: float) -> Dict[str, Any]:
+    import math
+    import numpy as np
+
     m = body.get('motion', {})
     kind = m.get('type', 'fixed')
     axis = np.asarray(m.get('axis', [1.0, 0.0, 0.0]), float)
     axis /= np.linalg.norm(axis)
     ramp = float(m.get('ramp', 0.0))
     t = max(0.0, float(time))
-    
+
     if ramp > 0.0 and t < ramp:
         r = 0.5 * (1.0 - math.cos(math.pi * t / ramp))
         dr = 0.5 * math.pi / ramp * math.sin(math.pi * t / ramp)
@@ -179,41 +201,35 @@ def pose(body: Dict[str, Any], time: float) -> Dict[str, Any]:
     else:
         r = 1.0
         dr = 0.0
-        integral = t - ramp / 2.0 if ramp > 0.0 else t
-    
+        integral = t - ramp / 2.0
+
     displacement = np.zeros(3)
     velocity = np.zeros(3)
-    omega = 0.0
     angle = 0.0
-    
+    omega = 0.0
+
     if kind == 'translation':
         speed = float(m.get('speed', 0.0))
         displacement = axis * speed * integral
         velocity = axis * speed * r
     elif kind == 'rotation':
-        rpm = float(m.get('rpm', 0.0))
-        omega0 = rpm * 2.0 * math.pi / 60.0
+        omega0 = float(m.get('rpm', 0.0)) * 2.0 * math.pi / 60.0
         angle = omega0 * integral
         omega = omega0 * r
     elif kind == 'oscillation':
-        freq = float(m.get('frequency', 0.0))
-        amp = float(m.get('amplitude', 0.0))
-        w = 2.0 * math.pi * freq
+        w = 2.0 * math.pi * float(m.get('frequency', 0.0))
         phase = float(m.get('phase', 0.0))
-        x = amp * (math.sin(w * t + phase) - math.sin(phase))
-        v = amp * w * math.cos(w * t + phase)
-        angle = r * x
-        omega = dr * x + r * v
-        displacement = axis * x * r
-        velocity = axis * (dr * x + r * v)
-    
-    if kind == 'rotation':
-        x, y, z = axis
-        K = np.array([[0, -z, y], [z, 0, -y], [-y, x, 0]])
-        rotation = np.eye(3) + math.sin(angle) * K + (1 - math.cos(angle)) * (K @ K)
-    else:
-        rotation = np.eye(3)
-    
+        a = float(m.get('amplitude', 0.0))
+        x = a * (math.sin(w * t + phase) - math.sin(phase))
+        v = a * w * math.cos(w * t + phase)
+        if m.get('mode', 'translation') == 'rotation':
+            angle = r * x
+            omega = dr * x + r * v
+        else:
+            displacement = axis * r * x
+            velocity = axis * (dr * x + r * v)
+
+    rotation = _rodrigues(axis, angle)
     return {
         'id': body['id'],
         'time': t,
@@ -281,12 +297,18 @@ def speed_bound(body: Dict[str, Any]) -> float:
 
 # slate: nodes/hawa/motion/validate_bodies
 # intent: Validate 1..4 moving bodies, uniform BGK/cell cap, SDF padding, speed Mach bound, and unique IDs.
-# contract: Body, check, and speed_bound are ALREADY in scope (do NOT import them). Read bodies = spec.get('moving_bodies', []); require isinstance(bodies, list) and 1 <= len(bodies) <= 4 else raise ValueError('Use one to four moving bodies'). Require spec.get('collision', 'regularized') == 'bgk' and not spec.get('wall_links') and 'refinement_lower' not in spec else raise ValueError('Moving bodies require uniform BGK without stationary curved links or refinement'). Require np.prod(spec['shape']) <= 150000 else raise ValueError('Experimental moving domains are limited to 150000 cells'). For index, body in enumerate(bodies): call check(Body, body, 'Moving body {}'.format(index + 1)); if body['geometry']['type'] == 'sdf': reshape values, check np.any(grid < 0) else ValueError('SDF requires a resolved interior'), check all 6 boundary planes <= 0 is False else ValueError('SDF needs a positive exterior padding layer'); check (spec['speed'] + speed_bound(body)) * spec.get('mach', 0.05) / spec['speed'] <= 0.15 else ValueError('Inlet plus maximum wall speed exceeds lattice Mach 0.15; reduce lattice Mach or motion speed'). Check unique ids else ValueError('Body IDs must be unique'). Keep <= 30 lines; keep test_validate_bodies <= 20 lines testing only a 1-sphere spec + collision='regularized' error (do NOT duplicate SDF grids).
+# contract: Body and check are ALREADY in scope. Check `bodies = spec.get('moving_bodies', [])`; if `not isinstance(bodies, list) or not (1 <= len(bodies) <= 4)`: raise `ValueError('Use one to four moving bodies')`. Check uniform BGK without `wall_links` or `refinement_lower`, and `np.prod(spec['shape']) <= 150000`.
+#   Loop `idx, body in enumerate(bodies)`: `check(Body, body, 'Moving body {}'.format(idx + 1))`; check unique `body['id']` (`ValueError('Body IDs must be unique')`).
+#   For `g['type'] == 'sdf'`: `grid = np.asarray(g['values']).reshape(g['shape'])`; `if not np.any(grid < 0.0): raise ValueError('SDF requires a resolved interior')`;
+#   Check all 6 outer faces for positive padding using exact expression:
+#   `if any(bool(np.any(np.take(grid, side, axis=axis) <= 0.0)) for axis in range(3) for side in (0, -1)): raise ValueError('SDF needs a positive exterior padding layer')` (notice `<= 0.0` MUST be INSIDE `np.any(...)`!).
+#   Check Mach bound `(spec['speed'] + speed_bound(body)) * spec.get('mach', 0.05) / spec['speed'] > 0.15` (`ValueError('Inlet plus maximum wall speed exceeds lattice Mach 0.15; reduce lattice Mach or motion speed')`).
+#   Keep <= 26 lines, test <= 14 lines.
 def validate_bodies(spec: Dict[str, Any]) -> None:
     bodies = spec.get('moving_bodies', [])
     if not isinstance(bodies, list) or not (1 <= len(bodies) <= 4):
         raise ValueError('Use one to four moving bodies')
-    if spec.get('collision', 'regularized') != 'bgk' or spec.get('wall_links') or 'refinement_lower' in spec:
+    if spec.get('collision', 'bgk') != 'bgk' or spec.get('wall_links') or 'refinement_lower' in spec:
         raise ValueError('Moving bodies require uniform BGK without stationary curved links or refinement')
     if np.prod(spec['shape']) > 150000:
         raise ValueError('Experimental moving domains are limited to 150000 cells')
@@ -296,12 +318,12 @@ def validate_bodies(spec: Dict[str, Any]) -> None:
         if body['id'] in ids:
             raise ValueError('Body IDs must be unique')
         ids.add(body['id'])
-        geom = body['geometry']
-        if geom['type'] == 'sdf':
-            grid = np.array(geom['values']).reshape(geom['shape'])
-            if np.any(grid < 0):
+        g = body['geometry']
+        if g['type'] == 'sdf':
+            grid = np.asarray(g['values']).reshape(g['shape'])
+            if not np.any(grid < 0.0):
                 raise ValueError('SDF requires a resolved interior')
-            if all(geom.get('boundary', [0.0] * 6)[i] <= 0 for i in range(6)):
+            if any(np.any(np.take(grid, side, axis=axis) <= 0.0) for axis in range(3) for side in (0, -1)):
                 raise ValueError('SDF needs a positive exterior padding layer')
         if (spec['speed'] + speed_bound(body)) * spec.get('mach', 0.05) / spec['speed'] > 0.15:
             raise ValueError('Inlet plus maximum wall speed exceeds lattice Mach 0.15; reduce lattice Mach or motion speed')
@@ -309,15 +331,17 @@ def validate_bodies(spec: Dict[str, Any]) -> None:
 
 # slate: nodes/hawa/motion/evaluate_motion
 # intent: Run moving-body simulation over settling plus measurement cycles and compute mean metric objective.
-# contract: MotionEvaluation and check are ALREADY in scope (do NOT import them). Validate r = check(MotionEvaluation, request, 'Motion evaluation'). Check `if not getattr(session.solver, 'moving', None): raise ValueError('Motion evaluation requires moving bodies')`. For body in session.spec['moving_bodies']: kind = m.get('type', 'fixed'); rate = abs(m.get('rpm', 0.0)) / 60.0 if kind == 'rotation' else m.get('frequency', 0.0) if kind == 'oscillation' else 0.0; if kind == 'translation' or (rate and (period * rate < 1.0 - 1e-7 or abs(period * rate - round(period * rate)) > 1e-7)): raise ValueError('Evaluation period must contain whole cycles of every motion'); if m.get('ramp', 0.0) > settle * period: raise ValueError('Startup ramp must finish during settling cycles'). Compute dt = session.solver.moving.dt (NOT session.solver.dt!) and steps = int(math.ceil((settle + cycles) * period / dt)); require steps <= 10000 else ValueError('Motion evaluation exceeds 10000 steps; shorten cycles or revise scaling'). Loop while session.flow.i < steps: checkpoint(session.flow.i); session.advance(min(5, steps - session.flow.i)); then checkpoint(steps). Filter history for settle*period < h['time'] <= (settle+cycles)*period + dt*1e-7; require >= 10 entries else ValueError('Use at least ten samples in the measurement window'). Set body_id = session.spec['moving_bodies'][0]['id'] if r.body_id is None else r.body_id; metric = r.metric; axis = r.axis. Build values = [] across ALL filtered h: load = next((v for v in h['loads'] if v['id'] == body_id), None); if load is None: raise ValueError('Unknown evaluation body ID'); append (-load['power'] if metric == 'input_power' else load[metric] if metric == 'power' else load[metric][axis]). Return exact dict(fitness=float(np.mean(values)), std=float(np.std(values)), samples=len(values), steps=steps, metric=metric, body_id=body_id, period=period, settle_cycles=settle, cycles=cycles, limits='Prescribed motion; minimize signed mean load. Check cycle and grid convergence.'). Keep <= 35 lines; keep test_evaluate_motion <= 15 lines testing ONLY missing moving-bodies with `SessMissing = type('S', (), {'solver': type('Sol', (), {})()})()` expecting ValueError (do NOT mock complex history in test_evaluate_motion).
+# contract: MotionEvaluation and check are ALREADY in scope. Validate `r = check(MotionEvaluation, request, 'Motion evaluation')`. Check `if not getattr(session.solver, 'moving', None): raise ValueError('Motion evaluation requires moving bodies')`.
+#   Set `period, settle, cycles = r.period, r.settle_cycles, r.cycles`.
+#   Loop `for body in session.spec['moving_bodies']:` `m = body.get('motion', {}); kind = m.get('type', 'fixed'); rate = abs(m.get('rpm', 0.0)) / 60.0 if kind == 'rotation' else m.get('frequency', 0.0) if kind == 'oscillation' else 0.0; if kind == 'translation' or (rate and (period * rate < 1.0 - 1e-7 or abs(period * rate - round(period * rate)) > 1e-7)): raise ValueError('Evaluation period must contain whole cycles of every motion'); if m.get('ramp', 0.0) > settle * period: raise ValueError('Startup ramp must finish during settling cycles')`.
+#   Compute `dt = session.solver.moving.dt; steps = int(math.ceil((settle + cycles) * period / dt))`; require `steps <= 10000` else `ValueError('Motion evaluation exceeds 10000 steps; shorten cycles or revise scaling')`. Advance chunks of up to 5 with `checkpoint(session.flow.i)` then `checkpoint(steps)`. Filter `history = [h for h in session.solver.moving.history if settle * period < h['time'] <= (settle + cycles) * period + dt * 1e-7]`; require `len(history) >= 10` (`ValueError('Use at least ten samples in the measurement window')`). Aggregate metric across `history` and return exact dict (`fitness, std, samples, steps, metric, body_id, period, settle_cycles, cycles, limits`). Keep <= 35 lines, test <= 15 lines.
 def evaluate_motion(session: Any, request: Dict[str, Any], checkpoint: Callable[[int], Any]) -> Dict[str, Any]:
     r = check(MotionEvaluation, request, 'Motion evaluation')
     if not getattr(session.solver, 'moving', None):
         raise ValueError('Motion evaluation requires moving bodies')
-    settle = r.settle_cycles
-    cycles = r.cycles
-    period = r.period
-    for m in session.spec['moving_bodies']:
+    period, settle, cycles = r.period, r.settle_cycles, r.cycles
+    for body in session.spec['moving_bodies']:
+        m = body.get('motion', {})
         kind = m.get('type', 'fixed')
         rate = abs(m.get('rpm', 0.0)) / 60.0 if kind == 'rotation' else m.get('frequency', 0.0) if kind == 'oscillation' else 0.0
         if kind == 'translation' or (rate and (period * rate < 1.0 - 1e-7 or abs(period * rate - round(period * rate)) > 1e-7)):
