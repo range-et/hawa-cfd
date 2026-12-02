@@ -1046,7 +1046,12 @@ def _interp_grid_point(u: np.ndarray, p: np.ndarray, axis_arrays: List[np.ndarra
 
 # slate: nodes/hawa/openfoam/sample_regular_grid
 # intent: Bilinear (2D) or trilinear (3D) SI interpolation rejecting out-of-bounds or solid-touching probes.
-# contract: _interp_grid_point is ALREADY in scope. Parse u = np.asarray(velocity, float), p = np.asarray(pressure, float); ndim = p.ndim; require ndim in (2, 3) and u.shape == (ndim, *p.shape) and len(axes) == ndim else ValueError('Velocity, pressure, and axes dimensions must match (2D or 3D)'). Convert axis_arrays = [np.asarray(a, float) for a in axes]; check each a.shape == (n,) and n >= 2 and np.all(np.diff(a) > 0) else ValueError('Grid axes must be strictly increasing 1D arrays matching field shape'). Set solid_mask = None if solid is None else np.asarray(solid, bool); check solid_mask is None or solid_mask.shape == p.shape else ValueError('Solid mask shape must match pressure field shape'). Return `[_interp_grid_point(u, p, axis_arrays, solid_mask, ndim, loc) for loc in probe_locations]`. Keep <= 18 lines; test <= 14 lines.
+# contract: `_interp_grid_point` is ALREADY in scope. Parse `u = np.asarray(velocity, float)`, `p = np.asarray(pressure, float)`; `ndim = p.ndim`; require `ndim in (2, 3) and u.shape == (ndim, *p.shape) and len(axes) == ndim` else `ValueError('Velocity, pressure, and axes dimensions must match (2D or 3D)')`.
+#   Convert `axis_arrays = [np.asarray(a, float) for a in axes]`; loop OVER PAIRS WITH PRESSURE SHAPE:
+#       `for a, n in zip(axis_arrays, p.shape):`
+#           `if a.shape != (n,) or n < 2 or not np.all(np.diff(a) > 0.0):`
+#               `raise ValueError('Grid axes must be strictly increasing 1D arrays matching field shape')`
+#   Set `solid_mask = None if solid is None else np.asarray(solid, bool)`; check `solid_mask is None or solid_mask.shape == p.shape` else `ValueError('Solid mask shape must match pressure field shape')`. Return `[_interp_grid_point(u, p, axis_arrays, solid_mask, ndim, loc) for loc in probe_locations]`. Keep <= 18 lines, test <= 14 lines.
 def sample_regular_grid(velocity: Any, pressure: Any, axes: Any, probe_locations: Any, solid: Any = None) -> List[Tuple[List[float], float]]:
     u = np.asarray(velocity, float)
     p = np.asarray(pressure, float)
@@ -1059,8 +1064,8 @@ def sample_regular_grid(velocity: Any, pressure: Any, axes: Any, probe_locations
         raise ValueError('Velocity, pressure, and axes dimensions must match (2D or 3D)')
     
     axis_arrays = [np.asarray(a, float) for a in axes]
-    for a in axis_arrays:
-        if a.ndim != 1 or a.shape[0] < 2 or not np.all(np.diff(a) > 0):
+    for a, n in zip(axis_arrays, p.shape):
+        if a.shape != (n,) or n < 2 or not np.all(np.diff(a) > 0.0):
             raise ValueError('Grid axes must be strictly increasing 1D arrays matching field shape')
     
     solid_mask = None if solid is None else np.asarray(solid, bool)

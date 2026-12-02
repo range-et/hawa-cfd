@@ -51,7 +51,16 @@ def _domain(domain: Any) -> Tuple[List[int], float, np.ndarray]:
 
 # slate: nodes/hawa/mesh_voxel/_validate_mesh
 # intent: Validate closed consistently-oriented positive-volume triangular mesh inside 2-cell padded domain.
-# contract: If not isinstance(geometry, dict) or set(geometry) != {'vertices_m', 'triangles'}: raise ValueError('geometry requires vertices_m and triangles'). Call vertices = finite_vectors(geometry['vertices_m'], len(geometry['vertices_m'])), faces = np.asarray(geometry['triangles']). Check (vertices.ndim == 2 and vertices.shape[1] == 3 and 4 <= len(vertices) <= 26000 and np.isfinite(vertices).all() and faces.ndim == 2 and faces.shape[1] == 3 and 4 <= len(faces) <= 52000 and faces.dtype.kind in 'iu' and not np.any(faces < 0) and not np.any(faces >= len(vertices))) else raise ValueError('finite bounded vertices and integer triangle indices required'). Build edges = Counter((int(face[i]), int(face[(i+1)%3])) for face in faces for i in range(3)); check all(count == 1 and edges[(b, a)] == 1 for (a, b), count in edges.items()) else ValueError('mesh must be a closed consistently oriented manifold'). Check nondegenerate normals, positive signed volume `np.einsum('ij,ij->i', shifted[:, 0], np.cross(shifted[:, 1], shifted[:, 2])).sum() / 6.0` else ValueError('mesh requires nondegenerate triangles and positive volume'). Check vertices within `[origin + 2*dx, upper - 2*dx]` else ValueError('mesh requires two clear lattice spacings at every domain face'). Return vertices, faces. Keep <= 28 lines; test__validate_mesh <= 18 lines (use >= 4 faces such as [[0,2,1],[0,1,3],[1,2,3],[0,2,3]] to test 'manifold' rejection, NEVER fs[:3]!).
+# contract: Validate `isinstance(geometry, dict) and set(geometry) == {'vertices_m', 'triangles'}` (`geometry requires vertices_m and triangles`). Compute `vertices = finite_vectors(geometry['vertices_m'], len(geometry['vertices_m']))`, `faces = np.asarray(geometry['triangles'])`. Validate shapes (`4 <= len(vertices) <= 26000`, `4 <= len(faces) <= 52000`, `faces.dtype.kind in 'iu'`, bounds `0 <= faces < len(vertices)`) else `ValueError('finite bounded vertices and integer triangle indices required')`. Validate oriented closed manifold edges (`Counter`) else `ValueError('mesh must be a closed consistently oriented manifold')`.
+#   EXACT geometry & clearance checks (write literally):
+#       `triangles = vertices[faces]`
+#       `normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])`
+#       `shifted = triangles - vertices[0]` (subtract reference vertex before cross-product volume!)
+#       `volume = np.einsum('ij,ij->i', shifted[:, 0], np.cross(shifted[:, 1], shifted[:, 2])).sum() / 6.0`
+#       `if not np.isfinite(normals).all() or np.any(np.linalg.norm(normals, axis=1) == 0.0) or not math.isfinite(float(volume)) or volume <= 0.0: raise ValueError('mesh requires nondegenerate triangles and positive volume')`
+#       `upper = origin + (np.array(shape) - 1) * dx` (MUST use `shape - 1`!)
+#       `if np.any(vertices.min(0) < origin + 2.0 * dx) or np.any(vertices.max(0) > upper - 2.0 * dx): raise ValueError('mesh requires two clear lattice spacings at every domain face')`
+#   Return `vertices, faces`. Keep <= 28 lines; in `test__validate_mesh()` use >= 4 faces such as `[[0,2,1],[0,1,3],[1,2,3],[2,0,3]]` for manifold check, <= 16 lines.
 def _validate_mesh(geometry: Any, shape: List[int], dx: float, origin: np.ndarray) -> Tuple[np.ndarray, np.ndarray]:
     if not isinstance(geometry, dict) or set(geometry) != {'vertices_m', 'triangles'}:
         raise ValueError('geometry requires vertices_m and triangles')
@@ -65,23 +74,28 @@ def _validate_mesh(geometry: Any, shape: List[int], dx: float, origin: np.ndarra
             not np.any(faces < 0) and not np.any(faces >= len(vertices))):
         raise ValueError('finite bounded vertices and integer triangle indices required')
     
-    edges = Counter((int(face[i]), int(face[(i+1)%3])) for face in faces for i in range(3))
-    if not all(count == 1 and edges[(b, a)] == 1 for (a, b), count in edges.items()):
+    edges = Counter()
+    for face in faces:
+        for i in range(3):
+            a, b = int(face[i]), int(face[(i+1) % 3])
+            edges[(a, b)] += 1
+    
+    if not all(edges[(a, b)] == 1 and edges.get((b, a), 0) == 1 for (a, b) in edges):
         raise ValueError('mesh must be a closed consistently oriented manifold')
     
-    shifted = vertices[faces]
-    normals = np.cross(shifted[:, 1] - shifted[:, 0], shifted[:, 2] - shifted[:, 0])
-    if not np.all(np.linalg.norm(normals, axis=1) > 1e-12):
+    triangles = vertices[faces]
+    shifted = triangles - vertices[0]
+    normals = np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0])
+    
+    if not np.isfinite(normals).all() or np.any(np.linalg.norm(normals, axis=1) == 0.0):
         raise ValueError('mesh requires nondegenerate triangles and positive volume')
     
     volume = np.einsum('ij,ij->i', shifted[:, 0], np.cross(shifted[:, 1], shifted[:, 2])).sum() / 6.0
-    if volume <= 0:
+    if not math.isfinite(float(volume)) or volume <= 0.0:
         raise ValueError('mesh requires nondegenerate triangles and positive volume')
     
-    upper = origin + np.array(shape) * dx
-    lower_bound = origin + 2 * dx
-    upper_bound = upper - 2 * dx
-    if not (np.all(vertices >= lower_bound) and np.all(vertices <= upper_bound)):
+    upper = origin + (np.array(shape) - 1) * dx
+    if np.any(vertices.min(0) < origin + 2.0 * dx) or np.any(vertices.max(0) > upper - 2.0 * dx):
         raise ValueError('mesh requires two clear lattice spacings at every domain face')
     
     return vertices, faces

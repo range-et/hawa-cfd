@@ -3,7 +3,7 @@
   "name": "_validate_load_checkpoint",
   "language": "python",
   "intent": "Validate checkpoint arrays, storage mode, wall reference, density positivity, and quality provenance.",
-  "contract": "canonical and Session are ALREADY module globals in scope. Extract `populations = data['populations']`, `iteration = data['iteration']`. Check `str(data['spec']) != canonical(session.spec) or populations.shape != tuple(session.flow.f.shape)` -> ValueError('Checkpoint belongs to a different case'). Check `not np.isfinite(populations).all()` -> ValueError('Checkpoint contains nonfinite populations'). Check `iteration.shape != () or iteration.dtype.kind not in 'iu' or int(iteration) < 0` -> ValueError('Checkpoint iteration must be a nonnegative integer'). `expected_storage = 'g=f-w' if session.spec.get('neutral_precursor') else 'f'`; `storage = str(data['population_storage']) if 'population_storage' in data else 'f'`; if `storage != expected_storage`: raise ValueError('Checkpoint population storage does not match the case'). Set `wall_reference = np.asarray(data['wall_reference']) if 'wall_reference' in data else np.empty(0)`. If `session.spec.get('neutral_precursor')`: `expected = (3, *session.flow.resolution[:2])`; check `wall_reference.size and (wall_reference.shape != expected or not np.isfinite(wall_reference).all())` -> ValueError('Invalid wall filter checkpoint state'); check `session.spec['neutral_precursor'].get('wall_filter_seconds', 0) > 0 and int(iteration) > 0 and not wall_reference.size` -> ValueError('Filtered wall checkpoint requires wall reference state'). Compute `density = populations.sum(axis=0) + (1 if expected_storage == 'g=f-w' else 0)`; if `not np.isfinite(density).all() or np.any(density <= 0)`: raise ValueError('Checkpoint density must be finite and positive'). Load `saved_quality = json.loads(str(data['quality'])) if 'quality' in data else {'policy': 'hawa-low-mach-v1', 'status': 'warning', 'reasons': ['Legacy checkpoint has no quality history'], 'peak_sampled_lattice_mach': 0, 'trigger': None}`; validate dict, policy, status in `('within-tested-envelope', 'warning', 'rejected')`, finite nonnegative `peak_sampled_lattice_mach` else ValueError('Checkpoint quality history is invalid'). Lazily `from hawa.quality import validate_provenance; validate_provenance(saved_quality, int(iteration))`. Return `populations, iteration, wall_reference, density, saved_quality`. Keep <= 36 lines; in test__validate_load_checkpoint() check `int(it) == 0`, `dens.shape == (8, 8)`, and `sq['policy'] == 'hawa-low-mach-v1'`, keep test <= 12 lines.",
+  "contract": "canonical and Session are ALREADY module globals in scope. Extract `populations = data['populations']`, `iteration = data['iteration']`. Check `str(data['spec']) != canonical(session.spec) or populations.shape != tuple(session.flow.f.shape)` -> ValueError('Checkpoint belongs to a different case'). Check `not np.isfinite(populations).all()` -> ValueError('Checkpoint contains nonfinite populations'). Check `iteration.shape != () or iteration.dtype.kind not in 'iu' or int(iteration) < 0` -> ValueError('Checkpoint iteration must be a nonnegative integer'). `expected_storage = 'g=f-w' if session.spec.get('neutral_precursor') else 'f'`; `storage = str(data['population_storage']) if 'population_storage' in data else 'f'`; if `storage != expected_storage`: raise ValueError('Checkpoint population storage does not match the case'). Set `wall_reference = np.asarray(data['wall_reference']) if 'wall_reference' in data else np.empty(0)`. If `session.spec.get('neutral_precursor')`: `expected = (3, *session.flow.resolution[:2])`; check `wall_reference.size and (wall_reference.shape != expected or not np.isfinite(wall_reference).all())` -> ValueError('Invalid wall filter checkpoint state'); check `session.spec['neutral_precursor'].get('wall_filter_seconds', 0) > 0 and int(iteration) > 0 and not wall_reference.size` -> ValueError('Filtered wall checkpoint requires wall reference state'). Compute `density = populations.sum(axis=0) + (1 if expected_storage == 'g=f-w' else 0)`; if `not np.isfinite(density).all() or np.any(density <= 0)`: raise ValueError('Checkpoint density must be finite and positive'). Load `saved_quality = json.loads(str(data['quality'])) if 'quality' in data else {'policy': 'hawa-low-mach-v1', 'status': 'warning', 'reasons': ['Legacy checkpoint has no quality history'], 'peak_sampled_lattice_mach': 0, 'trigger': None}`; require `isinstance(saved_quality, dict) and saved_quality.get('policy') == 'hawa-low-mach-v1'` (EXACT policy string `'hawa-low-mach-v1'`, NOT merely `is not None`!), status in `('within-tested-envelope', 'warning', 'rejected')`, finite nonnegative `peak_sampled_lattice_mach` else ValueError('Checkpoint quality history is invalid'). Lazily `from hawa.quality import validate_provenance; validate_provenance(saved_quality, int(iteration))`. Return `populations, iteration, wall_reference, density, saved_quality`. Keep <= 36 lines; in test__validate_load_checkpoint() check `int(it) == 0`, `dens.shape == (8, 8)`, and `sq['policy'] == 'hawa-low-mach-v1'`, keep test <= 12 lines. Reject non-'hawa-low-mach-v1' policy and NaN/Inf/bool `peak_sampled_lattice_mach` (`not isinstance(psm, (int, float)) or isinstance(psm, bool) or not math.isfinite(psm) or psm < 0.0`). In `test__validate_load_checkpoint()` keep <= 12 lines checking `int(it) == 0`, `dens.shape == (8, 8)`, and `sq['policy'] == 'hawa-low-mach-v1'`.",
   "context": [
     "hawa/plugin/_prelude",
     "hawa/plugin/canonical",
@@ -12,26 +12,31 @@
   "cases": [
     {
       "code": "import json, numpy as np\ns = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')\ndata = {'populations': s.flow.f.detach().cpu().numpy(), 'iteration': np.array(0), 'spec': np.array(canonical(s.spec)), 'quality': np.array(json.dumps(s.quality))}\npop, it, wr, dens, sq = _validate_load_checkpoint(s, data)\nassert int(it) == 0 and sq['policy'] == 'hawa-low-mach-v1'"
+    },
+    {
+      "code": "import json, pytest, numpy as np\ns = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')\nd = {'populations': s.flow.f.detach().cpu().numpy(), 'iteration': np.array(0), 'spec': np.array(canonical(s.spec)), 'quality': np.array(json.dumps({'policy': 'other', 'status': 'warning', 'peak_sampled_lattice_mach': 0.0}))}\nwith pytest.raises(ValueError, match='quality history is invalid'):\n    _validate_load_checkpoint(s, d)"
     }
   ],
   "check": [
     "def test__validate_load_checkpoint():",
-    "    import json, numpy as np",
+    "    import json, pytest, numpy as np",
     "    s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')",
-    "    data = {'populations': s.flow.f.detach().cpu().numpy(), ",
-    "            'iteration': np.array(0), ",
-    "            'spec': np.array(canonical(s.spec)), ",
-    "            'quality': np.array(json.dumps(s.quality))}",
+    "    data = {'populations': s.flow.f.detach().cpu().numpy(), 'iteration': np.array(0), ",
+    "            'spec': np.array(canonical(s.spec)), 'quality': np.array(json.dumps(s.quality))}",
     "    pop, it, wr, dens, sq = _validate_load_checkpoint(s, data)",
-    "    assert int(it) == 0",
-    "    assert dens.shape == (8, 8)",
-    "    assert sq['policy'] == 'hawa-low-mach-v1'"
+    "    assert int(it) == 0 and dens.shape == (8, 8) and sq['policy'] == 'hawa-low-mach-v1'",
+    "    ",
+    "    d = {'populations': s.flow.f.detach().cpu().numpy(), 'iteration': np.array(0), ",
+    "         'spec': np.array(canonical(s.spec)), ",
+    "         'quality': np.array(json.dumps({'policy': 'other', 'status': 'warning', 'peak_sampled_lattice_mach': 0.0}))}",
+    "    with pytest.raises(ValueError, match='quality history is invalid'):",
+    "        _validate_load_checkpoint(s, d)"
   ],
   "verification": {
     "nodeId": "hawa/plugin/_validate_load_checkpoint",
     "state": "passed",
-    "timestamp": 1796168134790,
-    "sourceHash": "sha256:ec1d2c5b310dd1be33fe1cbcdbc0e610ab82884dab3dcced52313bd52ddcac34",
+    "timestamp": 1796205519766,
+    "sourceHash": "sha256:464f85314fbe3dc765552e215a233d4dbb2fe0daff98ff35acf4c4b59f3605f0",
     "pydanticValid": true,
     "testsPassed": 2,
     "testsTotal": 2,
@@ -92,12 +97,12 @@
     "                           'reasons': ['Legacy checkpoint has no quality history'], ",
     "                           'peak_sampled_lattice_mach': 0})",
     "    ",
-    "    if not isinstance(saved_quality, dict) or saved_quality.get('policy') is None:",
+    "    if not isinstance(saved_quality, dict) or saved_quality.get('policy') != 'hawa-low-mach-v1':",
     "        raise ValueError('Checkpoint quality history is invalid')",
     "    if saved_quality.get('status') not in ('within-tested-envelope', 'warning', 'rejected'):",
     "        raise ValueError('Checkpoint quality history is invalid')",
     "    psm = saved_quality.get('peak_sampled_lattice_mach')",
-    "    if not isinstance(psm, (int, float)) or psm < 0 or math.isinf(psm):",
+    "    if not isinstance(psm, (int, float)) or isinstance(psm, bool) or not math.isfinite(psm) or psm < 0.0:",
     "        raise ValueError('Checkpoint quality history is invalid')",
     "    ",
     "    from hawa.quality import validate_provenance",

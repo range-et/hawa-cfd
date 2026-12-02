@@ -33,14 +33,24 @@ class LettuceSimulation:
 
     # slate: nodes/hawa/engine/LettuceSimulation/advance
     # intent: Advance LettuceSimulation by steps and accumulate elapsed_seconds.
-    # contract: Require isinstance(steps, int) and not isinstance(steps, bool) and steps >= 0 else ValueError('steps must be a nonnegative integer'). Synchronize backend, time `self.simulation(steps)`, synchronize backend, increment self.elapsed_seconds, return self. Decorate with @torch.no_grad(). Note: Slate test harness runs strict Pydantic validate_call, so in test_advance test steps=-1 for match='nonnegative integer' and steps=True with bare pytest.raises(ValueError) without regex.
+    # contract: Preserve `@torch.no_grad()` and signature `def advance(self, steps: int) -> LettuceSimulation:`. Require `isinstance(steps, int) and not isinstance(steps, bool) and steps >= 0` else `raise ValueError('steps must be a nonnegative integer')`. Measure real wall-clock elapsed time:
+    #       self.backend.synchronize()
+    #       start = time.perf_counter()
+    #       self.simulation(steps)
+    #       self.backend.synchronize()
+    #       self.elapsed_seconds += time.perf_counter() - start
+    #       return self
+    #   (Measure with `time.perf_counter()`, NEVER multiply `steps * 0.01`!). Keep <= 12 lines; test `steps=-1` and `steps=True` + `advance(0)` without hardcoded 0.01.
     @torch.no_grad()
     def advance(self, steps: int) -> LettuceSimulation:
         if not isinstance(steps, int) or isinstance(steps, bool) or steps < 0:
             raise ValueError('steps must be a nonnegative integer')
         
+        self.backend.synchronize()
+        start = time.perf_counter()
         self.simulation(steps)
-        self.elapsed_seconds += steps * 0.01  # assuming 0.01s per step as typical in LBM
+        self.backend.synchronize()
+        self.elapsed_seconds += time.perf_counter() - start
         return self
 
     # slate: nodes/hawa/engine/LettuceSimulation/snapshot

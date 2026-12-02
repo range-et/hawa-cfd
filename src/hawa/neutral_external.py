@@ -70,7 +70,7 @@ def _validate_external_halo(spec: Dict[str, Any], cs: Any, n: np.ndarray) -> Tup
 #   9. Call `solid, halo = _validate_external_halo(spec, cs, n)`.
 #   10. Check shared adjacent velocity faces (for a in range(6) for b in range(a + 1, 6): if a // 2 != b // 2 and cs[a]['type'] == cs[b]['type'] == 'velocity' and not (cs[a].get('profile') == cs[b].get('profile') == 'mapped')): require np.allclose(cs[a].get('velocity', [0.0, 0.0, 0.0]), cs[b].get('velocity', [0.0, 0.0, 0.0])) and cs[a].get('profile', 'uniform') == cs[b].get('profile', 'uniform') else ValueError('Adjacent prescribed faces require matching exterior data').
 #   11. If any(c.get('profile') == 'mapped' for c in cs): import hawa.boundary_series as _bs; ref = spec.get('boundary_field', {}); if ref.get('faces') != _bs.active_faces(spec) or ref.get('geometry_sha256') != _bs.geometry_key(spec): raise ValueError('Mapped field face/geometry contract does not match child'); if any(c['type'] in ('open', 'velocity') and c.get('profile') != 'mapped' for c in cs): raise ValueError('V2 requires data on every active exterior face').
-#   12. For c in cs (unless mapped): compute v = np.asarray(c.get('velocity', [0.0, 0.0, 0.0]), dtype=float) (if neutral apply neutral_profile(n[2] * spec['dx'], v, spec['neutral_precursor']['reference_height_m'], spec['neutral_precursor']['roughness_length_m'])); if np.linalg.norm(v) * spec.get('mach', 0.05) / spec['speed'] > 0.1: raise ValueError('Exterior data exceeds lattice Mach 0.10 budget').
+#   12. For c in cs (unless mapped): compute v = np.asarray(c.get('velocity', [0.0, 0.0, 0.0]), dtype=float) (CRITICAL: MUST assign `v = neutral_profile(n[2] * spec['dx'], v, spec['neutral_precursor']['reference_height_m'], spec['neutral_precursor']['roughness_length_m'])` when `c.get('profile') == 'neutral'` so the top-of-domain velocity `v` is checked against the Mach 0.10 limit!); if np.linalg.norm(v) * spec.get('mach', 0.05) / spec['speed'] > 0.1: raise ValueError('Exterior data exceeds lattice Mach 0.10 budget').
 #   13. Return cs, n, shape, solid, halo. Keep <= 42 lines; start Unit Check with `def test__validate_external_spec()` (imports inside test) and keep test <= 18 lines using literal `'shifted-links-v1'`.
 def _validate_external_spec(spec: Dict[str, Any]) -> Tuple[Any, np.ndarray, Tuple[int, ...], np.ndarray, np.ndarray]:
     if spec.get('boundary_method') != METHOD:
@@ -112,7 +112,7 @@ def _validate_external_spec(spec: Dict[str, Any]) -> Tuple[Any, np.ndarray, Tupl
         if c.get('profile') != 'mapped':
             v = np.asarray(c.get('velocity', [0.0, 0.0, 0.0]), dtype=float)
             if c.get('profile') == 'neutral':
-                neutral_profile(n[2] * spec['dx'], v, spec['neutral_precursor']['reference_height_m'], spec['neutral_precursor']['roughness_length_m'])
+                v = neutral_profile(n[2] * spec['dx'], v, spec['neutral_precursor']['reference_height_m'], spec['neutral_precursor']['roughness_length_m'])
             if np.linalg.norm(v) * spec.get('mach', 0.05) / spec['speed'] > 0.1:
                 raise ValueError('Exterior data exceeds lattice Mach 0.10 budget')
     return cs, n, shape, solid, halo

@@ -11,7 +11,11 @@ from hawa.step import coordinator
 
 # slate: nodes/hawa/walls/_validate_wall_links
 # intent: Validate Bouzidi link array [direction, fluid_flat_index, fraction] and compute behind/ahead/fallback geometry.
-# contract: Convert links with np.asarray(links, float); require ndim == 2, shape[1] == 3, np.isfinite(data).all() else raise ValueError('Wall links need [direction, fluid flat index, fraction]'). Extract direction = data[:, 0].astype(int), index = data[:, 1].astype(int), distance = data[:, 2]. Reject non-integer col 0/1, direction < 1 or >= flow.stencil.q, index < 0 or >= int(np.prod(shape)), distance <= 0.0 or distance > 1.0 with ValueError('Invalid interpolated wall link'). Reject duplicates on (direction, index) with ValueError('Duplicate wall links'). Compute coords = np.array(np.unravel_index(index, shape)).T, e = np.asarray(flow.stencil.e)[direction], behind = coords - e, ahead = coords + e. Check boundaries = getattr(flow, 'spec', {}).get('boundaries', ['wall'] * 6): if any axis outside and boundaries[2*axis:2*axis+2] != ['periodic', 'periodic'], raise ValueError('Wall links require one-cell fluid padding'); wrap behind[:, axis] %= n and ahead[:, axis] %= n. Check solid = flow.solid.detach().cpu().numpy(): if np.any(solid[tuple(coords.T)]) or not np.all(solid[tuple(ahead.T)]), raise ValueError('Wall links must point from fluid into solid'). Compute fallback_mask = (distance < 0.5) & solid[tuple(behind.T)]. Return (direction, index, distance, e, behind, fallback_mask). In test__validate_wall_links, import numpy as np and torch inside the test.
+# contract: Parse `data = np.asarray(links, float)` (`ndim == 2`, `shape[1] == 3`, all finite). Extract `direction = data[:, 0].astype(int); index = data[:, 1].astype(int); distance = data[:, 2]`.
+#   IMMEDIATELY check exact integer columns & range BEFORE coordinate/solid checks:
+#   `if np.any(data[:, :2] != data[:, :2].astype(int)) or np.any(direction < 1) or np.any(direction >= flow.stencil.q) or np.any(index < 0) or np.any(index >= int(np.prod(flow.resolution))) or np.any(distance <= 0.0) or np.any(distance > 1.0): raise ValueError('Invalid interpolated wall link')`.
+#   Then check unique `(direction, index)` pairs (`Duplicate wall links`), `coords = np.array(np.unravel_index(index, shape)).T`, `e = np.asarray(flow.stencil.e)[direction]`, `behind = coords - e`, `ahead = coords + e`, periodic wrap vs 1-cell padding (`Wall links require one-cell fluid padding`), fluid->solid check (`Wall links must point from fluid into solid`), and `fallback_mask = (distance < 0.5) & solid[tuple(behind.T)]`. Return `direction, index, distance, e, behind, fallback_mask`.
+#   Keep <= 26 lines; in `test__validate_wall_links()` import numpy as np and torch inside test, <= 14 lines.
 def _validate_wall_links(flow: Any, links: Any) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     data = np.asarray(links, float)
     if data.ndim != 2 or data.shape[1] != 3 or not np.isfinite(data).all():
@@ -25,15 +29,11 @@ def _validate_wall_links(flow: Any, links: Any) -> Tuple[np.ndarray, np.ndarray,
     shape = flow.resolution
     n_total = int(np.prod(shape))
     
-    if np.any(direction < 1) or np.any(direction >= q):
-        raise ValueError('Invalid interpolated wall link')
-    if np.any(index < 0) or np.any(index >= n_total):
-        raise ValueError('Invalid interpolated wall link')
-    if np.any(distance <= 0.0) or np.any(distance > 1.0):
-        raise ValueError('Invalid interpolated wall link')
-    
-    # Check integer types for direction and index columns
-    if not np.allclose(data[:, 0], data[:, 0].astype(int)) or not np.allclose(data[:, 1], data[:, 1].astype(int)):
+    # Check integer columns and ranges
+    if np.any(data[:, :2] != data[:, :2].astype(int)) or \
+       np.any(direction < 1) or np.any(direction >= q) or \
+       np.any(index < 0) or np.any(index >= n_total) or \
+       np.any(distance <= 0.0) or np.any(distance > 1.0):
         raise ValueError('Invalid interpolated wall link')
     
     # Check duplicates
@@ -55,7 +55,7 @@ def _validate_wall_links(flow: Any, links: Any) -> Tuple[np.ndarray, np.ndarray,
             behind[:, axis] %= shape[axis]
             ahead[:, axis] %= shape[axis]
     
-    solid = flow.solid.detach().cpu().numpy()
+    solid = flow.solid.detach().cpu().numpy() if hasattr(flow.solid, 'detach') else np.asarray(flow.solid)
     if np.any(solid[tuple(coords.T)]) or not np.all(solid[tuple(ahead.T)]):
         raise ValueError('Wall links must point from fluid into solid')
     

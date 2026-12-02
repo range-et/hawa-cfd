@@ -507,12 +507,18 @@ class DeviceLock:
 
     # slate: nodes/hawa/plugin/DeviceLock/restore
     # intent: Reacquire DeviceLock and restore previous re-entry depth when depth > 0.
-    # contract: If `depth`: `self.acquire()`; under `with self.condition: self.depth = depth`. Keep <= 6 lines.
+    # contract: CRITICAL: When `depth == 0`, return immediately without touching `self.depth` or `self.condition`!
+    #   Exact implementation (5 lines):
+    #       if depth:
+    #           self.acquire()
+    #           with self.condition:
+    #               self.depth = depth
+    #   Keep `test_restore()` <= 10 lines.
     def restore(self, depth: int) -> None:
-        if depth > 0:
+        if depth:
             self.acquire()
-        with self.condition:
-            self.depth = depth
+            with self.condition:
+                self.depth = depth
 
     # slate: nodes/hawa/plugin/DeviceLock/__enter__
     # intent: Acquire DeviceLock on context-manager entry.
@@ -579,7 +585,28 @@ class Session:
 
     # slate: nodes/hawa/plugin/Session/advance
     # intent: Advance simulation by `steps` iterations in 5-step chunks under session lock and no_grad.
-    # contract: Validate `if type(steps) is not int or steps < 0: raise ValueError('Steps must be a nonnegative integer')`. Set `remaining = steps`. Loop `while remaining:`: under `with self.lock:`: `n = min(remaining, 5 - self.flow.i % 5)`; if `self.spec.get('boundary_field') and float(self.flow.units.convert_time_to_pu(self.flow.i + n)) > self.spec['boundary_field']['end_time'] + 1e-10`: raise `ValueError('Boundary time coverage exhausted; capture a longer parent recording')`; `with torch.no_grad(): self.solver(n)`; ALWAYS ON EVERY CHUNK call `import hawa.quality as _quality; self.quality = _quality.assess(self)`; `remaining -= n`; `self.backend.synchronize()`; if `not bool(torch.isfinite(self.flow.f).all().cpu()) or not bool((self.flow.rho() > 0).all().cpu())`: raise `RuntimeError('Simulation became unstable; revise physics, grid or boundaries')`; if `self.flow.i % 5 == 0 and not hasattr(self.solver, 'moving')`: `self.samples += 1`; `for name, value in (('mean_u', self.flow.u_pu), ('mean_p', self.flow.p_pu), ('mean_rho', self.flow.rho_pu)): old = getattr(self, name, None); setattr(self, name, value.detach().clone()) if old is None else old.add_((value.detach() - old) / self.samples)`; ALWAYS ON EVERY CHUNK update `self.relative_mass_change = (float(self.flow.rho().sum().cpu()) - self.initial_mass) / self.initial_mass` and `self.updated = time.time()`. Keep <= 32 lines; in test_advance() call ONLY s.advance(5) and s.advance(True) (never s.start()).
+    # contract: Validate `if type(steps) is not int or steps < 0: raise ValueError('Steps must be a nonnegative integer')`. Set `remaining = steps`.
+    #   Loop `while remaining:`: put EVERY operation BELOW indented INSIDE `with self.lock:` (lock covers solver step, quality assess, synchronize, tensor checks, running means, relative_mass_change, and updated timestamp!):
+    #       with self.lock:
+    #           n = min(remaining, 5 - self.flow.i % 5)
+    #           if self.spec.get('boundary_field') and float(self.flow.units.convert_time_to_pu(self.flow.i + n)) > self.spec['boundary_field']['end_time'] + 1e-10:
+    #               raise ValueError('Boundary time coverage exhausted; capture a longer parent recording')
+    #           with torch.no_grad():
+    #               self.solver(n)
+    #           import hawa.quality as _quality
+    #           self.quality = _quality.assess(self)
+    #           remaining -= n
+    #           self.backend.synchronize()
+    #           if not bool(torch.isfinite(self.flow.f).all().cpu()) or not bool((self.flow.rho() > 0.0).all().cpu()):
+    #               raise RuntimeError('Simulation became unstable; revise physics, grid or boundaries')
+    #           if self.flow.i % 5 == 0 and not hasattr(self.solver, 'moving'):
+    #               self.samples += 1
+    #               for name, value in (('mean_u', self.flow.u_pu), ('mean_p', self.flow.p_pu), ('mean_rho', self.flow.rho_pu)):
+    #                   old = getattr(self, name, None)
+    #                   setattr(self, name, value.detach().clone()) if old is None else old.add_((value.detach() - old) / self.samples)
+    #           self.relative_mass_change = (float(self.flow.rho().sum().cpu()) - self.initial_mass) / self.initial_mass
+    #           self.updated = time.time()
+    #   Keep <= 32 lines; in test_advance() call ONLY s.advance(5) and s.advance(True).
     def advance(self, steps: Any) -> None:
         if type(steps) is not int or steps < 0:
             raise ValueError('Steps must be a nonnegative integer')
@@ -595,7 +622,7 @@ class Session:
             self.quality = _quality.assess(self)
             remaining -= n
             self.backend.synchronize()
-            if not bool(torch.isfinite(self.flow.f).all().cpu()) or not bool((self.flow.rho() > 0).all().cpu()):
+            if not bool(torch.isfinite(self.flow.f).all().cpu()) or not bool((self.flow.rho() > 0.0).all().cpu()):
                 raise RuntimeError('Simulation became unstable; revise physics, grid or boundaries')
             if self.flow.i % 5 == 0 and not hasattr(self.solver, 'moving'):
                 self.samples += 1
@@ -607,7 +634,9 @@ class Session:
 
     # slate: nodes/hawa/plugin/Session/start
     # intent: Start or resume background solver thread toward `target` total iterations.
-    # contract: Validate `if type(target) is not int or target < 0: raise ValueError('Target steps must be a nonnegative integer')`. Under `with self.lifecycle:`: check `if self.release_requested or self.flow is None: raise ValueError('Session is closing or closed')`; check `if self.spec.get('boundary_field') and float(self.flow.units.convert_time_to_pu(target)) > self.spec['boundary_field']['end_time'] + 1e-10: raise ValueError('Target exceeds boundary time coverage')`; check `if self.state == 'resetting': raise ValueError('Wait for reset to finish before resuming')`; set `self.target = target; self.stop.clear(); self.error = None; self.state = 'running'`; if `self.thread is not None and self.thread.is_alive(): return`. Define nested `def work():` trying loop while `True`: under `with self.lifecycle:`: if `self.stop.is_set() or self.flow.i >= self.target`: if `self.state != 'resetting'`: `self.state = 'completed' if self.flow.i >= self.target else 'paused'`; `self.thread = None; return`; `count = min(5, self.target - self.flow.i)`; outside lock call `self.advance(count)`; except `Exception as exc:` under `with self.lifecycle: self.error = str(exc); self.state = 'failed'; self.thread = None`. Set `self.thread = threading.Thread(target=work, name='Hawa ' + self.id[:8], daemon=True); self.thread.start()`. Keep <= 38 lines; in test_start(), NEVER assume s.thread is still non-None after start(5) — poll `t = s.thread; if t is not None: t.join(timeout=5)` or `while s.state == 'running': time.sleep(0.01)`.
+    # contract: Validate `if type(target) is not int or target < 0: raise ValueError('Target steps must be a nonnegative integer')`.
+    #   Open ONE `with self.lifecycle:` block and keep EVERYTHING below (validation, state update, early return if alive, `def work(): ...`, `self.thread = threading.Thread(target=work, name='Hawa ' + self.id[:8], daemon=True)`, and `self.thread.start()`) indented INSIDE `with self.lifecycle:` so publishing `self.thread` and starting it happen atomically under the lock!
+    #   Keep <= 36 lines; in test_start(), poll `t = s.thread; if t is not None: t.join(timeout=5)` or `while s.state == 'running': time.sleep(0.01)`.
     def start(self, target: Any) -> None:
         if type(target) is not int or target < 0:
             raise ValueError('Target steps must be a nonnegative integer')
@@ -625,25 +654,25 @@ class Session:
             if self.thread is not None and self.thread.is_alive():
                 return
 
-        def work():
-            try:
-                while True:
+            def work():
+                try:
+                    while True:
+                        with self.lifecycle:
+                            if self.stop.is_set() or self.flow.i >= self.target:
+                                if self.state != 'resetting':
+                                    self.state = 'completed' if self.flow.i >= self.target else 'paused'
+                                self.thread = None
+                                return
+                            count = min(5, self.target - self.flow.i)
+                        self.advance(count)
+                except Exception as exc:
                     with self.lifecycle:
-                        if self.stop.is_set() or self.flow.i >= self.target:
-                            if self.state != 'resetting':
-                                self.state = 'completed' if self.flow.i >= self.target else 'paused'
-                            self.thread = None
-                            return
-                        count = min(5, self.target - self.flow.i)
-                    self.advance(count)
-            except Exception as exc:
-                with self.lifecycle:
-                    self.error = str(exc)
-                    self.state = 'failed'
-                    self.thread = None
+                        self.error = str(exc)
+                        self.state = 'failed'
+                        self.thread = None
 
-        self.thread = threading.Thread(target=work, name='Hawa ' + self.id[:8], daemon=True)
-        self.thread.start()
+            self.thread = threading.Thread(target=work, name='Hawa ' + self.id[:8], daemon=True)
+            self.thread.start()
 
     # slate: nodes/hawa/plugin/Session/pause
     # intent: Signal worker stop and join thread while temporarily suspending shared MPS_LOCK.
@@ -962,7 +991,7 @@ def _dispatch_save(session: Any, request: Any) -> Dict[str, Any]:
 
 # slate: nodes/hawa/plugin/_validate_load_checkpoint
 # intent: Validate checkpoint arrays, storage mode, wall reference, density positivity, and quality provenance.
-# contract: canonical and Session are ALREADY module globals in scope. Extract `populations = data['populations']`, `iteration = data['iteration']`. Check `str(data['spec']) != canonical(session.spec) or populations.shape != tuple(session.flow.f.shape)` -> ValueError('Checkpoint belongs to a different case'). Check `not np.isfinite(populations).all()` -> ValueError('Checkpoint contains nonfinite populations'). Check `iteration.shape != () or iteration.dtype.kind not in 'iu' or int(iteration) < 0` -> ValueError('Checkpoint iteration must be a nonnegative integer'). `expected_storage = 'g=f-w' if session.spec.get('neutral_precursor') else 'f'`; `storage = str(data['population_storage']) if 'population_storage' in data else 'f'`; if `storage != expected_storage`: raise ValueError('Checkpoint population storage does not match the case'). Set `wall_reference = np.asarray(data['wall_reference']) if 'wall_reference' in data else np.empty(0)`. If `session.spec.get('neutral_precursor')`: `expected = (3, *session.flow.resolution[:2])`; check `wall_reference.size and (wall_reference.shape != expected or not np.isfinite(wall_reference).all())` -> ValueError('Invalid wall filter checkpoint state'); check `session.spec['neutral_precursor'].get('wall_filter_seconds', 0) > 0 and int(iteration) > 0 and not wall_reference.size` -> ValueError('Filtered wall checkpoint requires wall reference state'). Compute `density = populations.sum(axis=0) + (1 if expected_storage == 'g=f-w' else 0)`; if `not np.isfinite(density).all() or np.any(density <= 0)`: raise ValueError('Checkpoint density must be finite and positive'). Load `saved_quality = json.loads(str(data['quality'])) if 'quality' in data else {'policy': 'hawa-low-mach-v1', 'status': 'warning', 'reasons': ['Legacy checkpoint has no quality history'], 'peak_sampled_lattice_mach': 0, 'trigger': None}`; validate dict, policy, status in `('within-tested-envelope', 'warning', 'rejected')`, finite nonnegative `peak_sampled_lattice_mach` else ValueError('Checkpoint quality history is invalid'). Lazily `from hawa.quality import validate_provenance; validate_provenance(saved_quality, int(iteration))`. Return `populations, iteration, wall_reference, density, saved_quality`. Keep <= 36 lines; in test__validate_load_checkpoint() check `int(it) == 0`, `dens.shape == (8, 8)`, and `sq['policy'] == 'hawa-low-mach-v1'`, keep test <= 12 lines.
+# contract: canonical and Session are ALREADY module globals in scope. Extract `populations = data['populations']`, `iteration = data['iteration']`. Check `str(data['spec']) != canonical(session.spec) or populations.shape != tuple(session.flow.f.shape)` -> ValueError('Checkpoint belongs to a different case'). Check `not np.isfinite(populations).all()` -> ValueError('Checkpoint contains nonfinite populations'). Check `iteration.shape != () or iteration.dtype.kind not in 'iu' or int(iteration) < 0` -> ValueError('Checkpoint iteration must be a nonnegative integer'). `expected_storage = 'g=f-w' if session.spec.get('neutral_precursor') else 'f'`; `storage = str(data['population_storage']) if 'population_storage' in data else 'f'`; if `storage != expected_storage`: raise ValueError('Checkpoint population storage does not match the case'). Set `wall_reference = np.asarray(data['wall_reference']) if 'wall_reference' in data else np.empty(0)`. If `session.spec.get('neutral_precursor')`: `expected = (3, *session.flow.resolution[:2])`; check `wall_reference.size and (wall_reference.shape != expected or not np.isfinite(wall_reference).all())` -> ValueError('Invalid wall filter checkpoint state'); check `session.spec['neutral_precursor'].get('wall_filter_seconds', 0) > 0 and int(iteration) > 0 and not wall_reference.size` -> ValueError('Filtered wall checkpoint requires wall reference state'). Compute `density = populations.sum(axis=0) + (1 if expected_storage == 'g=f-w' else 0)`; if `not np.isfinite(density).all() or np.any(density <= 0)`: raise ValueError('Checkpoint density must be finite and positive'). Load `saved_quality = json.loads(str(data['quality'])) if 'quality' in data else {'policy': 'hawa-low-mach-v1', 'status': 'warning', 'reasons': ['Legacy checkpoint has no quality history'], 'peak_sampled_lattice_mach': 0, 'trigger': None}`; require `isinstance(saved_quality, dict) and saved_quality.get('policy') == 'hawa-low-mach-v1'` (EXACT policy string `'hawa-low-mach-v1'`, NOT merely `is not None`!), status in `('within-tested-envelope', 'warning', 'rejected')`, finite nonnegative `peak_sampled_lattice_mach` else ValueError('Checkpoint quality history is invalid'). Lazily `from hawa.quality import validate_provenance; validate_provenance(saved_quality, int(iteration))`. Return `populations, iteration, wall_reference, density, saved_quality`. Keep <= 36 lines; in test__validate_load_checkpoint() check `int(it) == 0`, `dens.shape == (8, 8)`, and `sq['policy'] == 'hawa-low-mach-v1'`, keep test <= 12 lines. Reject non-'hawa-low-mach-v1' policy and NaN/Inf/bool `peak_sampled_lattice_mach` (`not isinstance(psm, (int, float)) or isinstance(psm, bool) or not math.isfinite(psm) or psm < 0.0`). In `test__validate_load_checkpoint()` keep <= 12 lines checking `int(it) == 0`, `dens.shape == (8, 8)`, and `sq['policy'] == 'hawa-low-mach-v1'`.
 def _validate_load_checkpoint(session: Any, data: Any) -> Tuple[Any, Any, Any, Any, Dict[str, Any]]:
     populations = data['populations']
     iteration = data['iteration']
@@ -1000,12 +1029,12 @@ def _validate_load_checkpoint(session: Any, data: Any) -> Tuple[Any, Any, Any, A
                            'reasons': ['Legacy checkpoint has no quality history'], 
                            'peak_sampled_lattice_mach': 0})
     
-    if not isinstance(saved_quality, dict) or saved_quality.get('policy') is None:
+    if not isinstance(saved_quality, dict) or saved_quality.get('policy') != 'hawa-low-mach-v1':
         raise ValueError('Checkpoint quality history is invalid')
     if saved_quality.get('status') not in ('within-tested-envelope', 'warning', 'rejected'):
         raise ValueError('Checkpoint quality history is invalid')
     psm = saved_quality.get('peak_sampled_lattice_mach')
-    if not isinstance(psm, (int, float)) or psm < 0 or math.isinf(psm):
+    if not isinstance(psm, (int, float)) or isinstance(psm, bool) or not math.isfinite(psm) or psm < 0.0:
         raise ValueError('Checkpoint quality history is invalid')
     
     from hawa.quality import validate_provenance
@@ -1019,22 +1048,24 @@ def _validate_load_checkpoint(session: Any, data: Any) -> Tuple[Any, Any, Any, A
 # contract: _validate_load_checkpoint is ALREADY in scope. Call `session.pause()`.
 #   Open `with np.load(request['path'], allow_pickle=False) as data:` and extract ALL arrays/keys BEFORE exiting the `with` block:
 #       `populations, iteration, wall_reference, density, saved_quality = _validate_load_checkpoint(session, data)`
-#       `motion_history = list(json.loads(str(data['motion_history']))) if 'motion_history' in data else None`
+#       `motion_history = json.loads(str(data['motion_history'])) if 'motion_history' in data else None`
 #       `transition_mass = float(data['transition_mass']) if 'transition_mass' in data else None`
-#   (Read `data[...]` ONLY while `data` is open inside `with np.load(...)`!)
 #   Then under `with session.lock:`:
 #   - `session.flow.f.copy_(session.flow.context.convert_to_tensor(populations))`
 #   - `session.flow.i = int(iteration)`
-#   - Guard optional solver attrs with `hasattr`: `general_boundary.reset(int(iteration))`, `rough_floor` (`if wall_reference.size: session.solver.rough_floor.filtered = session.flow.context.convert_to_tensor(wall_reference)`), `external_links.reset(int(iteration))`, `moving` (`session.solver.moving.reset(int(iteration))`; `if motion_history is not None: session.solver.moving.history = motion_history`; `if transition_mass is not None: session.solver.moving.transition_mass = transition_mass`).
-#   - Set `session.mean_u = session.mean_p = session.mean_rho = None; session.samples = 0; session.relative_mass_change = (float(density.sum()) - session.initial_mass) / session.initial_mass; session.error = None; session.updated = time.time(); session.state = 'paused'; lazily `from hawa.quality import assess`; `session.quality = saved_quality`; `session.quality = assess(session)``.
-#   Return `session.status()`. Keep <= 34 lines, test <= 14 lines. In `test__dispatch_load()`, assert `st['state'] == 'paused' and s.flow.i == 0` (NOTE: `status()` has key `'steps'`, NEVER `'iteration'`). Keep test <= 14 lines.
+#   - `if hasattr(session.solver, 'general_boundary'): session.solver.general_boundary.reset()` (0 arguments! NEVER pass `iteration`!)
+#   - `if hasattr(session.solver, 'rough_floor'): session.solver.rough_floor.reset(); if wall_reference.size: session.solver.rough_floor.filtered = session.flow.context.convert_to_tensor(wall_reference)` (ALWAYS call `rough_floor.reset()` first!)
+#   - `if hasattr(session.solver, 'external_links'): session.solver.external_links.reset()` (0 arguments! NEVER pass `iteration`!)
+#   - `if hasattr(session.solver, 'moving'): session.solver.moving.reset(int(iteration)); if motion_history is not None: session.solver.moving.history.extend(motion_history); if transition_mass is not None: session.solver.moving.transition_mass = transition_mass` (extend bounded deque, NEVER assign plain list!)
+#   - `session.mean_u = session.mean_p = session.mean_rho = None; session.samples = 0; session.relative_mass_change = (float(density.sum()) - session.initial_mass) / session.initial_mass; session.error = None; session.updated = time.time(); session.state = 'paused'; lazily `from hawa.quality import assess`; session.quality = saved_quality; session.quality = assess(session)`.
+#   Return `session.status()`. Keep <= 36 lines; in `test__dispatch_load()` assert `st['state'] == 'paused' and s.flow.i == 0`, <= 12 lines.
 def _dispatch_load(session: Any, request: Any) -> Dict[str, Any]:
     session.pause()
     path = request['path']
     try:
         with np.load(path, allow_pickle=False) as data:
             populations, iteration, wall_reference, density, saved_quality = _validate_load_checkpoint(session, data)
-            motion_history = list(json.loads(str(data['motion_history']))) if 'motion_history' in data else None
+            motion_history = json.loads(str(data['motion_history'])) if 'motion_history' in data else None
             transition_mass = float(data['transition_mass']) if 'transition_mass' in data else None
     except FileNotFoundError:
         raise FileNotFoundError(f"Checkpoint file not found: {path}")
@@ -1044,15 +1075,17 @@ def _dispatch_load(session: Any, request: Any) -> Dict[str, Any]:
         session.flow.i = int(iteration)
         
         if hasattr(session.solver, 'general_boundary'):
-            session.solver.general_boundary.reset(int(iteration))
-        if hasattr(session.solver, 'rough_floor') and wall_reference.size:
-            session.solver.rough_floor.filtered = session.flow.context.convert_to_tensor(wall_reference)
+            session.solver.general_boundary.reset()
+        if hasattr(session.solver, 'rough_floor'):
+            session.solver.rough_floor.reset()
+            if wall_reference.size:
+                session.solver.rough_floor.filtered = session.flow.context.convert_to_tensor(wall_reference)
         if hasattr(session.solver, 'external_links'):
-            session.solver.external_links.reset(int(iteration))
+            session.solver.external_links.reset()
         if hasattr(session.solver, 'moving'):
             session.solver.moving.reset(int(iteration))
             if motion_history is not None:
-                session.solver.moving.history = motion_history
+                session.solver.moving.history.extend(motion_history)
             if transition_mass is not None:
                 session.solver.moving.transition_mass = transition_mass
         

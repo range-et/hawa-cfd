@@ -7,6 +7,7 @@ from collections import deque
 import itertools
 from typing import Any, Dict, List, Tuple
 import numpy as np
+from hawa.roughness import grid
 from hawa.motion import pose
 
 
@@ -95,62 +96,52 @@ class MovingBoundaries:
 
     # slate: nodes/hawa/moving_boundaries/MovingBoundaries/distance
     # intent: Evaluate signed distance grid for sphere, cylinder, or trilinear-interpolated SDF body.
-    # contract: _rotate and _radial_distance are ALREADY in scope. Branch body['geometry']['type']: 'sphere' transforms g['center'] into current pose and calls _radial_distance(self.points - center, g['radius']); else compute p = _rotate(self.points - self.tensor(state['pivot']), self.tensor(state['rotation'])) + self.tensor(body['pivot']). For 'cylinder': subtract g['center'], compute a = _radial_distance(p[..., :2], g['radius']), b = torch.abs(p[..., 2]) - g['length'] / 2.0, return torch.sqrt(torch.clamp(a, min=0)**2 + torch.clamp(b, min=0)**2) + torch.minimum(torch.maximum(a, b), torch.zeros_like(a)). For 'sdf': normalized x = (p - origin)/spacing, clamp lo in [0, n-2], trilinearly interpolate self.sdfs[body['id']] over corners in itertools.product((0, 1), repeat=3), return torch.where(valid, value, torch.full_like(value, 2.0 * self.dx)). In test_distance, construct via `mb = object.__new__(MovingBoundaries)` (NO __init__ call!), import torch and pytest inside test, and keep test_distance STRICTLY <= 25 lines testing ONLY sphere distance (do NOT duplicate SDF/cylinder setups in test_distance). CRITICAL for SDF branch: NEVER call `torch.clamp(..., min=0, max=tensor)` (mixing scalar min and Tensor max raises TypeError in PyTorch!). Compute `n_t = torch.tensor(g['shape'], device=x.device)`, `lo = torch.floor(x).long()`, `lo = torch.maximum(torch.minimum(lo, n_t - 2), torch.zeros_like(lo))`! Also test an `'sdf'` geometry case or keep `test_distance()` <= 16 lines.
+    # contract: `_rotate` and `_radial_distance` are ALREADY in scope.
+    #   Branch `g = body['geometry']`:
+    #   - If `g['type'] == 'sphere'`: transform center by pose! Write exact line:
+    #     `center = _rotate(self.tensor(g['center']) - self.tensor(body['pivot']), self.tensor(state['rotation']).T) + self.tensor(state['pivot'])`
+    #     `return _radial_distance(self.points - center, g['radius'])`
+    #   - Else compute `p = _rotate(self.points - self.tensor(state['pivot']), self.tensor(state['rotation'])) + self.tensor(body['pivot'])`:
+    #     - If `g['type'] == 'cylinder'`: `p = p - self.tensor(g['center'])`; `a = _radial_distance(p[..., :2], g['radius'])`; `b = torch.abs(p[..., 2]) - g['length'] / 2.0`; `return torch.sqrt(torch.clamp(a, min=0) ** 2 + torch.clamp(b, min=0) ** 2) + torch.minimum(torch.maximum(a, b), torch.zeros_like(a))`
+    #     - Else (`'sdf'`): `x = (p - self.tensor(g['origin'])) / g['spacing']`; `grid = self.sdfs[body['id']]`; `n_t = torch.tensor(g['shape'], device=x.device)`;
+    #       COMPUTE VALIDITY BEFORE CLAMPING `lo`:
+    #       `valid = ((x >= 0.0) & (x <= n_t - 1)).all(-1)`
+    #       `lo = torch.floor(x).long()`; `lo = torch.maximum(torch.minimum(lo, n_t - 2), torch.zeros_like(lo))`; `f = x - lo`;
+    #       trilinearly interpolate `value` over corners in `itertools.product((0, 1), repeat=3)`;
+    #       `return torch.where(valid, value, torch.full_like(value, 2.0 * self.dx))`.
+    #   Keep `distance` <= 34 lines, write `0.0`/`2.0`, and keep `test_distance()` <= 16 lines testing translated sphere cleanly. MovingBoundaries IS ALREADY in test scope — call `object.__new__(MovingBoundaries)` directly with NO `from MovingBoundaries import ...`.
     def distance(self, body: Dict[str, Any], state: Dict[str, Any]) -> torch.Tensor:
         g = body['geometry']
         if g['type'] == 'sphere':
-            center = self.tensor(g['center'])
-            diff = self.points - center
-            return _radial_distance(diff, g['radius'])
+            center = _rotate(self.tensor(g['center']) - self.tensor(body['pivot']), self.tensor(state['rotation']).T) + self.tensor(state['pivot'])
+            return _radial_distance(self.points - center, g['radius'])
         
         p = _rotate(self.points - self.tensor(state['pivot']), self.tensor(state['rotation'])) + self.tensor(body['pivot'])
         
         if g['type'] == 'cylinder':
-            center = self.tensor(g['center'])
-            p = p - center
+            p = p - self.tensor(g['center'])
             a = _radial_distance(p[..., :2], g['radius'])
             b = torch.abs(p[..., 2]) - g['length'] / 2.0
-            return torch.sqrt(torch.clamp(a, min=0)**2 + torch.clamp(b, min=0)**2) + torch.minimum(torch.maximum(a, b), torch.zeros_like(a))
+            return torch.sqrt(torch.clamp(a, min=0) ** 2 + torch.clamp(b, min=0) ** 2) + torch.minimum(torch.maximum(a, b), torch.zeros_like(a))
         
         elif g['type'] == 'sdf':
-            sdf_tensor = self.sdfs[body['id']]
-            origin = self.tensor(g['origin'])
-            spacing = g['spacing']
-            n = list(sdf_tensor.shape[:3])
-            n_t = torch.tensor(n, device=p.device)
-            p_norm = (p - origin) / spacing
-            lo = torch.floor(p_norm).long()
+            x = (p - self.tensor(g['origin'])) / g['spacing']
+            grid = self.sdfs[body['id']]
+            n_t = torch.tensor(g['shape'], device=x.device)
+            lo = torch.floor(x).long()
             lo = torch.maximum(torch.minimum(lo, n_t - 2), torch.zeros_like(lo))
-            hi = lo + 1
+            f = x - lo
+            valid = ((x >= 0.0) & (x <= n_t - 1)).all(-1)
             
-            valid_mask = (
-                (lo[..., 0] >= 0) & (lo[..., 1] >= 0) & (lo[..., 2] >= 0) &
-                (hi[..., 0] < n[0]) & (hi[..., 1] < n[1]) & (hi[..., 2] < n[2])
-            )
+            value = torch.zeros_like(x[..., 0])
+            for i, (di, dj, dk) in enumerate(itertools.product((0, 1), repeat=3)):
+                idx = (lo[..., 0] + di, lo[..., 1] + dj, lo[..., 2] + dk)
+                w = ((1 - f[..., 0]) if di == 0 else f[..., 0]) * \
+                    ((1 - f[..., 1]) if dj == 0 else f[..., 1]) * \
+                    ((1 - f[..., 2]) if dk == 0 else f[..., 2])
+                value = value + w * grid[idx]
             
-            frac = p_norm - lo.float()
-            w0 = (1 - frac[..., 0]) * (1 - frac[..., 1]) * (1 - frac[..., 2])
-            w1 = frac[..., 0] * (1 - frac[..., 1]) * (1 - frac[..., 2])
-            w2 = (1 - frac[..., 0]) * frac[..., 1] * (1 - frac[..., 2])
-            w3 = frac[..., 0] * frac[..., 1] * (1 - frac[..., 2])
-            w4 = (1 - frac[..., 0]) * (1 - frac[..., 1]) * frac[..., 2]
-            w5 = frac[..., 0] * (1 - frac[..., 1]) * frac[..., 2]
-            w6 = (1 - frac[..., 0]) * frac[..., 1] * frac[..., 2]
-            w7 = frac[..., 0] * frac[..., 1] * frac[..., 2]
-            
-            value = (
-                w0 * sdf_tensor[lo[..., 0], lo[..., 1], lo[..., 2]] +
-                w1 * sdf_tensor[hi[..., 0], lo[..., 1], lo[..., 2]] +
-                w2 * sdf_tensor[lo[..., 0], hi[..., 1], lo[..., 2]] +
-                w3 * sdf_tensor[hi[..., 0], hi[..., 1], lo[..., 2]] +
-                w4 * sdf_tensor[lo[..., 0], lo[..., 1], hi[..., 2]] +
-                w5 * sdf_tensor[hi[..., 0], lo[..., 1], hi[..., 2]] +
-                w6 * sdf_tensor[lo[..., 0], hi[..., 1], hi[..., 2]] +
-                w7 * sdf_tensor[hi[..., 0], hi[..., 1], hi[..., 2]]
-            )
-            
-            out = torch.where(valid_mask, value, torch.full_like(value, 2.0 * self.dx))
-            return out
+            return torch.where(valid, value, torch.full_like(value, 2.0 * self.dx))
         
         raise ValueError(f"Unsupported geometry type: {g['type']}")
 

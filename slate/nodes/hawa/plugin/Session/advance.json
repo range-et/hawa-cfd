@@ -4,7 +4,7 @@
   "language": "python",
   "classOwner": "hawa/plugin/Session",
   "intent": "Advance simulation by `steps` iterations in 5-step chunks under session lock and no_grad.",
-  "contract": "Validate `if type(steps) is not int or steps < 0: raise ValueError('Steps must be a nonnegative integer')`. Set `remaining = steps`. Loop `while remaining:`: under `with self.lock:`: `n = min(remaining, 5 - self.flow.i % 5)`; if `self.spec.get('boundary_field') and float(self.flow.units.convert_time_to_pu(self.flow.i + n)) > self.spec['boundary_field']['end_time'] + 1e-10`: raise `ValueError('Boundary time coverage exhausted; capture a longer parent recording')`; `with torch.no_grad(): self.solver(n)`; ALWAYS ON EVERY CHUNK call `import hawa.quality as _quality; self.quality = _quality.assess(self)`; `remaining -= n`; `self.backend.synchronize()`; if `not bool(torch.isfinite(self.flow.f).all().cpu()) or not bool((self.flow.rho() > 0).all().cpu())`: raise `RuntimeError('Simulation became unstable; revise physics, grid or boundaries')`; if `self.flow.i % 5 == 0 and not hasattr(self.solver, 'moving')`: `self.samples += 1`; `for name, value in (('mean_u', self.flow.u_pu), ('mean_p', self.flow.p_pu), ('mean_rho', self.flow.rho_pu)): old = getattr(self, name, None); setattr(self, name, value.detach().clone()) if old is None else old.add_((value.detach() - old) / self.samples)`; ALWAYS ON EVERY CHUNK update `self.relative_mass_change = (float(self.flow.rho().sum().cpu()) - self.initial_mass) / self.initial_mass` and `self.updated = time.time()`. Keep <= 32 lines; in test_advance() call ONLY s.advance(5) and s.advance(True) (never s.start()).",
+  "contract": "Validate `if type(steps) is not int or steps < 0: raise ValueError('Steps must be a nonnegative integer')`. Set `remaining = steps`.\nLoop `while remaining:`: put EVERY operation BELOW indented INSIDE `with self.lock:` (lock covers solver step, quality assess, synchronize, tensor checks, running means, relative_mass_change, and updated timestamp!):\n    with self.lock:\n        n = min(remaining, 5 - self.flow.i % 5)\n        if self.spec.get('boundary_field') and float(self.flow.units.convert_time_to_pu(self.flow.i + n)) > self.spec['boundary_field']['end_time'] + 1e-10:\n            raise ValueError('Boundary time coverage exhausted; capture a longer parent recording')\n        with torch.no_grad():\n            self.solver(n)\n        import hawa.quality as _quality\n        self.quality = _quality.assess(self)\n        remaining -= n\n        self.backend.synchronize()\n        if not bool(torch.isfinite(self.flow.f).all().cpu()) or not bool((self.flow.rho() > 0.0).all().cpu()):\n            raise RuntimeError('Simulation became unstable; revise physics, grid or boundaries')\n        if self.flow.i % 5 == 0 and not hasattr(self.solver, 'moving'):\n            self.samples += 1\n            for name, value in (('mean_u', self.flow.u_pu), ('mean_p', self.flow.p_pu), ('mean_rho', self.flow.rho_pu)):\n                old = getattr(self, name, None)\n                setattr(self, name, value.detach().clone()) if old is None else old.add_((value.detach() - old) / self.samples)\n        self.relative_mass_change = (float(self.flow.rho().sum().cpu()) - self.initial_mass) / self.initial_mass\n        self.updated = time.time()\nKeep <= 32 lines; in test_advance() call ONLY s.advance(5) and s.advance(True).",
   "context": [
     "hawa/plugin/_prelude"
   ],
@@ -25,8 +25,8 @@
   "verification": {
     "nodeId": "hawa/plugin/Session/advance",
     "state": "passed",
-    "timestamp": 1796163369252,
-    "sourceHash": "sha256:18ed2b68dc6000b25a5a2714bef788b36b6ab813f9f44c18d7f1f78d73c3568e",
+    "timestamp": 1796205504392,
+    "sourceHash": "sha256:8d0f3cb67d0e9630d4c3e98eedcefd14ce55cedf51ec545a10b6545d93ae11e7",
     "pydanticValid": true,
     "testsPassed": 2,
     "testsTotal": 2,
@@ -62,7 +62,7 @@
     "        self.quality = _quality.assess(self)",
     "        remaining -= n",
     "        self.backend.synchronize()",
-    "        if not bool(torch.isfinite(self.flow.f).all().cpu()) or not bool((self.flow.rho() > 0).all().cpu()):",
+    "        if not bool(torch.isfinite(self.flow.f).all().cpu()) or not bool((self.flow.rho() > 0.0).all().cpu()):",
     "            raise RuntimeError('Simulation became unstable; revise physics, grid or boundaries')",
     "        if self.flow.i % 5 == 0 and not hasattr(self.solver, 'moving'):",
     "            self.samples += 1",

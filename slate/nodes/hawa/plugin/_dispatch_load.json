@@ -3,7 +3,7 @@
   "name": "_dispatch_load",
   "language": "python",
   "intent": "Pause session, validate NPZ checkpoint file, and restore session solver state cleanly.",
-  "contract": "_validate_load_checkpoint is ALREADY in scope. Call `session.pause()`.\nOpen `with np.load(request['path'], allow_pickle=False) as data:` and extract ALL arrays/keys BEFORE exiting the `with` block:\n    `populations, iteration, wall_reference, density, saved_quality = _validate_load_checkpoint(session, data)`\n    `motion_history = list(json.loads(str(data['motion_history']))) if 'motion_history' in data else None`\n    `transition_mass = float(data['transition_mass']) if 'transition_mass' in data else None`\n(Read `data[...]` ONLY while `data` is open inside `with np.load(...)`!)\nThen under `with session.lock:`:\n- `session.flow.f.copy_(session.flow.context.convert_to_tensor(populations))`\n- `session.flow.i = int(iteration)`\n- Guard optional solver attrs with `hasattr`: `general_boundary.reset(int(iteration))`, `rough_floor` (`if wall_reference.size: session.solver.rough_floor.filtered = session.flow.context.convert_to_tensor(wall_reference)`), `external_links.reset(int(iteration))`, `moving` (`session.solver.moving.reset(int(iteration))`; `if motion_history is not None: session.solver.moving.history = motion_history`; `if transition_mass is not None: session.solver.moving.transition_mass = transition_mass`).\n- Set `session.mean_u = session.mean_p = session.mean_rho = None; session.samples = 0; session.relative_mass_change = (float(density.sum()) - session.initial_mass) / session.initial_mass; session.error = None; session.updated = time.time(); session.state = 'paused'; lazily `from hawa.quality import assess`; `session.quality = saved_quality`; `session.quality = assess(session)``.\nReturn `session.status()`. Keep <= 34 lines, test <= 14 lines. In `test__dispatch_load()`, assert `st['state'] == 'paused' and s.flow.i == 0` (NOTE: `status()` has key `'steps'`, NEVER `'iteration'`). Keep test <= 14 lines.",
+  "contract": "_validate_load_checkpoint is ALREADY in scope. Call `session.pause()`.\nOpen `with np.load(request['path'], allow_pickle=False) as data:` and extract ALL arrays/keys BEFORE exiting the `with` block:\n    `populations, iteration, wall_reference, density, saved_quality = _validate_load_checkpoint(session, data)`\n    `motion_history = json.loads(str(data['motion_history'])) if 'motion_history' in data else None`\n    `transition_mass = float(data['transition_mass']) if 'transition_mass' in data else None`\nThen under `with session.lock:`:\n- `session.flow.f.copy_(session.flow.context.convert_to_tensor(populations))`\n- `session.flow.i = int(iteration)`\n- `if hasattr(session.solver, 'general_boundary'): session.solver.general_boundary.reset()` (0 arguments! NEVER pass `iteration`!)\n- `if hasattr(session.solver, 'rough_floor'): session.solver.rough_floor.reset(); if wall_reference.size: session.solver.rough_floor.filtered = session.flow.context.convert_to_tensor(wall_reference)` (ALWAYS call `rough_floor.reset()` first!)\n- `if hasattr(session.solver, 'external_links'): session.solver.external_links.reset()` (0 arguments! NEVER pass `iteration`!)\n- `if hasattr(session.solver, 'moving'): session.solver.moving.reset(int(iteration)); if motion_history is not None: session.solver.moving.history.extend(motion_history); if transition_mass is not None: session.solver.moving.transition_mass = transition_mass` (extend bounded deque, NEVER assign plain list!)\n- `session.mean_u = session.mean_p = session.mean_rho = None; session.samples = 0; session.relative_mass_change = (float(density.sum()) - session.initial_mass) / session.initial_mass; session.error = None; session.updated = time.time(); session.state = 'paused'; lazily `from hawa.quality import assess`; session.quality = saved_quality; session.quality = assess(session)`.\nReturn `session.status()`. Keep <= 36 lines; in `test__dispatch_load()` assert `st['state'] == 'paused' and s.flow.i == 0`, <= 12 lines.",
   "context": [
     "hawa/plugin/_prelude",
     "hawa/plugin/Session",
@@ -13,31 +13,40 @@
   "cases": [
     {
       "code": "import tempfile, pathlib\ns = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'c.npz'; _dispatch_save(s, {'path': str(p)})\n    st = _dispatch_load(s, {'path': str(p)}); assert st['state'] == 'paused'"
+    },
+    {
+      "code": "import collections, tempfile, pathlib, types\ns = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')\ncalls = []\ns.solver.general_boundary = types.SimpleNamespace(reset=lambda: calls.append('gb'), report={})\ns.solver.rough_floor = types.SimpleNamespace(reset=lambda: calls.append('rf'), filtered=None, report={})\ns.solver.external_links = types.SimpleNamespace(reset=lambda: calls.append('el'), report={})\ns.solver.moving = types.SimpleNamespace(reset=lambda it: calls.append(('mv', it)), history=collections.deque(maxlen=10000), transition_mass=0.0, report={})\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'c.npz'; _dispatch_save(s, {'path': str(p)}); calls.clear()\n    _dispatch_load(s, {'path': str(p)})\n    assert calls == ['gb', 'rf', 'el', ('mv', 0)] and isinstance(s.solver.moving.history, collections.deque)"
     }
   ],
   "check": [
     "def test__dispatch_load():",
-    "    import tempfile, pathlib",
+    "    import tempfile, pathlib, types, collections",
     "    s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')",
+    "    calls = []",
+    "    s.solver.general_boundary = types.SimpleNamespace(reset=lambda: calls.append('gb'), report={})",
+    "    s.solver.rough_floor = types.SimpleNamespace(reset=lambda: calls.append('rf'), filtered=None, report={})",
+    "    s.solver.external_links = types.SimpleNamespace(reset=lambda: calls.append('el'), report={})",
+    "    s.solver.moving = types.SimpleNamespace(reset=lambda it: calls.append(('mv', it)), history=collections.deque(maxlen=10000), transition_mass=0.0, report={})",
     "    with tempfile.TemporaryDirectory() as td:",
     "        p = pathlib.Path(td) / 'c.npz'",
     "        _dispatch_save(s, {'path': str(p)})",
+    "        calls.clear()",
     "        st = _dispatch_load(s, {'path': str(p)})",
-    "        assert st['state'] == 'paused'",
-    "        assert st['steps'] == 0",
-    "        assert s.flow.i == 0"
+    "        assert st['state'] == 'paused' and s.flow.i == 0",
+    "        assert calls == ['gb', 'rf', 'el', ('mv', 0)] and isinstance(s.solver.moving.history, collections.deque)"
   ],
   "verification": {
     "nodeId": "hawa/plugin/_dispatch_load",
     "state": "passed",
-    "timestamp": 1796168344927,
-    "sourceHash": "sha256:a18481cb82d278d2982159402a2cd4bbc6be75223b8ebfb9acfdc9720aa247dc",
+    "timestamp": 1796205668353,
+    "sourceHash": "sha256:4ae5020b8ee4af8ab52176b0f8e08187610e611fdb41d618a6d45e6f048b7cec",
     "pydanticValid": true,
     "testsPassed": 2,
     "testsTotal": 2,
     "diagnostics": [
       "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
-    ]
+    ],
+    "retryCount": 2
   },
   "describedBy": "human",
   "locked": false,
@@ -61,7 +70,7 @@
     "    try:",
     "        with np.load(path, allow_pickle=False) as data:",
     "            populations, iteration, wall_reference, density, saved_quality = _validate_load_checkpoint(session, data)",
-    "            motion_history = list(json.loads(str(data['motion_history']))) if 'motion_history' in data else None",
+    "            motion_history = json.loads(str(data['motion_history'])) if 'motion_history' in data else None",
     "            transition_mass = float(data['transition_mass']) if 'transition_mass' in data else None",
     "    except FileNotFoundError:",
     "        raise FileNotFoundError(f\"Checkpoint file not found: {path}\")",
@@ -71,15 +80,17 @@
     "        session.flow.i = int(iteration)",
     "        ",
     "        if hasattr(session.solver, 'general_boundary'):",
-    "            session.solver.general_boundary.reset(int(iteration))",
-    "        if hasattr(session.solver, 'rough_floor') and wall_reference.size:",
-    "            session.solver.rough_floor.filtered = session.flow.context.convert_to_tensor(wall_reference)",
+    "            session.solver.general_boundary.reset()",
+    "        if hasattr(session.solver, 'rough_floor'):",
+    "            session.solver.rough_floor.reset()",
+    "            if wall_reference.size:",
+    "                session.solver.rough_floor.filtered = session.flow.context.convert_to_tensor(wall_reference)",
     "        if hasattr(session.solver, 'external_links'):",
-    "            session.solver.external_links.reset(int(iteration))",
+    "            session.solver.external_links.reset()",
     "        if hasattr(session.solver, 'moving'):",
     "            session.solver.moving.reset(int(iteration))",
     "            if motion_history is not None:",
-    "                session.solver.moving.history = motion_history",
+    "                session.solver.moving.history.extend(motion_history)",
     "            if transition_mass is not None:",
     "                session.solver.moving.transition_mass = transition_mass",
     "        ",

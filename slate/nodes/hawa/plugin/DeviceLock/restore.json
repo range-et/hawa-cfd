@@ -4,10 +4,13 @@
   "language": "python",
   "classOwner": "hawa/plugin/DeviceLock",
   "intent": "Reacquire DeviceLock and restore previous re-entry depth when depth > 0.",
-  "contract": "If `depth`: `self.acquire()`; under `with self.condition: self.depth = depth`. Keep <= 6 lines.",
+  "contract": "CRITICAL: When `depth == 0`, return immediately without touching `self.depth` or `self.condition`!\nExact implementation (5 lines):\n    if depth:\n        self.acquire()\n        with self.condition:\n            self.depth = depth\nKeep `test_restore()` <= 10 lines.",
   "cases": [
     {
       "code": "lk = DeviceLock(); lk.restore(0); assert lk.owner is None\nlk.restore(3); assert lk.depth == 3"
+    },
+    {
+      "code": "lk = DeviceLock(); lk.depth = 3\nlk.restore(0)\nassert lk.depth == 3"
     }
   ],
   "check": [
@@ -16,13 +19,18 @@
     "    lk.restore(0)",
     "    assert lk.owner is None",
     "    lk.restore(3)",
-    "    assert lk.depth == 3"
+    "    assert lk.depth == 3",
+    "    ",
+    "    lk2 = DeviceLock()",
+    "    lk2.depth = 3",
+    "    lk2.restore(0)",
+    "    assert lk2.depth == 3"
   ],
   "verification": {
     "nodeId": "hawa/plugin/DeviceLock/restore",
     "state": "passed",
-    "timestamp": 1796160994359,
-    "sourceHash": "sha256:91a698893cf6ef94c031a0859511e486978e31607bc4336f43b6e1124f086b7e",
+    "timestamp": 1796205421755,
+    "sourceHash": "sha256:b727bccfe086ad2a639048c04614c2d3edd69cb27cac7337bd122af33de6e78c",
     "pydanticValid": true,
     "testsPassed": 2,
     "testsTotal": 2,
@@ -38,9 +46,9 @@
   ],
   "code": [
     "def restore(self, depth: int) -> None:",
-    "    if depth > 0:",
+    "    if depth:",
     "        self.acquire()",
-    "    with self.condition:",
-    "        self.depth = depth"
+    "        with self.condition:",
+    "            self.depth = depth"
   ]
 }

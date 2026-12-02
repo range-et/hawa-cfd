@@ -118,63 +118,56 @@ def read_airfoil(path: Any) -> Dict[str, Any]:
 
 # slate: nodes/hawa/airfoils/read_polar
 # intent: Parse user-supplied CSV or XFOIL polar table (alpha, cl, cd[, cm]).
-# contract: Let p = Path(path); reject size > 5_000_000 with ValueError('Polar file exceeds 5 MB'). Scan lines after header containing 'alpha', 'cl', 'cd' tokens (case-insensitive, comma or space delimited); parse float rows matching header width into [alpha, cl, cd, cm_or_None]. Require non-empty rows else ValueError('Expected headers alpha, cl, cd and optional cm'). Validate finite alpha/cl/cd, cd >= 0.0, finite cm if present else ValueError('Polar values must be finite with nonnegative drag'). Sort rows by alpha and reject duplicate angles with ValueError('Select one polar: duplicate angles found'). Validate optional reynolds > 0.0 and mach >= 0.0. Return dict with source, reynolds, mach, columns=['alpha','cl','cd','cm'], rows, conditions.
+# contract: Read `p = Path(path)`. If `p.stat().st_size > 5_000_000`: raise `ValueError('Polar file exceeds 5 MB')`.
+#   Read `text = p.read_text(encoding='utf-8-sig')`; `lines = text.splitlines()`; `rows = []`; `header = None`.
+#   Loop `for line in lines:` `tokens = line.strip().lower().replace(',', ' ').split()`; `if 'alpha' in tokens and 'cl' in tokens and 'cd' in tokens: header = tokens; continue`; `if header is None: continue`; try `[float(v) for v in tokens]` (except `ValueError`: `continue`); if `len(values) != len(header)`: `continue`; `row = dict(zip(header, values))`; `rows.append([row['alpha'], row['cl'], row['cd'], row.get('cm', None)])`.
+#   If not `rows`: raise `ValueError('Expected headers alpha, cl, cd and optional cm')`.
+#   If `any(not np.isfinite(r[:3]).all() or r[2] < 0.0 or (r[3] is not None and not np.isfinite(r[3])) for r in rows)`: raise `ValueError('Polar values must be finite with nonnegative drag')`.
+#   `rows.sort(key=lambda r: r[0])`; if `len(set(r[0] for r in rows)) != len(rows)`: raise `ValueError('Select one polar: duplicate angles found')`.
+#   Validate `reynolds is not None and (not np.isfinite(reynolds) or reynolds <= 0.0)` -> `ValueError('Reynolds number must be positive')`; `mach is not None and (not np.isfinite(mach) or mach < 0.0)` -> `ValueError('Mach must be nonnegative')`.
+#   Return `{'source': str(p.resolve()), 'reynolds': reynolds, 'mach': mach, 'columns': ['alpha', 'cl', 'cd', 'cm'], 'rows': rows, 'conditions': 'User supplied. Match Reynolds number, Mach and transition before comparing.'}`.
+#   Keep <= 28 lines, `test_read_polar()` <= 14 lines.
 def read_polar(path: Any, reynolds: Optional[float] = None, mach: Optional[float] = None) -> Dict[str, Any]:
     p = Path(path)
     if p.stat().st_size > 5_000_000:
         raise ValueError('Polar file exceeds 5 MB')
-    lines = p.read_text().strip().splitlines()
-    if not lines:
-        raise ValueError('Expected headers alpha, cl, cd and optional cm')
-    
-    header = lines[0].lower()
-    tokens = [t.strip() for t in header.replace(',', ' ').split()]
-    if not all(t in tokens for t in ['alpha', 'cl', 'cd']):
-        raise ValueError('Expected headers alpha, cl, cd and optional cm')
-    
-    idx = {t: i for i, t in enumerate(tokens)}
-    has_cm = 'cm' in idx
-    col_count = 3 + has_cm
-    
+    text = p.read_text(encoding='utf-8-sig')
+    lines = text.splitlines()
     rows = []
-    for line in lines[1:]:
-        parts = [p.strip() for p in line.replace(',', ' ').split() if p.strip()]
-        if len(parts) != col_count:
+    header = None
+    for line in lines:
+        tokens = line.strip().lower().replace(',', ' ').split()
+        if 'alpha' in tokens and 'cl' in tokens and 'cd' in tokens:
+            header = tokens
+            continue
+        if header is None:
             continue
         try:
-            vals = [float(x) for x in parts]
+            values = [float(v) for v in tokens]
         except ValueError:
             continue
-        alpha, cl, cd = vals[0], vals[1], vals[2]
-        cm = vals[3] if has_cm else None
-        if not (np.isfinite(alpha) and np.isfinite(cl) and np.isfinite(cd)):
-            raise ValueError('Polar values must be finite with nonnegative drag')
-        if cd < 0.0:
-            raise ValueError('Polar values must be finite with nonnegative drag')
-        if cm is not None and not np.isfinite(cm):
-            raise ValueError('Polar values must be finite with nonnegative drag')
-        rows.append([alpha, cl, cd, cm])
-    
+        if len(values) != len(header):
+            continue
+        row = dict(zip(header, values))
+        rows.append([row['alpha'], row['cl'], row['cd'], row.get('cm', None)])
     if not rows:
         raise ValueError('Expected headers alpha, cl, cd and optional cm')
-    
+    if any(not np.isfinite(r[:3]).all() or r[2] < 0.0 or (r[3] is not None and not np.isfinite(r[3])) for r in rows):
+        raise ValueError('Polar values must be finite with nonnegative drag')
     rows.sort(key=lambda r: r[0])
-    alphas = [r[0] for r in rows]
-    if len(alphas) != len(set(alphas)):
+    if len(set(r[0] for r in rows)) != len(rows):
         raise ValueError('Select one polar: duplicate angles found')
-    
-    if reynolds is not None and reynolds <= 0.0:
+    if reynolds is not None and (not np.isfinite(reynolds) or reynolds <= 0.0):
         raise ValueError('Reynolds number must be positive')
-    if mach is not None and mach < 0.0:
-        raise ValueError('Mach number must be nonnegative')
-    
+    if mach is not None and (not np.isfinite(mach) or mach < 0.0):
+        raise ValueError('Mach must be nonnegative')
     return {
-        'source': str(p),
+        'source': str(p.resolve()),
         'reynolds': reynolds,
         'mach': mach,
         'columns': ['alpha', 'cl', 'cd', 'cm'],
         'rows': rows,
-        'conditions': {'reynolds': reynolds, 'mach': mach}
+        'conditions': 'User supplied. Match Reynolds number, Mach and transition before comparing.'
     }
 
 
@@ -214,6 +207,7 @@ def operating_point(polar: Dict[str, Any], alpha: float) -> Dict[str, Any]:
 # contract: operating_point IS in scope. Run Prandtl lifting-line fixed-point solver and validate inputs cleanly. Compute `CDi`, spanwise `section_cl`, `CL`.
 #   When `polar is not None`: evaluate `operating_point(polar, eff)` across interior span stations, compute `CD_profile`, `CD_total = cdi + cd_profile`, AND set `result['polar_source'] = polar['source']` (`polar.get('source', 'provided')` — a string, NEVER the whole `polar` dict!), `result['effective_alpha'] = effective.tolist()`, `result['limits'] = ...`.
 #   Keep <= 50 lines, test <= 18 lines.
+#   CRITICAL: `'span_positions': y.tolist()`, `'chords': chord.tolist()`, `'section_cl': (2.0 * circulation / chord).tolist()` MUST all be Python lists (NEVER NumPy ndarrays!) so `json.dumps(result)` succeeds cleanly. In `test_wing_analysis()` keep <= 14 lines.
 def wing_analysis(span: float, root_chord: float, tip_chord: float, alpha: float, twist: float = 0.0, alpha_zero: float = 0.0, stations: int = 21, polar: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     if not all(np.isfinite(x) for x in [span, root_chord, tip_chord, alpha, twist, alpha_zero]):
         raise ValueError('Finite conditions and positive dimensions required')
@@ -240,7 +234,7 @@ def wing_analysis(span: float, root_chord: float, tip_chord: float, alpha: float
     
     result = {
         'CL': cl, 'CDi': cdi, 'area': area, 'aspect_ratio': ar,
-        'span_positions': y, 'section_cl': section_cl, 'chords': chord,
+        'span_positions': y.tolist(), 'section_cl': section_cl, 'chords': chord.tolist(),
         'limits': {'alpha_min': -90.0, 'alpha_max': 90.0}
     }
     

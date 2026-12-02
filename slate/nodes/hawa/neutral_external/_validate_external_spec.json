@@ -3,7 +3,7 @@
   "name": "_validate_external_spec",
   "language": "python",
   "intent": "Validate external neutral case topology, 2% pressure budget, solid halo, mapped faces, and 0.10 lattice Mach budget.",
-  "contract": "METHOD, conditions, neutral_profile, and _validate_external_halo are ALREADY in scope (do NOT re-import). Lazily import ONLY `import hawa.boundary_series as _bs` if any condition has profile == 'mapped'. Steps:\n1. If spec.get('boundary_method') != METHOD: raise ValueError('External neutral flow requires ' + METHOD).\n2. cs = conditions(spec); n = np.array(spec['shape']); shape = tuple(int(v) for v in n) (MUST convert to Python int elements via int(v), NEVER raw tuple(n) whose np.int64 fails Tuple[int, ...] check!).\n3. Require cs[4]['type'] == 'wall' and cs[5]['type'] in ('slip', 'velocity', 'open') else ValueError('External neutral flow requires rough Z- wall and a slip/velocity/open Z+ face').\n4. For c in cs[:4]: if c['type'] not in ('velocity', 'open', 'periodic'): raise ValueError('Horizontal faces require velocity/open/periodic').\n5. For a in range(2): if (cs[2 * a]['type'] == 'periodic') != (cs[2 * a + 1]['type'] == 'periodic'): raise ValueError('Periodic faces must be paired').\n6. If not any(c['type'] == 'open' for c in cs): raise ValueError('External neutral flow needs an open pressure reference').\n7. If np.linalg.norm(cs[4].get('velocity', [0.0, 0.0, 0.0])) > 0: raise ValueError('Neutral ground must be stationary').\n8. For cond in cs: check cond.get('profile', 'uniform') in ('uniform', 'neutral', 'mapped') else ValueError('External neutral boundaries support uniform, neutral or attached v2 profiles'); check `abs(cond.get('pressure_pa', 0.0) / spec.get('density', 1.225) * (spec.get('mach', 0.05) / spec['speed']) ** 2) > 0.02` -> ValueError('Exterior pressure exceeds 2% density budget').\n9. Call `solid, halo = _validate_external_halo(spec, cs, n)`.\n10. Check shared adjacent velocity faces (for a in range(6) for b in range(a + 1, 6): if a // 2 != b // 2 and cs[a]['type'] == cs[b]['type'] == 'velocity' and not (cs[a].get('profile') == cs[b].get('profile') == 'mapped')): require np.allclose(cs[a].get('velocity', [0.0, 0.0, 0.0]), cs[b].get('velocity', [0.0, 0.0, 0.0])) and cs[a].get('profile', 'uniform') == cs[b].get('profile', 'uniform') else ValueError('Adjacent prescribed faces require matching exterior data').\n11. If any(c.get('profile') == 'mapped' for c in cs): import hawa.boundary_series as _bs; ref = spec.get('boundary_field', {}); if ref.get('faces') != _bs.active_faces(spec) or ref.get('geometry_sha256') != _bs.geometry_key(spec): raise ValueError('Mapped field face/geometry contract does not match child'); if any(c['type'] in ('open', 'velocity') and c.get('profile') != 'mapped' for c in cs): raise ValueError('V2 requires data on every active exterior face').\n12. For c in cs (unless mapped): compute v = np.asarray(c.get('velocity', [0.0, 0.0, 0.0]), dtype=float) (if neutral apply neutral_profile(n[2] * spec['dx'], v, spec['neutral_precursor']['reference_height_m'], spec['neutral_precursor']['roughness_length_m'])); if np.linalg.norm(v) * spec.get('mach', 0.05) / spec['speed'] > 0.1: raise ValueError('Exterior data exceeds lattice Mach 0.10 budget').\n13. Return cs, n, shape, solid, halo. Keep <= 42 lines; start Unit Check with `def test__validate_external_spec()` (imports inside test) and keep test <= 18 lines using literal `'shifted-links-v1'`.",
+  "contract": "METHOD, conditions, neutral_profile, and _validate_external_halo are ALREADY in scope (do NOT re-import). Lazily import ONLY `import hawa.boundary_series as _bs` if any condition has profile == 'mapped'. Steps:\n1. If spec.get('boundary_method') != METHOD: raise ValueError('External neutral flow requires ' + METHOD).\n2. cs = conditions(spec); n = np.array(spec['shape']); shape = tuple(int(v) for v in n) (MUST convert to Python int elements via int(v), NEVER raw tuple(n) whose np.int64 fails Tuple[int, ...] check!).\n3. Require cs[4]['type'] == 'wall' and cs[5]['type'] in ('slip', 'velocity', 'open') else ValueError('External neutral flow requires rough Z- wall and a slip/velocity/open Z+ face').\n4. For c in cs[:4]: if c['type'] not in ('velocity', 'open', 'periodic'): raise ValueError('Horizontal faces require velocity/open/periodic').\n5. For a in range(2): if (cs[2 * a]['type'] == 'periodic') != (cs[2 * a + 1]['type'] == 'periodic'): raise ValueError('Periodic faces must be paired').\n6. If not any(c['type'] == 'open' for c in cs): raise ValueError('External neutral flow needs an open pressure reference').\n7. If np.linalg.norm(cs[4].get('velocity', [0.0, 0.0, 0.0])) > 0: raise ValueError('Neutral ground must be stationary').\n8. For cond in cs: check cond.get('profile', 'uniform') in ('uniform', 'neutral', 'mapped') else ValueError('External neutral boundaries support uniform, neutral or attached v2 profiles'); check `abs(cond.get('pressure_pa', 0.0) / spec.get('density', 1.225) * (spec.get('mach', 0.05) / spec['speed']) ** 2) > 0.02` -> ValueError('Exterior pressure exceeds 2% density budget').\n9. Call `solid, halo = _validate_external_halo(spec, cs, n)`.\n10. Check shared adjacent velocity faces (for a in range(6) for b in range(a + 1, 6): if a // 2 != b // 2 and cs[a]['type'] == cs[b]['type'] == 'velocity' and not (cs[a].get('profile') == cs[b].get('profile') == 'mapped')): require np.allclose(cs[a].get('velocity', [0.0, 0.0, 0.0]), cs[b].get('velocity', [0.0, 0.0, 0.0])) and cs[a].get('profile', 'uniform') == cs[b].get('profile', 'uniform') else ValueError('Adjacent prescribed faces require matching exterior data').\n11. If any(c.get('profile') == 'mapped' for c in cs): import hawa.boundary_series as _bs; ref = spec.get('boundary_field', {}); if ref.get('faces') != _bs.active_faces(spec) or ref.get('geometry_sha256') != _bs.geometry_key(spec): raise ValueError('Mapped field face/geometry contract does not match child'); if any(c['type'] in ('open', 'velocity') and c.get('profile') != 'mapped' for c in cs): raise ValueError('V2 requires data on every active exterior face').\n12. For c in cs (unless mapped): compute v = np.asarray(c.get('velocity', [0.0, 0.0, 0.0]), dtype=float) (CRITICAL: MUST assign `v = neutral_profile(n[2] * spec['dx'], v, spec['neutral_precursor']['reference_height_m'], spec['neutral_precursor']['roughness_length_m'])` when `c.get('profile') == 'neutral'` so the top-of-domain velocity `v` is checked against the Mach 0.10 limit!); if np.linalg.norm(v) * spec.get('mach', 0.05) / spec['speed'] > 0.1: raise ValueError('Exterior data exceeds lattice Mach 0.10 budget').\n13. Return cs, n, shape, solid, halo. Keep <= 42 lines; start Unit Check with `def test__validate_external_spec()` (imports inside test) and keep test <= 18 lines using literal `'shifted-links-v1'`.",
   "context": [
     "hawa/neutral_external/_prelude",
     "hawa/neutral_external/_validate_external_halo"
@@ -11,30 +11,31 @@
   "cases": [
     {
       "code": "import pytest\nfaces = ('x-', 'x+', 'y-', 'y+', 'z-', 'z+')\ncs = [{'type': 'velocity', 'velocity': [5.0, 0.0, 0.0], 'profile': 'neutral'}, {'type': 'open', 'velocity': [-5.0, 0.0, 0.0], 'profile': 'neutral'}, {'type': 'periodic'}, {'type': 'periodic'}, {'type': 'wall'}, {'type': 'slip'}]\ns = {'shape': [6, 6, 6], 'dx': 1.0, 'speed': 5.0, 'mach': 0.05, 'boundary_method': 'shifted-links-v1', 'neutral_precursor': {'reference_height_m': 3.0, 'roughness_length_m': 0.01}, 'boundary_set': {'schema': 1, 'patches': [{'id': f, 'face': f, 'condition': c} for f, c in zip(faces, cs)]}}\nout_cs, n, shp, sol, halo = _validate_external_spec(s)\nassert len(out_cs) == 6 and shp == (6, 6, 6) and halo.shape == (8, 8, 8)\nwith pytest.raises(ValueError, match='Invalid solid halo'):\n    _validate_external_spec({**s, 'solid_halo': [True]})"
+    },
+    {
+      "code": "import pytest\nfaces = ('x-', 'x+', 'y-', 'y+', 'z-', 'z+')\ncs = [{'type': 'velocity', 'velocity': [8.0, 0.0, 0.0], 'profile': 'neutral'}, {'type': 'open', 'velocity': [-8.0, 0.0, 0.0], 'profile': 'neutral'}, {'type': 'periodic'}, {'type': 'periodic'}, {'type': 'wall'}, {'type': 'slip'}]\ns = {'shape': [6, 6, 12], 'dx': 2.0, 'speed': 5.0, 'mach': 0.05, 'boundary_method': 'shifted-links-v1', 'neutral_precursor': {'reference_height_m': 1.0, 'roughness_length_m': 0.1}, 'boundary_set': {'schema': 1, 'patches': [{'id': f, 'face': f, 'condition': c} for f, c in zip(faces, cs)]}}\nwith pytest.raises(ValueError, match='Mach 0.10'):\n    _validate_external_spec(s)"
     }
   ],
   "check": [
     "def test__validate_external_spec():",
     "    import pytest",
     "    faces = ('x-', 'x+', 'y-', 'y+', 'z-', 'z+')",
-    "    cs = [{'type': 'velocity', 'velocity': [5.0, 0.0, 0.0], 'profile': 'neutral'},",
-    "          {'type': 'open', 'velocity': [-5.0, 0.0, 0.0], 'profile': 'neutral'},",
-    "          {'type': 'periodic'}, {'type': 'periodic'},",
-    "          {'type': 'wall'}, {'type': 'slip'}]",
-    "    s = {'shape': [6, 6, 6], 'dx': 1.0, 'speed': 5.0, 'mach': 0.05,",
-    "         'boundary_method': 'shifted-links-v1',",
-    "         'neutral_precursor': {'reference_height_m': 3.0, 'roughness_length_m': 0.01},",
-    "         'boundary_set': {'schema': 1, 'patches': [{'id': f, 'face': f, 'condition': c} for f, c in zip(faces, cs)]}}",
+    "    cs = [{'type': 'velocity', 'velocity': [5.0, 0.0, 0.0], 'profile': 'neutral'}, {'type': 'open', 'velocity': [-5.0, 0.0, 0.0], 'profile': 'neutral'}, {'type': 'periodic'}, {'type': 'periodic'}, {'type': 'wall'}, {'type': 'slip'}]",
+    "    s = {'shape': [6, 6, 6], 'dx': 1.0, 'speed': 5.0, 'mach': 0.05, 'boundary_method': 'shifted-links-v1', 'neutral_precursor': {'reference_height_m': 3.0, 'roughness_length_m': 0.01}, 'boundary_set': {'schema': 1, 'patches': [{'id': f, 'face': f, 'condition': c} for f, c in zip(faces, cs)]}}",
     "    out_cs, n, shp, sol, halo = _validate_external_spec(s)",
     "    assert len(out_cs) == 6 and shp == (6, 6, 6) and halo.shape == (8, 8, 8)",
     "    with pytest.raises(ValueError, match='Invalid solid halo'):",
-    "        _validate_external_spec({**s, 'solid_halo': [True]})"
+    "        _validate_external_spec({**s, 'solid_halo': [True]})",
+    "    cs2 = [{'type': 'velocity', 'velocity': [8.0, 0.0, 0.0], 'profile': 'neutral'}, {'type': 'open', 'velocity': [-8.0, 0.0, 0.0], 'profile': 'neutral'}, {'type': 'periodic'}, {'type': 'periodic'}, {'type': 'wall'}, {'type': 'slip'}]",
+    "    s2 = {'shape': [6, 6, 12], 'dx': 2.0, 'speed': 5.0, 'mach': 0.05, 'boundary_method': 'shifted-links-v1', 'neutral_precursor': {'reference_height_m': 1.0, 'roughness_length_m': 0.1}, 'boundary_set': {'schema': 1, 'patches': [{'id': f, 'face': f, 'condition': c} for f, c in zip(faces, cs2)]}}",
+    "    with pytest.raises(ValueError, match='Mach 0.10'):",
+    "        _validate_external_spec(s2)"
   ],
   "verification": {
     "nodeId": "hawa/neutral_external/_validate_external_spec",
     "state": "passed",
-    "timestamp": 1795823160011,
-    "sourceHash": "sha256:9a857c9d77db1d75dbcfcea8b22882190cf52a2cfadd69a1d4753dde795245d7",
+    "timestamp": 1796205391874,
+    "sourceHash": "sha256:100970de2ab087ea67110ddf25ed5a33c80727459619cccfb05d383bb0115aaa",
     "pydanticValid": true,
     "testsPassed": 2,
     "testsTotal": 2,
@@ -95,7 +96,7 @@
     "        if c.get('profile') != 'mapped':",
     "            v = np.asarray(c.get('velocity', [0.0, 0.0, 0.0]), dtype=float)",
     "            if c.get('profile') == 'neutral':",
-    "                neutral_profile(n[2] * spec['dx'], v, spec['neutral_precursor']['reference_height_m'], spec['neutral_precursor']['roughness_length_m'])",
+    "                v = neutral_profile(n[2] * spec['dx'], v, spec['neutral_precursor']['reference_height_m'], spec['neutral_precursor']['roughness_length_m'])",
     "            if np.linalg.norm(v) * spec.get('mach', 0.05) / spec['speed'] > 0.1:",
     "                raise ValueError('Exterior data exceeds lattice Mach 0.10 budget')",
     "    return cs, n, shape, solid, halo"
