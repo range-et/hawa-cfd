@@ -505,7 +505,11 @@ def _iso_half(axes: Any, nodes: np.ndarray, values: np.ndarray, mask: np.ndarray
 
 # slate: nodes/hawa/fields/isosurface
 # intent: Extract adaptive 3D lattice isosurface over fluid half-cell region with stride refinement.
-# contract: _iso_classify, _iso_half, grid_lines, uniform_cells, and march are ALREADY in scope (do NOT import). If checkpoint is None: checkpoint = lambda _n: None. Convert values = np.asarray(values, float); require values.ndim == 3 else ValueError('Isosurfaces require a 3D field'); np.isfinite(level) else ValueError('Level must be finite'); stride = int(stride); 1 <= stride <= 16 else ValueError('Stride must be 1..16'). Set mask = solid if solid is not None else np.zeros(values.shape, bool); total = np.pad(mask.astype(np.int64).cumsum(0).cumsum(1).cumsum(2), ((1, 0),) * 3). Define unit(ax, cell, extra): b = tuple(slice(ax[a][cell[a]], ax[a][cell[a] + 1] + 1) for a in range(3)); fluid = np.r_[values[b][~mask[b]], extra or []]; if not len(fluid) or not fluid.min() <= level < fluid.max(): return None; g = [np.arange(s.start, s.stop) for s in b]; nd = values[np.ix_(*g)]; return (g, nd) + _iso_classify(g, total) + (lambda c, e: _iso_half(g, nd, values, mask, level, c, e),). Build axes = [grid_lines(0, n - 1, stride).astype(int) for n in values.shape]; full, mixed = _iso_classify(axes, total); cubic = uniform_cells(axes); nodes = values[np.ix_(*axes)]; refine = (lambda c, e: unit(axes, c, e)) if stride > 1 else (lambda c, e: _iso_half(axes, nodes, values, mask, level, c, e)); return march(axes, nodes, level, full & cubic, mixed | ~cubic, refine, max_faces, checkpoint). Keep <= 26 lines. NEVER name any local variable 'grid'.
+# contract: _iso_classify, _iso_half, grid_lines, uniform_cells, and march are ALREADY in scope (do NOT import). If checkpoint is None: checkpoint = lambda _n: None. Convert values = np.asarray(values, float); require values.ndim == 3 else ValueError('Isosurfaces require a 3D field'); np.isfinite(level) else ValueError('Level must be finite'); stride = int(stride); 1 <= stride <= 16 else ValueError('Stride must be 1..16'). Set mask = solid if solid is not None else np.zeros(values.shape, bool); total = np.pad(mask.astype(np.int64).cumsum(0).cumsum(1).cumsum(2), ((1, 0),) * 3). Define unit(ax, cell, extra): b = tuple(slice(ax[a][cell[a]], ax[a][cell[a] + 1] + 1) for a in range(3)); fluid = np.r_[values[b][~mask[b]], extra or []]; if not len(fluid) or not fluid.min() <= level < fluid.max(): return None; g = [np.arange(s.start, s.stop) for s in b]; nd = values[np.ix_(*g)]; return (g, nd) + _iso_classify(g, total) + (lambda c, e: _iso_half(g, nd, values, mask, level, c, e),). Build axes = [grid_lines(0, n - 1, stride).astype(int) for n in values.shape]; full, mixed = _iso_classify(axes, total); cubic = uniform_cells(axes); nodes = values[np.ix_(*axes)]; Put the two refine lambdas on SEPARATE source lines (NEVER a single-line ternary with two lambdas on one line, so tools/function_coverage.py attributes each lambda separately!):
+#       if stride > 1:
+#           refine = lambda c, e: unit(axes, c, e)
+#       else:
+#           refine = lambda c, e: _iso_half(axes, nodes, values, mask, level, c, e) return march(axes, nodes, level, full & cubic, mixed | ~cubic, refine, max_faces, checkpoint). Keep <= 26 lines. NEVER name any local variable 'grid'.
 def isosurface(values: Any, level: Any, solid: Any = None, stride: Any = 1, max_faces: int = 100000, checkpoint: Any = None) -> Dict[str, Any]:
     if checkpoint is None:
         checkpoint = lambda _n: None
@@ -531,7 +535,10 @@ def isosurface(values: Any, level: Any, solid: Any = None, stride: Any = 1, max_
     full, mixed = _iso_classify(axes, total)
     cubic = uniform_cells(axes)
     nodes = values[np.ix_(*axes)]
-    refine = (lambda c, e: unit(axes, c, e)) if stride > 1 else (lambda c, e: _iso_half(axes, nodes, values, mask, level, c, e))
+    if stride > 1:
+        refine = lambda c, e: unit(axes, c, e)
+    else:
+        refine = lambda c, e: _iso_half(axes, nodes, values, mask, level, c, e)
     return march(axes, nodes, level, full & cubic, mixed | ~cubic, refine, max_faces, checkpoint)
 
 

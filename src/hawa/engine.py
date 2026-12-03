@@ -40,7 +40,9 @@ class LettuceSimulation:
     #       self.backend.synchronize()
     #       self.elapsed_seconds += time.perf_counter() - start
     #       return self
-    #   (Measure with `time.perf_counter()`, NEVER multiply `steps * 0.01`!). Keep <= 12 lines; test `steps=-1` and `steps=True` + `advance(0)` without hardcoded 0.01.
+    #   (Measure with `time.perf_counter()`, NEVER multiply `steps * 0.01`!). Keep <= 12 lines.
+    #   CRITICAL for `test_advance()`: Copy the exact `cases` pattern using REAL `sim = LettuceSimulation('tgv2d-bgk', 'cpu', 8)` (NEVER import `unittest.mock` or `MagicMock` — `sim.flow.i` MUST be a real integer that advances to `2` after `sim.advance(2)`!). Override ONLY `time.perf_counter = lambda: next(ticks)` (`ticks = iter([10.0, 10.25])`) and `sim.backend.synchronize` in `try/finally` for `advance(0)` instead of wall-clock `< 0.05` thresholds.
+    #   Line 1 of def test_advance(): MUST be import pytest, time!
     @torch.no_grad()
     def advance(self, steps: int) -> LettuceSimulation:
         if not isinstance(steps, int) or isinstance(steps, bool) or steps < 0:

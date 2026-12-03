@@ -205,9 +205,11 @@ def operating_point(polar: Dict[str, Any], alpha: float) -> Dict[str, Any]:
 # slate: nodes/hawa/airfoils/wing_analysis
 # intent: Prandtl linear lifting-line finite-wing solver with optional attached-flow polar profile drag integration.
 # contract: operating_point IS in scope. Run Prandtl lifting-line fixed-point solver and validate inputs cleanly. Compute `CDi`, spanwise `section_cl`, `CL`.
-#   When `polar is not None`: evaluate `operating_point(polar, eff)` across interior span stations, compute `CD_profile`, `CD_total = cdi + cd_profile`, AND set `result['polar_source'] = polar['source']` (`polar.get('source', 'provided')` — a string, NEVER the whole `polar` dict!), `result['effective_alpha'] = effective.tolist()`, `result['limits'] = ...`.
+#   CRITICAL TEXT LIMITS CONTRACT (`limits` MUST be a STRING, NEVER a dict — `WingAnalysisComponent` reads `result['limits']` as text!):
+#   - Base `limits`: `'Linear attached flow, unswept wing, section slope 2*pi/radian. CDi excludes profile drag. No stall prediction.'`
+#   - When `polar is not None`: evaluate `operating_point(polar, eff)` across `np.r_[alpha_zero, eff, alpha_zero]`, compute `CD_profile`, `CD_total = cdi + cd_prof`, set `result['polar_source'] = polar['source']` (`polar.get('source', 'provided')`), `result['effective_alpha'] = eff.tolist()`, AND append `result['limits'] += ' Profile drag integrates the supplied polar; constant section conditions. Match local Reynolds/Mach and attached-flow range.'` (string concatenation, NEVER overwrite `limits` with a dict!).
 #   Keep <= 50 lines, test <= 18 lines.
-#   CRITICAL: `'span_positions': y.tolist()`, `'chords': chord.tolist()`, `'section_cl': (2.0 * circulation / chord).tolist()` MUST all be Python lists (NEVER NumPy ndarrays!) so `json.dumps(result)` succeeds cleanly. In `test_wing_analysis()` keep <= 14 lines.
+#   CRITICAL: `'span_positions': y.tolist()`, `'chords': chord.tolist()`, `'section_cl': (2.0 * circulation / chord).tolist()`, and `'effective_alpha': eff.tolist()` MUST all be Python lists (NEVER NumPy ndarrays!) so `json.dumps(result)` succeeds cleanly. In `test_wing_analysis()` keep <= 14 lines.
 def wing_analysis(span: float, root_chord: float, tip_chord: float, alpha: float, twist: float = 0.0, alpha_zero: float = 0.0, stations: int = 21, polar: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     if not all(np.isfinite(x) for x in [span, root_chord, tip_chord, alpha, twist, alpha_zero]):
         raise ValueError('Finite conditions and positive dimensions required')
@@ -232,10 +234,11 @@ def wing_analysis(span: float, root_chord: float, tip_chord: float, alpha: float
     circulation = 2 * span * (np.sin(theta[:, None] * modes) @ coeff)
     section_cl = (2.0 * circulation / chord).tolist()
     
+    limits = 'Linear attached flow, unswept wing, section slope 2*pi/radian. CDi excludes profile drag. No stall prediction.'
     result = {
         'CL': cl, 'CDi': cdi, 'area': area, 'aspect_ratio': ar,
         'span_positions': y.tolist(), 'section_cl': section_cl, 'chords': chord.tolist(),
-        'limits': {'alpha_min': -90.0, 'alpha_max': 90.0}
+        'limits': limits
     }
     
     if polar is not None:
@@ -248,7 +251,7 @@ def wing_analysis(span: float, root_chord: float, tip_chord: float, alpha: float
         result['CD_total'] = cdi + cd_prof
         result['polar_source'] = polar.get('source', 'provided')
         result['effective_alpha'] = eff.tolist()
-        result['limits'] = {'alpha_min': -90.0, 'alpha_max': 90.0}
+        result['limits'] += ' Profile drag integrates the supplied polar; constant section conditions. Match local Reynolds/Mach and attached-flow range.'
     
     return result
 

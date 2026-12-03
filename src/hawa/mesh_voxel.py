@@ -129,6 +129,7 @@ def _cast_x_rays(vertices: np.ndarray, faces: np.ndarray, pairs: List[Tuple[int,
 # slate: nodes/hawa/mesh_voxel/voxelize_mesh
 # intent: Classify lattice nodes inside/on a closed manifold mesh via signed X-ray winding.
 # contract: _domain, _validate_mesh, _cast_x_rays are ALREADY in scope (do NOT import). Call shape, dx, origin = _domain(domain); vertices, faces = _validate_mesh(geometry, shape, dx, origin). Build 1D arrays ys = origin[1] + np.arange(shape[1]) * dx and zs = origin[2] + np.arange(shape[2]) * dx, eps = dx * 1e-8, pairs = [(j, k) for j in range(shape[1]) for k in range(shape[2]) if vertices[:, 1].min() - eps <= ys[j] <= vertices[:, 1].max() + eps and vertices[:, 2].min() - eps <= zs[k] <= vertices[:, 2].max() + eps]; require pairs else ValueError('mesh is unresolved on this grid'). Call intersections = _cast_x_rays(vertices, faces, pairs, ys, zs, dx, checkpoint). Build mask = np.zeros(shape, dtype=bool), xs = origin[0] + np.arange(shape[0]) * dx. For (j, k), crossings in zip(pairs, intersections): coalesce crossings within eps (groups), sweep winding (if winding: mark [last-eps, x+eps]; always mark abs(xs-x) <= eps; winding -= int(np.sign(sign)); last = x); if winding: raise ValueError('mesh ray did not close; repair geometry before voxelization'). Return solid = np.flatnonzero(mask).tolist(); if not solid: raise ValueError('mesh is unresolved on this grid'). Keep <= 30 lines, test_voxelize_mesh <= 18 lines.
+#   CRITICAL: Write ONLY if winding: mask[:, j, k] |= (xs >= last - eps) & (xs <= x + eps), mask[:, j, k] |= np.abs(xs - x) <= eps, winding -= int(np.sign(sign)), last = x inside the for ... in groups: loop — NEVER add if last is not None and abs(x - last) <= eps: (groups already merged within eps, so that branch is dead/unreachable!).
 def voxelize_mesh(geometry: Any, domain: Any, checkpoint: Any = None) -> List[int]:
     shape, dx, origin = _domain(domain)
     vertices, faces = _validate_mesh(geometry, shape, dx, origin)
@@ -161,10 +162,6 @@ def voxelize_mesh(geometry: Any, domain: Any, checkpoint: Any = None) -> List[in
         for group in groups:
             x = group[0][0]
             sign = sum(s for _, s in group)
-            if last is not None and abs(x - last) <= eps:
-                winding += int(np.sign(sign))
-                last = x
-                continue
             if winding:
                 mask[:, j, k] |= (xs >= last - eps) & (xs <= x + eps)
             mask[:, j, k] |= np.abs(xs - x) <= eps

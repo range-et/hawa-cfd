@@ -3,7 +3,7 @@
   "name": "wing_analysis",
   "language": "python",
   "intent": "Prandtl linear lifting-line finite-wing solver with optional attached-flow polar profile drag integration.",
-  "contract": "operating_point IS in scope. Run Prandtl lifting-line fixed-point solver and validate inputs cleanly. Compute `CDi`, spanwise `section_cl`, `CL`.\nWhen `polar is not None`: evaluate `operating_point(polar, eff)` across interior span stations, compute `CD_profile`, `CD_total = cdi + cd_profile`, AND set `result['polar_source'] = polar['source']` (`polar.get('source', 'provided')` — a string, NEVER the whole `polar` dict!), `result['effective_alpha'] = effective.tolist()`, `result['limits'] = ...`.\nKeep <= 50 lines, test <= 18 lines.\nCRITICAL: `'span_positions': y.tolist()`, `'chords': chord.tolist()`, `'section_cl': (2.0 * circulation / chord).tolist()` MUST all be Python lists (NEVER NumPy ndarrays!) so `json.dumps(result)` succeeds cleanly. In `test_wing_analysis()` keep <= 14 lines.",
+  "contract": "operating_point IS in scope. Run Prandtl lifting-line fixed-point solver and validate inputs cleanly. Compute `CDi`, spanwise `section_cl`, `CL`.\nCRITICAL TEXT LIMITS CONTRACT (`limits` MUST be a STRING, NEVER a dict — `WingAnalysisComponent` reads `result['limits']` as text!):\n- Base `limits`: `'Linear attached flow, unswept wing, section slope 2*pi/radian. CDi excludes profile drag. No stall prediction.'`\n- When `polar is not None`: evaluate `operating_point(polar, eff)` across `np.r_[alpha_zero, eff, alpha_zero]`, compute `CD_profile`, `CD_total = cdi + cd_prof`, set `result['polar_source'] = polar['source']` (`polar.get('source', 'provided')`), `result['effective_alpha'] = eff.tolist()`, AND append `result['limits'] += ' Profile drag integrates the supplied polar; constant section conditions. Match local Reynolds/Mach and attached-flow range.'` (string concatenation, NEVER overwrite `limits` with a dict!).\nKeep <= 50 lines, test <= 18 lines.\nCRITICAL: `'span_positions': y.tolist()`, `'chords': chord.tolist()`, `'section_cl': (2.0 * circulation / chord).tolist()`, and `'effective_alpha': eff.tolist()` MUST all be Python lists (NEVER NumPy ndarrays!) so `json.dumps(result)` succeeds cleanly. In `test_wing_analysis()` keep <= 14 lines.",
   "context": [
     "hawa/airfoils/operating_point"
   ],
@@ -13,6 +13,9 @@
     },
     {
       "code": "import json\njson.dumps(wing_analysis(2.0, 0.3, 0.3, 4.0))"
+    },
+    {
+      "code": "import json\nbase = wing_analysis(2.0, 0.3, 0.3, 4.0)\nassert isinstance(base['limits'], str) and 'Linear attached flow' in base['limits']\npolar = {'source': 'mem.csv', 'columns': ['alpha', 'cl', 'cd', 'cm'], 'rows': [[-10.0, -0.5, 0.02, None], [20.0, 1.5, 0.03, None]]}\nwith_p = wing_analysis(2.0, 0.3, 0.3, 4.0, polar=polar)\nassert isinstance(with_p['limits'], str) and 'Linear attached flow' in with_p['limits'] and 'Profile drag integrates' in with_p['limits']\nassert with_p['polar_source'] == 'mem.csv' and isinstance(with_p['effective_alpha'], list)\njson.dumps(with_p)"
     }
   ],
   "check": [
@@ -25,20 +28,30 @@
     "    assert a['CL'] == pytest.approx(-b['CL'])",
     "    assert a['CDi'] > 0.0",
     "    np.testing.assert_allclose(a['section_cl'], a['section_cl'][::-1], atol=1e-12)",
+    "    ",
     "    import json",
-    "    json.dumps(wing_analysis(2.0, 0.3, 0.3, 4.0))"
+    "    json.dumps(wing_analysis(2.0, 0.3, 0.3, 4.0))",
+    "    ",
+    "    base = wing_analysis(2.0, 0.3, 0.3, 4.0)",
+    "    assert isinstance(base['limits'], str) and 'Linear attached flow' in base['limits']",
+    "    polar = {'source': 'mem.csv', 'columns': ['alpha', 'cl', 'cd', 'cm'], 'rows': [[-10.0, -0.5, 0.02, None], [20.0, 1.5, 0.03, None]]}",
+    "    with_p = wing_analysis(2.0, 0.3, 0.3, 4.0, polar=polar)",
+    "    assert isinstance(with_p['limits'], str) and 'Linear attached flow' in with_p['limits'] and 'Profile drag integrates' in with_p['limits']",
+    "    assert with_p['polar_source'] == 'mem.csv' and isinstance(with_p['effective_alpha'], list)",
+    "    json.dumps(with_p)"
   ],
   "verification": {
     "nodeId": "hawa/airfoils/wing_analysis",
     "state": "passed",
-    "timestamp": 1796205362325,
-    "sourceHash": "sha256:9ca96897f631342bdab07368e7c568b0b29fdb675ede99593f93b54ac4407317",
+    "timestamp": 1796239412928,
+    "sourceHash": "sha256:e13a2232382b55ddc1f8f660a47fcad44d692a9519328651eab53b105c2050a7",
     "pydanticValid": true,
     "testsPassed": 2,
     "testsTotal": 2,
     "diagnostics": [
       "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
-    ]
+    ],
+    "retryCount": 2
   },
   "describedBy": "human",
   "locked": false,
@@ -76,10 +89,11 @@
     "    circulation = 2 * span * (np.sin(theta[:, None] * modes) @ coeff)",
     "    section_cl = (2.0 * circulation / chord).tolist()",
     "    ",
+    "    limits = 'Linear attached flow, unswept wing, section slope 2*pi/radian. CDi excludes profile drag. No stall prediction.'",
     "    result = {",
     "        'CL': cl, 'CDi': cdi, 'area': area, 'aspect_ratio': ar,",
     "        'span_positions': y.tolist(), 'section_cl': section_cl, 'chords': chord.tolist(),",
-    "        'limits': {'alpha_min': -90.0, 'alpha_max': 90.0}",
+    "        'limits': limits",
     "    }",
     "    ",
     "    if polar is not None:",
@@ -92,7 +106,7 @@
     "        result['CD_total'] = cdi + cd_prof",
     "        result['polar_source'] = polar.get('source', 'provided')",
     "        result['effective_alpha'] = eff.tolist()",
-    "        result['limits'] = {'alpha_min': -90.0, 'alpha_max': 90.0}",
+    "        result['limits'] += ' Profile drag integrates the supplied polar; constant section conditions. Match local Reynolds/Mach and attached-flow range.'",
     "    ",
     "    return result"
   ]
