@@ -478,15 +478,17 @@ def test_fields_field_collection_and_recording_guards(tmp_path, monkeypatch):
     meta2d = {'case': {'shape': [3, 3], 'dx': 1.0}}
     arr2d = {'velocity': np.zeros((2, 3, 3)), 'pressure': np.zeros((3, 3)), 'density': np.ones((3, 3))}
     lat = fc.FieldCollection.lattice(arr2d, meta2d, 'speed', checkpoint=None)
-    assert lat.rows[0]['flat'] is True
+    assert lat.rows[0]['flat'] is True and lat.checkpoint(0) is None
     x_grid = np.indices((4, 4, 4))[0].astype(float)
     m_out = fields.march([np.arange(4), np.arange(4), np.arange(4)], x_grid, 1.5, np.ones((3, 3, 3), bool), None, None, 1000, checkpoint=None)
     assert len(m_out['faces']) > 0
 
-    # Contours: > 100 levels & invalid vertex triangle skip & max_faces in polygons & moving metadata in capture.
+    # Contours: > 100 levels, non-finite level & invalid vertex triangle skip.
     pts2d = np.array([[float(i // 3), float(i % 3)] for i in range(9)])
     with pytest.raises(ValueError, match='100 contour levels'):
         fields.contours(pts2d, np.arange(9, dtype=float), np.ones(9, bool), [3, 3], list(range(101)))
+    with pytest.raises(ValueError, match='Contour levels must be finite'):
+        fields.contours(pts2d, np.arange(9, dtype=float), np.ones(9, bool), [3, 3], [np.nan])
     c_inv = fields.contours(pts2d, np.arange(9, dtype=float), np.zeros(9, bool), [3, 3], [2.5])
     assert c_inv == []
 
@@ -501,6 +503,7 @@ def test_fields_field_collection_and_recording_guards(tmp_path, monkeypatch):
 
     _, reason_k3 = fields.trace_seed(np.array([0.0, 0.0, 0.0]), 2, 0.1, _k3_left, lambda _n: None)
     assert reason_k3 == 'left_flow'
+    assert fields.trace_seed(np.zeros(3), -1, 0.1, lambda _p: np.zeros(3), lambda _n: None) == ([], 'completed')
 
     monkeypatch.setattr(fields, 'capture', lambda s, m: {'captured': True, 'mean': m})
     assert fields.dispatch_field({'action': 'capture', 'mean': True}, session='ses') == {'captured': True, 'mean': True}

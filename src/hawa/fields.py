@@ -586,6 +586,7 @@ def contours(points: Any, values: Any, valid: Any, shape: Any, levels: Any, chec
 # slate: nodes/hawa/fields/trace_seed
 # intent: Integrate one RK4 streamline from seed p until completed, left_flow, stalled, or invalid_seed.
 # contract: Initialize path = []. Loop iteration in range(steps + 1): if iteration % 16 == 0: checkpoint(iteration); k1 = tangent(p); if isinstance(k1, str): if k1 == 'stalled': path.append(p.tolist()); return path, k1 if path else 'invalid_seed'. Append p.tolist() to path; if iteration == steps: return path, 'completed'. Evaluate k2 = tangent(p + step * k1 / 2); if isinstance(k2, str): return path, k2; k3 = tangent(p + step * k2 / 2); if isinstance(k3, str): return path, k3; k4 = tangent(p + step * k3); if isinstance(k4, str): return path, k4; p = p + step * (k1 + 2 * k2 + 2 * k3 + k4) / 6. Keep <= 20 lines. Keep EXACT parameter signature 'def trace_seed(p: np.ndarray, steps: Any, step: Any, tangent: Any, checkpoint: Any) -> Tuple[List[Any], str]:' — DO NOT change Any to int or float! tangent(p) returns either a 3D unit vector ndarray OR a reason string ('stalled' / 'left_flow'); when k1 is a str at iteration 0 (empty path), reason is 'stalled' if k1 == 'stalled' (WAIT: if k1=='stalled', path.append makes path non-empty so reason IS 'stalled', whereas immediate 'left_flow' leaves path empty so reason MUST be 'invalid_seed'!). Wait — assert reason == 'invalid_seed' for immediate 'left_flow' at iteration 0 in test_trace_seed()! Import numpy as np INSIDE test_trace_seed and keep test <= 12 lines.
+#   CRITICAL: Do NOT add a trailing `return path, 'completed'` after the `for iteration in range(steps + 1):` loop (for `steps >= 0`, `if iteration == steps: return path, 'completed'` inside the loop already returns on the last iteration, making any post-loop `return` unreachable dead code under 100% line coverage).
 def trace_seed(p: np.ndarray, steps: Any, step: Any, tangent: Any, checkpoint: Any) -> Tuple[List[Any], str]:
     path = []
     for iteration in range(steps + 1):
@@ -595,9 +596,9 @@ def trace_seed(p: np.ndarray, steps: Any, step: Any, tangent: Any, checkpoint: A
         if isinstance(k1, str):
             if k1 == 'stalled':
                 path.append(p.tolist())
-                return path, k1 if path else 'invalid_seed'
+                return path, 'stalled'
             else:  # left_flow
-                return path, 'invalid_seed' if not path else k1
+                return path, 'invalid_seed' if not path else 'left_flow'
         path.append(p.tolist())
         if iteration == steps:
             return path, 'completed'
