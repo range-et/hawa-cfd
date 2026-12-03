@@ -1,7 +1,7 @@
 {
   "tool": "mutmut==3.7.0",
-  "mutants": 104,
-  "inventory_sha256": "1ed6da9be72fc7484bdf2fdbf43a5a3822bf5300139bdcf42044008a79e32130",
+  "mutants": 842,
+  "inventory_sha256": "bad5f434c3c646d36de511fe50a8fff91bf084659a15dafdb71ee0c950aaf12f",
   "scope": "#68 PR study: lines this PR changes against origin/main cc407cc in src/hawa/motion.py, against test_motion.py, test_payload_schemas.py and the two motion tests in test_runtime_rejection_edges.py; pydantic field constraints and model validators live in class bodies or decorated methods, outside mutmut 3, and have one rejecting behaviour test each; #40 refresh includes the expanded measurement/sweep schema snapshot registry and CPU-only import isolation; mutated motion functions unchanged, no measurement/sweep mutation claim",
   "control_test_files": [
     "tests/test_motion.py",
@@ -18,11 +18,11 @@
     "docs/schemas/sweep-callback.schema.json": "d4a8e0d42f74361e37de46c7950625dee5e19e3bc9a2175df69f73fab4c64347",
     "docs/schemas/sweep-candidate.schema.json": "6e1fb381e8bc7a9e68a4218001c349ca09d24383c5f0beafa89d9e42b73f61e0",
     "docs/schemas/sweep-poll.schema.json": "a4c8bb0ff2ddb4f4434252a8ad742947499a921bfef748809401338bef47d238",
-    "src/hawa/measurements.py": "c467528fc84548c0cb294aa7fd32d3cdf6f5b327336921fad562573ecbba50af",
-    "src/hawa/motion.py": "0ca424128cf35dc9707bffee7ef15b7606673aa9dff7926391d0a554d4ca4359",
-    "src/hawa/openfoam.py": "e303b01e8b0ac8be6553c6ae780b658fbd230caa89391bd79412fc43d34562e3",
-    "src/hawa/stationary_loads.py": "1042a1898b95996afc1730a3e3a77cb20c5cbb820703887bc21480cf9dd5b1e4",
-    "src/hawa/sweeps.py": "45549b20a09a37159e47b86d4470d34f3b62a48b9450410e21a720d9e4785f74",
+    "src/hawa/measurements.py": "9586f5653da0feacb9a6360708a192c235e047a2e3ad9b14a039c31d052f34f2",
+    "src/hawa/motion.py": "2a23505ac5e6d533293cb6a922951e89c87d313e8b1c9e27c07bc26ca308f19a",
+    "src/hawa/openfoam.py": "4862aa3b3d6abea99a2fcd0f1c1f1b8c40644b1024ac1eeec16ed85d8fbe0da1",
+    "src/hawa/stationary_loads.py": "6c3f7153e5f3cdea83c4b8f6f404796a1e2e2466325e9eddeb4467b3b9f62f92",
+    "src/hawa/sweeps.py": "7195b7f97fca3e12dff4fa53db79a940ee34ada535419f8a0b107ad73e905b26",
     "tests/conftest.py": "b65fe00a71921533958965682f13c6fa142ed2a75c002d909e4fb4084782bd56",
     "tests/test_boundary_data.py": "c02370f353f88eb4751db6e9bfb347be306168e7ea19966b1bd1cc9917e639a4",
     "tests/test_general_boundaries.py": "807142676376da912ada3ff19804461ec164dfac38a98328d0267732f3c852a2",
@@ -34,5 +34,1371 @@
     "tests/test_walls.py": "ccf7782a586b339b460e11d02dd0b0e61afc94a60b43d3d784d3679fd4077b78",
     "tools/mutation/cpu_only.py": "6ebb52379e55b028181788b77688457c9de855d490e301aec22540825106415c"
   },
-  "reviewed_survivors": {}
+  "reviewed_survivors": {
+    "hawa.motion.x__rodrigues__mutmut_11": {
+      "status": "survived",
+      "diff_sha256": "5f1e0a374f876335373444d40777a698c95bc13fda2fa2359ed6134007c51c1e",
+      "reason": "Equivalent for tested zero/single-axis rotations or Unresolved assertion gap in skew-symmetric matrix entry sign test."
+    },
+    "hawa.motion.x__rodrigues__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "a696c32aa9c706746ff2abe054e15a85538c6361b5a7d0bd6495559032602d26",
+      "reason": "Equivalent for tested zero/single-axis rotations or Unresolved assertion gap in skew-symmetric matrix entry sign test."
+    },
+    "hawa.motion.x__rodrigues__mutmut_2": {
+      "status": "survived",
+      "diff_sha256": "ba38698d758b3f4ce80959bfe78d0a112f68d762e09ce13a264e8193283a21bf",
+      "reason": "Unresolved (test gap): pinned motion tests do not test angle == 1.0 radian exactly (where skipping Rodrigues differs from cos(1)/sin(1))."
+    },
+    "hawa.motion.x_body_radius__mutmut_10": {
+      "status": "survived",
+      "diff_sha256": "89980b2a979c74f431f0abc595241af9d1c22fedd85a9526b809a8a2474d45a5",
+      "reason": "Equivalent when fixture geometry sets explicit 'center' (or uses pivot fallback) or Unresolved corner-coordinate / radius aggregation gap in `_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_11": {
+      "status": "survived",
+      "diff_sha256": "0972c5ba94ae2b366ddafded9503e72d7987d3f4e3142f6487835e49dab035d4",
+      "reason": "Equivalent when fixture geometry sets explicit 'center' (or uses pivot fallback) or Unresolved corner-coordinate / radius aggregation gap in `_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "2f60d7dc132f945e3799f4563ff84d35fbcad7b6f7c210cba1cae7c40b2d52f3",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_39": {
+      "status": "survived",
+      "diff_sha256": "1c9d71e898a7c69e49c13d9c2a01f399463907a68b72c6a81f7d6763f25ca835",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "106e0ad7ceed9c385271b103aa1bb19446eef56692790674903cc5eb69cd9a7a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_44": {
+      "status": "survived",
+      "diff_sha256": "c8d64dd039dedcfa99cc72e50889ce9afd422b19832a976b782c74346fcccfc6",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_48": {
+      "status": "survived",
+      "diff_sha256": "fd529f611cdcd6e40f0348cd101815c9210d8e992bd87b1e7756c3d9f5bacc1e",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_50": {
+      "status": "survived",
+      "diff_sha256": "de3d06c3db3a122e74fd6e82254f0a9298e693a8b5a9c857b3d96c8a9683ebf4",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_6": {
+      "status": "survived",
+      "diff_sha256": "7f563c14ca6111c5e98f9e3a0255d6a080bd21522a1973e9583df0d6db17649b",
+      "reason": "Equivalent when fixture geometry sets explicit 'center' (or uses pivot fallback) or Unresolved corner-coordinate / radius aggregation gap in `_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_64": {
+      "status": "survived",
+      "diff_sha256": "4f7fd1ef865a37d8b56c7930517a7fceb82432b45e34201ef2708251cb059c0f",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_69": {
+      "status": "survived",
+      "diff_sha256": "2d7209aab30a996d6bad7b119e8a7958983e7760b25955cbf6464ae4d23176dc",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_7": {
+      "status": "survived",
+      "diff_sha256": "748b367050188eb97b991267bb9d4e0e9c47f1f038057f74fdaa16ad74502ab8",
+      "reason": "Equivalent when fixture geometry sets explicit 'center' (or uses pivot fallback) or Unresolved corner-coordinate / radius aggregation gap in `_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_70": {
+      "status": "survived",
+      "diff_sha256": "3840d1abd88ce377196bf349040198334234f02efdb9cf1531eaa31b97292bb4",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_72": {
+      "status": "survived",
+      "diff_sha256": "40ab690680c2d25ae7e816312f0cac77e6ed9b72f46ef3bed39f6140ebb6b276",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_73": {
+      "status": "survived",
+      "diff_sha256": "95d14bf974bf8b7dbf9a6a67981214838c80df640fc9bd11a2601381cf661969",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_75": {
+      "status": "survived",
+      "diff_sha256": "d4899244fecb337a26b73df3ff4c33d4e1f84b15f208024cb6eb28095c75f75f",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_76": {
+      "status": "survived",
+      "diff_sha256": "5f91295854162ca638bf6c92860880d1f1f52273011008d9bfa3366f7f32e88c",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_78": {
+      "status": "survived",
+      "diff_sha256": "b65f63db1bd89f820353a96d97fd76b6aabf0f201897e8e8865a7c3be12eb1b2",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_79": {
+      "status": "survived",
+      "diff_sha256": "a4c9e2a6edd3570092089f8e41a6d4abcbb34fc996b6916be92bccfb5551b254",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_81": {
+      "status": "survived",
+      "diff_sha256": "29fa4bf3d6008cfa82e9f62d619cfa94821bc83e857d036bcad849b6484d05e5",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_82": {
+      "status": "survived",
+      "diff_sha256": "2181760ee8bc0edd57da9bd9e0046df1e21dd1a28a4ad9525cd26a2508b21e11",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_84": {
+      "status": "survived",
+      "diff_sha256": "b8e9500cc5b24785d1618f85e8729175313d08366fd4294b7047992c8fc82320",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_85": {
+      "status": "survived",
+      "diff_sha256": "767ace4c2660d4999d402d4dbfc5c1d026058b98a39a6b13dde3d19ee0c36bf7",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_87": {
+      "status": "survived",
+      "diff_sha256": "dd841a8fdd602706929ffe791f0dfff5110fcc1b4d00c7c61281b46bc5903f55",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_88": {
+      "status": "survived",
+      "diff_sha256": "5faf424aaa95be9c3c8794dcc7fc02eb43c66d961fea93e206828cfee6013412",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_9": {
+      "status": "survived",
+      "diff_sha256": "b09625ecd7d7eedcaba5deb802525877cb78f72fccfbe5b80cfd6c47a66f34a4",
+      "reason": "Equivalent when fixture geometry sets explicit 'center' (or uses pivot fallback) or Unresolved corner-coordinate / radius aggregation gap in `_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_90": {
+      "status": "survived",
+      "diff_sha256": "da1da9dc61d1c6cc778b243fe091fdfa04ee344c769c6ab97cbc06a840e87d3a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_body_radius__mutmut_91": {
+      "status": "survived",
+      "diff_sha256": "bd16968713c022ce3aabd6ed3f21a1c9f9ca63f46d5b466b460e0ce7fa1e1e8c",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert exact 3D bounding corner/radius math for this mutation in `x_body_radius`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_103": {
+      "status": "survived",
+      "diff_sha256": "7625d3c0b18f4b3140758e576eceaf622828fa0b32c1de52d20be7bde2695fe2",
+      "reason": "Budget boundary: differs only at exactly steps == 10000 or 10001; unexercised exact step-cap boundary."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_104": {
+      "status": "survived",
+      "diff_sha256": "9ee56e5de9b4a178ea2f7ce550eae1e1908adf8f69368d18232df08c80dec327",
+      "reason": "Budget boundary: differs only at exactly steps == 10000 or 10001; unexercised exact step-cap boundary."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_105": {
+      "status": "survived",
+      "diff_sha256": "718420f03611a8ef432e53b3964a4d048b95b37662071cd26984bc673982ff92",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_106": {
+      "status": "survived",
+      "diff_sha256": "bcedd609331f979723ea2abb04baea90679ed49c0ece64eb4646edc841180d00",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_107": {
+      "status": "survived",
+      "diff_sha256": "e0a1c93615a651b63da417dc6d7f264ff1ba0f7a1cd4b793a300075921b33076",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_108": {
+      "status": "survived",
+      "diff_sha256": "529f12e88de757d2c4fc209931465f27959822896df99625203784966d64bebb",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_116": {
+      "status": "survived",
+      "diff_sha256": "53f016a788a2002e9f3211da22ea76f599038e5019145d5debd0d2518fd61662",
+      "reason": "Checkpoint argument only: cooperative cancellation checks are unaffected by checkpoint counter argument."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_123": {
+      "status": "survived",
+      "diff_sha256": "4d806a34245ada49db75a63648cd825be57b223c778d0bd0952af13945f43b5a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_127": {
+      "status": "survived",
+      "diff_sha256": "dc347b7b3800e68d36b03e5a46dbb3ffb6e19b1be79e23e56b771020fdb68df0",
+      "reason": "Boundary/epsilon tie in history sampling window (only differs on exact boundary timestamp or length 10 sample fixture)."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_133": {
+      "status": "survived",
+      "diff_sha256": "78d5d070da40a30d374f9f820fe51fd8267669b9eb11133adb6ac47a6c52d946",
+      "reason": "Boundary/epsilon tie in history sampling window (only differs on exact boundary timestamp or length 10 sample fixture)."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_136": {
+      "status": "survived",
+      "diff_sha256": "138a41794df1cd6b137c5cf359abf824c6253dea135b5f43a8b96208c22c7d4d",
+      "reason": "Boundary/epsilon tie in history sampling window (only differs on exact boundary timestamp or length 10 sample fixture)."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_137": {
+      "status": "survived",
+      "diff_sha256": "ad4fc99eb5d300318f54c148197be64f8954c0abd1b32cb9166d683386d53dd0",
+      "reason": "Boundary/epsilon tie in history sampling window (only differs on exact boundary timestamp or length 10 sample fixture)."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_138": {
+      "status": "survived",
+      "diff_sha256": "21663ebb4f4a1c697dece96a45e114fae7f15c08a97c2e1e44067c61d2b33a68",
+      "reason": "Boundary/epsilon tie in history sampling window (only differs on exact boundary timestamp or length 10 sample fixture)."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_139": {
+      "status": "survived",
+      "diff_sha256": "5b0d3008a550194fd1d44c832dee5858fbeeca966ee0b635cc168e8e4e96f196",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_140": {
+      "status": "survived",
+      "diff_sha256": "223c8103ad104d695a9efd6575b6aad632b84fc4a1d3081afd032afa945913ce",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_141": {
+      "status": "survived",
+      "diff_sha256": "dff519969a04a13dfb88f6d7429a3617c29bcf6ae20a6d7fdc6b4d7413cba3ca",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_142": {
+      "status": "survived",
+      "diff_sha256": "dd13832d581ebfec6ceea92090700767cd9bfb9bdb5d722c46102ee8ebf14824",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_156": {
+      "status": "survived",
+      "diff_sha256": "ddd088418f83ccce6621770abd19d9e96245e0689ff81ec3df6e9f56f2d5d48f",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_16": {
+      "status": "survived",
+      "diff_sha256": "25cc47e7aec03f192c5ca52d1c2868361b654e0778b0743645d70dd56bd53b4e",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_163": {
+      "status": "survived",
+      "diff_sha256": "d4b4d8c2874b758410f960fd3e8398a243834e3c3a725b711e62f18d4aeec166",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_164": {
+      "status": "survived",
+      "diff_sha256": "45dad5a7451f7cd92016f08aec3e2d1f0fd1420720e6db8c7bd0e69004e8b4ab",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_165": {
+      "status": "survived",
+      "diff_sha256": "36aa2f09c1dff3822d15e95137046368a0e3fb5785afc4af751a529c017a97b5",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_166": {
+      "status": "survived",
+      "diff_sha256": "91926d4fb208e99499be52458125582e45470f837d44de91ab283c9ccde7971b",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_175": {
+      "status": "survived",
+      "diff_sha256": "3be3a776a58d297596f35326661ab1ecf729afd129d644000010c06d2e648edf",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_176": {
+      "status": "survived",
+      "diff_sha256": "84c1f4dfc8e0401d0962ac43e32c5334f4ee8353949d12f068fdf7d0fe3469ac",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_177": {
+      "status": "survived",
+      "diff_sha256": "75e0b316ce9c99866fef48de3c099ebfb539362ac82fd14da89b0a8b194b2f09",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_178": {
+      "status": "survived",
+      "diff_sha256": "9bcb6bec2972642f3b1b8413337992cfc695c604797742eabd875fd0d2dc9378",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_179": {
+      "status": "survived",
+      "diff_sha256": "c1d310e5c125658fef3f0281d33d6e79c6edc96da5953e4af3118d12edd3ac2e",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_182": {
+      "status": "survived",
+      "diff_sha256": "cac1c031691675892e7b29a07f0517c6ddad404166541a756fe07e077b910e59",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_185": {
+      "status": "survived",
+      "diff_sha256": "4b9e2efa250c364cc4735f829b8787578e2423ac1fb1b0d0b37d01585df86e60",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_188": {
+      "status": "survived",
+      "diff_sha256": "3d37be5414e7e0fe67755f7c8f8a069e35b62abae09b66cc1203fb007f3f102c",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_189": {
+      "status": "survived",
+      "diff_sha256": "e113bfa2c2ed6ef316d821efeb45d7b9527913880220a538bc4f6fe8ae221333",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_19": {
+      "status": "survived",
+      "diff_sha256": "aed221f5d7eddabb1b8f16db996190c2761c8c8db78a7fbd4c378a1cf369127d",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_190": {
+      "status": "survived",
+      "diff_sha256": "812edb9dfa0a76df2c7e63ddee7ac89ab0ea9e3b656398be71a7835093ae9a28",
+      "reason": "Diagnostic limits string decoration only: motion evaluation result does not depend on exact text of limits note."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_192": {
+      "status": "survived",
+      "diff_sha256": "40fd6be8d2d0f9f9828bb36ab439d1d32387d564d9d4a4c732a116c8c3ace3cc",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_195": {
+      "status": "survived",
+      "diff_sha256": "e45df6dd61649413dec531cb89eacc7b7920fccaefda976be4c2c96647353ee7",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_198": {
+      "status": "survived",
+      "diff_sha256": "6463f0bf68b4cd60d285f5c3a5be55a8acfec446d81d0b66a616f8264338a19d",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_199": {
+      "status": "survived",
+      "diff_sha256": "3a0f6e51b009394ac8e04b773ee963f84def6f573b5a86efd4567c399607da4a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_20": {
+      "status": "survived",
+      "diff_sha256": "b85f5a96e9a281c2b3e7c2720231a98e0983181cbcc88088c8c4b8835ce1002c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_200": {
+      "status": "survived",
+      "diff_sha256": "c142e05f3efd20b9ef41cbd1165cfad19f9dda9a1c28f69d885221a5067bec98",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_202": {
+      "status": "survived",
+      "diff_sha256": "5b5f882730886803f0cab579b9b6d57b2a62147f0fb6275b23af2dc70950208e",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_205": {
+      "status": "survived",
+      "diff_sha256": "6b29a11d9d3a234f3c9a8ea59153337bca9a0088d8702e47b1a36edde3922930",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_208": {
+      "status": "survived",
+      "diff_sha256": "c8b9a093091ad1713caf67e60b4a33261ad0e7dc0cd1289afc521e7c1a9a0356",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_209": {
+      "status": "survived",
+      "diff_sha256": "91399ccf223b557c0b6edc8527a37299bc0e6e1f71d0266a8ecf8ef1752754c0",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_21": {
+      "status": "survived",
+      "diff_sha256": "f21a0a58a6fb6abf18e53aba517060077a85540c718d9af1a5be5f3874fb904a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_210": {
+      "status": "survived",
+      "diff_sha256": "3e52c22c498dfabdfc8cfcfd139b9dffcf43cc26271abc40fc7d7ae1606758a9",
+      "reason": "Diagnostic limits string decoration only: motion evaluation result does not depend on exact text of limits note."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_215": {
+      "status": "survived",
+      "diff_sha256": "6306190ec72dd835f0183a9074d654ca5e2ba2efe3baea31630e9d821a0a73c2",
+      "reason": "Diagnostic limits string decoration only: motion evaluation result does not depend on exact text of limits note."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_216": {
+      "status": "survived",
+      "diff_sha256": "f801c4b39d5aa923b466b6ee273f6a7128a757f0b2376938d853efd9d2af2b8d",
+      "reason": "Diagnostic limits string decoration only: motion evaluation result does not depend on exact text of limits note."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_217": {
+      "status": "survived",
+      "diff_sha256": "caf0e1f4ed63ed744c434dcf048e0493f412a0a8af0a359905f2dc942935c78a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_22": {
+      "status": "survived",
+      "diff_sha256": "a384da1ec4ffdafd989282f4c203d650fedeecf01308ee68fee3b565db453598",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_26": {
+      "status": "survived",
+      "diff_sha256": "50f7359bbdfcb1956aaba19fae9adf8109695f4c523f47ab7aa482671b250474",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "f121bca254136a5800930506b261850b41bf45a9c1c8d65267be9b9bb878b1d9",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_33": {
+      "status": "survived",
+      "diff_sha256": "e40e4cafe4a85963c2928aee0cd5ff999d95b906afae2fe8272566891c578e1c",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_35": {
+      "status": "survived",
+      "diff_sha256": "38aa0007ca17945c8ef15a6743b506545b41edc0111c269c693b3dd756e3141f",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_38": {
+      "status": "survived",
+      "diff_sha256": "8fe4c8f38fc794f382383a1eee87d2c960d0b3688a34dd2dd2f444941e2d86ec",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_39": {
+      "status": "survived",
+      "diff_sha256": "c40eeaa09a73460ae59f04aed1d666ad1d2662698a13fc5183941c6250be83b1",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "9906b6d54d3b9514568d43367010d50dfef8de3df9ce24ec3539b9a53c63ca27",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_42": {
+      "status": "survived",
+      "diff_sha256": "4f97b8037d5492f7b7f1540c0b573fabd28ddea5d08728e699eea23a57b29972",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "a65d05b526828427aa06c4bb6bd563dbe1358e511fd529ea2c7160afe2725079",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_44": {
+      "status": "survived",
+      "diff_sha256": "be112714e80c71380b27ecdd3390f61d327af3c1bcd7678eb9fdd470b7de1da1",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_45": {
+      "status": "survived",
+      "diff_sha256": "edc67d22576640d6fedf4f30b94e9946fb203186ca6053da311b5e6953f5f067",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_46": {
+      "status": "survived",
+      "diff_sha256": "ce49ca3975ab1d173b9fbd0599c9371153fe70be92f7fe836192ffcbde0d425b",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_47": {
+      "status": "survived",
+      "diff_sha256": "04a166b0ee64f4feb794a459e7631fbc4eeb3e7060abfc1aa2658d50abcb068e",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_48": {
+      "status": "survived",
+      "diff_sha256": "481580466a80a2005ba21185dded589028d0862800a5d188abff07f9cac98f9e",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_49": {
+      "status": "survived",
+      "diff_sha256": "05b55f07d7a3a378c3a83b435b4db7fd6f2f74e407049f87ec44e16de2ea670f",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_50": {
+      "status": "survived",
+      "diff_sha256": "7ae7745735a869672702bfb5ac87eff4ceacfb95990c375823d782d780c954c2",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_52": {
+      "status": "survived",
+      "diff_sha256": "e29a81432f38bd32f25b89227d123ca346c9d8017b523029c688915f8b3851f9",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_53": {
+      "status": "survived",
+      "diff_sha256": "f95c85a951811f0e76c4bc19a64bfba38f834b6f33c672e3cf81260724e73559",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_55": {
+      "status": "survived",
+      "diff_sha256": "7bc4621fa4e1cac21597f33054c9afdd0535d10a5192ce14d1cbcd4b876eb51a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_57": {
+      "status": "survived",
+      "diff_sha256": "b2f664117a1937df99a0474112317cdb78f80cd2a882bfad9f77f88c5c486aba",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_60": {
+      "status": "survived",
+      "diff_sha256": "5b790b8a125f9d16f60953c35c8826185395613bb37ceeabd2aa63e896e56723",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_64": {
+      "status": "survived",
+      "diff_sha256": "c8c1c6a66fac842c231c867c201998000601ccd9a76f22268dbaea5a995bc029",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_67": {
+      "status": "survived",
+      "diff_sha256": "361255fd3034eb41f51efaab13eff43a79f5651bbc6fa72503d2bd037be8fc57",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_68": {
+      "status": "survived",
+      "diff_sha256": "3567525fb432dc5e2d19affc74e64061b3538e0d571546722788efe1f56ae818",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_70": {
+      "status": "survived",
+      "diff_sha256": "413a7a2b084536f013bb65e33cb38be30c652d59daee5b8f369321dfaf2a593f",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_72": {
+      "status": "survived",
+      "diff_sha256": "5a66cebf2e243140d93b83744654399a59d45a36cc378fcd9956ffa53a7ed32b",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_75": {
+      "status": "survived",
+      "diff_sha256": "81127d4e94f95e82736a93fd7e58019d29077b57291a9f255fac99987d046445",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_81": {
+      "status": "survived",
+      "diff_sha256": "c61f22e67dbbb8afbbfa0bc7692bef65aea4151d6edfbe596e758a72b93132ca",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_82": {
+      "status": "survived",
+      "diff_sha256": "8f8c5ad1f98313ca52686c5f92224f320440a707ddafd94d051cb23c4e456b68",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_83": {
+      "status": "survived",
+      "diff_sha256": "be2226a05dd765a0878ea3b48a8709e764d800c45f24f1b20cb9b5e83d4f2544",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_87": {
+      "status": "survived",
+      "diff_sha256": "15c9efef6ca8ca4a1aa7afbe96bacfc696aca6a91241d2aa6b3c4df389682e9a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_88": {
+      "status": "survived",
+      "diff_sha256": "325c5128e94259abf45289943a3e25588f188e5c19b1849a3b6b9aa08652a206",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_90": {
+      "status": "survived",
+      "diff_sha256": "b384fe293614024c863281c9499eeb04b3656cbcc0e58ee397d1cd1677ae09b3",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_91": {
+      "status": "survived",
+      "diff_sha256": "c5a949d0e7b71222cf92f7e57221be1c35265171ff7ee7abc8f3c6b1e93e9811",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert every MotionMetrics key/formula/guard branch in `x_evaluate_motion`."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_92": {
+      "status": "survived",
+      "diff_sha256": "34fbd1717025af7477f9f4cba4968165d15fc3491fd8407bec514d5307954859",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_93": {
+      "status": "survived",
+      "diff_sha256": "4763ae1b2172d244d91eb36f46ae5b9cd6a484b67dee8c63c89da94003428b5c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_94": {
+      "status": "survived",
+      "diff_sha256": "cb9f0d124a492db67d7805df020f917be1de1297b3df8b92e73c944f22b18c8e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_evaluate_motion__mutmut_95": {
+      "status": "survived",
+      "diff_sha256": "092c0d47c19d56790944a6138dae7c99d50e01ec15c8d41a94b72cf82dd10d4c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_pose__mutmut_10": {
+      "status": "survived",
+      "diff_sha256": "9b99cb417b6fe03dae96d2b9d5d4ebb3e6d9c2c80a2b21cd014fe39c3e630cec",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_103": {
+      "status": "survived",
+      "diff_sha256": "4d2ede160fa494ee40fedff6fc89f5154a70bc6521a12a2bff4840593f35464a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_105": {
+      "status": "survived",
+      "diff_sha256": "2fc081f0ecbd4f8dc9755127aa7e3e9154fc165c1da0db300a3eed102fe7dba8",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_108": {
+      "status": "survived",
+      "diff_sha256": "e073338817db72a432c40b0dd9dfbf569712e3721c8d2b4103dd203a8045e008",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_115": {
+      "status": "survived",
+      "diff_sha256": "ba941249cdc3ad70b745e1e096fb5021657dfccd77bae558ccdecc3642954422",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_116": {
+      "status": "survived",
+      "diff_sha256": "af388eaadd1f4d2868d04a5553d45cf92e90d5ea65f38d6218ff3c12cb3adbf4",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_117": {
+      "status": "survived",
+      "diff_sha256": "b43b485a0bdd5bdcb16fccdf75396c2d120087164fc800b7f20cfa561be21d34",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "fa08e9c75ed22623408a49611a1dc68b311fd4228cba459cf2f1fe09128d5811",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_120": {
+      "status": "survived",
+      "diff_sha256": "d7ddb56ed462be1f8cfd8dd45f34f74f80d72bd285e48118d69640b8240f39cc",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_121": {
+      "status": "survived",
+      "diff_sha256": "4ebda87dacae85d5c722c1f5466a89dd79d0c3367ffc2964bf4c33e04e912440",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_123": {
+      "status": "survived",
+      "diff_sha256": "d4e905f670fd3bea29181839156083906293ba12fdc13a032ec062318d84e933",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_124": {
+      "status": "survived",
+      "diff_sha256": "35bdb074c6b093ecac2113f9555abf4aeb893cc2020abc0bc80481dbca58accb",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_126": {
+      "status": "survived",
+      "diff_sha256": "d381c1bd012fc7ddc5a71dd878d0f82ae862afb0b1336fd7e45de9ef794050ee",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_127": {
+      "status": "survived",
+      "diff_sha256": "1cd332bde2d3ceec3afe30614e7e34232db0e58ce5909fd3ae9e7734116977bf",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_128": {
+      "status": "survived",
+      "diff_sha256": "60f7112be16647b2b1537f19fa3df79f3f48d424576d99e8ad932ed59428e1c1",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_129": {
+      "status": "survived",
+      "diff_sha256": "7df15dc74e90be1b424737a26233a5687cdc4613c31caaf86915db9011b87688",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_130": {
+      "status": "survived",
+      "diff_sha256": "40cf6f1b3bedb3b8f79c384f3a79cafecd389741926ce4c337f8a903518ba6f5",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_131": {
+      "status": "survived",
+      "diff_sha256": "29f5cdec4b0a4d82562432d01fe093a746eacc1df85e5e1caa84b42a9808a3a1",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_136": {
+      "status": "survived",
+      "diff_sha256": "498c3d39fee33be202905cd1f9b52450465ff2cf1695694dd84502c7d72ac2fb",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_137": {
+      "status": "survived",
+      "diff_sha256": "99a9b4368ad5e30bb53fc8edfe0b527be13eff8db5d80d42e5820071d132398a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_138": {
+      "status": "survived",
+      "diff_sha256": "03b42a85492e238243e2d0ca051e63765a7ab3bf5f2a8ed5830c79aa377d0327",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_140": {
+      "status": "survived",
+      "diff_sha256": "bb20bcc821e4ab288872932c485b88b4f623d1948b1749fbc26b3d85a0fcf252",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_141": {
+      "status": "survived",
+      "diff_sha256": "ea536f11a859f779b0dcfed21ce4cfd1e1d6de2940fd0e131c0c3db956dce89a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_142": {
+      "status": "survived",
+      "diff_sha256": "eb6ed29853fc8fafd6b87f491218112942413865233197af6c44af2a3e4fef3b",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_144": {
+      "status": "survived",
+      "diff_sha256": "afd1c82c270607b81b998e53a875f858299d356fea0606d3dcde699675c491f2",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_145": {
+      "status": "survived",
+      "diff_sha256": "154e7274e603c8733d74952061c50096ca3a05f6388e8044a136b44082f83e72",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_147": {
+      "status": "survived",
+      "diff_sha256": "2fdbd84613fc25da1f7b1219b7ecb98c1d774df614743bc4ffe256785f88b7b7",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_148": {
+      "status": "survived",
+      "diff_sha256": "fd91a8822c22364af5db4e4c74da20cf690c4a01de37a4716de17949e9eff033",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_149": {
+      "status": "survived",
+      "diff_sha256": "2e6d03088dc7bdc7d436d0806267dd2b4f618b8a81e0f6abb4d00a8a6df78b54",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_15": {
+      "status": "survived",
+      "diff_sha256": "4a7b63ed9f3e1f49af4042ad7b71f32ed493381096ca2eda0b66f41012d0abdf",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_150": {
+      "status": "survived",
+      "diff_sha256": "c47e5d469931d07090c38f936731743fb974a1423f87265e54c9fd55b271e518",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_153": {
+      "status": "survived",
+      "diff_sha256": "de1e2ced20fd1a2e6b5e04b5f0ecefb59deace929dd4ba1a3bc047d18e8354b9",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_157": {
+      "status": "survived",
+      "diff_sha256": "68c7a28911eba3b972f6fbc1718f390d4debd7e8b208f3af58167b1c933c0cd4",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_158": {
+      "status": "survived",
+      "diff_sha256": "3f16370be6cdcf42a493dd249e9900b775d3788632553ddfc41db6425830f1db",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_159": {
+      "status": "survived",
+      "diff_sha256": "c8c2bac7cab592db8ab2b8f8ad88e176483cdc40dc69925ed8ac3a26ee33d22d",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_16": {
+      "status": "survived",
+      "diff_sha256": "acf90c6a0d0306b2345e138eed28495608ce0cfa676279bad0c60ed30188c20b",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_162": {
+      "status": "survived",
+      "diff_sha256": "c7b1632ef73181c01bb164af23c02dc2f33b50c9602ee4b6fd08b295a47fac3e",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_163": {
+      "status": "survived",
+      "diff_sha256": "6502b3f886704e286bcc59c42c051ab5ff994d7fe9f00658ea514594593c9f97",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_165": {
+      "status": "survived",
+      "diff_sha256": "5b2b38654d97e49c2977dbf74d4663faece8de5ad6907d2d7afb6c53583f22f3",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_166": {
+      "status": "survived",
+      "diff_sha256": "788768c4b5b4a9ddd02d7ff87d27e7ae3682e792d2047249585e33f4dc70b4c9",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_167": {
+      "status": "survived",
+      "diff_sha256": "2b8e1bb36c3372e1cf1bb31d7735c6aaa8b438f8e7f31b5c704d62e9aa721740",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_168": {
+      "status": "survived",
+      "diff_sha256": "2799b3710d7dc4382688eb7c9c752d7e201478d82805bbaee9b26db087ce1516",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_171": {
+      "status": "survived",
+      "diff_sha256": "f7cf093cbe47a6c182b4c45a2bdd13161b5ee574fa378dc68eb090a72a377b7f",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_182": {
+      "status": "survived",
+      "diff_sha256": "54df1905362ccbb1290de7ed8fd3777e8aa11cea3aab3cb0fb56aa6dada8546d",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_183": {
+      "status": "survived",
+      "diff_sha256": "58993cedd87140f2434d86104f3116d0ab4a8eb3db29b6f195cbbf7f2f034f45",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_184": {
+      "status": "survived",
+      "diff_sha256": "85cae1080371493b5695333ece71624dae10447afad52508b7990eb603ee8aff",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_185": {
+      "status": "survived",
+      "diff_sha256": "21c78d96985c276323ae8d6b187131854c176e9f5978f9e5c9a84fb1e41d5abd",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_186": {
+      "status": "survived",
+      "diff_sha256": "5e5a3d97a0e18e993499aa681af3376f57e15d48dcbbb3eb017698aaa0a70941",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_187": {
+      "status": "survived",
+      "diff_sha256": "103b2a92a80417983818131aee283c70a2d06e6533240f99cafe48e7be21e5b4",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_188": {
+      "status": "survived",
+      "diff_sha256": "b4051d718520bf06a761be5171bc05df41bd8baa445671b2311bf83617aa6446",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_189": {
+      "status": "survived",
+      "diff_sha256": "24eb9f9eaf76c67572c320dd4248a5fa66c5f4fc918fc2e48dd66b90dbc3c5d6",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_190": {
+      "status": "survived",
+      "diff_sha256": "e0aec2451cf15b9578027617bfdeed77d9846aa1e0c54bd1c5453f04537bafda",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_191": {
+      "status": "survived",
+      "diff_sha256": "71470c9be741dee8e27b969417eec79c10a1f6c6b45c0dbf0166a4d1e9459a57",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_192": {
+      "status": "survived",
+      "diff_sha256": "d84ea6c371acc43d002d99a599caa74bbf20c002d699bb171b6ded8fbe3bc8b1",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_193": {
+      "status": "survived",
+      "diff_sha256": "38dbfdc2150230b3f7a7aaba28bbb9bd6cc88de01bcf3abd361ae2ef79163344",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_194": {
+      "status": "survived",
+      "diff_sha256": "c3a5e5375c4c88f87a68eb005809698dd54afcb6b8e910e21d74e43af241ba3f",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_195": {
+      "status": "survived",
+      "diff_sha256": "206cf954ac59840000086cff4033c3f05f6a5511548ae7cdb26505177232fad4",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_196": {
+      "status": "survived",
+      "diff_sha256": "7cd0bf31ad6947001035e43b9982e85d05b609c6df85ab4f655e9c33cf92e3d0",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_197": {
+      "status": "survived",
+      "diff_sha256": "ff814311cae76806da0688b6567273236818ef2ad9667b448be55383edcddc8c",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_198": {
+      "status": "survived",
+      "diff_sha256": "ba75c9236b91427e326ab2273da2b72373f920add0cb053beb47356d9b97b56a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_212": {
+      "status": "survived",
+      "diff_sha256": "ba519a5f772f4f7f5b352252cfbe9ff1737d3a0019254123c01397f63c93c6ef",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_213": {
+      "status": "survived",
+      "diff_sha256": "970499908689798165961f5ddbf0dc55e34407aabc7efca46e37c110b131f859",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_22": {
+      "status": "survived",
+      "diff_sha256": "8f11c3fe20ad3e19c634e0fc059019dff7269fb16667f75f329348ef8ac38685",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_23": {
+      "status": "survived",
+      "diff_sha256": "9a36c1f608d1f810b7a49dfedda39dad7b2963fa8ffff83ccfa8912c50eb2e5b",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_25": {
+      "status": "survived",
+      "diff_sha256": "ac9fe6058ea9979b9e329272a65e254166d9966ea1b01f6619968a1388e70e7a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_26": {
+      "status": "survived",
+      "diff_sha256": "85ea1b5ed8b0eae604a249063a7341f82228cf2861198af0f80e2cfe46d84f91",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_27": {
+      "status": "survived",
+      "diff_sha256": "809660e0cc97310fcaeae07ed5f25efa0c21631566fea0f5b0420e7166b09221",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "e099bb32791b98d6015513924d0482d61fdd32613577708b36223499379e5801",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "edf9112c5765fdb5e6a71e7b747e73c06cdffce8b1910a713e66b6049b6f848e",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "3203037674124f266ff605cee7508593d64c1c0eef0ae9567683ea9500a8b956",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_30": {
+      "status": "survived",
+      "diff_sha256": "f3c7ea18d061891fbf4febfbc139cd83bb4229f21d1eb96016b208ba9b50c549",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_32": {
+      "status": "survived",
+      "diff_sha256": "9641705b6ce6046de293eca4ef2083aa44f66c2549439dfbdbfffbf70e58beef",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_36": {
+      "status": "survived",
+      "diff_sha256": "918da83d071d6a560e4cb297e2916bf9aff20cefa401bfd405fd4e77c64afc27",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "49824dda401913088fe9818abfec5c6dc3ea4a3b0e3e7386de861c75423934a8",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "c73f445c14fd82e36f1a404ab7fe79738aaab19741d6d1c54fcaa2b5a3c156f9",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_5": {
+      "status": "survived",
+      "diff_sha256": "3a53e3dc12b5ffcd356f0afbddb30a085d8fef7e370cc2221ef7e499e49b6927",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_50": {
+      "status": "survived",
+      "diff_sha256": "fb12db8772bb103cdf9fb934a253c220b6ae82b58f0f276bad395576b579e241",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_51": {
+      "status": "survived",
+      "diff_sha256": "635677430420c0a04eec2580f3c963751708745676d2e12fae6e9852ea61dafc",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_52": {
+      "status": "survived",
+      "diff_sha256": "99d72f39893cfae85cd512787483d63ebc51c68dff0efb634865e202fd8a44f6",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_53": {
+      "status": "survived",
+      "diff_sha256": "4db227760a94fdc956db5121ac043caefdc67699694cd0b3050442ff29cbb70a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_82": {
+      "status": "survived",
+      "diff_sha256": "bd5383a876d4fa1e05262a092d1c439b28019b48ba2b1314f7f6ff5d5b345664",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_84": {
+      "status": "survived",
+      "diff_sha256": "778fccdeb2c04f0d32a2cbcfb8a516893aaaa9b6f91623381b680baf4d460e67",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_85": {
+      "status": "survived",
+      "diff_sha256": "3b81dcd14016b30c193ba8167844ffc2915df12fbc77fbb65d90958945bd2c40",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_86": {
+      "status": "survived",
+      "diff_sha256": "af7b72be4391f030dc0303d29988ae63ed499210686cdb153b796a0671f64d8a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_88": {
+      "status": "survived",
+      "diff_sha256": "dfe9f1f569d52ffbfbda47ded99331f5c49cad6b64c946c63b42b3942714194a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_pose__mutmut_94": {
+      "status": "survived",
+      "diff_sha256": "3b7951a49b7ac4752e1da7839c0617d0c3aa1c98d0acf8e395351cd6eec5e911",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_pose`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_10": {
+      "status": "survived",
+      "diff_sha256": "56195c9290e7da22136ad26238c5ae65573cbda30dc41fb212aee3990176e15a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_100": {
+      "status": "survived",
+      "diff_sha256": "f5b4757b982613c0005bb83bf2c98837ead85c633000425e092fb7d4cb00b5f9",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_101": {
+      "status": "survived",
+      "diff_sha256": "73fd158ece24ae4fbe1fe570478d91d27306d100d9e231eb61e6483707103350",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_102": {
+      "status": "survived",
+      "diff_sha256": "523be8e8600150af3452cf5707339854ce242ccc71fda10e714c0751f57f5d98",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_103": {
+      "status": "survived",
+      "diff_sha256": "285e6a0c30a12c817e597a620f3e73d5b65367cceeffae3fd6a9d0e4d1fc7968",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "e4cdddcf04617aa31e24af24161e6de35edd932bd3b0017e42658aa6ba5dd0e1",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_15": {
+      "status": "survived",
+      "diff_sha256": "8d451077a788495195b86dc2d454b15bde21acca71f99358797b1a60085bbae9",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_16": {
+      "status": "survived",
+      "diff_sha256": "bfeaccbdf8b021de6fa54e4c6d0d42728076222f5bf28a666f8d82e29074d12d",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_25": {
+      "status": "survived",
+      "diff_sha256": "5eb0bb577aa16c5a6bec0373cc995cc56d65a1eaeb9862aaa0790e32d4cddda9",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_27": {
+      "status": "survived",
+      "diff_sha256": "219a05ecfb55ac06733f88dd7bd5773a12357d5f0df6bf9d7ed48eb267144258",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_30": {
+      "status": "survived",
+      "diff_sha256": "b3afd6c12e070cb5d4f975fc4f923137bf2a1d2c8ccf494eabe159487857822f",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_32": {
+      "status": "survived",
+      "diff_sha256": "6e56679f4f0110701cf59ac2e153d643f083f9b391f9ba8c1de1b738439dc906",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_33": {
+      "status": "survived",
+      "diff_sha256": "b1817903052b04b2fac135d0846c8ce77f3f679a08d62a8cad72d37f4ee2333b",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_34": {
+      "status": "survived",
+      "diff_sha256": "100972fc63a51374ec345eaab076018f9cdd046a27247171ab2f76b360e2cda8",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_36": {
+      "status": "survived",
+      "diff_sha256": "f3944f8fedca01d98a4dd29387b95b295c98b1a0309674e0097d294557ab9c0a",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_37": {
+      "status": "survived",
+      "diff_sha256": "908e4e6f15d911bffdd47ea51dce00fb23d482a265b1cfd08f24c25f42f550c9",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "8895eaa449ce4d637024d1d4e44583499eb6539fac3705746836bb8d3a105a86",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "87112c024baaf175be5a94bd0a22deed4101e2651cd91982127f7b967c9df9b8",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "29f28f8639b7b7ada589678c455daba91392a146f096f836079c295e2e5bb01f",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_44": {
+      "status": "survived",
+      "diff_sha256": "2280a2997ec3e0d437a9b69a6dbb94fa8f4676e1eea413a66ed963fe0ed1dcba",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_45": {
+      "status": "survived",
+      "diff_sha256": "3345f550fd26fd74d6f755560f34a0072b8dd2520da7a04007e0973d6a1523fe",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_46": {
+      "status": "survived",
+      "diff_sha256": "9990d80d47137f157f9d9e24b3962bbe29628daa02e80f113874d4dacad277af",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_47": {
+      "status": "survived",
+      "diff_sha256": "78bf0a3cfb4dfb2749d900dc4b67bfdb68fc0ed848e85dfb223529759fe8566d",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_48": {
+      "status": "survived",
+      "diff_sha256": "daf341b0f699d0b8b4f4b0d2717417fac08ec72090b38a4ad1342adf6d5ba2b6",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_55": {
+      "status": "survived",
+      "diff_sha256": "f2c333faa711410ed12feeceb83e84dce39070067650eb242e85f2260f05dd7b",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_57": {
+      "status": "survived",
+      "diff_sha256": "050187f264ff61cc7533e6efa2c54b341cd64412c69c81b689368799b2f85b4d",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_60": {
+      "status": "survived",
+      "diff_sha256": "c80942de35e04a04a38f01b9933881e2f7b0b9ff16d7721c3f3c0f168d06f1b6",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_64": {
+      "status": "survived",
+      "diff_sha256": "2ba3bd40cb8b1c4aab5206abff42b01e9794ce9f227d15ede8ed34457641305f",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_66": {
+      "status": "survived",
+      "diff_sha256": "1da76d961a42969d557f1c39d279bf95e4786eba06fe1f33dfe04148031ba7c9",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_69": {
+      "status": "survived",
+      "diff_sha256": "0e9e27bfa7a0150fbdc32d96667025ee9ffb4837dda8996d2e3d407b01800018",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_71": {
+      "status": "survived",
+      "diff_sha256": "bb9262d63a4fe0546c43f26277fb00002eb698119a2b600d374f4ebdc3a9b8c4",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_75": {
+      "status": "survived",
+      "diff_sha256": "e240dd7690728c620aefde4105b92e1ae812f3dce297969104403e9c258c1f7e",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_76": {
+      "status": "survived",
+      "diff_sha256": "e741b3b381c9d883b5ea6e8ea4a5e2269961dd9a49c0a30e10483e82088c5072",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_77": {
+      "status": "survived",
+      "diff_sha256": "671bbd449e856a1e99960dcb5918c43c7e02249b100a2db3ac74071b33ad6bf3",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_79": {
+      "status": "survived",
+      "diff_sha256": "225ee2cecfed864ef860f876c9da3e4c8e3c0a1c16014171a831684c68e04ff6",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_82": {
+      "status": "survived",
+      "diff_sha256": "9aedffbfddb2ec949f51a63fe54ef94c3d4bd5b0a4bdb4c4bd2398b51f09edfd",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_83": {
+      "status": "survived",
+      "diff_sha256": "49f9d394fb94cdf56719f385bf7315ecb8cde2b126bf6049ab1ebdac40cdced6",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_87": {
+      "status": "survived",
+      "diff_sha256": "809bb1a9e49f43b9cca6a9cec41c9f56df4f18175298f0b1b93411c85e54b560",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_89": {
+      "status": "survived",
+      "diff_sha256": "b8d6da505f45e4d0a5f2f68ec2bb934851136e03f03c9148717d4bb9d5931a52",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_90": {
+      "status": "survived",
+      "diff_sha256": "dccc551e43adb68cfd6dc70f5dc742b4effad707b13dc6c7a22e9ed9a45375ae",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_91": {
+      "status": "survived",
+      "diff_sha256": "095a0ffd25c31f674fdf72233fb7f897ec76438305e40eaadec0a6c251bc2c86",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_92": {
+      "status": "survived",
+      "diff_sha256": "4c05e73c2b548ccd1d866dc719d77b1c36982aef27c9672b17292b213c636d27",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_93": {
+      "status": "survived",
+      "diff_sha256": "561e4aaad459149f923e3b10fb1a5cf9d32991a332df1be005904a04d4c8dec5",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_94": {
+      "status": "survived",
+      "diff_sha256": "e7a047db20c46e6b7096762c31443247b6224d26f46d353ca893580685807b3f",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_95": {
+      "status": "survived",
+      "diff_sha256": "04342e2f544573cf60e4b7af8c10cec14dc9876ed2b246f87c03ea8d33a173ef",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_96": {
+      "status": "survived",
+      "diff_sha256": "86d2861c3113c635522873b680d5c4f1ad60b308bab871661ae719abfd329e1c",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_97": {
+      "status": "survived",
+      "diff_sha256": "2879d9fc7868b9c6360deadae019a7782a5133bdd26c48c2c6c3a6bd145cebc3",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_98": {
+      "status": "survived",
+      "diff_sha256": "dea7793887892c856c7889ad851087b8b03b0349364b580e4a47d6ac77e3e3b7",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_speed_bound__mutmut_99": {
+      "status": "survived",
+      "diff_sha256": "08cd3448aac8831ef72ef12c1c21a74fae083c2da06a91e4c28971908d2cd566",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_speed_bound`."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_109": {
+      "status": "survived",
+      "diff_sha256": "bcb4bd8b6ef6f3555a716cff4b0965b1200ff160fb5356e509406afc17a9dfad",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_validate_bodies`."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_116": {
+      "status": "survived",
+      "diff_sha256": "27a955a0d75a7852f5d817742c78068e5fe0220dc79635b5257a3d324c9566bd",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_validate_bodies`."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_118": {
+      "status": "survived",
+      "diff_sha256": "4a37de1a6976889f666ee4a96ba4d54fd0d1590f6144475a31642fb98ae7d60c",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_validate_bodies`."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_121": {
+      "status": "survived",
+      "diff_sha256": "08fd0426ea51a8183e52570db49a06cf0ec6bb4329c77e70e88561c69e703291",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_validate_bodies`."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_124": {
+      "status": "survived",
+      "diff_sha256": "342d74dcc550c57391d4293160ca1f9fad82822ace0bc78929dbd72c059701e6",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_validate_bodies`."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_13": {
+      "status": "survived",
+      "diff_sha256": "2a1a1a2c22d63ca929e7e06f110ba24621b4bc3423f45f112f04208d0c643785",
+      "reason": "Unresolved (test gap): boundary test only exercises 0 and 5 bodies, not exactly 4 bodies."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_14": {
+      "status": "survived",
+      "diff_sha256": "2967d8a90185c8f6e9d865e0ef980b614ff543d888dbac1e7db85bf7981316c0",
+      "reason": "Unresolved (test gap): boundary test only exercises 0 and 5 bodies, not exactly 4 bodies."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_22": {
+      "status": "survived",
+      "diff_sha256": "0bb3374e566b0d348f90bf357efc4bfe52a7079cc4aad610c410324b73af4912",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_validate_bodies`."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_24": {
+      "status": "survived",
+      "diff_sha256": "e27b72e1a3c528cc14cb26718a4c0aa22eb811401ca106dd8c32d3ab3f092fe9",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_validate_bodies`."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_27": {
+      "status": "survived",
+      "diff_sha256": "028d62ea199a5ae41f8980e1f1e84e2b2fbb005adc6773b2cf52580f8db53b95",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_validate_bodies`."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "426b3afd2a77af11852e371ab08ea1712081b41e620ac0bf095ca87dbb910c5d",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_validate_bodies`."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "cc01e50a25f4c1f2a9f771f7ebd3c0950d5882317a89962e7ab76b5333cfab89",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_validate_bodies`."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "18ddfb515ecad42f0c7c2357c67bd465188c5c4ce57afcc779cb0bf092869cbd",
+      "reason": "Budget boundary: differs only at exactly 150000 vs 150001 cells."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_42": {
+      "status": "survived",
+      "diff_sha256": "5faf55993b8d29bc08b22e6d0096bbc5eae582163f4dcceb16678097f9449936",
+      "reason": "Budget boundary: differs only at exactly 150000 vs 150001 cells."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_44": {
+      "status": "survived",
+      "diff_sha256": "04c4f35664ec6d035de8b8c53726aca04ad827ad966fe27147ed9fda2305e58e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_45": {
+      "status": "survived",
+      "diff_sha256": "1faf4b47914e0b23a90ebfea4b14408c8c2a8cf0be691f58f4c7d919897db3e6",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_5": {
+      "status": "survived",
+      "diff_sha256": "645ba25bf124d3c69027e77985705b34044de842607f00455c804206b1ba551f",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_validate_bodies`."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_94": {
+      "status": "survived",
+      "diff_sha256": "c281e26899c2002ff830667f38f62a292ed75d765816238b57f7b1959d602232",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_validate_bodies`."
+    },
+    "hawa.motion.x_validate_bodies__mutmut_97": {
+      "status": "survived",
+      "diff_sha256": "b8fd937f1b7e0de10f636c03fa74b5aba1d32d6e27bd95cdd30da32ff4fd8810",
+      "reason": "Unresolved (test gap): pinned motion tests do not assert this field/default/formula edge in `x_validate_bodies`."
+    }
+  }
 }

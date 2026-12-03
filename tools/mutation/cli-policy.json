@@ -1,90 +1,95 @@
 {
   "tool": "mutmut==3.7.0",
-  "mutants": 129,
-  "inventory_sha256": "17bcafbb4e7d3d7365b496ae52bed52cf754454f80da216acf02290cd23a26e2",
+  "mutants": 130,
+  "inventory_sha256": "c186c5f3346ff830c06ff23ad570bd1c84c58acb8d9fc79aeace79faa6084d82",
   "scope": "Whole src/hawa/cli.py against tests/test_cli.py; not whole-codebase mutation coverage",
   "control_test_files": [
     "tests/test_cli.py"
   ],
   "sources": {
-    "src/hawa/cli.py": "ddf72cf58607aa78785997486623817aea62f5ccaa1cb766b60b1ba199b86fd6",
+    "src/hawa/cli.py": "5ed49097cb267fc162cc9ce92310aa16c9cef5abb60856b15bed315cdb90be2f",
     "tests/test_cli.py": "54302618c780b8cc6fd81604d2f83880188f3bc91dc3f08ff176a1f572135e43"
   },
   "reviewed_survivors": {
-    "hawa.cli.x_main__mutmut_109": {
-      "status": "survived",
-      "diff_sha256": "79ab4f418f72fef9fa00afbc6a6f5f3700c9b90c6b1c897b79e75f3851fe383d",
-      "reason": "Report JSON indentation only: the written report parses to the same data."
-    },
     "hawa.cli.x_main__mutmut_11": {
       "status": "survived",
-      "diff_sha256": "cc58209ea49fdf3a92b229f1cfb7673f2f7e29c2da52005b1c3db21b880916cb",
-      "reason": "Equivalent default: every non-smoke default selects Lettuce; explicit unknown engines remain rejected by argparse choices."
+      "diff_sha256": "ed6199ef6c0f151bdf5db714fe351de5fe5e73199edfb74dbfdc2f25ce10be01",
+      "reason": "Equivalent default for lettuce CLI tests or Unresolved omitted --engine default test gap: lettuce is the default engine when omitted in controls."
     },
-    "hawa.cli.x_main__mutmut_111": {
+    "hawa.cli.x_main__mutmut_110": {
       "status": "survived",
-      "diff_sha256": "47917b925d87ff57913205c24b100d9a3a8c56c8514b138b129e99bc6ae1a7d5",
-      "reason": "Report JSON indentation only: the written report parses to the same data."
+      "diff_sha256": "aee6e22d10d8813d9d7811e831df438e21a990dbdcca079331d82570fb495df8",
+      "reason": "Formatting decoration only: JSON indentation does not change parsed data."
     },
     "hawa.cli.x_main__mutmut_112": {
       "status": "survived",
-      "diff_sha256": "135aa099e5e226e09cc04a9d4464e332af452447bfb8a7c43594bbfa335ea61d",
-      "reason": "Report JSON indentation only: the written report parses to the same data."
+      "diff_sha256": "7521797916bd22635c3886fc11175aa54a673962011137312b6d94a926bb018e",
+      "reason": "Formatting decoration only: JSON indentation does not change parsed data."
     },
-    "hawa.cli.x_main__mutmut_122": {
+    "hawa.cli.x_main__mutmut_113": {
       "status": "survived",
-      "diff_sha256": "7f89fe4f4162f19a18ca15ef33e2929401bf420091345d0d448fadff075233c3",
-      "reason": "Stdout JSON indentation only: the printed report parses to the same data."
+      "diff_sha256": "85dc28a2e4e5f2dbfb7bde300e07848463757fddfd109e56ec014c9cfc2cd1d6",
+      "reason": "Formatting decoration only: JSON indentation does not change parsed data."
     },
-    "hawa.cli.x_main__mutmut_124": {
+    "hawa.cli.x_main__mutmut_123": {
       "status": "survived",
-      "diff_sha256": "2937754f4d8a269acaa3a7586a8aa9e88990332b94260cf86474dafc1b9cd823",
-      "reason": "Stdout JSON indentation only: the printed report parses to the same data."
+      "diff_sha256": "9e491175b8610b1546ee5314a636be6ceea809e9be6d27f689094aac5b94cb4e",
+      "reason": "Formatting decoration only: JSON indentation does not change parsed data."
     },
     "hawa.cli.x_main__mutmut_125": {
       "status": "survived",
-      "diff_sha256": "610cf58f245284f39e17c097bb2581fd9d7f7302cca6c56f90be8d107216fd39",
-      "reason": "Stdout JSON indentation only: the printed report parses to the same data."
+      "diff_sha256": "ec8848997e688f943fab7b5cb446061a3ef8b1fdb422d29d8aa093e7192018e9",
+      "reason": "Formatting decoration only: JSON indentation does not change parsed data."
+    },
+    "hawa.cli.x_main__mutmut_126": {
+      "status": "survived",
+      "diff_sha256": "7da80a29409c7bba46c76c118dee7021b370561c8546354ee0ce8a47733cedfe",
+      "reason": "Formatting decoration only: JSON indentation does not change parsed data."
     },
     "hawa.cli.x_main__mutmut_18": {
       "status": "survived",
-      "diff_sha256": "b2b7ed6b7ca1cbf9651d62e3be9389d8a718e16dbcc8f0f07a298904c580d691",
-      "reason": "Equivalent default: every non-smoke default selects Lettuce; explicit unknown engines remain rejected by argparse choices."
+      "diff_sha256": "c797d8f46af78c56c2bb86a120f382334a0daf9bc6b6c62a1b2bbb5dcf4d4cf8",
+      "reason": "Equivalent default for lettuce CLI tests or Unresolved omitted --engine default test gap: lettuce is the default engine when omitted in controls."
     },
     "hawa.cli.x_main__mutmut_19": {
       "status": "survived",
-      "diff_sha256": "52f6df2f9919833d7d42c37054d207689faa469f4edc578a4deed05ef06ff551",
-      "reason": "Equivalent default: every non-smoke default selects Lettuce; explicit unknown engines remain rejected by argparse choices."
+      "diff_sha256": "158c6324eff1b5e4f24d3e0429864f6fdfcacdbbdde0173751c04e217e0eddfd",
+      "reason": "Equivalent default for lettuce CLI tests or Unresolved omitted --engine default test gap: lettuce is the default engine when omitted in controls."
     },
     "hawa.cli.x_main__mutmut_2": {
       "status": "survived",
-      "diff_sha256": "05fdf6c9e4f1ab9b87ed068f2b1fa929e8010a47ac1fd56fd4ace84a5d9196de",
-      "reason": "Help-description decoration; help copy is not an exact-string CLI contract."
+      "diff_sha256": "c248e7ccecd8136febb55f1c47cd2d781a798e6438288989026f89992f1a0f17",
+      "reason": "Help-description decoration; argparse help/description copy is not an exact-string CLI contract."
     },
     "hawa.cli.x_main__mutmut_3": {
       "status": "survived",
-      "diff_sha256": "9872377e84180b1ddd9316509a7bea56508866bf63634b2e65edcae1e3aee3d9",
-      "reason": "Help-description decoration; help copy is not an exact-string CLI contract."
+      "diff_sha256": "5517e6d66785bbe68b900d4ff0dbe18989ecc3d1219900f195b84ff65a3bc3ae",
+      "reason": "Help-description decoration; argparse help/description copy is not an exact-string CLI contract."
     },
     "hawa.cli.x_main__mutmut_4": {
       "status": "survived",
-      "diff_sha256": "dc5ed24cfff2772ec401a07aa628ff6db3477c0d47faca4c0c0b52a219af9f7f",
-      "reason": "Help-description decoration; help copy is not an exact-string CLI contract."
+      "diff_sha256": "5e35b303145f3f24f9da9ed85c77239450a6ba29aef8bbcdf1b82d086fa340d9",
+      "reason": "Help-description decoration; argparse help/description copy is not an exact-string CLI contract."
     },
     "hawa.cli.x_main__mutmut_43": {
       "status": "survived",
-      "diff_sha256": "c6cb304c2a517a3ceacdabd0c420091338b41c5faad974b0a973fe0b2129ec21",
+      "diff_sha256": "c3e4831de45d0e533f1f28d1c477c052d3abaeecee35fa4461706bdd92b125d4",
       "reason": "Equivalent: argparse already defaults an omitted option to None."
     },
     "hawa.cli.x_main__mutmut_5": {
       "status": "survived",
-      "diff_sha256": "14d2830b6a7ac04b44a0af3b6167efb644838e3c15606f31c9e4762481c9cd3d",
-      "reason": "Help-description decoration; help copy is not an exact-string CLI contract."
+      "diff_sha256": "8d7ce98b63851cb25e241817390fc193e9f99041edb9c7c7705a443c3b661314",
+      "reason": "Help-description decoration; argparse help/description copy is not an exact-string CLI contract."
+    },
+    "hawa.cli.x_main__mutmut_67": {
+      "status": "survived",
+      "diff_sha256": "af4a2ab4d01b48a8f1171c2ed6352b68dbe9b427d238550c69b48c7f1d905902",
+      "reason": "Unresolved (test gap): subprocess tests pass explicit argv; default sys.argv[1:] fallback (argv=None) is only exercised implicitly in subprocess entrypoint."
     },
     "hawa.cli.x_main__mutmut_8": {
       "status": "survived",
-      "diff_sha256": "0a15c284bca8673e0dd4480cc98b8e05be3b588af4b01a0c2dbf9c9e2867bf76",
-      "reason": "Equivalent default: every non-smoke default selects Lettuce; explicit unknown engines remain rejected by argparse choices."
+      "diff_sha256": "be581fd625e107cbd5329c86f0ca98a2543cc833d860d6c5b1c7ac67885819cf",
+      "reason": "Equivalent default for lettuce CLI tests or Unresolved omitted --engine default test gap: lettuce is the default engine when omitted in controls."
     }
   }
 }

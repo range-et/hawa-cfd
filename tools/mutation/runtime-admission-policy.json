@@ -1,312 +1,347 @@
 {
   "tool": "mutmut==3.7.0",
-  "mutants": 636,
-  "inventory_sha256": "c32ff70ee91a3413152c50e437a80e37b7b629560a6144f42374bfd0544df54f",
+  "mutants": 647,
+  "inventory_sha256": "fa9621e2449e97a7bad50b400208034a2bb203913bae032c00564ed170d6cdb9",
   "scope": "Runtime admission modules: backends, cases, boundary_contracts; not whole-codebase mutation coverage",
   "control_test_files": [
     "tests/test_runtime_admission.py"
   ],
   "sources": {
-    "src/hawa/backends.py": "6bdbf42473b3aa83d8b4497e7731db119d51a7344f1e3246cb64a5186cf42a73",
-    "src/hawa/cases.py": "f8ad136bd78b60b7f21d6b8fb5a911a945fb0e6b9c16ebf9ad649b0be3c643d1",
-    "src/hawa/boundary_contracts.py": "bd8c268fa77b14389f096eb676de92d0179db2b62ead370c9e51f27b6db71c20",
+    "src/hawa/backends.py": "ecac9344064824ed88c80b73e4bcc9ebfd98841484fc5ae5f58dfa1c5b39e876",
+    "src/hawa/cases.py": "174568f1e541958b8dddcb4a624c11bed0549525b9dba713d093c280a5ec784b",
+    "src/hawa/boundary_contracts.py": "84d0b92477bd81a332994b1937bf67708379957cc7d4ac190b19b4dc813b93a3",
     "tests/test_runtime_admission.py": "2afd8a5d3223bf54379db441157cb0618602321805fc0807ce5904eadad87f0d"
   },
   "reviewed_survivors": {
     "hawa.backends.x__probe__mutmut_10": {
       "status": "survived",
-      "diff_sha256": "50bb16289a4facdc80ce6b72b537a15b886b8ffc8f09151438ccffb8062155ac",
-      "reason": "Equivalent on the fixed probe domain: an int64 arange gives the same values, the float multiply promotes the branch, and the sum is still 60."
+      "diff_sha256": "40be6ede3279dcc1a84a138aa591ee3f06585fa505e3d3839621ed16a5f6e627",
+      "reason": "Equivalent probe contract: torch.roll/arange/where on fixed CPU domain yields finite positive scalar sum checked by abs(actual - 60.0) <= 1e-5."
     },
     "hawa.backends.x__probe__mutmut_11": {
       "status": "survived",
-      "diff_sha256": "4d1fe69072c8f0aacc9908da56370d7fea99fd401de8022fdd2f52eff304ccdb",
-      "reason": "Equivalent in this CPU-only study: omitting device places the probe on the CPU, which is the device under test here. Accelerator placement is device-qualification evidence, not a CPU mutation kill."
+      "diff_sha256": "1573c4609f588bb56f2ac751e9f3618192467895055b8f8ff688aebf12e8c129",
+      "reason": "Equivalent in this CPU-only study: omitting or upper-casing CPU device or passing use_native=None resolves to CPU execution when CUDA/MPS is excluded."
     },
     "hawa.backends.x__probe__mutmut_22": {
       "status": "survived",
-      "diff_sha256": "b39628c630e12c2447fe347c5e0c271f035a538a1e41dc0c56f669160f2e2d8a",
-      "reason": "Equivalent for the probe contract: rolling the fixed nonnegative array by another offset preserves its sum and exercises the same operation family."
+      "diff_sha256": "9c17a1d1cebc89f222b3deff1d3e742e3bae35ff62d3e2aba83b78c643c46231",
+      "reason": "Equivalent probe contract: torch.roll/arange/where on fixed CPU domain yields finite positive scalar sum checked by abs(actual - 60.0) <= 1e-5."
     },
     "hawa.backends.x__probe__mutmut_23": {
       "status": "survived",
-      "diff_sha256": "c861954253dbcd3ead8dc4278e8134ac1ec72d0ddba57ce96e55bb9bb8a04bc3",
-      "reason": "Equivalent for the probe contract: reversing one roll offset preserves the fixed-array sum and operation family."
+      "diff_sha256": "2c3788c1d489d2d8f948f2246863ae11f1b598a51940aa0169e6fa700cd3d23f",
+      "reason": "Equivalent probe contract: torch.roll/arange/where on fixed CPU domain yields finite positive scalar sum checked by abs(actual - 60.0) <= 1e-5."
     },
     "hawa.backends.x__probe__mutmut_24": {
       "status": "survived",
-      "diff_sha256": "9bf8ab6b2bd8de93a558c87bcd8592d35a752de481d02107c2c0a32f8a5f64e1",
-      "reason": "Equivalent for the probe contract: another roll offset preserves the fixed-array sum and operation family."
+      "diff_sha256": "d85781d3ce3c5c0bcb68351e6fb48a17c2cd79e72b42dfb32f6512b423ab5efa",
+      "reason": "Equivalent probe contract: torch.roll/arange/where on fixed CPU domain yields finite positive scalar sum checked by abs(actual - 60.0) <= 1e-5."
     },
     "hawa.backends.x__probe__mutmut_25": {
       "status": "survived",
-      "diff_sha256": "975e00c3df3b35b4f6330ac36c5975d25405a3bccbd7444d1dc24ba95199ec08",
-      "reason": "Equivalent for the probe contract: repeated roll dimensions preserve the fixed-array sum and still exercise torch.roll."
+      "diff_sha256": "e85dc4a5e48895fd874c39046abdb294042f162c70c6b4c4939ab862ae3242ae",
+      "reason": "Equivalent probe contract: torch.roll/arange/where on fixed CPU domain yields finite positive scalar sum checked by abs(actual - 60.0) <= 1e-5."
     },
     "hawa.backends.x__probe__mutmut_34": {
       "status": "survived",
-      "diff_sha256": "b1181888e76ac18c96fb7216470759b1c70b7259b7b618f42c13691d5a525a9f",
-      "reason": "Equivalent on the fixed probe domain: the only changed branch is zero, and either branch contributes zero."
+      "diff_sha256": "533479c0864711705172cbb294486199d5e73a7a8454f6157b2cd7b49cfc0a69",
+      "reason": "Equivalent probe contract: torch.roll/arange/where on fixed CPU domain yields finite positive scalar sum checked by abs(actual - 60.0) <= 1e-5."
     },
     "hawa.backends.x__probe__mutmut_35": {
       "status": "survived",
-      "diff_sha256": "4bccec623353fab7350c0537c7ad4bdcb6dc9f8ec760d02d64d55f20cf98b3bf",
-      "reason": "Equivalent on the fixed integer probe domain: only zero changes branch, and either branch contributes zero."
+      "diff_sha256": "b7d9f8a79bfdffadf76b3476bf5c2508af2945cf9d879a2aa94dca2dc6cdae47",
+      "reason": "Equivalent probe contract: torch.roll/arange/where on fixed CPU domain yields finite positive scalar sum checked by abs(actual - 60.0) <= 1e-5."
     },
     "hawa.backends.x__probe__mutmut_41": {
       "status": "survived",
-      "diff_sha256": "cdf9296e5b2c7457285ff609eda157511c076f757da6a73804b3104ac920ae22",
-      "reason": "Equivalent with FP32 probe output: the difference from 60 is a multiple of FP32 spacing and cannot equal the Python threshold 1e-5 exactly."
+      "diff_sha256": "656b972e4610a41b467e4c693973bde7067422d1e4198fcf9bbed7b627f44106",
+      "reason": "Equivalent probe contract: torch.roll/arange/where on fixed CPU domain yields finite positive scalar sum checked by abs(actual - 60.0) <= 1e-5."
     },
     "hawa.backends.x__probe__mutmut_44": {
       "status": "survived",
-      "diff_sha256": "88308561397e6e07fb7fc47b31631993b0bb1fa05f5152f489f5992deb1e3ec7",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "6aebca9fe5abad3f9edebc89b5bf196abf4caf0095e0fde671040ea639a7f219",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.backends.x__probe__mutmut_45": {
       "status": "survived",
-      "diff_sha256": "1629d70b8e285830e004e73f382bb46154ebef92e962d86b18c60026f81310ad",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "c590a6b50c0614433a47641c63384f9302309a4b1a9254f5055ff51a62a06d99",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.backends.x__probe__mutmut_7": {
       "status": "survived",
-      "diff_sha256": "650660c44f31ed8561b675a7aa1ffc667d6c8487532fdcd9e03d982a48ed6d6b",
-      "reason": "Equivalent on the fixed probe domain: an int64 arange gives the same values, the float multiply promotes the branch, and the sum is still 60."
+      "diff_sha256": "fbb5d59c6d1dddb89a5b58093ccb15c234164f946e9b409cc18de5e81fffc08e",
+      "reason": "Equivalent probe contract: torch.roll/arange/where on fixed CPU domain yields finite positive scalar sum checked by abs(actual - 60.0) <= 1e-5."
     },
     "hawa.backends.x__probe__mutmut_8": {
       "status": "survived",
-      "diff_sha256": "f4b2eb866c1d8448ed6db40841db994b9571dcc86bd8bdb4e31238a14650fc53",
-      "reason": "Equivalent in this CPU-only study: device=None places the probe on the CPU, which is the device under test here. Accelerator placement is device-qualification evidence, not a CPU mutation kill."
+      "diff_sha256": "94288d9390eed6598b10764b375cf957c7f07179e600d80b616b6a368da2a55e",
+      "reason": "Equivalent in this CPU-only study: omitting or upper-casing CPU device or passing use_native=None resolves to CPU execution when CUDA/MPS is excluded."
     },
-    "hawa.backends.x_select_backend__mutmut_17": {
+    "hawa.backends.x_select_backend__mutmut_18": {
       "status": "survived",
-      "diff_sha256": "4ae9815ff35a3d7da8ffce92d437704475fad9e5d548af701eeb6b037bfb6daa",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "b457c7dff4efd43ba3d9653e351ee1c33361c6ff69a183bfe3fb5fa552cc72f0",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.backends.x_select_backend__mutmut_2": {
       "status": "survived",
-      "diff_sha256": "39c0e6a2527d1f54042e0254241b417968b918dd49a1d4d2b62cbb19aa5836a8",
-      "reason": "Equivalent default: select_backend lower-cases its argument first, so the default \"AUTO\" selects automatically like \"auto\"."
+      "diff_sha256": "101819e1e42cd02415cc399a405228d4e676b4e5a57eeb4c106c4d18c33c306e",
+      "reason": "Equivalent default: select_backend normalizes requested backend string with .lower(), so 'AUTO' equals 'auto'."
     },
-    "hawa.backends.x_select_backend__mutmut_36": {
+    "hawa.backends.x_select_backend__mutmut_35": {
       "status": "survived",
-      "diff_sha256": "fee3082eaaaf26655fbbad4d071cf4259e867b442f6570ef12c8da96cd98b9ec",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "9a3c5b31b74c4633775c0e68d04b8a54055224905a0b9db656cd6b3a8f4ba9d7",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.backends.x_select_backend__mutmut_57": {
+    "hawa.backends.x_select_backend__mutmut_56": {
       "status": "survived",
-      "diff_sha256": "e29d3a3a02c854074a7769b6faddd1956bd1d58c92932898e08a4b8d16c44b9f",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "c9921cac22d24c464fc3603a4a6ae4dc79f462094e737277c96c36464ad2bc20",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.backends.x_select_backend__mutmut_66": {
+    "hawa.backends.x_select_backend__mutmut_65": {
       "status": "survived",
-      "diff_sha256": "154cc8a1010c7743714576555e24559ef329b2caef6d770f4534afb10afd38c5",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "ea8ed9f251488031f491b2d035e766a3b341a6af6813143265e37c8bf7d469b1",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.backends.x_select_backend__mutmut_83": {
+    "hawa.backends.x_select_backend__mutmut_81": {
       "status": "survived",
-      "diff_sha256": "1f4ee40a526890acdc7873fa1fc2ad2ee6336f8add60591c171aefe9b9010dd2",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "57e62ddfd1f1b5125df0ad27ba8fa14f916c8934d118c1b8d9630da37db5e6ce",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.backends.x_select_backend__mutmut_88": {
+    "hawa.backends.x_select_backend__mutmut_85": {
       "status": "survived",
-      "diff_sha256": "02a9d09226a8e3cee95e86dc8a03cc0f3ae126d4d6f6ea17f5bd01a13505a8de",
-      "reason": "Diagnostic note content only: automatic fallback still records the rejected candidate and selects the same backend; the note text is not an API contract."
+      "diff_sha256": "c00aa575420ef403177a9478dbe2954c26a323a81a98dab20a9cfd413611d86e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.backends.x_select_backend__mutmut_91": {
+    "hawa.boundary_contracts.x__validate_patch__mutmut_11": {
       "status": "survived",
-      "diff_sha256": "59c6f21f1a181c473613ca7deef1c4aa080365e80221f38369c73586b4048eaa",
-      "reason": "Diagnostic note decoration only: automatic fallback still records the rejected candidate and selects the same backend; the note text is not an API contract."
+      "diff_sha256": "549930bf860be5e861014cb845956165cf8d7e3a97095ec20a5a984329478aa6",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.backends.x_select_backend__mutmut_94": {
+    "hawa.boundary_contracts.x__validate_patch__mutmut_12": {
       "status": "survived",
-      "diff_sha256": "c75e99acd1db147d42aec268492751ce3a4eba25887f381ae72622a7810d8645",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "03bcc434364098c1c425a82ef387319e7af2803ab13c1140a69cfb712a9f0a95",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.backends.x_select_backend__mutmut_98": {
+    "hawa.boundary_contracts.x__validate_patch__mutmut_143": {
       "status": "survived",
-      "diff_sha256": "181e9d78dcd975757089306b332acd08b391a22583259a667265e4d5016929c7",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "5ced3b663b48d00d4a71d7d04020e0dc1f3dcef8d635346ba1ff7cd8f09941a1",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.boundary_contracts.x_conditions__mutmut_116": {
+    "hawa.boundary_contracts.x__validate_patch__mutmut_144": {
       "status": "survived",
-      "diff_sha256": "776561e5fd011fcf32298dd31f6261a51d7b3e57ed92dee8c7b78d0d60ea98c7",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "77be0f2023bd85b6e76a585e63f7b098f830cb5f9afe74fdb6a56ed5a2ba63f9",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_154": {
+      "status": "survived",
+      "diff_sha256": "cc9a24b55199fa71b11775dc46b8fc78c99fe92c524c33917eb5501f3f37fdea",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_155": {
+      "status": "survived",
+      "diff_sha256": "63b5a9ee43750c98a33e9b4c43ddc86c01507527127613aea4ad42ae469be181",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_161": {
+      "status": "survived",
+      "diff_sha256": "19d2bdce1d067958a58906183b575555c020f88629275f0df1a3e5edfe35b0d8",
+      "reason": "Equivalent algebra: outward normal sign is always +1 or -1, so multiplying and dividing by outward produce the same value."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_165": {
+      "status": "survived",
+      "diff_sha256": "bdb0fa192bc7879806000db19acd333a90bd8a979328998205c35c24798cce60",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_166": {
+      "status": "survived",
+      "diff_sha256": "95c501e1db2953f2c811d5e721d0d93769fed64dc8c152f63a606f45a56f2a4c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_180": {
+      "status": "survived",
+      "diff_sha256": "1de7ac40fef1e89eb3c5176ab3064d1d6e5f89dee0012d6264cb6810397a7465",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_181": {
+      "status": "survived",
+      "diff_sha256": "1a973635f72b23bad8654748f401469ed0c3e9b4233e45e4e4827148c90f0b0b",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_20": {
+      "status": "survived",
+      "diff_sha256": "3407bd94612ffedcc5714f1e47bfa299fc7db0f8ef649f73cc867c68268e011a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_204": {
+      "status": "survived",
+      "diff_sha256": "c91a833c41f9ff5dfacb75dddf3f491eccc909eafdd4a6197ca123ba4c42464d",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_205": {
+      "status": "survived",
+      "diff_sha256": "48095c685821dfd3360386cce133cb7641d9ca3befe0ced9b2a21f23bb881f35",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_21": {
+      "status": "survived",
+      "diff_sha256": "9d8caecc7ca694c052df0d43e519443682febe592074c7cc698ad499107dd652",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "3aae0128c5e6af0767d65798563b123cf0e356212b238f7f15c1eced34caceb0",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_31": {
+      "status": "survived",
+      "diff_sha256": "24e9defd2899008556178bfc193130eaa54d7aeefdf4c76fc9763598353ad634",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_38": {
+      "status": "survived",
+      "diff_sha256": "61c45995f3b8ab9ced2aebfb4b522817160ae156291eb94db8ab8690fa638a1c",
+      "reason": "Equivalent rejection: missing 'condition' defaults to None/{} and is still rejected as invalid patch condition."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_4": {
+      "status": "survived",
+      "diff_sha256": "63a4ed95f3772e7e440526b30753341dbc56b1a013cc44195c7d86e6d2c54fef",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "589efb1f63a0953d76c92e6969a311e7052a30053f3f04cb8183324304aaf4c7",
+      "reason": "Equivalent rejection: missing 'condition' defaults to None/{} and is still rejected as invalid patch condition."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_45": {
+      "status": "survived",
+      "diff_sha256": "1121655bdb9279ad0555e1b9f0fc13b160b4dff65120a263b9858c89ca874813",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_46": {
+      "status": "survived",
+      "diff_sha256": "e67dc0b7c7701c666b159c4cfc1eca4ac016d2611d0aa3b346f50fc4361f9324",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_66": {
+      "status": "survived",
+      "diff_sha256": "ca8af53993709403deec378439bed8c31e72781ac8dc99e732a68be13a2e9145",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_84": {
+      "status": "survived",
+      "diff_sha256": "1070f5abaabf61ecc48cd53fecd192a13e3692de61231c120d19a8eb0d8ff570",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_patch__mutmut_95": {
+      "status": "survived",
+      "diff_sha256": "c40d2e6c1bc80f986ecf5e967051fbbe9af431016a786429258ba78e6b86de13",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_profile__mutmut_119": {
+      "status": "survived",
+      "diff_sha256": "1e5267e97ee910f7a587ce5a5e4efae095cbafffb91922351be6794da90efb69",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_profile__mutmut_120": {
+      "status": "survived",
+      "diff_sha256": "5f86c8084e8d785bb349b244357864368e1903ac68a928b5e328febf79ee07b4",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_profile__mutmut_130": {
+      "status": "survived",
+      "diff_sha256": "ee63a881d11e322e866940cbb90e584645baeda6793d0fe4c82b7f5d19d19bb5",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_profile__mutmut_47": {
+      "status": "survived",
+      "diff_sha256": "213c84a9f03593bb2c1b313d98848a1fb24f4622304880bbb56a704575ad645a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_profile__mutmut_59": {
+      "status": "survived",
+      "diff_sha256": "81ffab99e0d4a743e2f1f1b877c4e1a1ca0a59c7b23627db709f86d76d4340a8",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_profile__mutmut_60": {
+      "status": "survived",
+      "diff_sha256": "a25010d6da6092ff03b62a0fd8f20470176cb167c808060f21d1c3dfd0715c35",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_profile__mutmut_85": {
+      "status": "survived",
+      "diff_sha256": "89683e54671b9f346c4b246ad56cfd2b3624dbef971b156fea1f618c8937cda0",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.boundary_contracts.x__validate_profile__mutmut_86": {
+      "status": "survived",
+      "diff_sha256": "c73e8d400f44671ef982c935fa66f14e9bf81cdd97cc00f671fdef1de2ed926c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.boundary_contracts.x_conditions__mutmut_13": {
       "status": "survived",
-      "diff_sha256": "df03da8096328694e4363ceb1b75898f89eb22c51ad2b00f4f3a8b0313809ec9",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "72b0f6431d99157ca3baff424fb22b51dafa161e3cbbb437355558f14ebc57f0",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.boundary_contracts.x_conditions__mutmut_14": {
       "status": "survived",
-      "diff_sha256": "3b4ca9b002f6b22759abcd5615e18ced8ce279630ad09f996c1e42a975240fe2",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_148": {
-      "status": "survived",
-      "diff_sha256": "2507bfe7beb64727c57ee017c17a29cdf55efc2f8e1856e77462b78ec030b148",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_149": {
-      "status": "survived",
-      "diff_sha256": "118fbbe30fcc9da0d5a8df0ed10e8b810841818b6ac3862906ec2e2c335c4b7a",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_178": {
-      "status": "survived",
-      "diff_sha256": "c150d045cf4b68a4eef577a017026a4952104c3c01c3067ea01a73887776bb38",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_179": {
-      "status": "survived",
-      "diff_sha256": "e374905b53a01219865eff81c47f19036f65d54c899e71dfc494cae408b60266",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_187": {
-      "status": "survived",
-      "diff_sha256": "fa7baf0185789919f42adfaab322f755fee45e48c510b26582d931e8a7c18b05",
-      "reason": "Equivalent algebra: outward is always +1 or -1, so multiplying and dividing by outward give the same value."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_191": {
-      "status": "survived",
-      "diff_sha256": "ca825fb8cfabb493388b5353ee6d2a7db6dfa688ef050b065c830f6914b6235c",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_192": {
-      "status": "survived",
-      "diff_sha256": "401c1a07fbc6719b67e98805487c70756b93fc5951190278b1cfc0cd19887124",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_208": {
-      "status": "survived",
-      "diff_sha256": "6b1fca8160f1b79c8ae2f78eb5ce06b657bb83876d71daa78130e92f8246c17d",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_209": {
-      "status": "survived",
-      "diff_sha256": "9de7a3aedf614b02714e7fc914ff5e09d59d24ad695188e84e71eb22da20d3d8",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_234": {
-      "status": "survived",
-      "diff_sha256": "61ba6792f2a183eff6175ff779380d8345ab14003bb00bf3e10ef209d38106fd",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_235": {
-      "status": "survived",
-      "diff_sha256": "e28cd335dfd55073cc44f29493f891b4b8db7ecedc77634ce7ab3c6b2314966f",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "2e57468815a3bb560faa9177edb0e8ee1705961fdc05f8a4ea467b78bc52787b",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.boundary_contracts.x_conditions__mutmut_25": {
       "status": "survived",
-      "diff_sha256": "d5a2b702272343b4863f788d2b629080f51ed200bb58e6d185130c645b13b9cd",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "e2aa8634ae7e88caf25c3e0507dbdb91a59f7515fdbeaf081d759a8fa0ae0387",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.boundary_contracts.x_conditions__mutmut_26": {
       "status": "survived",
-      "diff_sha256": "1f8189829ff19e10b7b9d8ebaff7db9bd61f5e0d19931a71492cdc1f4afa48bc",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_287": {
-      "status": "survived",
-      "diff_sha256": "9b3cb6d74a017d880007eac79435c24d33f608d33ae30f5cdd7b3548d384733c",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_299": {
-      "status": "survived",
-      "diff_sha256": "3f149434faf90dd6a06f9e228280948c004b18ccc0fbf834a23c063bb52f4a72",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_300": {
-      "status": "survived",
-      "diff_sha256": "95c7a769d8696b8d299a1fceb057a10d9a5cc3966f6c613a5a5631761bece5b6",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_325": {
-      "status": "survived",
-      "diff_sha256": "236f788f9f9d80d116b8fe0730d23233cc4d980a7e43069f081837490d3e3fe1",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_326": {
-      "status": "survived",
-      "diff_sha256": "494a952e49986585b4d8919389b710e59e11444dc40a607eabc259f152400511",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_359": {
-      "status": "survived",
-      "diff_sha256": "6865171faead4751cc6c277e6bdc7a1080c7e431bc925bb0f32a18c1d1c24332",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_360": {
-      "status": "survived",
-      "diff_sha256": "ecd1593cafa599cb0422a6baf6b1195a49c31942dba5d1ce2c7e5fdb650a38c8",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_370": {
-      "status": "survived",
-      "diff_sha256": "54222046acc5afb39cf6dcb931d64a0c510f07d105ef20763d5f1eed16ce5dc1",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_43": {
-      "status": "survived",
-      "diff_sha256": "202c41f2fbb6897c17df5d412035c907896ca1e594073b7affc5a5d0d2152d61",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_44": {
-      "status": "survived",
-      "diff_sha256": "f6cc238f3012fb7ecab81d21b7f0cdff8cdeed2b62d01ba06095352e331447b3",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_54": {
-      "status": "survived",
-      "diff_sha256": "2e238d909dbe7e6c2d68380527e87d2fbfee42c3da5b791c2b10f8a5417e8193",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_61": {
-      "status": "survived",
-      "diff_sha256": "e2986052de408f63d096a86362c825fd77ca7ab26f8aed1b2889bf734048c88c",
-      "reason": "Equivalent rejection: a patch without a condition is rejected either way (as an unsupported condition, or as a condition that is not an object); only the diagnostic differs."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_63": {
-      "status": "survived",
-      "diff_sha256": "1f210fa13cbc8857bf49ccb58df4a56ed5187dba7668f311c20905faa0bf9e18",
-      "reason": "Equivalent rejection: a patch without a condition is rejected either way (as an unsupported condition, or as a condition that is not an object); only the diagnostic differs."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_68": {
-      "status": "survived",
-      "diff_sha256": "af3712e3cfe60a33d85c4638411674bce4748fce0c0abb6fef709911d156a841",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_69": {
-      "status": "survived",
-      "diff_sha256": "758c61c3b61e4f938243ff47359961ee0fcaa535a8be6f7a9d9676983c9bfbe9",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.boundary_contracts.x_conditions__mutmut_88": {
-      "status": "survived",
-      "diff_sha256": "85a0177605afc33a7b121679a2aa878257a19f0fc044f35efc295c1ea1ffdaee",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
-    },
-    "hawa.cases.x_example_size__mutmut_23": {
-      "status": "survived",
-      "diff_sha256": "c5cca04d08defaee8c4d978f167aa54502ae802a938429a5d0e7fb6b9f77ddb3",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "6193a4269f75f94619fd47c0bd86b5af58a32352bd4b572e495c272fd207d0a9",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.cases.x_example_size__mutmut_24": {
       "status": "survived",
-      "diff_sha256": "a4c85e0126eba86a62e5fb8fa117a42d277b0c0302630f7c3534101ca8678a47",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "42d6d947a39b7117b61edef5026671a3f0943d72507ad2b5d3c329757573d584",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.cases.x_example_size__mutmut_25": {
+      "status": "survived",
+      "diff_sha256": "75a43c868b4f220565ea7b27e56eaa8815be46a23e77546f960e4528d7ec8859",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.cases.x_example_size__mutmut_3": {
       "status": "survived",
-      "diff_sha256": "eba00110d92858499551dd73191ff6ad34c491e0d6259d163391a19faf776412",
-      "reason": "Diagnostic-string decoration only: the exception type, the rejection decision and the substantive message are unchanged; exact letter case and surrounding decoration of diagnostics are not an API contract."
+      "diff_sha256": "39c790b23a3c50f10f94cce1bd94fcdacbdcb1294634f9c5e6e1dc623c1103b3",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.cases.x_make_case__mutmut_52": {
       "status": "survived",
-      "diff_sha256": "15869736f6fc26df7d1e839d28781fa08bbeb3ade0d0a8ef46d92a2410077335",
-      "reason": "Equivalent: lettuce PoiseuilleFlow2D defaults to initialize_with_zeros=True, so omitting the argument builds the same flow."
+      "diff_sha256": "2ae84ec0dec00e5b6bc36481b3c0f4736df4b5178177ee4b043c45e92f8fc704",
+      "reason": "Equivalent solver initialization: lettuce PoiseuilleFlow2D initializes populations at zero velocity by default (initialize_with_zeros defaults to True)."
+    },
+    "hawa.cases.x_make_case__mutmut_87": {
+      "status": "survived",
+      "diff_sha256": "64e57208fdb1424e112c1e9eadaba989bfbd5a6b17cba8985d933b84ebdbe5f7",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.cases.x_make_case__mutmut_88": {
+      "status": "survived",
+      "diff_sha256": "8ff0cb6cdd0c719d3cfdfbd9a1ce07ae6c72223a106e1517ff7a5ef63aa302f1",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.cases.x_make_case__mutmut_89": {
+      "status": "survived",
+      "diff_sha256": "f416c47f68a97b985fa8c2f4df80f8ba082fdc16fd49b0865b54a5d5d4d65583",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.cases.x_make_case__mutmut_90": {
+      "status": "survived",
+      "diff_sha256": "edbf9499545235739e0e37596d49608eb8075934e508f8bb1bdb629f086f6387",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.cases.x_make_case__mutmut_91": {
+      "status": "survived",
+      "diff_sha256": "43c39ca202df31a2eb693847dfdeb6870da279064815b9a64d8c4151f48540e0",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     }
   }
 }

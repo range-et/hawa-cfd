@@ -585,29 +585,34 @@ class Session:
 
     # slate: nodes/hawa/plugin/Session/advance
     # intent: Advance simulation by `steps` iterations in 5-step chunks under session lock and no_grad.
-    # contract: Validate `if type(steps) is not int or steps < 0: raise ValueError('Steps must be a nonnegative integer')`. Set `remaining = steps`.
+    # contract: Decorate `advance` with `@torch.no_grad()` directly above `def advance(self, steps: Any) -> None:` (NO inner `with torch.no_grad():` context manager). Validate `if type(steps) is not int or steps < 0: raise ValueError('Steps must be a nonnegative integer')`. Set `remaining = steps`.
     #   CRITICAL INDENTATION RULE: Inside `while remaining:`, EVERY single statement BELOW must be indented INSIDE `with self.lock:` (8 spaces for statements inside `with self.lock:`, NEVER 4 spaces — `self.quality`, `remaining -= n`, `self.backend.synchronize()`, `torch.isfinite`, `self.samples`, `self.relative_mass_change`, AND `self.updated` MUST all run while `self.lock` is held!):
-    #       while remaining:
-    #           with self.lock:
-    #               n = min(remaining, 5 - self.flow.i % 5)
-    #               if self.spec.get('boundary_field') and float(self.flow.units.convert_time_to_pu(self.flow.i + n)) > self.spec['boundary_field']['end_time'] + 1e-10:
-    #                   raise ValueError('Boundary time coverage exhausted; capture a longer parent recording')
-    #               with torch.no_grad():
+    #       @torch.no_grad()
+    #       def advance(self, steps: Any) -> None:
+    #           if type(steps) is not int or steps < 0:
+    #               raise ValueError('Steps must be a nonnegative integer')
+    #           remaining = steps
+    #           while remaining:
+    #               with self.lock:
+    #                   n = min(remaining, 5 - self.flow.i % 5)
+    #                   if self.spec.get('boundary_field') and float(self.flow.units.convert_time_to_pu(self.flow.i + n)) > self.spec['boundary_field']['end_time'] + 1e-10:
+    #                       raise ValueError('Boundary time coverage exhausted; capture a longer parent recording')
     #                   self.solver(n)
-    #               import hawa.quality as _quality
-    #               self.quality = _quality.assess(self)
-    #               remaining -= n
-    #               self.backend.synchronize()
-    #               if not bool(torch.isfinite(self.flow.f).all().cpu()) or not bool((self.flow.rho() > 0.0).all().cpu()):
-    #                   raise RuntimeError('Simulation became unstable; revise physics, grid or boundaries')
-    #               if self.flow.i % 5 == 0 and not hasattr(self.solver, 'moving'):
-    #                   self.samples += 1
-    #                   for name, value in (('mean_u', self.flow.u_pu), ('mean_p', self.flow.p_pu), ('mean_rho', self.flow.rho_pu)):
-    #                       old = getattr(self, name, None)
-    #                       setattr(self, name, value.detach().clone()) if old is None else old.add_((value.detach() - old) / self.samples)
-    #               self.relative_mass_change = (float(self.flow.rho().sum().cpu()) - self.initial_mass) / self.initial_mass
-    #               self.updated = time.time()
+    #                   import hawa.quality as _quality
+    #                   self.quality = _quality.assess(self)
+    #                   remaining -= n
+    #                   self.backend.synchronize()
+    #                   if not bool(torch.isfinite(self.flow.f).all().cpu()) or not bool((self.flow.rho() > 0.0).all().cpu()):
+    #                       raise RuntimeError('Simulation became unstable; revise physics, grid or boundaries')
+    #                   if self.flow.i % 5 == 0 and not hasattr(self.solver, 'moving'):
+    #                       self.samples += 1
+    #                       for name, value in (('mean_u', self.flow.u_pu), ('mean_p', self.flow.p_pu), ('mean_rho', self.flow.rho_pu)):
+    #                           old = getattr(self, name, None)
+    #                           setattr(self, name, value.detach().clone()) if old is None else old.add_((value.detach() - old) / self.samples)
+    #                   self.relative_mass_change = (float(self.flow.rho().sum().cpu()) - self.initial_mass) / self.initial_mass
+    #                   self.updated = time.time()
     #   Keep <= 32 lines; in test_advance() call ONLY s.advance(5) and s.advance(True) (do NOT put the lock-tracking monkeypatch inside unit check if > 20 lines).
+    @torch.no_grad()
     def advance(self, steps: Any) -> None:
         if type(steps) is not int or steps < 0:
             raise ValueError('Steps must be a nonnegative integer')
@@ -617,8 +622,7 @@ class Session:
                 n = min(remaining, 5 - self.flow.i % 5)
                 if self.spec.get('boundary_field') and float(self.flow.units.convert_time_to_pu(self.flow.i + n)) > self.spec['boundary_field']['end_time'] + 1e-10:
                     raise ValueError('Boundary time coverage exhausted; capture a longer parent recording')
-                with torch.no_grad():
-                    self.solver(n)
+                self.solver(n)
                 import hawa.quality as _quality
                 self.quality = _quality.assess(self)
                 remaining -= n

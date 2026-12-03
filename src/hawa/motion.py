@@ -334,7 +334,7 @@ def validate_bodies(spec: Dict[str, Any]) -> None:
 # contract: MotionEvaluation and check are ALREADY in scope. Validate `r = check(MotionEvaluation, request, 'Motion evaluation')`. Check `if not getattr(session.solver, 'moving', None): raise ValueError('Motion evaluation requires moving bodies')`.
 #   Set `period, settle, cycles = r.period, r.settle_cycles, r.cycles`.
 #   Loop `for body in session.spec['moving_bodies']:` `m = body.get('motion', {}); kind = m.get('type', 'fixed'); rate = abs(m.get('rpm', 0.0)) / 60.0 if kind == 'rotation' else m.get('frequency', 0.0) if kind == 'oscillation' else 0.0; if kind == 'translation' or (rate and (period * rate < 1.0 - 1e-7 or abs(period * rate - round(period * rate)) > 1e-7)): raise ValueError('Evaluation period must contain whole cycles of every motion'); if m.get('ramp', 0.0) > settle * period: raise ValueError('Startup ramp must finish during settling cycles')`.
-#   Compute `dt = session.solver.moving.dt; steps = int(math.ceil((settle + cycles) * period / dt))`; require `steps <= 10000` else `ValueError('Motion evaluation exceeds 10000 steps; shorten cycles or revise scaling')`. Advance chunks of up to 5 with `checkpoint(session.flow.i)` then `checkpoint(steps)`. Filter `history = [h for h in session.solver.moving.history if settle * period < h['time'] <= (settle + cycles) * period + dt * 1e-7]`; require `len(history) >= 10` (`ValueError('Use at least ten samples in the measurement window')`). Aggregate metric across `history` and return exact dict (`fitness, std, samples, steps, metric, body_id, period, settle_cycles, cycles, limits`). Keep <= 35 lines, test <= 15 lines.
+#   Compute `dt = session.solver.moving.dt; steps = int(math.ceil(period * (settle + cycles) / dt))` (write `period * (settle + cycles) / dt` in this exact order); require `steps <= 10000` else `ValueError('Motion evaluation exceeds 10000 steps; shorten cycles or revise scaling')`. Advance using bounded range loop: `for step in range(session.flow.i, steps, 5): checkpoint(step); session.advance(min(5, steps - step))` then `checkpoint(steps)`. Filter `history = [h for h in session.solver.moving.history if settle * period < h['time'] <= (settle + cycles) * period + dt * 1e-7]`; require `len(history) >= 10` (`ValueError('Use at least ten samples in the measurement window')`). Aggregate metric across `history` and return exact dict (`fitness, std, samples, steps, metric, body_id, period, settle_cycles, cycles, limits`). Keep <= 35 lines, test <= 15 lines.
 def evaluate_motion(session: Any, request: Dict[str, Any], checkpoint: Callable[[int], Any]) -> Dict[str, Any]:
     r = check(MotionEvaluation, request, 'Motion evaluation')
     if not getattr(session.solver, 'moving', None):
@@ -349,12 +349,12 @@ def evaluate_motion(session: Any, request: Dict[str, Any], checkpoint: Callable[
         if m.get('ramp', 0.0) > settle * period:
             raise ValueError('Startup ramp must finish during settling cycles')
     dt = session.solver.moving.dt
-    steps = int(math.ceil((settle + cycles) * period / dt))
+    steps = int(math.ceil(period * (settle + cycles) / dt))
     if steps > 10000:
         raise ValueError('Motion evaluation exceeds 10000 steps; shorten cycles or revise scaling')
-    while session.flow.i < steps:
-        checkpoint(session.flow.i)
-        session.advance(min(5, steps - session.flow.i))
+    for step in range(session.flow.i, steps, 5):
+        checkpoint(step)
+        session.advance(min(5, steps - step))
     checkpoint(steps)
     t_start = settle * period
     t_end = (settle + cycles) * period + dt * 1e-7

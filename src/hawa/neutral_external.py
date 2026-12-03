@@ -283,10 +283,9 @@ class ExternalLinks:
         self.report = dict(plan['report'])
 
     # slate: nodes/hawa/neutral_external/ExternalLinks/capture
-    # intent: Snapshot post-collision populations and fluid cell mass total before streaming.
-    # contract: Set self.mass_before = self.f.f[:, ~self.f.solid].sum(0).sum(); self.saved = self.f.f.reshape(19, -1).clone(). Keep <= 4 lines.
+    # intent: Snapshot post-collision populations before streaming.
+    # contract: Set self.saved = self.f.f.reshape(19, -1).clone(). Keep <= 3 lines.
     def capture(self) -> None:
-        self.mass_before = self.f.f[:, ~self.f.solid].sum(0).sum()
         self.saved = self.f.f.reshape(19, -1).clone()
 
     # slate: nodes/hawa/neutral_external/ExternalLinks/_reconstruct_links
@@ -381,7 +380,7 @@ class ExternalLinks:
 
     # slate: nodes/hawa/neutral_external/ExternalLinks/apply
     # intent: Evaluate mapped boundaries, apply exterior link reconstruction and FD regularization, and record mass budget report.
-    # contract: _reconstruct_links and _regularize_exterior are sibling methods on self. Set f = self.f; out = f.f.reshape(19, -1); mapped_pressure = None. If self.mapped is not None: velocity, pressure = self.mapped.at(float(f.units.convert_time_to_pu(f.i + 1))); self.velocity = f.units.convert_velocity_to_lu(velocity); mapped_pressure = f.units.convert_pressure_to_lu(pressure) / f.stencil.cs ** 2. Call target_u, target_delta, incoming, exchange = self._reconstruct_links(f, out, mapped_pressure); nodal_exchange = self._regularize_exterior(f, out, target_u, target_delta, mapped_pressure); exchange = exchange + nodal_exchange; f.f[:, f.solid] = 0; storage = f.f[:, ~f.solid].sum(0).sum() - self.mass_before; values = torch.stack((incoming, exchange, storage, storage - exchange)).detach().cpu().tolist(); self.report.update(incoming_open_links=int(values[0]), external_mass_exchange_lu=values[1], fluid_storage_change_lu=values[2], mass_budget_residual_lu=values[3], regularized_exterior_nodes=len(self.fd_nodes), nodal_mass_exchange_lu=float(nodal_exchange.detach().cpu())). Keep <= 18 lines.
+    # contract: _reconstruct_links and _regularize_exterior are sibling methods on self. Set f = self.f; out = f.f.reshape(19, -1); mapped_pressure = None. If self.mapped is not None: velocity, pressure = self.mapped.at(float(f.units.convert_time_to_pu(f.i + 1))); self.velocity = f.units.convert_velocity_to_lu(velocity); mapped_pressure = f.units.convert_pressure_to_lu(pressure) / f.stencil.cs ** 2. Call target_u, target_delta, incoming, exchange = self._reconstruct_links(f, out, mapped_pressure); nodal_exchange = self._regularize_exterior(f, out, target_u, target_delta, mapped_pressure); exchange = exchange + nodal_exchange; f.f[:, f.solid] = 0; fluid = ~f.solid; storage = (f.f[:, fluid] - self.saved[:, fluid.reshape(-1)]).sum(0).sum(); values = torch.stack((incoming, exchange, storage, storage - exchange)).detach().cpu().tolist(); self.report.update(incoming_open_links=int(values[0]), external_mass_exchange_lu=values[1], fluid_storage_change_lu=values[2], mass_budget_residual_lu=values[3], regularized_exterior_nodes=len(self.fd_nodes), nodal_mass_exchange_lu=float(nodal_exchange.detach().cpu())). Keep <= 19 lines.
     def apply(self) -> None:
         f = self.f
         out = f.f.reshape(19, -1)
@@ -394,7 +393,8 @@ class ExternalLinks:
         nodal_exchange = self._regularize_exterior(f, out, target_u, target_delta, mapped_pressure)
         exchange = exchange + nodal_exchange
         f.f[:, f.solid] = 0
-        storage = f.f[:, ~f.solid].sum(0).sum() - self.mass_before
+        fluid = ~f.solid
+        storage = (f.f[:, fluid] - self.saved[:, fluid.reshape(-1)]).sum(0).sum()
         values = torch.stack((incoming, exchange, storage, storage - exchange)).detach().cpu().tolist()
         self.report.update(
             incoming_open_links=int(values[0]),

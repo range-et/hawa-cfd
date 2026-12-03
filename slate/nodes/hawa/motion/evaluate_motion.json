@@ -3,14 +3,14 @@
   "name": "evaluate_motion",
   "language": "python",
   "intent": "Run moving-body simulation over settling plus measurement cycles and compute mean metric objective.",
-  "contract": "MotionEvaluation and check are ALREADY in scope. Validate `r = check(MotionEvaluation, request, 'Motion evaluation')`. Check `if not getattr(session.solver, 'moving', None): raise ValueError('Motion evaluation requires moving bodies')`.\nSet `period, settle, cycles = r.period, r.settle_cycles, r.cycles`.\nLoop `for body in session.spec['moving_bodies']:` `m = body.get('motion', {}); kind = m.get('type', 'fixed'); rate = abs(m.get('rpm', 0.0)) / 60.0 if kind == 'rotation' else m.get('frequency', 0.0) if kind == 'oscillation' else 0.0; if kind == 'translation' or (rate and (period * rate < 1.0 - 1e-7 or abs(period * rate - round(period * rate)) > 1e-7)): raise ValueError('Evaluation period must contain whole cycles of every motion'); if m.get('ramp', 0.0) > settle * period: raise ValueError('Startup ramp must finish during settling cycles')`.\nCompute `dt = session.solver.moving.dt; steps = int(math.ceil((settle + cycles) * period / dt))`; require `steps <= 10000` else `ValueError('Motion evaluation exceeds 10000 steps; shorten cycles or revise scaling')`. Advance chunks of up to 5 with `checkpoint(session.flow.i)` then `checkpoint(steps)`. Filter `history = [h for h in session.solver.moving.history if settle * period < h['time'] <= (settle + cycles) * period + dt * 1e-7]`; require `len(history) >= 10` (`ValueError('Use at least ten samples in the measurement window')`). Aggregate metric across `history` and return exact dict (`fitness, std, samples, steps, metric, body_id, period, settle_cycles, cycles, limits`). Keep <= 35 lines, test <= 15 lines.",
+  "contract": "MotionEvaluation and check are ALREADY in scope. Validate `r = check(MotionEvaluation, request, 'Motion evaluation')`. Check `if not getattr(session.solver, 'moving', None): raise ValueError('Motion evaluation requires moving bodies')`.\nSet `period, settle, cycles = r.period, r.settle_cycles, r.cycles`.\nLoop `for body in session.spec['moving_bodies']:` `m = body.get('motion', {}); kind = m.get('type', 'fixed'); rate = abs(m.get('rpm', 0.0)) / 60.0 if kind == 'rotation' else m.get('frequency', 0.0) if kind == 'oscillation' else 0.0; if kind == 'translation' or (rate and (period * rate < 1.0 - 1e-7 or abs(period * rate - round(period * rate)) > 1e-7)): raise ValueError('Evaluation period must contain whole cycles of every motion'); if m.get('ramp', 0.0) > settle * period: raise ValueError('Startup ramp must finish during settling cycles')`.\nCompute `dt = session.solver.moving.dt; steps = int(math.ceil(period * (settle + cycles) / dt))` (write `period * (settle + cycles) / dt` in this exact order); require `steps <= 10000` else `ValueError('Motion evaluation exceeds 10000 steps; shorten cycles or revise scaling')`. Advance using bounded range loop: `for step in range(session.flow.i, steps, 5): checkpoint(step); session.advance(min(5, steps - step))` then `checkpoint(steps)`. Filter `history = [h for h in session.solver.moving.history if settle * period < h['time'] <= (settle + cycles) * period + dt * 1e-7]`; require `len(history) >= 10` (`ValueError('Use at least ten samples in the measurement window')`). Aggregate metric across `history` and return exact dict (`fitness, std, samples, steps, metric, body_id, period, settle_cycles, cycles, limits`). Keep <= 35 lines, test <= 15 lines.",
   "context": [
     "hawa/motion/MotionEvaluation",
     "hawa/motion/check"
   ],
   "cases": [
     {
-      "code": "import pytest\nclass Solver: moving = type('M', (), {'dt': 0.05, 'history': [{'time': 0.05 * i, 'loads': [{'id': 'b1', 'force': [2.0, 0.0, 0.0], 'torque': [0.0, 0.0, 0.0], 'power': -4.0}]} for i in range(1, 25)]})()\nclass Flow: i = 0\nclass Sess:\n    solver = Solver(); flow = Flow(); spec = {'moving_bodies': [{'id': 'b1', 'motion': {'type': 'fixed'}}]}\n    def advance(self, n): self.flow.i += n\nout = evaluate_motion(Sess(), {'period': 0.5, 'settle_cycles': 0, 'cycles': 2, 'metric': 'input_power'}, lambda s: None)\nassert out['fitness'] == pytest.approx(4.0) and out['samples'] == 20"
+      "code": "import pytest\nclass Solver: moving = type('M', (), {'dt': 0.05, 'history': [{'time': 0.05 * i, 'loads': [{'id': 'b1', 'force': [2.0, 0.0, 0.0], 'torque': [0.0, 0.0, 0.0], 'power': -4.0}]} for i in range(1, 25)]})()\nclass Flow: i = 0\nclass Sess:\n    solver = Solver(); flow = Flow(); spec = {'moving_bodies': [{'id': 'b1', 'motion': {'type': 'fixed'}}]}\n    def advance(self, n): self.flow.i += n\ncps = []\nout = evaluate_motion(Sess(), {'period': 0.5, 'settle_cycles': 0, 'cycles': 2, 'metric': 'input_power'}, cps.append)\nassert out['fitness'] == pytest.approx(4.0) and out['samples'] == 20 and out['steps'] == 20 and cps == [0, 5, 10, 15, 20]"
     }
   ],
   "check": [
@@ -27,16 +27,18 @@
     "        flow = Flow()",
     "        spec = {'moving_bodies': [{'id': 'b1', 'motion': {'type': 'fixed'}}]}",
     "        def advance(self, n): self.flow.i += n",
-    "",
-    "    out = evaluate_motion(Sess(), {'period': 0.5, 'settle_cycles': 0, 'cycles': 2, 'metric': 'input_power'}, lambda s: None)",
+    "    cps = []",
+    "    out = evaluate_motion(Sess(), {'period': 0.5, 'settle_cycles': 0, 'cycles': 2, 'metric': 'input_power'}, cps.append)",
     "    assert out['fitness'] == pytest.approx(4.0)",
-    "    assert out['samples'] == 20"
+    "    assert out['samples'] == 20",
+    "    assert out['steps'] == 20",
+    "    assert cps == [0, 5, 10, 15, 20]"
   ],
   "verification": {
     "nodeId": "hawa/motion/evaluate_motion",
     "state": "passed",
-    "timestamp": 1796166638547,
-    "sourceHash": "sha256:2268e5eec17eebbd3659995580b93c4128029465b64a5c509dcb4370434672a1",
+    "timestamp": 1796289788210,
+    "sourceHash": "sha256:02dc16a5f1d52ffc4d265d8548b7ad7cf0e313aeb542a627358e2c8b5f1b4ff2",
     "pydanticValid": true,
     "testsPassed": 2,
     "testsTotal": 2,
@@ -72,12 +74,12 @@
     "        if m.get('ramp', 0.0) > settle * period:",
     "            raise ValueError('Startup ramp must finish during settling cycles')",
     "    dt = session.solver.moving.dt",
-    "    steps = int(math.ceil((settle + cycles) * period / dt))",
+    "    steps = int(math.ceil(period * (settle + cycles) / dt))",
     "    if steps > 10000:",
     "        raise ValueError('Motion evaluation exceeds 10000 steps; shorten cycles or revise scaling')",
-    "    while session.flow.i < steps:",
-    "        checkpoint(session.flow.i)",
-    "        session.advance(min(5, steps - session.flow.i))",
+    "    for step in range(session.flow.i, steps, 5):",
+    "        checkpoint(step)",
+    "        session.advance(min(5, steps - step))",
     "    checkpoint(steps)",
     "    t_start = settle * period",
     "    t_end = (settle + cycles) * period + dt * 1e-7",
