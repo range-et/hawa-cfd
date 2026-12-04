@@ -1,0 +1,30 @@
+{
+  "slate": 3,
+  "name": "Probe",
+  "language": "python",
+  "kind": "class",
+  "intent": "Point or surface-offset pressure probe definition matching measurement-probe.schema.json.",
+  "contract": "Exact Probe fields; validator `attachment` enforces all-or-none surface fields and exact offset geometry.",
+  "context": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/MeasurementPayload"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Optional"
+  ],
+  "uses": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/MeasurementPayload"
+  ],
+  "code": [
+    "class Probe(MeasurementPayload):",
+    "    probe_id: Identifier",
+    "    position_world_m: Vector",
+    "    body_id: Optional[Identifier] = None",
+    "    surface_point_world_m: Optional[Vector] = None",
+    "    outward_normal_world: Optional[Vector] = None",
+    "    offset_m: Optional[Positive] = None"
+  ],
+  "order": 11
+}

@@ -1,0 +1,77 @@
+{
+  "slate": 3,
+  "name": "at",
+  "language": "python",
+  "classOwner": "hawa/boundary_series/BoundarySeries",
+  "intent": "Linearly interpolate velocity and pressure tensors on self.flow.context at physical offset time.",
+  "contract": "If not np.isfinite(time) or time < -1e-10 or time > self.times[-1] + 1e-10: raise ValueError('Boundary time coverage exhausted'). Set i = max(0, min(int(np.searchsorted(self.times, time, side='right')) - 1, len(self.times) - 2)). If self.cached != i: self.v = [self.flow.context.convert_to_tensor(self.arrays['velocity'][j][:, self.columns]) for j in (i, i + 1)]; self.p = [self.flow.context.convert_to_tensor(self.arrays['pressure'][j][self.columns]) for j in (i, i + 1)]; self.cached = i; self.strain = [self.flow.context.convert_to_tensor(self.arrays['strain_rate'][j][:, :, self.columns]) for j in (i, i + 1)] if 'strain_rate' in self.arrays else None. Compute w = (time - self.times[i]) / (self.times[i + 1] - self.times[i]); return self.v[0] * (1.0 - w) + self.v[1] * w, self.p[0] * (1.0 - w) + self.p[1] * w. Keep <= 14 lines.",
+  "cases": [
+    {
+      "code": "import types, numpy as np\nbs = object.__new__(BoundarySeries); bs.times = np.array([0.0, 2.0]); bs.cached = None; bs.columns = slice(None)\nbs.arrays = {'velocity': np.array([np.zeros((3, 2)), np.ones((3, 2)) * 2.0]), 'pressure': np.array([[0.0, 0.0], [4.0, 4.0]])}\nbs.flow = types.SimpleNamespace(context=types.SimpleNamespace(convert_to_tensor=lambda x: x))\nv, p = bs.at(1.0)\nassert np.allclose(v, 1.0) and np.allclose(p, 2.0)"
+    }
+  ],
+  "check": [
+    "def test_at():",
+    "    import types",
+    "    import numpy as np",
+    "    bs = object.__new__(BoundarySeries)",
+    "    bs.times = np.array([0.0, 2.0])",
+    "    bs.cached = None",
+    "    bs.columns = slice(None)",
+    "    bs.arrays = {",
+    "        'velocity': np.array([np.zeros((3, 2)), np.ones((3, 2)) * 2.0]),",
+    "        'pressure': np.array([[0.0, 0.0], [4.0, 4.0]])",
+    "    }",
+    "    bs.flow = types.SimpleNamespace(context=types.SimpleNamespace(convert_to_tensor=lambda x: x))",
+    "    v, p = bs.at(1.0)",
+    "    assert np.allclose(v, 1.0) and np.allclose(p, 2.0)",
+    "    ",
+    "    # Additional edge cases",
+    "    bs2 = object.__new__(BoundarySeries)",
+    "    bs2.times = np.array([0.0, 1.0, 2.0])",
+    "    bs2.cached = None",
+    "    bs2.columns = slice(None)",
+    "    bs2.arrays = {",
+    "        'velocity': np.array([np.zeros((3, 2)), np.ones((3, 2)), np.ones((3, 2)) * 2.0]),",
+    "        'pressure': np.array([[0.0, 0.0], [2.0, 2.0], [4.0, 4.0]])",
+    "    }",
+    "    bs2.flow = types.SimpleNamespace(context=types.SimpleNamespace(convert_to_tensor=lambda x: x))",
+    "    v, p = bs2.at(0.0)",
+    "    assert np.allclose(v, 0.0) and np.allclose(p, 0.0)",
+    "    v, p = bs2.at(2.0)",
+    "    assert np.allclose(v, 2.0) and np.allclose(p, 4.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/BoundarySeries/at",
+    "state": "passed",
+    "timestamp": 1795809621625,
+    "sourceHash": "sha256:5ac7a6bff02f957d6690efd77fec9eccbbb37be972efe86c66b151a293035374",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Tuple",
+    "import numpy as np"
+  ],
+  "code": [
+    "def at(self, time: Any) -> Tuple[Any, Any]:",
+    "    if not np.isfinite(time) or time < -1e-10 or time > self.times[-1] + 1e-10:",
+    "        raise ValueError('Boundary time coverage exhausted')",
+    "    i = max(0, min(int(np.searchsorted(self.times, time, side='right')) - 1, len(self.times) - 2))",
+    "    if self.cached != i:",
+    "        self.v = [self.flow.context.convert_to_tensor(self.arrays['velocity'][j][:, self.columns]) for j in (i, i + 1)]",
+    "        self.p = [self.flow.context.convert_to_tensor(self.arrays['pressure'][j][self.columns]) for j in (i, i + 1)]",
+    "        self.cached = i",
+    "        self.strain = [self.flow.context.convert_to_tensor(self.arrays['strain_rate'][j][:, :, self.columns]) for j in (i, i + 1)] if 'strain_rate' in self.arrays else None",
+    "    w = (time - self.times[i]) / (self.times[i + 1] - self.times[i])",
+    "    return self.v[0] * (1.0 - w) + self.v[1] * w, self.p[0] * (1.0 - w) + self.p[1] * w"
+  ]
+}

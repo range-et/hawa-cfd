@@ -1,0 +1,74 @@
+{
+  "slate": 3,
+  "name": "release_owned_session",
+  "language": "python",
+  "classOwner": "hawa/jobs/Job",
+  "intent": "Release owned Session off caller thread, retaining public job ID on release failure.",
+  "contract": "REGISTRY_LOCK, SESSIONS, LOCK, JOBS are ALREADY in scope. Set `owned = self.session`. Inside `try:`: if `owned is not None`: if `hasattr(owned, 'lifecycle')`: `with owned.lifecycle: owned.release_requested = True`; if `hasattr(owned, 'pause')`: `owned.pause()`; if `hasattr(owned, 'release')`: `owned.release()`; `with REGISTRY_LOCK: SESSIONS.pop(owned.id, None)`. Catch `Exception as exc`: set `owned.error = str(exc); owned.state = 'failed'`; under `with self.condition: self.error = str(exc); self.state = 'failed'; self.cleanup_pending = False`; `return`. After `try`: under `with self.condition: self.session = None; self.cleanup_pending = False; if self.disposed: with LOCK: JOBS.pop(self.id, None)`. In test_release_owned_session() keep test simple testing `j.session is None` without needing bare `JOBS` imported in test_*.py. Keep <= 24 lines.",
+  "context": [
+    "hawa/jobs/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "j = Job({'kind': 'query', 'request': {'op': 'info'}}); j.disposed = True\nj.release_owned_session()\nassert j.session is None"
+    }
+  ],
+  "check": [
+    "def test_release_owned_session():",
+    "    j = Job({'kind': 'query', 'request': {'op': 'info'}})",
+    "    j.disposed = True",
+    "    j.release_owned_session()",
+    "    assert j.session is None"
+  ],
+  "verification": {
+    "nodeId": "hawa/jobs/Job/release_owned_session",
+    "state": "passed",
+    "timestamp": 1796163879155,
+    "sourceHash": "sha256:1c1a42377c5efe9e2b8bb10d1dfbb66df491d4ac12e58b6aca04de29e6beed7a",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/jobs/_prelude"
+  ],
+  "code": [
+    "def release_owned_session(self) -> None:",
+    "    owned = self.session",
+    "    try:",
+    "        if owned is not None:",
+    "            if hasattr(owned, 'lifecycle'):",
+    "                with owned.lifecycle:",
+    "                    owned.release_requested = True",
+    "            if hasattr(owned, 'pause'):",
+    "                owned.pause()",
+    "            if hasattr(owned, 'release'):",
+    "                owned.release()",
+    "            with REGISTRY_LOCK:",
+    "                SESSIONS.pop(owned.id, None)",
+    "    except Exception as exc:",
+    "        if owned is not None:",
+    "            owned.error = str(exc)",
+    "            owned.state = 'failed'",
+    "        with self.condition:",
+    "            self.error = str(exc)",
+    "            self.state = 'failed'",
+    "            self.cleanup_pending = False",
+    "        return",
+    "    with self.condition:",
+    "        self.session = None",
+    "        self.cleanup_pending = False",
+    "        if self.disposed:",
+    "            with LOCK:",
+    "                JOBS.pop(self.id, None)"
+  ]
+}

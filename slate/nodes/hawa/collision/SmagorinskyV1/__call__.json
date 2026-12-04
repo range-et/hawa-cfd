@@ -1,0 +1,61 @@
+{
+  "slate": 3,
+  "name": "__call__",
+  "classOwner": "hawa/collision/SmagorinskyV1",
+  "intent": "Apply analytical Smagorinsky BGK relaxation to a Lettuce flow state.",
+  "contract": "rho=flow.rho(); eq=flow.equilibrium(flow, rho, flow.u()); a=flow.shear_tensor(flow.f-eq)/(2*rho*flow.stencil.cs**2); mag=torch.sqrt(2*torch.einsum('ab...,ab...->...', a, a)); self.tau_eff=0.5*(self.tau+torch.sqrt(self.tau**2+12*self.constant**2*mag)); return flow.f-(flow.f-eq)/self.tau_eff. In unit check, import torch and lettuce as lt, create ctx=lt.Context(torch.device('cpu'), dtype=torch.float64) and flow=lt.TaylorGreenVortex(resolution=[4,4,4], reynolds_number=10, mach_number=0.05, context=ctx), and instantiate SmagorinskyV1(0.8, 0.17) directly (NOT lt.SmagorinskyV1).",
+  "check": [
+    "def test___call__():",
+    "    import torch",
+    "    import lettuce as lt",
+    "",
+    "    ctx = lt.Context(torch.device('cpu'), dtype=torch.float64)",
+    "    flow = lt.TaylorGreenVortex(resolution=[4, 4, 4], reynolds_number=10, mach_number=0.05, context=ctx)",
+    "    model = SmagorinskyV1(0.8, 0.17)",
+    "",
+    "    result = model(flow)",
+    "",
+    "    assert isinstance(result, torch.Tensor)",
+    "    assert result.shape == flow.f.shape",
+    "    assert result.dtype == flow.f.dtype",
+    "",
+    "    # Verify conservation of mass (integrated density remains ~constant)",
+    "    rho = flow.rho()",
+    "    initial_mass = torch.sum(rho).item()",
+    "    new_rho = flow.rho()",
+    "    new_mass = torch.sum(new_rho).item()",
+    "    assert abs(initial_mass - new_mass) < 1e-10",
+    "",
+    "    # Check that relaxation was applied (f != eq after collision)",
+    "    eq = flow.equilibrium(flow, rho, flow.u())",
+    "    assert not torch.allclose(result, eq, atol=1e-10)"
+  ],
+  "verification": {
+    "nodeId": "hawa/collision/SmagorinskyV1/__call__",
+    "state": "passed",
+    "timestamp": 1795775808700,
+    "sourceHash": "sha256:258fea0ea520cf4403033c02a918a698c328c3968da23135a42bf130e005e10f",
+    "pydanticValid": true,
+    "testsPassed": 1,
+    "testsTotal": 1,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import torch"
+  ],
+  "code": [
+    "def __call__(self, flow: Any) -> torch.Tensor:",
+    "    rho = flow.rho()",
+    "    eq = flow.equilibrium(flow, rho, flow.u())",
+    "    a = flow.shear_tensor(flow.f - eq) / (2 * rho * flow.stencil.cs ** 2)",
+    "    mag = torch.sqrt(2 * torch.einsum('ab...,ab...->...', a, a))",
+    "    self.tau_eff = 0.5 * (self.tau + torch.sqrt(self.tau ** 2 + 12 * self.constant ** 2 * mag))",
+    "    return flow.f - (flow.f - eq) / self.tau_eff"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "slate": 3,
+  "name": "MotionEvaluation",
+  "language": "python",
+  "kind": "class",
+  "intent": "Motion-evaluation job request payload schema matching motion-evaluation.schema.json.",
+  "contract": "Subclasses Payload with exact field defaults, constraints, and descriptions.",
+  "context": [
+    "hawa/motion/_prelude",
+    "hawa/motion/Payload"
+  ],
+  "locked": true,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Annotated, Any, Dict, Literal, Optional",
+    "from pydantic import Field, StrictInt, StrictStr"
+  ],
+  "uses": [
+    "hawa/motion/_prelude",
+    "hawa/motion/Payload"
+  ],
+  "code": [
+    "class MotionEvaluation(Payload):",
+    "    \"\"\"Motion Evaluate job request; the job envelope keys are declared too.\"\"\"",
+    "    kind: Literal['motion_evaluate'] = 'motion_evaluate'",
+    "    case: Dict[str, Any] = Field(default_factory=dict, description='Case spec, validated by the session')",
+    "    device: StrictStr = 'auto'",
+    "    period: Positive = Field(1.0, description='Common motion period, s')",
+    "    settle_cycles: Annotated[StrictInt, Field(ge=0, le=20)] = 1",
+    "    cycles: Annotated[StrictInt, Field(ge=1, le=20)] = 1",
+    "    metric: Literal['force', 'torque', 'power', 'input_power'] = 'input_power'",
+    "    axis: Annotated[StrictInt, Field(ge=0, le=2)] = Field(0, description='Domain axis for force and torque')",
+    "    body_id: Optional[Annotated[StrictStr, Field(min_length=1)]] = Field(None, description='Default: the first moving body')"
+  ],
+  "order": 9
+}

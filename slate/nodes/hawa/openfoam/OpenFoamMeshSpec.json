@@ -1,0 +1,33 @@
+{
+  "slate": 3,
+  "name": "OpenFoamMeshSpec",
+  "language": "python",
+  "kind": "class",
+  "intent": "OpenFOAM solver and structured Cartesian mesh parameters matching openfoam-case-bundle.schema.json.",
+  "contract": "class OpenFoamMeshSpec(OpenFoamPayload):",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/OpenFoamPayload"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Annotated, Literal, Optional",
+    "from pydantic import Field, StrictFloat, StrictInt",
+    "from hawa.motion import Positive"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/OpenFoamPayload"
+  ],
+  "code": [
+    "class OpenFoamMeshSpec(OpenFoamPayload):",
+    "    cells: CellCounts",
+    "    solver: Literal[\"simpleFoam\", \"icoFoam\"] = \"simpleFoam\"",
+    "    max_iterations: Annotated[StrictInt, Field(ge=1, le=20000)] = 1000",
+    "    residual_tolerance: Positive = 1e-9",
+    "    delta_t: Positive = 1.0",
+    "    p_ref_cell: Optional[Annotated[StrictInt, Field(ge=0)]] = None",
+    "    p_ref_value: StrictFloat = 0.0"
+  ],
+  "order": 6
+}

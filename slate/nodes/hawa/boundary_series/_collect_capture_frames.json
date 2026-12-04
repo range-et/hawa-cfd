@@ -1,0 +1,94 @@
+{
+  "slate": 3,
+  "name": "_collect_capture_frames",
+  "language": "python",
+  "intent": "Sample parent recording frames across boundary faces and initial domain volume with provenance checks.",
+  "contract": "digest, numerical_quality, sample_parent, and sample_wall_history are ALREADY in scope (do NOT import). Lazily `from hawa.fields import read_frame`. Initialize hashes = [], velocities = [], pressures = [], strains = [], times = [], qualities = [], sampling = [], stress_sources = set(), initial_wall = None. Loop i, entry in enumerate(entries): checkpoint(i); frame_path = root.parent / entry['file']; before = digest(frame_path); arrays, meta = read_frame(frame_path); if meta['case'] != recording['case'] or not np.isclose(meta['time'], entry['time'], rtol=0, atol=1e-10): raise ValueError('Recording frame provenance does not match manifest'); if not numerical_quality(meta.get('quality', {})): raise ValueError('Parent numerical quality does not permit transfer; re-record with diagnostics'); v, p, report, strain = sample_parent(arrays, meta['case'], world, solid, checkpoint, True); strains.append(np.einsum('ia,nab,jb->ijn', basis, strain, basis)); stress_sources.add('kinetic' if 'strain_rate' in arrays else 'finite-difference'); velocities.append((v @ basis.T).T); pressures.append(p); times.append(meta['time']); sampling.append(report); qualities.append(meta['quality']); if i == 0: n = spec['shape']; v0, p0, initial_report, strain0 = sample_parent(arrays, meta['case'], initial_world, child_solid.ravel(), checkpoint, True); initial_strain = np.einsum('ia,nab,jb->ijn', basis, strain0, basis).reshape(3, 3, *n); initial_velocity = (v0 @ basis.T).T.reshape(3, *n); initial_pressure = p0.reshape(n); initial_wall = sample_wall_history(arrays, meta['case'], spec, checkpoint); if before != digest(frame_path): raise ValueError('Parent frame changed during capture'); hashes.append(before). Return dict(hashes=hashes, velocities=velocities, pressures=pressures, strains=strains, times=times, qualities=qualities, sampling=sampling, stress_sources=stress_sources, initial_report=initial_report, initial_strain=initial_strain, initial_velocity=initial_velocity, initial_pressure=initial_pressure, initial_wall=initial_wall). Keep <= 28 lines; keep test <= 18 lines. CRITICAL: put 'import json, pathlib, tempfile, numpy as np' on line 1 of test__collect_capture_frames()!",
+  "context": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/numerical_quality",
+    "hawa/boundary_series/sample_parent",
+    "hawa/boundary_series/sample_wall_history"
+  ],
+  "cases": [
+    {
+      "code": "import json, pathlib, tempfile, numpy as np\npcase = {'shape': [4, 4, 4], 'dx': 1.0, 'origin': [0.0, 0.0, 0.5], 'speed': 1.0}\nccase = {'shape': [3, 3, 3], 'dx': 0.5, 'origin': [0.5, 0.5, 0.25], 'speed': 1.0}\nq = {'policy': 'hawa-low-mach-v1', 'status': 'within-tested-envelope', 'finite': True, 'positive_density': True}\nwith tempfile.TemporaryDirectory() as td:\n    rdir = pathlib.Path(td); np.savez_compressed(rdir / 'f0.npz', velocity=np.ones((3,4,4,4)), pressure=np.zeros((4,4,4)), density=np.ones((4,4,4)), metadata=np.array(json.dumps({'case': pcase, 'time': 1.0, 'iteration': 0, 'quality': q})))\n    pts = np.ones((2, 3)); res = _collect_capture_frames([{'file': 'f0.npz', 'time': 1.0}], rdir / 'm.json', {'case': pcase}, ccase, np.eye(3), pts, np.zeros(2, bool), np.ones((27, 3)), np.zeros((3,3,3), bool), lambda _n: None)\n    assert res['times'] == [1.0] and res['initial_velocity'].shape == (3, 3, 3, 3)"
+    }
+  ],
+  "check": [
+    "def test__collect_capture_frames():",
+    "    import json, pathlib, tempfile, numpy as np",
+    "    pcase = {'shape': [4, 4, 4], 'dx': 1.0, 'origin': [0.0, 0.0, 0.5], 'speed': 1.0}",
+    "    ccase = {'shape': [3, 3, 3], 'dx': 0.5, 'origin': [0.5, 0.5, 0.25], 'speed': 1.0}",
+    "    q = {'policy': 'hawa-low-mach-v1', 'status': 'within-tested-envelope', 'finite': True, 'positive_density': True}",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        rdir = pathlib.Path(td)",
+    "        np.savez_compressed(rdir / 'f0.npz', velocity=np.ones((3,4,4,4)), pressure=np.zeros((4,4,4)), density=np.ones((4,4,4)), metadata=np.array(json.dumps({'case': pcase, 'time': 1.0, 'iteration': 0, 'quality': q})))",
+    "        pts = np.ones((2, 3))",
+    "        res = _collect_capture_frames([{'file': 'f0.npz', 'time': 1.0}], rdir / 'm.json', {'case': pcase}, ccase, np.eye(3), pts, np.zeros(2, bool), np.ones((27, 3)), np.zeros((3,3,3), bool), lambda _n: None)",
+    "        assert res['times'] == [1.0]",
+    "        assert res['initial_velocity'].shape == (3, 3, 3, 3)",
+    "        assert np.allclose(res['initial_velocity'], 1.0)",
+    "        assert np.allclose(res['initial_pressure'], 0.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/_collect_capture_frames",
+    "state": "passed",
+    "timestamp": 1795817580903,
+    "sourceHash": "sha256:6dc6256faeb5da4fc0758679f4bb2654771cdfe034ecd6846b17ce5706825547",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 14,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/numerical_quality",
+    "hawa/boundary_series/sample_parent",
+    "hawa/boundary_series/sample_wall_history"
+  ],
+  "code": [
+    "def _collect_capture_frames(entries: List[Dict[str, Any]], root: Any, recording: Dict[str, Any], spec: Dict[str, Any], basis: np.ndarray, world: np.ndarray, solid: np.ndarray, initial_world: np.ndarray, child_solid: np.ndarray, checkpoint: Any) -> Dict[str, Any]:",
+    "    from hawa.fields import read_frame",
+    "    hashes, velocities, pressures, strains, times, qualities, sampling, stress_sources = [], [], [], [], [], [], [], set()",
+    "    initial_wall = None",
+    "    for i, entry in enumerate(entries):",
+    "        checkpoint(i)",
+    "        frame_path = root.parent / entry['file']",
+    "        before = digest(frame_path)",
+    "        arrays, meta = read_frame(frame_path)",
+    "        if meta['case'] != recording['case'] or not np.isclose(meta['time'], entry['time'], rtol=0, atol=1e-10):",
+    "            raise ValueError('Recording frame provenance does not match manifest')",
+    "        if not numerical_quality(meta.get('quality', {})):",
+    "            raise ValueError('Parent numerical quality does not permit transfer; re-record with diagnostics')",
+    "        v, p, report, strain = sample_parent(arrays, meta['case'], world, solid, checkpoint, True)",
+    "        strains.append(np.einsum('ia,nab,jb->ijn', basis, strain, basis))",
+    "        stress_sources.add('kinetic' if 'strain_rate' in arrays else 'finite-difference')",
+    "        velocities.append((v @ basis.T).T)",
+    "        pressures.append(p)",
+    "        times.append(meta['time'])",
+    "        sampling.append(report)",
+    "        qualities.append(meta['quality'])",
+    "        if i == 0:",
+    "            n = spec['shape']",
+    "            v0, p0, initial_report, strain0 = sample_parent(arrays, meta['case'], initial_world, child_solid.ravel(), checkpoint, True)",
+    "            initial_strain = np.einsum('ia,nab,jb->ijn', basis, strain0, basis).reshape(3, 3, *n)",
+    "            initial_velocity = (v0 @ basis.T).T.reshape(3, *n)",
+    "            initial_pressure = p0.reshape(n)",
+    "            initial_wall = sample_wall_history(arrays, meta['case'], spec, checkpoint)",
+    "        if before != digest(frame_path):",
+    "            raise ValueError('Parent frame changed during capture')",
+    "        hashes.append(before)",
+    "    return dict(hashes=hashes, velocities=velocities, pressures=pressures, strains=strains, times=times, qualities=qualities, sampling=sampling, stress_sources=stress_sources, initial_report=initial_report, initial_strain=initial_strain, initial_velocity=initial_velocity, initial_pressure=initial_pressure, initial_wall=initial_wall)"
+  ]
+}

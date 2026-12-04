@@ -1,0 +1,61 @@
+{
+  "slate": 3,
+  "name": "check_refinement_budget",
+  "language": "python",
+  "intent": "Reject combined coarse + fine grid memory allocation exceeding limit_mb.",
+  "contract": "Compute combined_mb = coarse_mb + fine_mb. If combined_mb > limit_mb: raise ValueError('Combined coarse/fine memory {:.0f} MiB exceeds the {:.0f} MiB budget; increase dx, shrink the refinement region, or raise memory_limit_mb'.format(combined_mb, limit_mb)). Return None.",
+  "cases": [
+    {
+      "code": "import pytest\nassert check_refinement_budget(100.0, 200.0, 512.0) is None\nwith pytest.raises(ValueError, match='Combined coarse/fine memory'):\n    check_refinement_budget(300.0, 300.0, 512.0)"
+    }
+  ],
+  "check": [
+    "def test_check_refinement_budget():",
+    "    # Case 1: within budget",
+    "    assert check_refinement_budget(100.0, 200.0, 512.0) is None",
+    "    ",
+    "    # Case 2: exceeds budget",
+    "    with pytest.raises(ValueError, match='Combined coarse/fine memory'):",
+    "        check_refinement_budget(300.0, 300.0, 512.0)",
+    "    ",
+    "    # Edge case: zero memory usage",
+    "    assert check_refinement_budget(0.0, 0.0, 1.0) is None",
+    "    ",
+    "    # Edge case: exactly at limit (should pass)",
+    "    assert check_refinement_budget(256.0, 256.0, 512.0) is None",
+    "    ",
+    "    # Edge case: just over limit",
+    "    with pytest.raises(ValueError, match='Combined coarse/fine memory'):",
+    "        check_refinement_budget(256.0, 256.1, 512.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/admission/check_refinement_budget",
+    "state": "passed",
+    "timestamp": 1795781261635,
+    "sourceHash": "sha256:b05a4d51c65a7b1e57a82683033a3324de17dd00aabfe771b0de4a15e5b63e2f",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 2
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def check_refinement_budget(coarse_mb: float, fine_mb: float, limit_mb: float) -> None:",
+    "    combined_mb = coarse_mb + fine_mb",
+    "    if combined_mb > limit_mb:",
+    "        raise ValueError(",
+    "            'Combined coarse/fine memory {:.0f} MiB exceeds the {:.0f} MiB budget; increase dx, shrink the refinement region, or raise memory_limit_mb'.format(",
+    "                combined_mb, limit_mb",
+    "            )",
+    "        )",
+    "    return None"
+  ]
+}

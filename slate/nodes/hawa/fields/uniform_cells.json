@@ -1,0 +1,62 @@
+{
+  "slate": 3,
+  "name": "uniform_cells",
+  "language": "python",
+  "intent": "Return boolean array marking rectilinear cells with equal step sizes on all three axes.",
+  "contract": "Compute widths = np.meshgrid(*[np.diff(a) for a in axes], indexing='ij'); return np.isclose(widths[0], widths[1]) & np.isclose(widths[1], widths[2]). Keep <= 5 lines.",
+  "cases": [
+    {
+      "code": "import numpy as np\nu = uniform_cells([np.array([0.0, 2.0, 3.0]), np.array([0.0, 2.0, 4.0]), np.array([0.0, 2.0, 4.0])])\nassert bool(u[0, 0, 0]) and not bool(u[1, 0, 0])"
+    }
+  ],
+  "check": [
+    "def test_uniform_cells():",
+    "    import numpy as np",
+    "    ",
+    "    # Case 1: non-uniform grid (first cell has equal steps, second doesn't)",
+    "    u = uniform_cells([np.array([0.0, 2.0, 3.0]), ",
+    "                       np.array([0.0, 2.0, 4.0]), ",
+    "                       np.array([0.0, 2.0, 4.0])])",
+    "    assert bool(u[0, 0, 0]) is True",
+    "    assert bool(u[1, 0, 0]) is False",
+    "    ",
+    "    # Case 2: fully uniform grid",
+    "    u2 = uniform_cells([np.array([0.0, 1.0, 2.0]), ",
+    "                        np.array([0.0, 1.0, 2.0]), ",
+    "                        np.array([0.0, 1.0, 2.0])])",
+    "    assert np.all(u2)",
+    "    ",
+    "    # Case 3: another non-uniform case where first cell should be True",
+    "    u3 = uniform_cells([np.array([0.0, 1.0, 3.0]), ",
+    "                        np.array([0.0, 1.0, 2.0]), ",
+    "                        np.array([0.0, 1.0, 2.0])])",
+    "    assert u3[0, 0, 0] == True",
+    "    assert u3[1, 0, 0] == False"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/uniform_cells",
+    "state": "passed",
+    "timestamp": 1795806176752,
+    "sourceHash": "sha256:662a97e2dde6124c5e185104efd6f558d9368b9e1de98663fe15cf9d7dafbbd6",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 3
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 19,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "code": [
+    "def uniform_cells(axes: Any) -> np.ndarray:",
+    "    widths = np.meshgrid(*[np.diff(a) for a in axes], indexing='ij')",
+    "    return np.isclose(widths[0], widths[1]) & np.isclose(widths[1], widths[2])"
+  ]
+}

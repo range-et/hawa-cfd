@@ -1,0 +1,20 @@
+{
+  "slate": 3,
+  "name": "SmagorinskyV1",
+  "kind": "class",
+  "intent": "BGK collision with analytical Smagorinsky eddy-viscosity effective relaxation (D3Q19, dx=dt=1).",
+  "contract": "Subclasses lettuce.Collision. Stores tau, constant, and latest tau_eff; no force model and no native kernel path.",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "from __future__ import annotations",
+    "import lettuce as lt"
+  ],
+  "uses": [],
+  "code": [
+    "class SmagorinskyV1(lt.Collision):",
+    "    tau: float",
+    "    constant: float",
+    "    tau_eff: object"
+  ]
+}

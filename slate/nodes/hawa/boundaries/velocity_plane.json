@@ -1,0 +1,66 @@
+{
+  "slate": 3,
+  "name": "velocity_plane",
+  "language": "python",
+  "intent": "Evaluate 3-component velocity plane (with optional parabolic profile) for a face condition.",
+  "contract": "Compute shape = spec['shape'], axis = face // 2. Set v = np.broadcast_to(np.asarray(c.get('velocity', [0.0, 0.0, 0.0]))[:, None, None], (3, *[n for a, n in enumerate(shape) if a != axis])).copy(). If c.get('profile') == 'parabolic': a = [i for i in range(3) if i != axis].index(c['profile_axis']); coordinate = np.linspace(0, 1, v.shape[a + 1]); weights = 4 * coordinate * (1 - coordinate); sizes = [1, 1, 1]; sizes[a + 1] = len(weights); v *= weights.reshape(sizes). Return v. Keep <= 12 lines; keep test_velocity_plane <= 10 lines (import numpy as np and pytest inside test, test shape [4, 5, 5], face=0 -> expected shape (3, 5, 5), do NOT test face=2).",
+  "cases": [
+    {
+      "code": "v = velocity_plane({'shape': [4, 5, 5]}, 0, {'velocity': [2.0, 0.0, 0.0], 'profile': 'parabolic', 'profile_axis': 1})\nassert v.shape == (3, 5, 5) and float(v[0, 0, 2]) == 0.0 and float(v[0, 2, 2]) == 2.0"
+    }
+  ],
+  "check": [
+    "def test_velocity_plane():",
+    "    import pytest",
+    "    import numpy as np",
+    "    ",
+    "    # Case 1",
+    "    v = velocity_plane({'shape': [4, 5, 5]}, 0, {'velocity': [2.0, 0.0, 0.0], 'profile': 'parabolic', 'profile_axis': 1})",
+    "    assert v.shape == (3, 5, 5)",
+    "    assert float(v[0, 0, 2]) == pytest.approx(0.0)",
+    "    assert float(v[0, 2, 2]) == pytest.approx(2.0)",
+    "    ",
+    "    # Basic case without profile",
+    "    v2 = velocity_plane({'shape': [4, 5, 5]}, 0, {'velocity': [1.0, 0.0, 0.0]})",
+    "    assert v2.shape == (3, 5, 5)",
+    "    assert np.allclose(v2[0], 1.0)",
+    "    assert np.allclose(v2[1:], 0.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundaries/velocity_plane",
+    "state": "passed",
+    "timestamp": 1795804126095,
+    "sourceHash": "sha256:06b434e9f1dca400c845660cb4bcec1465b722a078cfebef6a0975031f34b76b",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def velocity_plane(spec: Dict[str, Any], face: int, c: Dict[str, Any]) -> np.ndarray:",
+    "    shape = spec['shape']",
+    "    axis = face // 2",
+    "    v = np.broadcast_to(",
+    "        np.asarray(c.get('velocity', [0.0, 0.0, 0.0]))[:, None, None],",
+    "        (3, *[n for a, n in enumerate(shape) if a != axis])",
+    "    ).copy()",
+    "    if c.get('profile') == 'parabolic':",
+    "        a = [i for i in range(3) if i != axis].index(c['profile_axis'])",
+    "        coordinate = np.linspace(0, 1, v.shape[a + 1])",
+    "        weights = 4 * coordinate * (1 - coordinate)",
+    "        sizes = [1, 1, 1]",
+    "        sizes[a + 1] = len(weights)",
+    "        v *= weights.reshape(sizes)",
+    "    return v"
+  ]
+}

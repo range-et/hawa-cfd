@@ -1,0 +1,80 @@
+{
+  "slate": 3,
+  "name": "_dispatch_async_control",
+  "language": "python",
+  "intent": "Initiate asynchronous pause_async, close_async, or reset_async session transitions.",
+  "contract": "Session and dispatch are module globals in scope. Under `with session.lifecycle:`: if `session.close_pending`: return `session.status()`. Call `session.stop.set()`; `session.state = 'resetting' if op == 'reset_async' else ('pausing' if session.thread is not None and session.thread.is_alive() else 'paused')`; `reply = session.status()`. If `op == 'close_async'`: `session.release_requested = True; session.close_pending = True`. If `op != 'pause_async'`: define `def finish():` trying `dispatch({'op': 'close' if op == 'close_async' else 'reset', 'session': session.id})` except `Exception as exc:` under `with session.lifecycle: session.error = str(exc); session.state = 'failed'; session.close_pending = False`; start `threading.Thread(target=finish, name='Hawa control', daemon=True).start()` inside `try/except Exception:` resetting `session.close_pending = False` and re-raising. Return `reply`. Keep <= 26 lines; in test__dispatch_async_control() FIRST line `import threading` (if used) or just call `_dispatch_async_control(Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu'), 'pause_async')`, keep test <= 8 lines.",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/Session"
+  ],
+  "cases": [
+    {
+      "code": "s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')\nr = _dispatch_async_control(s, 'pause_async')\nassert r['state'] == 'paused'"
+    }
+  ],
+  "check": [
+    "def test__dispatch_async_control():",
+    "    import threading",
+    "    s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')",
+    "    r = _dispatch_async_control(s, 'pause_async')",
+    "    assert r['state'] == 'paused'"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/_dispatch_async_control",
+    "state": "passed",
+    "timestamp": 1796162463912,
+    "sourceHash": "sha256:fea25d0e242c7b67a5d6c249189a8b9083fbef6f31b0ee5389d1c58be159d6a9",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 14,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import threading"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/Session"
+  ],
+  "code": [
+    "def _dispatch_async_control(session: Any, op: str) -> Dict[str, Any]:",
+    "    with session.lifecycle:",
+    "        if session.close_pending:",
+    "            return session.status()",
+    "        session.stop.set()",
+    "        if op == 'reset_async':",
+    "            session.state = 'resetting'",
+    "        elif session.thread is not None and session.thread.is_alive():",
+    "            session.state = 'pausing'",
+    "        else:",
+    "            session.state = 'paused'",
+    "        reply = session.status()",
+    "        if op == 'close_async':",
+    "            session.release_requested = True",
+    "            session.close_pending = True",
+    "        if op != 'pause_async':",
+    "            def finish():",
+    "                try:",
+    "                    dispatch({'op': 'close' if op == 'close_async' else 'reset', 'session': session.id})",
+    "                except Exception as exc:",
+    "                    with session.lifecycle:",
+    "                        session.error = str(exc)",
+    "                        session.state = 'failed'",
+    "                        session.close_pending = False",
+    "            try:",
+    "                threading.Thread(target=finish, name='Hawa control', daemon=True).start()",
+    "            except Exception:",
+    "                with session.lifecycle:",
+    "                    session.close_pending = False",
+    "                raise",
+    "        return reply"
+  ]
+}

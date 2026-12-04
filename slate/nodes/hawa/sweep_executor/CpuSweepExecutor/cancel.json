@@ -1,0 +1,63 @@
+{
+  "slate": 3,
+  "name": "cancel",
+  "language": "python",
+  "classOwner": "hawa/sweep_executor/CpuSweepExecutor",
+  "intent": "Signal cooperative cancellation and wake waiting worker thread for a sweep handle.",
+  "contract": "Call `run = self._run(handle)`; under `with run.condition: run.cancelled = True; run.condition.notify_all()`. Keep <= 5 lines.",
+  "context": [
+    "hawa/sweep_executor/CpuSweepExecutor/_run"
+  ],
+  "cases": [
+    {
+      "code": "import threading\nex = object.__new__(CpuSweepExecutor); ex._lock = threading.RLock(); r = _Run({}, 0); ex._handles = {'h': r}\nex.cancel('h'); assert r.cancelled is True"
+    }
+  ],
+  "check": [
+    "def test_cancel():",
+    "    import threading",
+    "    from types import SimpleNamespace",
+    "",
+    "    class _Run:",
+    "        def __init__(self, condition):",
+    "            self.condition = condition",
+    "            self.cancelled = False",
+    "",
+    "    ex = object.__new__(CpuSweepExecutor)",
+    "    ex._lock = threading.RLock()",
+    "    cond = threading.Condition()",
+    "    r = _Run(cond)",
+    "    ex._handles = {'h': r}",
+    "",
+    "    ex.cancel('h')",
+    "    assert r.cancelled is True"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/CpuSweepExecutor/cancel",
+    "state": "passed",
+    "timestamp": 1795830021967,
+    "sourceHash": "sha256:375ac1d523c6ecbd880d1b01fcd4a82fb147e4e110e875970efe29c052f27e18",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 9,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/sweep_executor/CpuSweepExecutor/_run"
+  ],
+  "code": [
+    "def cancel(self, handle: str) -> None:",
+    "    run = self._run(handle)",
+    "    with run.condition:",
+    "        run.cancelled = True",
+    "        run.condition.notify_all()"
+  ]
+}

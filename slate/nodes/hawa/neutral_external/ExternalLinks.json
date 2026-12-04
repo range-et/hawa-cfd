@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "ExternalLinks",
+  "language": "python",
+  "kind": "class",
+  "intent": "Batched shifted-population exterior links, convective outlets, and moment-projected FD stress regularization.",
+  "contract": "class ExternalLinks:",
+  "context": [
+    "hawa/neutral_external/_prelude"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Any, Dict, Tuple",
+    "import numpy as np",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/neutral_external/_prelude"
+  ],
+  "code": [
+    "class ExternalLinks:",
+    "    \"\"\"Batch all owned links, including corner links, in one tensor update.\"\"\""
+  ],
+  "order": 3
+}

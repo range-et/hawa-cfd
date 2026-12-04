@@ -1,0 +1,40 @@
+{
+  "slate": 3,
+  "name": "_relaxed_fraction",
+  "language": "python",
+  "intent": "Compute regularized dissipative fraction 4*delta/(1 + 2*delta).",
+  "contract": "Return 4 * delta / (1 + 2 * delta). Keep <= 3 lines.",
+  "cases": [
+    {
+      "code": "assert _relaxed_fraction(0.5) == 1.0"
+    }
+  ],
+  "check": [
+    "def test__relaxed_fraction():",
+    "    assert _relaxed_fraction(0.5) == pytest.approx(1.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/_relaxed_fraction",
+    "state": "passed",
+    "timestamp": 1795821783323,
+    "sourceHash": "sha256:c9e4630986795c51a8aa8b6fdf62be2490d314c2b7ea5141d74545bdfafd7ac6",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def _relaxed_fraction(delta: Any) -> Any:",
+    "    return 4 * delta / (1 + 2 * delta)"
+  ]
+}

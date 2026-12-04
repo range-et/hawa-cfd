@@ -1,0 +1,46 @@
+{
+  "slate": 3,
+  "name": "numerical_quality",
+  "language": "python",
+  "intent": "Check whether source frame quality permits nested boundary transfer.",
+  "contract": "Return bool(q.get('policy') == 'hawa-low-mach-v1' and q.get('status') == 'within-tested-envelope' and q.get('finite', True) and q.get('positive_density', True)). Keep <= 5 lines.",
+  "cases": [
+    {
+      "code": "assert numerical_quality({'policy': 'hawa-low-mach-v1', 'status': 'within-tested-envelope', 'finite': True, 'positive_density': True})\nassert not numerical_quality({'policy': 'other'})"
+    }
+  ],
+  "check": [
+    "def test_numerical_quality():",
+    "    assert numerical_quality({'policy': 'hawa-low-mach-v1', 'status': 'within-tested-envelope', 'finite': True, 'positive_density': True})",
+    "    assert not numerical_quality({'policy': 'other'})",
+    "    assert not numerical_quality({'policy': 'hawa-low-mach-v1', 'status': 'within-tested-envelope', 'finite': False})",
+    "    assert not numerical_quality({'policy': 'hawa-low-mach-v1', 'status': 'within-tested-envelope', 'positive_density': False})",
+    "    assert not numerical_quality({'policy': 'hawa-low-mach-v1', 'status': 'other'})"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/numerical_quality",
+    "state": "passed",
+    "timestamp": 1795806347876,
+    "sourceHash": "sha256:8f7fdf258adbd682b42ca497b48943bbb833a5fd84515e06db608ba62f17c6a5",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "code": [
+    "def numerical_quality(q: Dict[str, Any]) -> bool:",
+    "    return (q.get('policy') == 'hawa-low-mach-v1' and",
+    "            q.get('status') == 'within-tested-envelope' and",
+    "            q.get('finite', True) and",
+    "            q.get('positive_density', True))"
+  ]
+}

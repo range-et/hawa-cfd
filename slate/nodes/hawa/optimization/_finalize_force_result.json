@@ -1,0 +1,93 @@
+{
+  "slate": 3,
+  "name": "_finalize_force_result",
+  "language": "python",
+  "intent": "Convert raw lattice momentum-exchange history to physical Newtons and dimensionless resistance fitness.",
+  "contract": "Read units = session.flow.units, dx = float(session.spec['dx']), dt = units.convert_time_to_pu(1), scale = units.characteristic_density_pu / units.characteristic_density_lu * dx**4 / dt**2. Compute forces = torch.stack(list(history)).cpu().numpy().astype(float) * scale; mean = forces.mean(axis=0). Compute denominator = 0.5 * session.spec.get('density', 1.225) * session.spec['speed']**2 * reference_volume**(2/3), fitness = float(mean[0] / denominator). If not math.isfinite(fitness) or fitness <= 0.0: raise RuntimeError('Nonpositive or nonfinite resistance; revise the evaluation duration or case'). Return exact dict with keys: fitness, force_newtons (mean.tolist()), force_std_newtons (forces.std(axis=0).tolist()), samples (len(forces)), steps, window, reference_volume, voxel_volume (int(mask.sum().cpu()) * dx**3), metric ('mean X momentum exchange / (0.5 rho U^2 V_ref^(2/3))'), limits ('Fixed-duration, single-phase submerged-body demonstration. No free surface or wave resistance.').",
+  "cases": [
+    {
+      "code": "import torch, pytest\nclass Units:\n    characteristic_density_pu = 1.0\n    characteristic_density_lu = 1.0\n    def convert_time_to_pu(self, t): return 1.0\nclass Flow: units = Units()\nclass Sess:\n    flow = Flow()\n    spec = {'dx': 1.0, 'density': 2.0, 'speed': 1.0}\nmask = torch.ones((1, 1, 1), dtype=torch.bool)\nres = _finalize_force_result([torch.tensor([1.0, 0.0, 0.0])], Sess(), 2, 1, 1.0, mask)\nassert res['fitness'] == pytest.approx(1.0) and res['samples'] == 1"
+    }
+  ],
+  "check": [
+    "def test__finalize_force_result():",
+    "    import torch",
+    "    import pytest",
+    "    ",
+    "    class Units:",
+    "        characteristic_density_pu = 1.0",
+    "        characteristic_density_lu = 1.0",
+    "        def convert_time_to_pu(self, t): return 1.0",
+    "    ",
+    "    class Flow:",
+    "        units = Units()",
+    "    ",
+    "    class Sess:",
+    "        flow = Flow()",
+    "        spec = {'dx': 1.0, 'density': 2.0, 'speed': 1.0}",
+    "    ",
+    "    mask = torch.ones((1, 1, 1), dtype=torch.bool)",
+    "    res = _finalize_force_result([torch.tensor([1.0, 0.0, 0.0])], Sess(), 2, 1, 1.0, mask)",
+    "    ",
+    "    assert res['fitness'] == pytest.approx(1.0)",
+    "    assert res['samples'] == 1",
+    "    assert res['force_newtons'] == pytest.approx([1.0, 0.0, 0.0])",
+    "    assert res['force_std_newtons'] == pytest.approx([0.0, 0.0, 0.0])",
+    "    assert res['steps'] == 2",
+    "    assert res['window'] == 1",
+    "    assert res['reference_volume'] == 1.0",
+    "    assert res['voxel_volume'] == 1",
+    "    assert res['metric'] == 'mean X momentum exchange / (0.5 rho U^2 V_ref^(2/3))'",
+    "    assert res['limits'] == 'Fixed-duration, single-phase submerged-body demonstration. No free surface or wave resistance.'"
+  ],
+  "verification": {
+    "nodeId": "hawa/optimization/_finalize_force_result",
+    "state": "passed",
+    "timestamp": 1795779023066,
+    "sourceHash": "sha256:d682f0d6a56daf7b2c9a62de6a52bf1e7fb69e262e01742915af94446c09d4cf",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any, Dict",
+    "import torch"
+  ],
+  "code": [
+    "def _finalize_force_result(history: Any, session: Any, steps: int, window: int, reference_volume: float, mask: torch.Tensor) -> Dict[str, Any]:",
+    "    units = session.flow.units",
+    "    dx = float(session.spec['dx'])",
+    "    dt = units.convert_time_to_pu(1)",
+    "    scale = units.characteristic_density_pu / units.characteristic_density_lu * dx**4 / dt**2",
+    "    ",
+    "    forces = torch.stack(list(history)).cpu().numpy().astype(float) * scale",
+    "    mean = forces.mean(axis=0)",
+    "    ",
+    "    denominator = 0.5 * session.spec.get('density', 1.225) * session.spec['speed']**2 * reference_volume**(2/3)",
+    "    fitness = float(mean[0] / denominator)",
+    "    ",
+    "    if not math.isfinite(fitness) or fitness <= 0.0:",
+    "        raise RuntimeError('Nonpositive or nonfinite resistance; revise the evaluation duration or case')",
+    "    ",
+    "    return {",
+    "        'fitness': fitness,",
+    "        'force_newtons': mean.tolist(),",
+    "        'force_std_newtons': forces.std(axis=0).tolist(),",
+    "        'samples': len(forces),",
+    "        'steps': steps,",
+    "        'window': window,",
+    "        'reference_volume': reference_volume,",
+    "        'voxel_volume': int(mask.sum().cpu()) * dx**3,",
+    "        'metric': 'mean X momentum exchange / (0.5 rho U^2 V_ref^(2/3))',",
+    "        'limits': 'Fixed-duration, single-phase submerged-body demonstration. No free surface or wave resistance.'",
+    "    }"
+  ]
+}

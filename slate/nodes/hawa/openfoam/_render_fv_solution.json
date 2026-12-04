@@ -1,0 +1,73 @@
+{
+  "slate": 3,
+  "name": "_render_fv_solution",
+  "language": "python",
+  "intent": "Render system/fvSolution OpenFOAM dictionary text with optional pRefCell lines.",
+  "contract": "_FOAM_HEADER is ALREADY in scope. Set `res = f'        p               {res_tol:.12g};\\n        U               {res_tol:.12g};\\n'`. Concatenate plain strings (never f-strings on brace blocks, zero doubled braces!): `_FOAM_HEADER.format(cls='dictionary', obj='fvSolution')` + `'solvers\\n{\\n    p\\n    {\\n        solver          GAMG;\\n        smoother        GaussSeidel;\\n        tolerance       1e-11;\\n        relTol          0.01;\\n    }\\n    pFinal\\n    {\\n        $p;\\n        relTol          0;\\n    }\\n    U\\n    {\\n        solver          smoothSolver;\\n        smoother        symGaussSeidel;\\n        tolerance       1e-11;\\n        relTol          0.01;\\n    }\\n}\\nSIMPLE\\n{\\n    nNonOrthogonalCorrectors 0;\\n    consistent      yes;\\n'` + `p_ref_lines` + `'    residualControl\\n    {\\n'` + `res` + `'    }\\n}\\nPISO\\n{\\n    nCorrectors     2;\\n    nNonOrthogonalCorrectors 0;\\n'` + `p_ref_lines` + `'}\\nrelaxationFactors\\n{\\n    equations\\n    {\\n        U               0.9;\\n    }\\n}\\n'`. NOTE: `relaxationFactors` has ONLY TWO closing `}` (`    }\\n}\\n`), NEVER three! Assert `txt.count('{') == txt.count('}')` in test__render_fv_solution! Keep Python <= 30 lines; test <= 12 lines.",
+  "context": [
+    "hawa/openfoam/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "txt = _render_fv_solution(1e-7, '    pRefCell        0;\\n')\nassert 'GAMG' in txt and 'pRefCell' in txt and 'residualControl' in txt"
+    }
+  ],
+  "check": [
+    "def test__render_fv_solution():",
+    "    # Case 1: basic functionality",
+    "    txt = _render_fv_solution(1e-7, '    pRefCell        0;\\n')",
+    "    assert 'GAMG' in txt and 'pRefCell' in txt and 'residualControl' in txt",
+    "    ",
+    "    # Verify balanced braces",
+    "    assert txt.count('{') == txt.count('}')",
+    "    ",
+    "    # Verify residual tolerance formatting",
+    "    expected_res = '        p               1e-07;\\n        U               1e-07;\\n'",
+    "    assert expected_res in txt",
+    "    ",
+    "    # Verify pRefCell appears twice (SIMPLE and PISO sections)",
+    "    assert txt.count('pRefCell') == 2",
+    "    ",
+    "    # Verify pFinal section",
+    "    assert '$p;' in txt and 'relTol          0;' in txt",
+    "    ",
+    "    # Verify relaxationFactors has exactly two closing braces at end",
+    "    assert txt.endswith('    }\\n}\\n')"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_render_fv_solution",
+    "state": "passed",
+    "timestamp": 1795832104895,
+    "sourceHash": "sha256:df2a92e863ff41c6cb26ed0d923d87858717131bc64d44abe045d61741a91e66",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 20,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude"
+  ],
+  "code": [
+    "def _render_fv_solution(res_tol: float, p_ref_lines: str) -> str:",
+    "    res = f'        p               {res_tol:.12g};\\n        U               {res_tol:.12g};\\n'",
+    "    txt = (",
+    "        _FOAM_HEADER.format(cls='dictionary', obj='fvSolution') +",
+    "        'solvers\\n{\\n    p\\n    {\\n        solver          GAMG;\\n        smoother        GaussSeidel;\\n        tolerance       1e-11;\\n        relTol          0.01;\\n    }\\n    pFinal\\n    {\\n        $p;\\n        relTol          0;\\n    }\\n    U\\n    {\\n        solver          smoothSolver;\\n        smoother        symGaussSeidel;\\n        tolerance       1e-11;\\n        relTol          0.01;\\n    }\\n}\\nSIMPLE\\n{\\n    nNonOrthogonalCorrectors 0;\\n    consistent      yes;\\n' +",
+    "        p_ref_lines +",
+    "        '    residualControl\\n    {\\n' +",
+    "        res +",
+    "        '    }\\n}\\nPISO\\n{\\n    nCorrectors     2;\\n    nNonOrthogonalCorrectors 0;\\n' +",
+    "        p_ref_lines +",
+    "        '}\\nrelaxationFactors\\n{\\n    equations\\n    {\\n        U               0.9;\\n    }\\n}\\n'",
+    "    )",
+    "    return txt"
+  ]
+}

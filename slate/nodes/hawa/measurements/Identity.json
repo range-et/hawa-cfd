@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "Identity",
+  "language": "python",
+  "kind": "class",
+  "intent": "Measurement case/candidate identity metadata matching measurement schemas.",
+  "contract": "Exact Identity fields and types matching docs/schemas/measurement-*.schema.json.",
+  "context": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/MeasurementPayload"
+  ],
+  "locked": true,
+  "imports": [],
+  "uses": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/MeasurementPayload"
+  ],
+  "code": [
+    "class Identity(MeasurementPayload):",
+    "    case_id: Identifier",
+    "    candidate_id: Identifier",
+    "    case_hash: Identifier",
+    "    geometry_hash: Identifier",
+    "    revision: Count",
+    "    generation: Count"
+  ],
+  "order": 5
+}

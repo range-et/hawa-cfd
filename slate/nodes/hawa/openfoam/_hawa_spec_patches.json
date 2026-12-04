@@ -1,0 +1,76 @@
+{
+  "slate": 3,
+  "name": "_hawa_spec_patches",
+  "language": "python",
+  "intent": "Translate schema 1 WindFlow boundary patches into OpenFOAM bundle patch dicts.",
+  "contract": "Return list of patch dicts from bset.get('patches', []): for patch in bset.get('patches', []): cond = patch.get('condition', {}); ctype = cond.get('type'); reject ctype == 'open' -> ValueError('Open boundary faces are deferred; use velocity, pressure, wall, slip, or periodic'); reject cond.get('profile') in ('mapped', 'neutral') -> ValueError('Mapped and neutral velocity profiles are unsupported in OpenFOAM handoff'); build cleaned = {'type': ctype, 'profile': cond.get('profile', 'uniform')}; copy optional 'velocity' as [float(v) for v in cond['velocity']], 'pressure_pa' as float(...), 'profile_axis' as int(...); append {'id': patch['id'], 'face': patch['face'], 'condition': cleaned}. Keep <= 22 lines; test <= 10 lines.",
+  "context": [
+    "hawa/openfoam/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "out = _hawa_spec_patches({'schema': 1, 'patches': [{'id': 'in', 'face': 'x-', 'condition': {'type': 'velocity', 'velocity': [1, 0, 0]}}]})"
+    }
+  ],
+  "check": [
+    "def test__hawa_spec_patches():",
+    "    # Case \"case_1\"",
+    "    out = _hawa_spec_patches({'schema': 1, 'patches': [{'id': 'in', 'face': 'x-', 'condition': {'type': 'velocity', 'velocity': [1, 0, 0]}}]})",
+    "    assert out == [{'id': 'in', 'face': 'x-', 'condition': {'type': 'velocity', 'profile': 'uniform', 'velocity': [1.0, 0.0, 0.0]}}]",
+    "    ",
+    "    # Test rejection cases",
+    "    import pytest",
+    "    with pytest.raises(ValueError, match='Open boundary faces are deferred'):",
+    "        _hawa_spec_patches({'patches': [{'id': 'out', 'face': 'x+', 'condition': {'type': 'open'}}]})",
+    "    with pytest.raises(ValueError, match='Mapped and neutral velocity profiles are unsupported'):",
+    "        _hawa_spec_patches({'patches': [{'id': 'out', 'face': 'x+', 'condition': {'type': 'velocity', 'profile': 'mapped'}}]})",
+    "    ",
+    "    # Test optional fields",
+    "    out2 = _hawa_spec_patches({'patches': [{'id': 'wall1', 'face': 'y+', 'condition': {'type': 'wall', 'pressure_pa': 101325, 'profile_axis': 2}}]})",
+    "    assert out2[0]['condition']['pressure_pa'] == pytest.approx(101325.0)",
+    "    assert out2[0]['condition']['profile_axis'] == 2"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_hawa_spec_patches",
+    "state": "passed",
+    "timestamp": 1795828843826,
+    "sourceHash": "sha256:2fa93e23487dc91a9a1b6a726444bc495d37f39e65281dfc8fdca0bb7b6de445",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 11,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude"
+  ],
+  "code": [
+    "def _hawa_spec_patches(bset: Dict[str, Any]) -> List[Dict[str, Any]]:",
+    "    result = []",
+    "    for patch in bset.get('patches', []):",
+    "        cond = patch.get('condition', {})",
+    "        ctype = cond.get('type')",
+    "        if ctype == 'open':",
+    "            raise ValueError('Open boundary faces are deferred; use velocity, pressure, wall, slip, or periodic')",
+    "        profile = cond.get('profile')",
+    "        if profile in ('mapped', 'neutral'):",
+    "            raise ValueError('Mapped and neutral velocity profiles are unsupported in OpenFOAM handoff')",
+    "        cleaned = {'type': ctype, 'profile': cond.get('profile', 'uniform')}",
+    "        if 'velocity' in cond:",
+    "            cleaned['velocity'] = [float(v) for v in cond['velocity']]",
+    "        if 'pressure_pa' in cond:",
+    "            cleaned['pressure_pa'] = float(cond['pressure_pa'])",
+    "        if 'profile_axis' in cond:",
+    "            cleaned['profile_axis'] = int(cond['profile_axis'])",
+    "        result.append({'id': patch['id'], 'face': patch['face'], 'condition': cleaned})",
+    "    return result"
+  ]
+}

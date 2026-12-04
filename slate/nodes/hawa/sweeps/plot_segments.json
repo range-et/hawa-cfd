@@ -1,0 +1,103 @@
+{
+  "slate": 3,
+  "name": "plot_segments",
+  "language": "python",
+  "intent": "Extract contiguous usable coefficient plot segments, splitting on unusable candidates.",
+  "contract": "Candidate and _completed_result are ALREADY in scope (do NOT import). If kind not in ('cl_alpha', 'cd_alpha', 'cl_cd'): raise ValueError('Plot must be cl_alpha, cd_alpha or cl_cd'). Build segments, segment = [], []. For record in records: candidate = record['candidate']; usable = record['state'] == 'completed'; result = record.get('result'); if usable: try Candidate.model_validate(candidate), check type(record['generation']) is int and record['generation'] >= 0 else ValueError('Invalid record generation'), state, _ = _completed_result(result, candidate, record['generation']), usable = state == 'completed' except (ValueError, TypeError, KeyError): usable = False. If not usable: if segment: segments.append(segment); segment = []; continue. Extract coefficient = result['coefficients']; x = coefficient['CD'] if kind == 'cl_cd' else candidate['angle_deg']; y = coefficient['CD'] if kind == 'cd_alpha' else coefficient['CL']; segment.append(dict(x=x, y=y, candidate=deepcopy(candidate), identity=deepcopy(result['identity']))). If segment: segments.append(segment). Return segments. Keep <= 28 lines, test_plot_segments <= 18 lines.",
+  "context": [
+    "hawa/sweeps/Candidate",
+    "hawa/sweeps/_completed_result"
+  ],
+  "cases": [
+    {
+      "code": "c0 = {'candidate_id': 'c0', 'angle_deg': 2.0, 'speed_m_s': 3.0, 'geometry_hash': 'g0', 'case_hash': 'h0'}\nr0 = {'identity': {'candidate_id': 'c0', 'generation': 0, 'geometry_hash': 'g0', 'case_hash': 'h0'}, 'quality': 'accepted', 'window_valid': True, 'stationarity_passed': True, 'coefficients': {'CL': 1.5, 'CD': 0.2}}\nrecs = [{'candidate': c0, 'generation': 0, 'state': 'completed', 'result': r0}, {'candidate': c0, 'generation': 0, 'state': 'failed', 'result': None}, {'candidate': c0, 'generation': 0, 'state': 'completed', 'result': r0}]\nsegs = plot_segments(recs, 'cl_alpha')\nassert len(segs) == 2 and segs[0][0]['y'] == 1.5"
+    }
+  ],
+  "check": [
+    "def test_plot_segments():",
+    "    c0 = {'candidate_id': 'c0', 'angle_deg': 2.0, 'speed_m_s': 3.0, 'geometry_hash': 'g0', 'case_hash': 'h0'}",
+    "    r0 = {'identity': {'candidate_id': 'c0', 'generation': 0, 'geometry_hash': 'g0', 'case_hash': 'h0'}, ",
+    "          'quality': 'accepted', 'window_valid': True, 'stationarity_passed': True, ",
+    "          'coefficients': {'CL': 1.5, 'CD': 0.2}}",
+    "    recs = [{'candidate': c0, 'generation': 0, 'state': 'completed', 'result': r0},",
+    "            {'candidate': c0, 'generation': 0, 'state': 'failed', 'result': None},",
+    "            {'candidate': c0, 'generation': 0, 'state': 'completed', 'result': r0}]",
+    "    segs = plot_segments(recs, 'cl_alpha')",
+    "    assert len(segs) == 2",
+    "    assert len(segs[0]) == 1 and len(segs[1]) == 1",
+    "    assert segs[0][0]['y'] == pytest.approx(1.5)",
+    "    assert segs[1][0]['y'] == pytest.approx(1.5)",
+    "    assert segs[0][0]['x'] == pytest.approx(2.0)",
+    "    assert segs[1][0]['x'] == pytest.approx(2.0)",
+    "    ",
+    "    # Test invalid kind",
+    "    try:",
+    "        plot_segments([], 'invalid_kind')",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as e:",
+    "        assert str(e) == 'Plot must be cl_alpha, cd_alpha or cl_cd'"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/plot_segments",
+    "state": "passed",
+    "timestamp": 1795801872995,
+    "sourceHash": "sha256:b1803d6fb0653e5c15f1e49acdca3cee06c05b37505edd1d746631cb9b9464db",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 11,
+  "imports": [
+    "from __future__ import annotations",
+    "from copy import deepcopy",
+    "from typing import Any, Dict, List"
+  ],
+  "uses": [
+    "hawa/sweeps/Candidate",
+    "hawa/sweeps/_completed_result"
+  ],
+  "code": [
+    "def plot_segments(records: Any, kind: str = 'cl_alpha') -> List[List[Dict[str, Any]]]:",
+    "    if kind not in ('cl_alpha', 'cd_alpha', 'cl_cd'):",
+    "        raise ValueError('Plot must be cl_alpha, cd_alpha or cl_cd')",
+    "    ",
+    "    segments: List[List[Dict[str, Any]]] = []",
+    "    segment: List[Dict[str, Any]] = []",
+    "    ",
+    "    for record in records:",
+    "        candidate = record['candidate']",
+    "        usable = record['state'] == 'completed'",
+    "        result = record.get('result')",
+    "        ",
+    "        if usable:",
+    "            try:",
+    "                Candidate.model_validate(candidate)",
+    "                if not (isinstance(record['generation'], int) and record['generation'] >= 0):",
+    "                    raise ValueError('Invalid record generation')",
+    "                state, _ = _completed_result(result, candidate, record['generation'])",
+    "                usable = state == 'completed'",
+    "            except (ValueError, TypeError, KeyError):",
+    "                usable = False",
+    "        ",
+    "        if not usable:",
+    "            if segment:",
+    "                segments.append(segment)",
+    "                segment = []",
+    "            continue",
+    "        ",
+    "        coefficient = result['coefficients']",
+    "        x = coefficient['CD'] if kind == 'cl_cd' else candidate['angle_deg']",
+    "        y = coefficient['CD'] if kind == 'cd_alpha' else coefficient['CL']",
+    "        segment.append(dict(x=x, y=y, candidate=deepcopy(candidate), identity=deepcopy(result['identity'])))",
+    "    ",
+    "    if segment:",
+    "        segments.append(segment)",
+    "    ",
+    "    return segments"
+  ]
+}

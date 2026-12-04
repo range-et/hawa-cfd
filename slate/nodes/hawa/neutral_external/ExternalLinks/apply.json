@@ -1,0 +1,89 @@
+{
+  "slate": 3,
+  "name": "apply",
+  "language": "python",
+  "classOwner": "hawa/neutral_external/ExternalLinks",
+  "intent": "Evaluate mapped boundaries, apply exterior link reconstruction and FD regularization, and record mass budget report.",
+  "contract": "_reconstruct_links and _regularize_exterior are sibling methods on self. Set f = self.f; out = f.f.reshape(19, -1); mapped_pressure = None. If self.mapped is not None: velocity, pressure = self.mapped.at(float(f.units.convert_time_to_pu(f.i + 1))); self.velocity = f.units.convert_velocity_to_lu(velocity); mapped_pressure = f.units.convert_pressure_to_lu(pressure) / f.stencil.cs ** 2. Call target_u, target_delta, incoming, exchange = self._reconstruct_links(f, out, mapped_pressure); nodal_exchange = self._regularize_exterior(f, out, target_u, target_delta, mapped_pressure); exchange = exchange + nodal_exchange; f.f[:, f.solid] = 0; fluid = ~f.solid; storage = (f.f[:, fluid] - self.saved[:, fluid.reshape(-1)]).sum(0).sum(); values = torch.stack((incoming, exchange, storage, storage - exchange)).detach().cpu().tolist(); self.report.update(incoming_open_links=int(values[0]), external_mass_exchange_lu=values[1], fluid_storage_change_lu=values[2], mass_budget_residual_lu=values[3], regularized_exterior_nodes=len(self.fd_nodes), nodal_mass_exchange_lu=float(nodal_exchange.detach().cpu())). Keep <= 19 lines.",
+  "context": [
+    "hawa/neutral_external/ExternalLinks/_reconstruct_links",
+    "hawa/neutral_external/ExternalLinks/_regularize_exterior"
+  ],
+  "cases": [
+    {
+      "code": "import types, torch\nel = object.__new__(ExternalLinks); el.mapped = None; el.fd_nodes = torch.tensor([0]); el.report = {}\nel.saved = torch.zeros((19, 8)); el.f = types.SimpleNamespace(i=0, f=torch.ones((19, 2, 2, 2)), solid=torch.zeros((2, 2, 2), dtype=torch.bool))\nel._reconstruct_links = lambda f, out, mp: (None, None, torch.tensor(1.0), torch.tensor(2.0))\nel._regularize_exterior = lambda f, out, tu, td, mp: torch.tensor(0.5)\nel.apply()\nassert el.report['incoming_open_links'] == 1 and el.report['external_mass_exchange_lu'] == 2.5 and el.report['fluid_storage_change_lu'] == 152.0"
+    }
+  ],
+  "check": [
+    "import types",
+    "import torch",
+    "import pytest",
+    "",
+    "def test_apply():",
+    "    el = object.__new__(ExternalLinks)",
+    "    el.mapped = None",
+    "    el.fd_nodes = torch.tensor([0])",
+    "    el.report = {}",
+    "    el.saved = torch.zeros((19, 8))",
+    "    el.f = types.SimpleNamespace(",
+    "        i=0,",
+    "        f=torch.ones((19, 2, 2, 2)),",
+    "        solid=torch.zeros((2, 2, 2), dtype=torch.bool)",
+    "    )",
+    "    el._reconstruct_links = lambda f, out, mp: (None, None, torch.tensor(1.0), torch.tensor(2.0))",
+    "    el._regularize_exterior = lambda f, out, tu, td, mp: torch.tensor(0.5)",
+    "    el.apply()",
+    "    assert el.report['incoming_open_links'] == 1",
+    "    assert el.report['external_mass_exchange_lu'] == pytest.approx(2.5)",
+    "    assert el.report['fluid_storage_change_lu'] == pytest.approx(152.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral_external/ExternalLinks/apply",
+    "state": "passed",
+    "timestamp": 1796289794284,
+    "sourceHash": "sha256:f213ac1fb5fc600fa1ad3967f90b2b64ece1dca92bfd806641df85ed2bb02206",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/neutral_external/ExternalLinks/_reconstruct_links",
+    "hawa/neutral_external/ExternalLinks/_regularize_exterior"
+  ],
+  "code": [
+    "def apply(self) -> None:",
+    "    f = self.f",
+    "    out = f.f.reshape(19, -1)",
+    "    mapped_pressure = None",
+    "    if self.mapped is not None:",
+    "        velocity, pressure = self.mapped.at(float(f.units.convert_time_to_pu(f.i + 1)))",
+    "        self.velocity = f.units.convert_velocity_to_lu(velocity)",
+    "        mapped_pressure = f.units.convert_pressure_to_lu(pressure) / f.stencil.cs ** 2",
+    "    target_u, target_delta, incoming, exchange = self._reconstruct_links(f, out, mapped_pressure)",
+    "    nodal_exchange = self._regularize_exterior(f, out, target_u, target_delta, mapped_pressure)",
+    "    exchange = exchange + nodal_exchange",
+    "    f.f[:, f.solid] = 0",
+    "    fluid = ~f.solid",
+    "    storage = (f.f[:, fluid] - self.saved[:, fluid.reshape(-1)]).sum(0).sum()",
+    "    values = torch.stack((incoming, exchange, storage, storage - exchange)).detach().cpu().tolist()",
+    "    self.report.update(",
+    "        incoming_open_links=int(values[0]),",
+    "        external_mass_exchange_lu=values[1],",
+    "        fluid_storage_change_lu=values[2],",
+    "        mass_budget_residual_lu=values[3],",
+    "        regularized_exterior_nodes=len(self.fd_nodes),",
+    "        nodal_mass_exchange_lu=float(nodal_exchange.detach().cpu())",
+    "    )"
+  ]
+}

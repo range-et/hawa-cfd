@@ -1,0 +1,66 @@
+{
+  "slate": 3,
+  "name": "axes",
+  "language": "python",
+  "classOwner": "hawa/measurements/References",
+  "intent": "Verify drag and lift axes are perpendicular unit vectors and dynamic pressure products are positive finite.",
+  "contract": "unit_vector is ALREADY in scope (do NOT import it). Use `@model_validator(mode='after')`. Call drag = unit_vector(self.drag_axis_world), lift = unit_vector(self.lift_axis_world); if abs(float(drag @ lift)) > 1e-10: raise ValueError('Drag and lift axes must be perpendicular'). Compute q = 0.5 * self.density_kg_m3 * self.speed_m_s * self.speed_m_s; products = np.asarray([q, q * self.area_m2, q * self.area_m2 * self.chord_m]); if not np.isfinite(products).all() or np.any(products <= 0): raise ValueError('Reference products must be finite and nonzero'). Return self. Keep <= 14 lines; start ### Unit Check directly with `def test_axes() -> None:` (<= 15 lines, import pytest inside test).",
+  "context": [
+    "hawa/measurements/unit_vector"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nr = References(density_kg_m3=1.2, speed_m_s=10.0, area_m2=1.0, chord_m=1.0, pressure_pa=0.0, drag_axis_world=[1.0, 0.0, 0.0], lift_axis_world=[0.0, 0.0, 1.0])\nassert r.speed_m_s == 10.0\nwith pytest.raises(ValueError, match='perpendicular'):\n    References(density_kg_m3=1.2, speed_m_s=10.0, area_m2=1.0, chord_m=1.0, pressure_pa=0.0, drag_axis_world=[1.0, 0.0, 0.0], lift_axis_world=[1.0, 0.0, 0.0])"
+    }
+  ],
+  "check": [
+    "def test_axes() -> None:",
+    "    import pytest",
+    "    r = References(",
+    "        density_kg_m3=1.2, speed_m_s=10.0, area_m2=1.0, chord_m=1.0,",
+    "        pressure_pa=0.0, drag_axis_world=[1.0, 0.0, 0.0], lift_axis_world=[0.0, 0.0, 1.0]",
+    "    )",
+    "    assert r.speed_m_s == pytest.approx(10.0)",
+    "    with pytest.raises(ValueError, match='perpendicular'):",
+    "        References(",
+    "            density_kg_m3=1.2, speed_m_s=10.0, area_m2=1.0, chord_m=1.0,",
+    "            pressure_pa=0.0, drag_axis_world=[1.0, 0.0, 0.0], lift_axis_world=[1.0, 0.0, 0.0]",
+    "        )"
+  ],
+  "verification": {
+    "nodeId": "hawa/measurements/References/axes",
+    "state": "passed",
+    "timestamp": 1795801926436,
+    "sourceHash": "sha256:c13b5696a14616374c2da7e132d52c11a1661f619df21c492eabd26a6f7e20f2",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import numpy as np",
+    "from pydantic import model_validator"
+  ],
+  "uses": [
+    "hawa/measurements/unit_vector"
+  ],
+  "code": [
+    "@model_validator(mode='after')",
+    "def axes(self) -> References:",
+    "    drag = unit_vector(self.drag_axis_world)",
+    "    lift = unit_vector(self.lift_axis_world)",
+    "    if abs(float(drag @ lift)) > 1e-10:",
+    "        raise ValueError('Drag and lift axes must be perpendicular')",
+    "    q = 0.5 * self.density_kg_m3 * self.speed_m_s * self.speed_m_s",
+    "    products = np.asarray([q, q * self.area_m2, q * self.area_m2 * self.chord_m])",
+    "    if not np.isfinite(products).all() or np.any(products <= 0):",
+    "        raise ValueError('Reference products must be finite and nonzero')",
+    "    return self"
+  ]
+}

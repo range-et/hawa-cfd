@@ -1,0 +1,80 @@
+{
+  "slate": 3,
+  "name": "_dispatch_export",
+  "language": "python",
+  "intent": "Export session fields to CSV (delegated) or atomic fsynced compressed NPZ.",
+  "contract": "If `request.get('format', 'npz') != 'npz'`: lazily `from hawa.exports import export_csv; return export_csv(session, request)`. Set `path = Path(request['path'])`; `path.parent.mkdir(parents=True, exist_ok=True)`. Under `with session.lock:`: `arrays = session.fields()`; `metadata = np.array(json.dumps({'case': session.spec, 'quality': session.quality, 'iteration': session.flow.i, 'time': session.flow.units.convert_time_to_pu(session.flow.i)}))`. Set `temporary = None`; in `try:` open `with tempfile.NamedTemporaryFile(mode='wb', dir=path.parent, prefix='.hawa-export.', suffix='.tmp', delete=False) as out:`: `temporary = Path(out.name)`; `np.savez_compressed(out, **arrays, metadata=metadata)`; `out.flush()`; `os.fsync(out.fileno())`; outside `with`, call `os.replace(temporary, path)`; in `finally: if temporary is not None: temporary.unlink(missing_ok=True)`. Return `{'path': str(path)}`. Keep <= 24 lines; in test__dispatch_export() use ONLY these exact 5 lines: `import tempfile, pathlib, threading, types, numpy as np\nwith tempfile.TemporaryDirectory() as td:\n    out_file = str(pathlib.Path(td) / 'export.npz')\n    s = types.SimpleNamespace(lock=threading.RLock(), fields=lambda: {'pressure': np.zeros((2, 2))}, spec={}, quality={}, flow=types.SimpleNamespace(i=0, units=types.SimpleNamespace(convert_time_to_pu=lambda n: 0.0)))\n    assert _dispatch_export(s, {'path': out_file}) == {'path': out_file} and pathlib.Path(out_file).is_file()`.",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/Session"
+  ],
+  "cases": [
+    {
+      "code": "import tempfile, pathlib\ns = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'out.npz'\n    assert _dispatch_export(s, {'path': str(p)}) == {'path': str(p)} and p.exists()"
+    }
+  ],
+  "check": [
+    "def test__dispatch_export():",
+    "    import tempfile, pathlib, threading, types, numpy as np",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        out_file = str(pathlib.Path(td) / 'export.npz')",
+    "        s = types.SimpleNamespace(lock=threading.RLock(), fields=lambda: {'pressure': np.zeros((2, 2))}, spec={}, quality={}, flow=types.SimpleNamespace(i=0, units=types.SimpleNamespace(convert_time_to_pu=lambda n: 0.0)))",
+    "        assert _dispatch_export(s, {'path': out_file}) == {'path': out_file} and pathlib.Path(out_file).is_file()"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/_dispatch_export",
+    "state": "passed",
+    "timestamp": 1796163040941,
+    "sourceHash": "sha256:730374769e65320f6405bcb07eabd8c29f436e6789399eeeead734cb6ec97217",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 22,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import json",
+    "import os",
+    "import tempfile",
+    "from pathlib import Path",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/Session"
+  ],
+  "code": [
+    "def _dispatch_export(session: Any, request: Any) -> Dict[str, Any]:",
+    "    if request.get('format', 'npz') != 'npz':",
+    "        from hawa.exports import export_csv",
+    "        return export_csv(session, request)",
+    "    path = Path(request['path'])",
+    "    path.parent.mkdir(parents=True, exist_ok=True)",
+    "    with session.lock:",
+    "        arrays = session.fields()",
+    "        metadata = np.array(json.dumps({",
+    "            'case': session.spec,",
+    "            'quality': session.quality,",
+    "            'iteration': session.flow.i,",
+    "            'time': session.flow.units.convert_time_to_pu(session.flow.i)",
+    "        }))",
+    "    temporary = None",
+    "    try:",
+    "        with tempfile.NamedTemporaryFile(mode='wb', dir=path.parent, prefix='.hawa-export.', suffix='.tmp', delete=False) as out:",
+    "            temporary = Path(out.name)",
+    "            np.savez_compressed(out, **arrays, metadata=metadata)",
+    "            out.flush()",
+    "            os.fsync(out.fileno())",
+    "        os.replace(temporary, path)",
+    "    finally:",
+    "        if temporary is not None:",
+    "            temporary.unlink(missing_ok=True)",
+    "    return {'path': str(path)}"
+  ]
+}

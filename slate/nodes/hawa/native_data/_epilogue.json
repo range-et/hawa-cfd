@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "_epilogue",
+  "language": "python",
+  "kind": "epilogue",
+  "intent": "Re-export frozen, context, and save aliases without triggering workspace-wide auto-import collisions.",
+  "contract": "Expose frozen = _freeze_json, context = _validate_context, save = _save_archive.",
+  "context": [
+    "hawa/native_data/_freeze_json",
+    "hawa/native_data/_validate_context",
+    "hawa/native_data/_save_archive"
+  ],
+  "locked": true,
+  "imports": [],
+  "uses": [
+    "hawa/native_data/_freeze_json",
+    "hawa/native_data/_validate_context",
+    "hawa/native_data/_save_archive"
+  ],
+  "code": [
+    "frozen = _freeze_json",
+    "context = _validate_context",
+    "save = _save_archive"
+  ],
+  "order": 11
+}

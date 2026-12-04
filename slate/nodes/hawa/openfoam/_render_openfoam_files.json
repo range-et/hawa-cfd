@@ -1,0 +1,66 @@
+{
+  "slate": 3,
+  "name": "_render_openfoam_files",
+  "language": "python",
+  "intent": "Assemble complete nine-file OpenFOAM v2606 dictionary and field map from a validated bundle.",
+  "contract": "_render_boundary_blocks, _render_mesh_and_fields, and _render_solver_dicts are ALREADY in scope. Call `bm, ub, pb = _render_boundary_blocks(bundle); return {**_render_mesh_and_fields(bundle, bm, ub, pb), **_render_solver_dicts(bundle)}`. Keep <= 6 lines. In test__render_openfoam_files(), check ONLY `len(out) == 9` and key existence (e.g. `'system/blockMeshDict' in out and 'system/probes' in out`) — NEVER assert exact hardcoded indentation strings inside the test! Keep <= 14 lines.",
+  "context": [
+    "hawa/openfoam/_render_boundary_blocks",
+    "hawa/openfoam/_render_mesh_and_fields",
+    "hawa/openfoam/_render_solver_dicts"
+  ],
+  "cases": [
+    {
+      "code": "p = lambda f, t: {'face': f, 'condition': {'type': t, 'velocity': [0.0,0.0,0.0]}}\nb = {'domain_origin_m': [0.0,0.0,0.0], 'domain_size_m': [1.0,1.0,0.1], 'dimensions': 2, 'density_kg_m3': 1.0, 'kinematic_viscosity_m2_s': 0.1, 'initial_velocity_m_s': [0.0,0.0,0.0], 'pressure_reference_pa': 0.0, 'probes':[{'id':'p0','location_m':[0.5,0.5,0.05]}], 'mesh': {'cells': [2,2,1], 'solver':'simpleFoam', 'max_iterations':10, 'delta_t':1.0, 'residual_tolerance':1e-7, 'p_ref_cell':0}, 'boundaries': [p('x-','wall'), p('x+','wall'), p('y-','wall'), p('y+','wall'), p('z-','periodic'), p('z+','periodic')]}\nassert len(_render_openfoam_files(b)) == 9"
+    }
+  ],
+  "check": [
+    "def test__render_openfoam_files():",
+    "    p = lambda f, t: {'face': f, 'condition': {'type': t, 'velocity': [0.0,0.0,0.0]}}",
+    "    b = {",
+    "        'domain_origin_m': [0.0,0.0,0.0],",
+    "        'domain_size_m': [1.0,1.0,0.1],",
+    "        'dimensions': 2,",
+    "        'density_kg_m3': 1.0,",
+    "        'kinematic_viscosity_m2_s': 0.1,",
+    "        'initial_velocity_m_s': [0.0,0.0,0.0],",
+    "        'pressure_reference_pa': 0.0,",
+    "        'probes':[{'id':'p0','location_m':[0.5,0.5,0.05]}],",
+    "        'mesh': {'cells': [2,2,1], 'solver':'simpleFoam', 'max_iterations':10, 'delta_t':1.0, 'residual_tolerance':1e-7, 'p_ref_cell':0},",
+    "        'boundaries': [p('x-','wall'), p('x+','wall'), p('y-','wall'), p('y+','wall'), p('z-','periodic'), p('z+','periodic')]",
+    "    }",
+    "    out = _render_openfoam_files(b)",
+    "    assert len(out) == 9",
+    "    assert 'system/blockMeshDict' in out",
+    "    assert 'system/probes' in out"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_render_openfoam_files",
+    "state": "passed",
+    "timestamp": 1795830537161,
+    "sourceHash": "sha256:c8d968cb4f3a811b1aca3db03b0c47ee9cf86510ae812ba9b7879fb0da22bb59",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 21,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/openfoam/_render_boundary_blocks",
+    "hawa/openfoam/_render_mesh_and_fields",
+    "hawa/openfoam/_render_solver_dicts"
+  ],
+  "code": [
+    "def _render_openfoam_files(bundle: Dict[str, Any]) -> Dict[str, str]:",
+    "    bm, ub, pb = _render_boundary_blocks(bundle)",
+    "    return {**_render_mesh_and_fields(bundle, bm, ub, pb), **_render_solver_dicts(bundle)}"
+  ]
+}

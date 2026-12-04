@@ -1,0 +1,53 @@
+{
+  "slate": 3,
+  "name": "control",
+  "language": "python",
+  "classOwner": "hawa/stationary_study/StationaryStudyJob",
+  "intent": "Delegate job control action and release retained study frames immediately on close.",
+  "contract": "Under `with self.condition:`: `super().control(action)`; `if action == 'close': self._release_frames()`. Keep <= 6 lines.",
+  "context": [
+    "hawa/stationary_study/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "j = StationaryStudyJob({'operating_points': [{'angle_deg': 0.0, 'speed_m_s': 1.0}]}); j.details['a'] = 1\nj.control('close')\nassert j.disposed and j.details == {}"
+    }
+  ],
+  "check": [
+    "def test_control():",
+    "    j = StationaryStudyJob({'operating_points': [{'angle_deg': 0.0, 'speed_m_s': 1.0}]})",
+    "    j.details['a'] = 1",
+    "    j.control('close')",
+    "    assert j.disposed",
+    "    assert j.details == {}"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_study/StationaryStudyJob/control",
+    "state": "passed",
+    "timestamp": 1796164393438,
+    "sourceHash": "sha256:73888ae10df2581d909a206cf4a18850283552b9f1dd1f8d2d6dfc77d0be0efb",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "uses": [
+    "hawa/stationary_study/_prelude"
+  ],
+  "code": [
+    "def control(self, action: Any) -> None:",
+    "    with self.condition:",
+    "        super().control(action)",
+    "        if action == 'close':",
+    "            self._release_frames()"
+  ]
+}

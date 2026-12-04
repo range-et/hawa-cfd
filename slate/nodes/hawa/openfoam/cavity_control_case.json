@@ -1,0 +1,64 @@
+{
+  "slate": 3,
+  "name": "cavity_control_case",
+  "language": "python",
+  "intent": "Build matched Hawa Cavity2D config and OpenFOAM bundle (Example 06 control).",
+  "contract": "_cavity_bundle and validate_bundle are ALREADY in scope (do NOT import). Check `if type(n) is not int or n < 16: raise ValueError('n must be an integer >= 16')`; `if reynolds <= 0 or mach <= 0: raise ValueError('reynolds and mach must be positive')`. Set `bundle = _cavity_bundle(n, reynolds); validate_bundle(bundle); return {'resolution': n, 'reynolds_number': float(reynolds), 'mach_number': float(mach)}, bundle`. Keep <= 12 lines; test <= 12 lines.",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_cavity_bundle",
+    "hawa/openfoam/validate_bundle"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nhc, b = cavity_control_case(16, reynolds=10.0, mach=0.05)\nassert hc['resolution'] == 16 and len(b['probes']) == 7\nwith pytest.raises(ValueError, match='integer >= 16'):\n    cavity_control_case(True)"
+    }
+  ],
+  "check": [
+    "def test_cavity_control_case():",
+    "    hc, b = cavity_control_case(16, reynolds=10.0, mach=0.05)",
+    "    assert hc['resolution'] == 16 and len(b['probes']) == 7",
+    "    assert hc['reynolds_number'] == pytest.approx(10.0)",
+    "    assert hc['mach_number'] == pytest.approx(0.05)",
+    "    with pytest.raises(ValueError, match='integer >= 16'):",
+    "        cavity_control_case(True)",
+    "    with pytest.raises(ValueError, match='must be positive'):",
+    "        cavity_control_case(32, reynolds=-1.0, mach=0.05)",
+    "    with pytest.raises(ValueError, match='must be positive'):",
+    "        cavity_control_case(32, reynolds=10.0, mach=0.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/cavity_control_case",
+    "state": "passed",
+    "timestamp": 1795830347253,
+    "sourceHash": "sha256:39ce42281cfeb967696d092a121a4a9c8c0e9d0f0213c7fa57dc50c7d4bb50dd",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 14,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_cavity_bundle",
+    "hawa/openfoam/validate_bundle"
+  ],
+  "code": [
+    "def cavity_control_case(n: Any = 64, reynolds: float = 10.0, mach: float = 0.05) -> Tuple[Dict[str, Any], Dict[str, Any]]:",
+    "    if type(n) is not int or n < 16:",
+    "        raise ValueError('n must be an integer >= 16')",
+    "    if reynolds <= 0 or mach <= 0:",
+    "        raise ValueError('reynolds and mach must be positive')",
+    "    bundle = _cavity_bundle(n, reynolds)",
+    "    validate_bundle(bundle)",
+    "    return {'resolution': n, 'reynolds_number': float(reynolds), 'mach_number': float(mach)}, bundle"
+  ]
+}

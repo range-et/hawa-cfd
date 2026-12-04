@@ -1,0 +1,55 @@
+{
+  "slate": 3,
+  "name": "checkpoint",
+  "language": "python",
+  "classOwner": "hawa/sweep_executor/_Run",
+  "intent": "Worker-thread cooperative pause wait and cancellation check.",
+  "contract": "Under `with self.condition:`: `while self.paused and not self.cancelled: self.state = 'paused'; self.condition.wait()`; `if self.cancelled: return False`; `self.state = 'running'; return True`. Keep <= 10 lines. In test_checkpoint(), do NOT spawn blocking threads — test non-blocking `r.checkpoint() is True` then `r.cancelled = True; r.checkpoint() is False` directly; keep <= 10 lines.",
+  "context": [
+    "hawa/sweep_executor/_Run/__init__"
+  ],
+  "cases": [
+    {
+      "code": "r = _Run({}, 0)\nassert r.checkpoint() is True and r.state == 'running'\nr.cancelled = True; assert r.checkpoint() is False"
+    }
+  ],
+  "check": [
+    "def test_checkpoint():",
+    "    r = _Run({}, 0)",
+    "    assert r.checkpoint() is True and r.state == 'running'",
+    "    r.cancelled = True",
+    "    assert r.checkpoint() is False"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/_Run/checkpoint",
+    "state": "passed",
+    "timestamp": 1795828569752,
+    "sourceHash": "sha256:53903bf91d239c21cf78eaeaec7a524f8393be9ccae7ca376dea45941f30861d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/sweep_executor/_Run/__init__"
+  ],
+  "code": [
+    "def checkpoint(self) -> bool:",
+    "    with self.condition:",
+    "        while self.paused and not self.cancelled:",
+    "            self.state = 'paused'",
+    "            self.condition.wait()",
+    "        if self.cancelled:",
+    "            return False",
+    "        self.state = 'running'",
+    "        return True"
+  ]
+}

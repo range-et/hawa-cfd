@@ -1,0 +1,31 @@
+{
+  "slate": 3,
+  "name": "Identity",
+  "language": "python",
+  "kind": "class",
+  "intent": "Measurement result identity matching sweep-poll.schema.json.",
+  "contract": "Exact Identity fields matching sweeps.py.",
+  "context": [
+    "hawa/sweeps/_prelude",
+    "hawa/sweeps/Payload"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Optional",
+    "from pydantic import Field, StrictInt, StrictStr"
+  ],
+  "uses": [
+    "hawa/sweeps/_prelude",
+    "hawa/sweeps/Payload"
+  ],
+  "code": [
+    "class Identity(Payload):",
+    "    candidate_id: StrictStr = Field(min_length=1)",
+    "    generation: StrictInt = Field(ge=0)",
+    "    geometry_hash: StrictStr = Field(min_length=1)",
+    "    case_hash: StrictStr = Field(min_length=1)",
+    "    case_id: Optional[StrictStr] = Field(default=None, min_length=1)",
+    "    revision: Optional[StrictInt] = Field(default=None, ge=0)"
+  ],
+  "order": 3
+}

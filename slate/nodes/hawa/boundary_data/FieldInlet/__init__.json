@@ -1,0 +1,74 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/boundary_data/FieldInlet",
+  "intent": "Validate mapped boundary file, child Mach limit, and initialize EquilibriumBoundaryPU base.",
+  "contract": "read and grid_key are ALREADY in scope (do NOT import). Set ref = flow.spec['boundary_field']. Call times, velocity, meta = read(ref['path'], ref['sha256'], allow_wall_zero=bool(flow.spec.get('boundary_set'))). Check grid_key(flow.spec) == meta['grid'] else raise ValueError('Boundary grid mismatch'). Compute maximum = np.linalg.norm(velocity, axis=1).max() * flow.spec.get('mach', 0.05) / flow.spec['speed']; if maximum > 0.15: raise ValueError('Imported velocity exceeds child lattice Mach 0.15'). Set self.times = times, self.values = velocity, self.cached = None. Call super().__init__(flow.context, flow, mask, velocity[0][:, None]). Keep <= 14 lines; test___init__ <= 20 lines (use real 4x3x3 lt.TaylorGreenVortex + temp npz file inside test).",
+  "context": [
+    "hawa/boundary_data/read",
+    "hawa/boundary_data/grid_key"
+  ],
+  "cases": [
+    {
+      "code": "import hashlib, json, tempfile, pathlib, numpy as np, torch, lettuce as lt\nctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)\nflow = lt.TaylorGreenVortex(resolution=[4, 3, 3], context=ctx, reynolds_number=10, mach_number=0.05)\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'b.npz'; spec = {'shape': [4, 3, 3], 'dx': 0.5, 'speed': 10.0}\n    meta = {'schema': 'hawa-boundary-series-1', 'grid': grid_key(spec), 'quality': {'policy': 'hawa-low-mach-v1', 'transfer_eligible': True, 'status': 'within-tested-envelope'}}\n    np.savez_compressed(p, times=np.array([0.0, 2.0]), velocity=np.ones((2, 3, 3, 3), np.float32), metadata=np.array(json.dumps(meta)))\n    flow.spec = {**spec, 'boundary_field': {'path': str(p), 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()}}\n    mask = torch.zeros((4, 3, 3), dtype=torch.bool); mask[0, :, :] = True\n    fi = FieldInlet(flow, mask)\n    assert fi.cached is None and len(fi.times) == 2"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import hashlib, json, tempfile, pathlib, numpy as np, torch, lettuce as lt",
+    "    ctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)",
+    "    flow = lt.TaylorGreenVortex(resolution=[4, 3, 3], context=ctx, reynolds_number=10, mach_number=0.05)",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        p = pathlib.Path(td) / 'b.npz'",
+    "        spec = {'shape': [4, 3, 3], 'dx': 0.5, 'speed': 10.0}",
+    "        meta = {'schema': 'hawa-boundary-series-1', 'grid': grid_key(spec), 'quality': {'policy': 'hawa-low-mach-v1', 'transfer_eligible': True, 'status': 'within-tested-envelope'}}",
+    "        np.savez_compressed(p, times=np.array([0.0, 2.0]), velocity=np.ones((2, 3, 3, 3), np.float32), metadata=np.array(json.dumps(meta)))",
+    "        flow.spec = {**spec, 'boundary_field': {'path': str(p), 'sha256': hashlib.sha256(p.read_bytes()).hexdigest()}}",
+    "        mask = torch.zeros((4, 3, 3), dtype=torch.bool)",
+    "        mask[0, :, :] = True",
+    "        fi = FieldInlet(flow, mask)",
+    "        assert fi.cached is None",
+    "        assert len(fi.times) == 2",
+    "        assert np.allclose(fi.times, [0.0, 2.0])",
+    "        assert fi.values.shape == (2, 3, 3, 3)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_data/FieldInlet/__init__",
+    "state": "passed",
+    "timestamp": 1795803904736,
+    "sourceHash": "sha256:dc3b3035b1c126c19ab22798f179e4171334283732006a18760afdaf7d99101d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundary_data/read",
+    "hawa/boundary_data/grid_key"
+  ],
+  "code": [
+    "def __init__(self, flow: Any, mask: Any) -> None:",
+    "    ref = flow.spec['boundary_field']",
+    "    times, velocity, meta = read(ref['path'], ref['sha256'], allow_wall_zero=bool(flow.spec.get('boundary_set')))",
+    "    if grid_key(flow.spec) != meta['grid']:",
+    "        raise ValueError('Boundary grid mismatch')",
+    "    maximum = np.linalg.norm(velocity, axis=1).max() * flow.spec.get('mach', 0.05) / flow.spec['speed']",
+    "    if maximum > 0.15:",
+    "        raise ValueError('Imported velocity exceeds child lattice Mach 0.15')",
+    "    self.times = times",
+    "    self.values = velocity",
+    "    self.cached = None",
+    "    super().__init__(flow.context, flow, mask, velocity[0][:, None])"
+  ]
+}

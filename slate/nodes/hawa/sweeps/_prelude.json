@@ -1,0 +1,20 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "kind": "prelude",
+  "intent": "Enforce pinned pydantic runtime guard when hawa.sweeps loads.",
+  "contract": "Imports base typing/pydantic symbols and invokes require_pinned_pydantic() on import.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "from __future__ import annotations",
+    "from pydantic import BaseModel, ConfigDict",
+    "from hawa.motion import require_pinned_pydantic"
+  ],
+  "uses": [],
+  "code": [
+    "require_pinned_pydantic()"
+  ],
+  "order": 0
+}

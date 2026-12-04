@@ -1,0 +1,102 @@
+{
+  "slate": 3,
+  "name": "pose",
+  "language": "python",
+  "intent": "Compute rigid-body pivot, Rodrigues rotation matrix, linear velocity, and angular velocity at time t.",
+  "contract": "`_rodrigues` is ALREADY in scope (do NOT import it). Read `m = body.get('motion', {})`, `kind = m.get('type', 'fixed')`, `axis = np.asarray(m.get('axis', [1.0, 0.0, 0.0]), float); axis /= np.linalg.norm(axis)`, `ramp = float(m.get('ramp', 0.0))`, `t = max(0.0, float(time))`.\nIf `ramp > 0.0 and t < ramp`: `r = 0.5 * (1.0 - math.cos(math.pi * t / ramp))`; `dr = 0.5 * math.pi / ramp * math.sin(math.pi * t / ramp)`; `integral = 0.5 * (t - ramp / math.pi * math.sin(math.pi * t / ramp))` else `r = 1.0; dr = 0.0; integral = t - ramp / 2.0`.\nInitialize `displacement = np.zeros(3); velocity = np.zeros(3); angle = 0.0; omega = 0.0`:\n- `kind == 'translation'`: `displacement = axis * float(m.get('speed', 0.0)) * integral; velocity = axis * float(m.get('speed', 0.0)) * r`\n- `kind == 'rotation'`: `omega = float(m.get('rpm', 0.0)) * 2.0 * math.pi / 60.0; angle = omega * integral; omega *= r`\n- `kind == 'oscillation'`: `w = 2.0 * math.pi * float(m.get('frequency', 0.0)); phase = float(m.get('phase', 0.0)); a = float(m.get('amplitude', 0.0)); x = a * (math.sin(w * t + phase) - math.sin(phase)); v = a * w * math.cos(w * t + phase)`; if `m.get('mode', 'translation') == 'rotation'`: `angle = r * x; omega = dr * x + r * v` else: `displacement = axis * r * x; velocity = axis * (dr * x + r * v)`\nSet `rotation = _rodrigues(axis, angle)`.\nReturn `{'id': body['id'], 'time': t, 'pivot': (np.asarray(body['pivot']) + displacement).tolist(), 'rotation': rotation.tolist(), 'velocity': velocity.tolist(), 'omega': (axis * omega).tolist()}`.\nKeep `pose` <= 34 lines and `test_pose()` <= 10 lines.",
+  "context": [
+    "hawa/motion/_rodrigues"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\np = pose({'id': 'b', 'pivot': [0.0, 0.0, 0.0], 'motion': {'type': 'translation', 'axis': [2.0, 0.0, 0.0], 'speed': 3.0, 'ramp': 0.0}}, 2.0)\nassert p['pivot'] == pytest.approx([6.0, 0.0, 0.0]) and p['velocity'] == pytest.approx([3.0, 0.0, 0.0])"
+    }
+  ],
+  "check": [
+    "def test_pose():",
+    "    import pytest",
+    "    p = pose({'id': 'b', 'pivot': [0.0, 0.0, 0.0], 'motion': {'type': 'translation', 'axis': [2.0, 0.0, 0.0], 'speed': 3.0, 'ramp': 0.0}}, 2.0)",
+    "    assert p['pivot'] == pytest.approx([6.0, 0.0, 0.0]) and p['velocity'] == pytest.approx([3.0, 0.0, 0.0])"
+  ],
+  "verification": {
+    "nodeId": "hawa/motion/pose",
+    "state": "passed",
+    "timestamp": 1796166864687,
+    "sourceHash": "sha256:9cd5dc47f876806350f808924b3c17e68ae44c7022c876855e8f231e9c941beb",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 11,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/motion/_rodrigues"
+  ],
+  "code": [
+    "def pose(body: Dict[str, Any], time: float) -> Dict[str, Any]:",
+    "    import math",
+    "    import numpy as np",
+    "",
+    "    m = body.get('motion', {})",
+    "    kind = m.get('type', 'fixed')",
+    "    axis = np.asarray(m.get('axis', [1.0, 0.0, 0.0]), float)",
+    "    axis /= np.linalg.norm(axis)",
+    "    ramp = float(m.get('ramp', 0.0))",
+    "    t = max(0.0, float(time))",
+    "",
+    "    if ramp > 0.0 and t < ramp:",
+    "        r = 0.5 * (1.0 - math.cos(math.pi * t / ramp))",
+    "        dr = 0.5 * math.pi / ramp * math.sin(math.pi * t / ramp)",
+    "        integral = 0.5 * (t - ramp / math.pi * math.sin(math.pi * t / ramp))",
+    "    else:",
+    "        r = 1.0",
+    "        dr = 0.0",
+    "        integral = t - ramp / 2.0",
+    "",
+    "    displacement = np.zeros(3)",
+    "    velocity = np.zeros(3)",
+    "    angle = 0.0",
+    "    omega = 0.0",
+    "",
+    "    if kind == 'translation':",
+    "        speed = float(m.get('speed', 0.0))",
+    "        displacement = axis * speed * integral",
+    "        velocity = axis * speed * r",
+    "    elif kind == 'rotation':",
+    "        omega0 = float(m.get('rpm', 0.0)) * 2.0 * math.pi / 60.0",
+    "        angle = omega0 * integral",
+    "        omega = omega0 * r",
+    "    elif kind == 'oscillation':",
+    "        w = 2.0 * math.pi * float(m.get('frequency', 0.0))",
+    "        phase = float(m.get('phase', 0.0))",
+    "        a = float(m.get('amplitude', 0.0))",
+    "        x = a * (math.sin(w * t + phase) - math.sin(phase))",
+    "        v = a * w * math.cos(w * t + phase)",
+    "        if m.get('mode', 'translation') == 'rotation':",
+    "            angle = r * x",
+    "            omega = dr * x + r * v",
+    "        else:",
+    "            displacement = axis * r * x",
+    "            velocity = axis * (dr * x + r * v)",
+    "",
+    "    rotation = _rodrigues(axis, angle)",
+    "    return {",
+    "        'id': body['id'],",
+    "        'time': t,",
+    "        'pivot': (np.asarray(body['pivot']) + displacement).tolist(),",
+    "        'rotation': rotation.tolist(),",
+    "        'velocity': velocity.tolist(),",
+    "        'omega': (axis * omega).tolist()",
+    "    }"
+  ]
+}

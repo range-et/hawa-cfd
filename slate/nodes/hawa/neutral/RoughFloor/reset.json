@@ -1,0 +1,46 @@
+{
+  "slate": 3,
+  "name": "reset",
+  "language": "python",
+  "classOwner": "hawa/neutral/RoughFloor",
+  "intent": "Reset per-step rough-floor report and exponentially filtered wall velocity.",
+  "contract": "Set self.report = {}; self.filtered = None. Keep <= 3 lines.",
+  "cases": [
+    {
+      "code": "import torch\nrf = object.__new__(RoughFloor); rf.report = {'a': 1}; rf.filtered = torch.zeros(1); rf.reset()\nassert rf.report == {} and rf.filtered is None"
+    }
+  ],
+  "check": [
+    "def test_reset():",
+    "    import torch",
+    "    rf = object.__new__(RoughFloor)",
+    "    rf.report = {'a': 1}",
+    "    rf.filtered = torch.zeros(1)",
+    "    rf.reset()",
+    "    assert rf.report == {}",
+    "    assert rf.filtered is None"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/RoughFloor/reset",
+    "state": "passed",
+    "timestamp": 1795821848565,
+    "sourceHash": "sha256:b62e24c4589e2bbb9f7f41c73f3eee883ae882a56011d618b2e9f5f71838b660",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def reset(self) -> None:",
+    "    self.report = {}",
+    "    self.filtered = None"
+  ]
+}

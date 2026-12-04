@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "OpenFoamPayload",
+  "language": "python",
+  "kind": "class",
+  "intent": "Strict Pydantic base model forbidding extra fields, non-finite floats, and validating instances.",
+  "contract": "class OpenFoamPayload(Payload):",
+  "context": [
+    "hawa/openfoam/_prelude"
+  ],
+  "locked": true,
+  "imports": [
+    "from pydantic import ConfigDict",
+    "from hawa.motion import Payload"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude"
+  ],
+  "code": [
+    "class OpenFoamPayload(Payload):",
+    "    model_config = ConfigDict(extra=\"forbid\", allow_inf_nan=False, revalidate_instances=\"always\")"
+  ],
+  "order": 1
+}

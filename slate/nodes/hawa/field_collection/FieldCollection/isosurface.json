@@ -1,0 +1,106 @@
+{
+  "slate": 3,
+  "name": "isosurface",
+  "language": "python",
+  "classOwner": "hawa/field_collection/FieldCollection",
+  "intent": "Extract multi-domain composed isosurface on finest grid spacing with adaptive half-cell refinement.",
+  "contract": "Call _iso_classify_grid(...) directly as a local module global already in scope. Lazily import ONLY these 6 names from hawa.fields: 'from hawa.fields import CUBE, grid_lines, leaf, match_faces, march, uniform_cells'. Require np.isfinite(level) else raise ValueError('Level must be finite') (EXACT capital L: 'Level must be finite'!) and strict `type(stride) is int and 1 <= stride <= 16` else raise ValueError('Stride must be 1..16') (EXACT string: 'Stride must be 1..16'!). Compute domain union bounds in VIEW coordinates:\n  corners = []\n  for row in self.rows:\n      local = np.array(list(itertools.product(*[(0, n - 1) for n in row['shape']])))\n      world = row['origin'] + local @ row['basis'] * row['dx']\n      corners.extend((world - self.origin) @ self.basis.T / self.dx)\n  lo = np.min(corners, axis=0); hi = np.max(corners, axis=0)\n  h = min(row['dx'] for row in self.rows) / self.dx; budget = [0]; walls = []\n  for row in self.rows:\n      t = ((row['origin'] + row['blocked'] @ row['basis'] * row['dx'] - self.origin) @ self.basis.T / self.dx - lo) / h\n      walls.append((t[np.argsort(t[:, 0])] if len(t) else t, 0.5 * row['dx'] / self.dx / h * np.abs(row['basis'] @ self.basis.T).sum(axis=0)))\nDefine classify(ax): res = _iso_classify_grid(ax, lo, h, walls, self.sample, self.checkpoint, budget[0], 250000); budget[0] = res[4]; return res[:4].\nCRITICAL indentation for `def refine(ax, val, vld, cell, step, extra):` (runs for BOTH step==1 and step==0.5!):\n  if step == 0.5:\n      box = tuple(slice(i, i + 2) for i in cell); fluid = np.r_[val[box][vld[box]], extra or []]\n      if not len(fluid) or not fluid.min() <= level < fluid.max(): return None\n  sub_axes = [grid_lines(ax[k][cell[k]], ax[k][cell[k] + 1], step) for k in range(3)]\n  sub, ok, full, mixed = classify(sub_axes)\n  if step == 0.5:\n      ids = tuple((CUBE + cell).T); return leaf(sub_axes, match_faces(sub_axes, sub, val[ids], vld[ids]), ok)\n  return sub_axes, sub, full, mixed, lambda c, e: refine(sub_axes, sub, ok, c, 0.5, e)\nBuild axes = [grid_lines(0, e, stride) for e in np.maximum((hi - lo) / h, 1)]; values, valid, full, mixed = classify(axes); cubic = uniform_cells(axes); mesh = march(axes, values, level, full & cubic, mixed | ~cubic, lambda c, e: refine(axes, values, valid, c, 1 if stride > 1 else 0.5, e), 100000, self.checkpoint); mesh['vertices'] = (lo + np.asarray(mesh['vertices']).reshape(-1, 3) * h).tolist(); return dict(mesh, display_sampling=dict(spacing_m=h * stride * self.dx, samples=budget[0])). Keep <= 36 lines; keep test_isosurface <= 18 lines writing ONLY `import numpy as np` (and `import pytest` if needed) and calling `FieldCollection.lattice(...)`. Avoid naming any local variable 'grid'.",
+  "context": [
+    "hawa/field_collection/_prelude",
+    "hawa/field_collection/_iso_classify_grid",
+    "hawa/field_collection/FieldCollection/lattice",
+    "hawa/field_collection/FieldCollection/sample"
+  ],
+  "cases": [
+    {
+      "code": "import pytest, numpy as np\nx = np.indices((5, 5, 5))[0].astype(float)\nf = {'velocity': np.stack((x, x*0.0, x*0.0)), 'pressure': x, 'density': np.ones((5, 5, 5))}\nv = FieldCollection.lattice(f, {'case': {'dx': 1.0}}, 'pressure')\nm1 = v.isosurface(1.5, 1); m2 = v.isosurface(1.5, 2)\nassert len(m1['faces']) > 0 and len(m2['faces']) > 0 and m2['display_sampling']['samples'] == 27 and np.allclose(np.array(m2['vertices'])[:, 0], 1.5)\nwith pytest.raises(ValueError, match='^Level must be finite$'): v.isosurface(float('nan'), 1)\nwith pytest.raises(ValueError, match='^Stride must be 1\\.\\.16$'): v.isosurface(1.5, 0)"
+    }
+  ],
+  "check": [
+    "def test_isosurface():",
+    "    import numpy as np",
+    "    x = np.indices((5, 5, 5))[0].astype(float)",
+    "    f = {'velocity': np.stack((x, x*0.0, x*0.0)), 'pressure': x, 'density': np.ones((5, 5, 5))}",
+    "    v = FieldCollection.lattice(f, {'case': {'dx': 1.0}}, 'pressure')",
+    "    m1 = v.isosurface(1.5, 1)",
+    "    m2 = v.isosurface(1.5, 2)",
+    "    assert len(m1['faces']) > 0 and len(m2['faces']) > 0",
+    "    assert m2['display_sampling']['samples'] == 27",
+    "    assert np.allclose(np.array(m2['vertices'])[:, 0], 1.5)",
+    "    try:",
+    "        v.isosurface(float('nan'), 1)",
+    "        assert False",
+    "    except ValueError as e:",
+    "        assert str(e) == 'Level must be finite'",
+    "    try:",
+    "        v.isosurface(1.5, 0)",
+    "        assert False",
+    "    except ValueError as e:",
+    "        assert str(e) == 'Stride must be 1..16'"
+  ],
+  "verification": {
+    "nodeId": "hawa/field_collection/FieldCollection/isosurface",
+    "state": "passed",
+    "timestamp": 1795819597960,
+    "sourceHash": "sha256:22c010523307704dbb59e600efcd8cd6c67fb63b6dd3e57ca87951dd9ae344fc",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import itertools",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/field_collection/_prelude",
+    "hawa/field_collection/_iso_classify_grid",
+    "hawa/field_collection/FieldCollection/lattice",
+    "hawa/field_collection/FieldCollection/sample"
+  ],
+  "code": [
+    "def isosurface(self, level: Any, stride: Any) -> Dict[str, Any]:",
+    "    if not np.isfinite(level):",
+    "        raise ValueError('Level must be finite')",
+    "    if not (type(stride) is int and 1 <= stride <= 16):",
+    "        raise ValueError('Stride must be 1..16')",
+    "    from hawa.fields import CUBE, grid_lines, leaf, match_faces, march, uniform_cells",
+    "    corners = []",
+    "    for row in self.rows:",
+    "        local = np.array(list(itertools.product(*[(0, n - 1) for n in row['shape']])))",
+    "        world = row['origin'] + local @ row['basis'] * row['dx']",
+    "        corners.extend((world - self.origin) @ self.basis.T / self.dx)",
+    "    lo = np.min(corners, axis=0); hi = np.max(corners, axis=0)",
+    "    h = min(row['dx'] for row in self.rows) / self.dx; budget = [0]; walls = []",
+    "    for row in self.rows:",
+    "        t = ((row['origin'] + row['blocked'] @ row['basis'] * row['dx'] - self.origin) @ self.basis.T / self.dx - lo) / h",
+    "        walls.append((t[np.argsort(t[:, 0])] if len(t) else t, 0.5 * row['dx'] / self.dx / h * np.abs(row['basis'] @ self.basis.T).sum(axis=0)))",
+    "    def classify(ax):",
+    "        res = _iso_classify_grid(ax, lo, h, walls, self.sample, self.checkpoint, budget[0], 250000)",
+    "        budget[0] = res[4]; return res[:4]",
+    "    def refine(ax, val, vld, cell, step, extra):",
+    "        if step == 0.5:",
+    "            box = tuple(slice(i, i + 2) for i in cell)",
+    "            fluid = np.r_[val[box][vld[box]], extra or []]",
+    "            if not len(fluid) or not fluid.min() <= level < fluid.max(): return None",
+    "        sub_axes = [grid_lines(ax[k][cell[k]], ax[k][cell[k] + 1], step) for k in range(3)]",
+    "        sub, ok, full, mixed = classify(sub_axes)",
+    "        if step == 0.5:",
+    "            ids = tuple((CUBE + cell).T)",
+    "            return leaf(sub_axes, match_faces(sub_axes, sub, val[ids], vld[ids]), ok)",
+    "        return sub_axes, sub, full, mixed, lambda c, e: refine(sub_axes, sub, ok, c, 0.5, e)",
+    "    axes = [grid_lines(0, e, stride) for e in np.maximum((hi - lo) / h, 1)]",
+    "    values, valid, full, mixed = classify(axes)",
+    "    cubic = uniform_cells(axes)",
+    "    mesh = march(axes, values, level, full & cubic, mixed | ~cubic, lambda c, e: refine(axes, values, valid, c, 1 if stride > 1 else 0.5, e), 100000, self.checkpoint)",
+    "    mesh['vertices'] = (lo + np.asarray(mesh['vertices']).reshape(-1, 3) * h).tolist()",
+    "    return dict(mesh, display_sampling=dict(spacing_m=h * stride * self.dx, samples=budget[0]))"
+  ]
+}

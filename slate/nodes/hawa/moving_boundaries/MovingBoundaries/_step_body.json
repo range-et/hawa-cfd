@@ -1,0 +1,99 @@
+{
+  "slate": 3,
+  "name": "_step_body",
+  "language": "python",
+  "classOwner": "hawa/moving_boundaries/MovingBoundaries",
+  "intent": "Accumulate Bouzidi moving-wall bounce-back force, torque, gap flag, and post-stream population corrections for one body.",
+  "contract": "moving_reflection is ALREADY in scope. Read f = self.flow. Initialize force = self.impulses[k].clone(), torque = self.impulse_torques[k].clone(), corrections = [], gap = torch.zeros((), dtype=torch.bool, device=f.context.device). For direction, e in enumerate(f.stencil.e): skip direction == 0; let e = tuple(int(x) for x in e), op = int(f.stencil.opposite[direction]), link = (~f.solid) & torch.roll(mask, tuple(-x for x in e), (0, 1, 2)), ahead = torch.roll(sdf, tuple(-x for x in e), (0, 1, 2)), q = torch.clamp(sdf[link] / (sdf[link] - ahead[link]), 1e-4, 1.0), behind = torch.roll(f.solid, e, (0, 1, 2))[link]; gap |= ((q < 0.5) & behind).any(). Compute incoming = post[direction][link], opposite = post[op][link], back = torch.roll(post[direction], e, (0, 1, 2))[link], ev = self.tensor(e), position = self.points[link] + q[:, None] * ev * self.dx, wall = self.velocity(state, position) * self.dt / self.dx, dot = (wall * ev).sum(-1), w = float(f.stencil.w[direction]), reflected = moving_reflection(incoming, opposite, back, q, rho[link], dot, w), transfer = (incoming + reflected)[:, None] * ev + (reflected - incoming)[:, None] * wall; force += transfer.sum(0); torque += torch.linalg.cross((position - self.tensor(state['pivot'])) / self.dx, transfer, dim=-1).sum(0); corrections.append((op, link, reflected)). Return (force, torque, gap, corrections). Do NOT skip directions with `if not link.any(): continue` — append (op, link, reflected) for every nonzero direction so len(corrections) == 18. Keep <= 30 lines; keep test__step_body <= 20 lines using a real 8x8x8 lt.TaylorGreenVortex + MovingBoundaries(sim, spec) with sphere center=[3.14, 3.14, 3.14], radius=0.5 (NOT [0.4, 0.4, 0.4]!).",
+  "context": [
+    "hawa/moving_boundaries/moving_reflection"
+  ],
+  "cases": [
+    {
+      "code": "import torch, lettuce as lt\nctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)\nflow = lt.TaylorGreenVortex(resolution=[8, 8, 8], context=ctx, reynolds_number=10, mach_number=0.05)\nflow.solid = torch.zeros((8, 8, 8), dtype=torch.bool)\nsim = lt.Simulation(flow=flow, collision=lt.BGKCollision(flow.units.relaxation_parameter_lu), reporter=[])\nsim.no_collision_mask = torch.zeros((8, 8, 8), dtype=torch.long); sim.collision_index = 1; sim.post_boundaries = []\nspec = {'dx': 0.785, 'moving_bodies': [{'id': 'b1', 'pivot': [3.14, 3.14, 3.14], 'geometry': {'type': 'sphere', 'center': [3.14, 3.14, 3.14], 'radius': 0.5}}]}\nmb = MovingBoundaries(sim, spec)\nf, trq, g, corrs = mb._step_body(0, mb.distances[0], mb.masks[0], mb.poses[0], flow.f, flow.rho()[0])\nassert tuple(f.shape) == (3,) and tuple(trq.shape) == (3,) and not bool(g.cpu()) and len(corrs) == 18"
+    }
+  ],
+  "check": [
+    "def test__step_body():",
+    "    import torch, lettuce as lt",
+    "    ctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)",
+    "    flow = lt.TaylorGreenVortex(resolution=[8, 8, 8], context=ctx, reynolds_number=10, mach_number=0.05)",
+    "    flow.solid = torch.zeros((8, 8, 8), dtype=torch.bool)",
+    "    sim = lt.Simulation(flow=flow, collision=lt.BGKCollision(flow.units.relaxation_parameter_lu), reporter=[])",
+    "    sim.no_collision_mask = torch.zeros((8, 8, 8), dtype=torch.long)",
+    "    sim.collision_index = 1",
+    "    sim.post_boundaries = []",
+    "    spec = {",
+    "        'dx': 0.785,",
+    "        'moving_bodies': [{",
+    "            'id': 'b1',",
+    "            'pivot': [3.14, 3.14, 3.14],",
+    "            'geometry': {'type': 'sphere', 'center': [3.14, 3.14, 3.14], 'radius': 0.5}",
+    "        }]",
+    "    }",
+    "    mb = MovingBoundaries(sim, spec)",
+    "    f, trq, g, corrs = mb._step_body(0, mb.distances[0], mb.masks[0], mb.poses[0], flow.f, flow.rho()[0])",
+    "    assert tuple(f.shape) == (3,)",
+    "    assert tuple(trq.shape) == (3,)",
+    "    assert not bool(g.cpu())",
+    "    assert len(corrs) == 18"
+  ],
+  "verification": {
+    "nodeId": "hawa/moving_boundaries/MovingBoundaries/_step_body",
+    "state": "passed",
+    "timestamp": 1795800669960,
+    "sourceHash": "sha256:578bc9b146658fd087e5215b955e86d9045ff35d93adc02eceeaff76d469c518",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List, Tuple",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/moving_boundaries/moving_reflection"
+  ],
+  "code": [
+    "def _step_body(self, k: int, sdf: torch.Tensor, mask: torch.Tensor, state: Dict[str, Any], post: torch.Tensor, rho: torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor, torch.Tensor, List[Tuple[int, torch.Tensor, torch.Tensor]]]:",
+    "    f = self.flow",
+    "    force = self.impulses[k].clone()",
+    "    torque = self.impulse_torques[k].clone()",
+    "    corrections: List[Tuple[int, torch.Tensor, torch.Tensor]] = []",
+    "    gap = torch.zeros((), dtype=torch.bool, device=f.context.device)",
+    "    ",
+    "    for direction, e in enumerate(f.stencil.e):",
+    "        if direction == 0:",
+    "            continue",
+    "        e = tuple(int(x) for x in e)",
+    "        op = int(f.stencil.opposite[direction])",
+    "        link = (~f.solid) & torch.roll(mask, tuple(-x for x in e), (0, 1, 2))",
+    "        ahead = torch.roll(sdf, tuple(-x for x in e), (0, 1, 2))",
+    "        q = torch.clamp(sdf[link] / (sdf[link] - ahead[link]), 1e-4, 1.0)",
+    "        behind = torch.roll(f.solid, e, (0, 1, 2))[link]",
+    "        gap |= ((q < 0.5) & behind).any()",
+    "        ",
+    "        incoming = post[direction][link]",
+    "        opposite = post[op][link]",
+    "        back = torch.roll(post[direction], e, (0, 1, 2))[link]",
+    "        ev = self.tensor(e)",
+    "        position = self.points[link] + q[:, None] * ev * self.dx",
+    "        wall = self.velocity(state, position) * self.dt / self.dx",
+    "        dot = (wall * ev).sum(-1)",
+    "        w = float(f.stencil.w[direction])",
+    "        reflected = moving_reflection(incoming, opposite, back, q, rho[link], dot, w)",
+    "        transfer = (incoming + reflected)[:, None] * ev + (reflected - incoming)[:, None] * wall",
+    "        force += transfer.sum(0)",
+    "        torque += torch.linalg.cross((position - self.tensor(state['pivot'])) / self.dx, transfer, dim=-1).sum(0)",
+    "        corrections.append((op, link, reflected))",
+    "    ",
+    "    return force, torque, gap, corrections"
+  ]
+}

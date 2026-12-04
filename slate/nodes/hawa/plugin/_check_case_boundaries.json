@@ -1,0 +1,81 @@
+{
+  "slate": 3,
+  "name": "_check_case_boundaries",
+  "language": "python",
+  "intent": "Validate 6-face boundaries, solid lattice indices, moving bodies, and mapped boundary_field attachment.",
+  "contract": "_check_boundary_faces is ALREADY in scope (always use `from hawa...`, NEVER relative `from .`). Call `general = _check_boundary_faces(spec, speed, mach, neutral)`. Set `boundaries = spec.get('boundaries', ['inlet', 'outlet', 'periodic', 'periodic', 'wall', 'slip'])`. Check `solid = spec.get('solid', [])`: all elements `type(i) is int and 0 <= i < math.prod(shape)` else ValueError('Solid indices are outside the lattice'); `if solid and not general:` compute `ix = np.asarray(solid) // (shape[1] * shape[2])`; `if np.any((ix == 0) | (ix == shape[0] - 1)): raise ValueError('Obstacles intersect the inlet or outlet; enlarge the domain')`. If `spec.get('moving_bodies')`: lazily `from hawa.motion import validate_bodies; validate_bodies(spec)`. If `spec.get('boundary_field')`: check `not spec.get('moving_bodies') and not spec.get('refinement_lower')` else ValueError('Boundary fields currently support stationary uniform grids only'); check `general or boundaries[2:] == ['periodic'] * 4` else ValueError('Mapped inlet MVP requires periodic transverse faces; wall/open-edge intersections are not yet supported'); check `general or not any(int(link[1]) // (shape[1] * shape[2]) == 0 for link in spec.get('wall_links', []))` else ValueError('Curved wall overlaps the legacy mapped inlet; add clearance'); `ref = spec['boundary_field']`; lazily `import hawa.boundary_data as _bd`; check `ref.get('grid') == _bd.grid_key(spec)` and `isinstance(ref.get('sha256'), str)` and `len(ref['sha256']) == 64` else ValueError('Import boundary data for this child grid before solving'); check `math.isfinite(ref.get('end_time', float('nan'))) and ref['end_time'] > 0` else ValueError('Boundary field requires positive finite time coverage'). Return `general`. Keep <= 30 lines; test <= 10 lines.",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/_check_boundary_faces"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nassert _check_case_boundaries({'shape': [8, 8, 8], 'dx': 0.1, 'speed': 1.0, 'solid': [8 * 8 * 2]}, [8, 8, 8], 1.0, 0.05, False) is False\nwith pytest.raises(ValueError, match='outside the lattice'):\n    _check_case_boundaries({'solid': [9999]}, [8, 8, 8], 1.0, 0.05, False)"
+    }
+  ],
+  "check": [
+    "def test__check_case_boundaries():",
+    "    spec1 = {'shape': [8, 8, 8], 'dx': 0.1, 'speed': 1.0, 'solid': [8 * 8 * 2]}",
+    "    assert _check_case_boundaries(spec1, [8, 8, 8], 1.0, 0.05, False) is False",
+    "    with pytest.raises(ValueError, match='outside the lattice'):",
+    "        _check_case_boundaries({'solid': [9999]}, [8, 8, 8], 1.0, 0.05, False)"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/_check_case_boundaries",
+    "state": "passed",
+    "timestamp": 1796160683989,
+    "sourceHash": "sha256:4301e205d0b0d49e46fb87295feb23c84630773ad6f08b47ba6cb7f6be6de71d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import math",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/_check_boundary_faces"
+  ],
+  "code": [
+    "def _check_case_boundaries(spec: Any, shape: Any, speed: float, mach: float, neutral: bool) -> bool:",
+    "    from hawa.boundary_data import grid_key as _grid_key",
+    "    import hawa.boundary_data as _bd",
+    "",
+    "    general = _check_boundary_faces(spec, speed, mach, neutral)",
+    "    boundaries = spec.get('boundaries', ['inlet', 'outlet', 'periodic', 'periodic', 'wall', 'slip'])",
+    "    solid = spec.get('solid', [])",
+    "    if solid:",
+    "        if not all(isinstance(i, int) and 0 <= i < math.prod(shape) for i in solid):",
+    "            raise ValueError('Solid indices are outside the lattice')",
+    "        if not general:",
+    "            ix = np.asarray(solid) // (shape[1] * shape[2])",
+    "            if np.any((ix == 0) | (ix == shape[0] - 1)):",
+    "                raise ValueError('Obstacles intersect the inlet or outlet; enlarge the domain')",
+    "    if spec.get('moving_bodies'):",
+    "        from hawa.motion import validate_bodies",
+    "        validate_bodies(spec)",
+    "    if spec.get('boundary_field'):",
+    "        if spec.get('moving_bodies') or spec.get('refinement_lower'):",
+    "            raise ValueError('Boundary fields currently support stationary uniform grids only')",
+    "        if not general and boundaries[2:] != ['periodic'] * 4:",
+    "            raise ValueError('Mapped inlet MVP requires periodic transverse faces; wall/open-edge intersections are not yet supported')",
+    "        if not general and any(int(link[1]) // (shape[1] * shape[2]) == 0 for link in spec.get('wall_links', [])):",
+    "            raise ValueError('Curved wall overlaps the legacy mapped inlet; add clearance')",
+    "        ref = spec['boundary_field']",
+    "        if not (ref.get('grid') == _grid_key(spec) and isinstance(ref.get('sha256'), str) and len(ref['sha256']) == 64):",
+    "            raise ValueError('Import boundary data for this child grid before solving')",
+    "        if not (math.isfinite(ref.get('end_time', float('nan'))) and ref['end_time'] > 0):",
+    "            raise ValueError('Boundary field requires positive finite time coverage')",
+    "    return general"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "slate": 3,
+  "name": "validate_new_output_file",
+  "language": "python",
+  "intent": "Validate that path is a non-existing target inside an existing writable directory.",
+  "contract": "If not isinstance(path, (str, Path)) or not str(path).strip(): raise ValueError('Choose an output file path in a writable folder before starting'). Set target = Path(path).expanduser(). If target.exists() or target.is_symlink(): raise ValueError('Output file already exists ({}); choose a new file path or remove the existing file'.format(target)). Let parent = target.resolve().parent. If not parent.exists() or not parent.is_dir(): raise ValueError('Output folder does not exist ({}); create it or choose an existing writable folder'.format(parent)). If not os.access(str(parent), os.W_OK | os.X_OK): raise ValueError('Output folder is not writable ({}); choose a writable folder for the output file'.format(parent)). Return target. In test_validate_new_output_file, import os, pathlib, tempfile, pytest inside test; test a non-existing file inside TemporaryDirectory and an existing file error (avoid testing chmod on Windows!).",
+  "cases": [
+    {
+      "code": "import tempfile, pathlib, pytest\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'out.csv'\n    assert validate_new_output_file(p) == p\n    p.write_text('x')\n    with pytest.raises(ValueError, match='already exists'):\n        validate_new_output_file(p)\nwith pytest.raises(ValueError, match='writable folder before starting'):\n    validate_new_output_file('  ')"
+    }
+  ],
+  "check": [
+    "def test_validate_new_output_file():",
+    "    import os",
+    "    import pathlib",
+    "    import tempfile",
+    "    import pytest",
+    "",
+    "    # Case 1: non-existing file in writable directory",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        p = pathlib.Path(td) / 'out.csv'",
+    "        assert validate_new_output_file(p) == p",
+    "        p.write_text('x')",
+    "        with pytest.raises(ValueError, match='already exists'):",
+    "            validate_new_output_file(p)",
+    "",
+    "    # Case 2: empty/whitespace path",
+    "    with pytest.raises(ValueError, match='writable folder before starting'):",
+    "        validate_new_output_file('  ')"
+  ],
+  "verification": {
+    "nodeId": "hawa/admission/validate_new_output_file",
+    "state": "passed",
+    "timestamp": 1795781255735,
+    "sourceHash": "sha256:bd6989c57397279e28a9ef349b7ff9850ca2ea184435f7ea8524f2c77b7dd74e",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import os",
+    "from pathlib import Path",
+    "from typing import Any"
+  ],
+  "code": [
+    "def validate_new_output_file(path: Any) -> Path:",
+    "    if not isinstance(path, (str, Path)) or not str(path).strip():",
+    "        raise ValueError('Choose an output file path in a writable folder before starting')",
+    "    ",
+    "    target = Path(path).expanduser()",
+    "    ",
+    "    if target.exists() or target.is_symlink():",
+    "        raise ValueError('Output file already exists ({}); choose a new file path or remove the existing file'.format(target))",
+    "    ",
+    "    parent = target.resolve().parent",
+    "    ",
+    "    if not parent.exists() or not parent.is_dir():",
+    "        raise ValueError('Output folder does not exist ({}); create it or choose an existing writable folder'.format(parent))",
+    "    ",
+    "    if not os.access(str(parent), os.W_OK | os.X_OK):",
+    "        raise ValueError('Output folder is not writable ({}); choose a writable folder for the output file'.format(parent))",
+    "    ",
+    "    return target"
+  ]
+}

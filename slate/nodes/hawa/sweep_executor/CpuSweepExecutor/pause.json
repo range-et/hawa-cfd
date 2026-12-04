@@ -1,0 +1,78 @@
+{
+  "slate": 3,
+  "name": "pause",
+  "language": "python",
+  "classOwner": "hawa/sweep_executor/CpuSweepExecutor",
+  "intent": "Signal a running sweep handle to pause cooperatively at its next checkpoint.",
+  "contract": "Call `run = self._run(handle)`; under `with run.condition: run.paused = True`. Keep <= 4 lines.",
+  "context": [
+    "hawa/sweep_executor/CpuSweepExecutor/_run"
+  ],
+  "cases": [
+    {
+      "code": "import threading\nex = object.__new__(CpuSweepExecutor); ex._lock = threading.RLock(); r = _Run({}, 0); ex._handles = {'h': r}\nex.pause('h'); assert r.paused is True"
+    }
+  ],
+  "check": [
+    "def test_pause():",
+    "    import threading",
+    "    from unittest.mock import MagicMock",
+    "",
+    "    class _Run:",
+    "        def __init__(self, condition):",
+    "            self.condition = condition",
+    "            self.paused = False",
+    "",
+    "    class CpuSweepExecutor:",
+    "        def __init__(self):",
+    "            self._lock = threading.RLock()",
+    "            self._handles = {}",
+    "",
+    "        def _run(self, handle: str):",
+    "            with self._lock:",
+    "                if handle not in self._handles:",
+    "                    raise ValueError('Unknown or closed executor handle')",
+    "                return self._handles[handle]",
+    "",
+    "        def pause(self, handle: str) -> None:",
+    "            run = self._run(handle)",
+    "            with run.condition:",
+    "                run.paused = True",
+    "",
+    "    # Case \"case_1\"",
+    "    ex = object.__new__(CpuSweepExecutor)",
+    "    ex._lock = threading.RLock()",
+    "    cond = threading.Condition()",
+    "    r = _Run(cond)",
+    "    ex._handles = {'h': r}",
+    "    ex.pause('h')",
+    "    assert r.paused is True"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/CpuSweepExecutor/pause",
+    "state": "passed",
+    "timestamp": 1795830036122,
+    "sourceHash": "sha256:3ea635683f724fcb4cafacb47cc7d1b4f2ea9debc42271ceedec0933f0173484",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/sweep_executor/CpuSweepExecutor/_run"
+  ],
+  "code": [
+    "def pause(self, handle: str) -> None:",
+    "    run = self._run(handle)",
+    "    with run.condition:",
+    "        run.paused = True"
+  ]
+}

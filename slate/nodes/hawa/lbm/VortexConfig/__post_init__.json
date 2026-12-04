@@ -1,0 +1,78 @@
+{
+  "slate": 3,
+  "name": "__post_init__",
+  "language": "python",
+  "classOwner": "hawa/lbm/VortexConfig",
+  "intent": "Validate VortexConfig size, relaxation tau, and speed bounds.",
+  "contract": "Validate isinstance(self.size, int) and not isinstance(self.size, bool) and self.size >= 16 (else ValueError('size must be an integer >= 16')); math.isfinite(self.tau) and self.tau > 0.5 (else ValueError('tau must be finite and > 0.5')); math.isfinite(self.speed) and 0.0 < self.speed <= 0.08 (else ValueError('speed must be in (0, 0.08] lattice units')). In test___post_init__, construct VortexConfig directly, import pytest inside test (NEVER call math.isclose without importing math; prefer pytest.approx), and use plain regex substrings in pytest.raises match (e.g. match='speed must be in', avoiding unescaped parens/brackets).",
+  "cases": [
+    {
+      "code": "import pytest\nc = VortexConfig(32, 0.8, 0.04)\nassert c.size == 32\nwith pytest.raises(ValueError, match='size must be an integer >= 16'):\n    VortexConfig(size=True)\nwith pytest.raises(ValueError, match='tau must be finite and > 0.5'):\n    VortexConfig(tau=0.5)"
+    }
+  ],
+  "check": [
+    "def test___post_init__():",
+    "    import pytest",
+    "    import math",
+    "    ",
+    "    # Valid instance",
+    "    c = VortexConfig(32, 0.8, 0.04)",
+    "    assert c.size == 32",
+    "    assert c.tau == pytest.approx(0.8)",
+    "    assert c.speed == pytest.approx(0.04)",
+    "    ",
+    "    # Size validation",
+    "    with pytest.raises(ValueError, match='size must be an integer >= 16'):",
+    "        VortexConfig(size=True)",
+    "    with pytest.raises(ValueError, match='size must be an integer >= 16'):",
+    "        VortexConfig(size=15)",
+    "    with pytest.raises(ValueError, match='size must be an integer >= 16'):",
+    "        VortexConfig(size=3.0)",
+    "    ",
+    "    # Tau validation",
+    "    with pytest.raises(ValueError, match='tau must be finite and > 0.5'):",
+    "        VortexConfig(tau=0.5)",
+    "    with pytest.raises(ValueError, match='tau must be finite and > 0.5'):",
+    "        VortexConfig(tau=-1.0)",
+    "    with pytest.raises(ValueError, match='tau must be finite and > 0.5'):",
+    "        VortexConfig(tau=float('inf'))",
+    "    ",
+    "    # Speed validation",
+    "    with pytest.raises(ValueError, match='speed must be in'):",
+    "        VortexConfig(speed=0.0)",
+    "    with pytest.raises(ValueError, match='speed must be in'):",
+    "        VortexConfig(speed=0.09)",
+    "    with pytest.raises(ValueError, match='speed must be in'):",
+    "        VortexConfig(speed=-0.01)",
+    "    with pytest.raises(ValueError, match='speed must be in'):",
+    "        VortexConfig(speed=float('inf'))"
+  ],
+  "verification": {
+    "nodeId": "hawa/lbm/VortexConfig/__post_init__",
+    "state": "passed",
+    "timestamp": 1795779561319,
+    "sourceHash": "sha256:353349718d24895e152cdb4d5262d615ee94e2243b3b0c8508ed20b11fbcec59",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import math"
+  ],
+  "code": [
+    "def __post_init__(self) -> None:",
+    "    if not isinstance(self.size, int) or isinstance(self.size, bool) or self.size < 16:",
+    "        raise ValueError('size must be an integer >= 16')",
+    "    if not math.isfinite(self.tau) or self.tau <= 0.5:",
+    "        raise ValueError('tau must be finite and > 0.5')",
+    "    if not math.isfinite(self.speed) or not (0.0 < self.speed <= 0.08):",
+    "        raise ValueError('speed must be in (0, 0.08] lattice units')"
+  ]
+}

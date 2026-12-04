@@ -1,0 +1,94 @@
+{
+  "slate": 3,
+  "name": "main",
+  "language": "python",
+  "intent": "Headless CLI entrypoint running smoke VortexSimulation or LettuceSimulation and writing report.json + fields.npz.",
+  "contract": "select_backend, CASES, VortexConfig, and VortexSimulation are ALREADY in scope at module top — NEVER write import statements for them, and use choices=sorted(CASES) (NOT hardcoded lists). Parse CLI args with argparse.ArgumentParser(description='Hawa Python 3.9 Lettuce engine'): --engine choices=['lettuce', 'smoke'] default 'lettuce'; --case choices=sorted(CASES) default 'tgv2d-bgk'; --device default 'auto'; --size type=int default=None; --steps type=int default=200; --output type=Path default Path('results/headless'), calling parser.parse_args(argv). If args.engine == 'smoke': construct VortexSimulation(select_backend(args.device), VortexConfig(size=args.size or 64)). Else import `from . import engine` ONLY inside the else branch and construct `sim = engine.LettuceSimulation(case=args.case, device=args.device, size=args.size)`. Call sim.advance(args.steps), report = sim.diagnostics(), report.update({'python': sys.version, 'architecture': platform.machine(), 'host': 'headless'}). Create args.output directory, write report.json (`json.dumps(report, indent=2) + '\\n'`), save `np.savez_compressed(args.output / 'fields.npz', **sim.snapshot())` directly WITHOUT filtering keys (must keep `'iteration'` as well as array fields!), print JSON report, return `0 if report['passed'] else 1`. Keep main <= 30 lines and test_main <= 25 lines (pass argv=['--engine', 'smoke', '--device', 'cpu', '--size', '16', '--steps', '1', '--output', td]).",
+  "context": [
+    "hawa/backends/select_backend",
+    "hawa/cases/_prelude",
+    "hawa/lbm/VortexConfig",
+    "hawa/lbm/VortexSimulation"
+  ],
+  "cases": [
+    {
+      "code": "import sys, tempfile, json, pathlib, numpy as np\nwith tempfile.TemporaryDirectory() as td:\n    old = sys.argv[:]\n    try:\n        sys.argv = ['hawa', '--engine', 'smoke', '--device', 'cpu', '--size', '16', '--steps', '1', '--output', td]\n        rc = main()\n    finally:\n        sys.argv = old\n    assert rc == 0 and json.loads((pathlib.Path(td) / 'report.json').read_text())['passed'] is True\n    with np.load(pathlib.Path(td) / 'fields.npz', allow_pickle=False) as d:\n        assert set(d.files) == {'density', 'velocity', 'iteration'}"
+    }
+  ],
+  "check": [
+    "def test_main():",
+    "    import sys, tempfile, json, pathlib, numpy as np",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        old = sys.argv[:]",
+    "        try:",
+    "            sys.argv = ['hawa', '--engine', 'smoke', '--device', 'cpu', '--size', '16', '--steps', '1', '--output', td]",
+    "            rc = main()",
+    "        finally:",
+    "            sys.argv = old",
+    "        assert rc == 0",
+    "        report = json.loads((pathlib.Path(td) / 'report.json').read_text())",
+    "        assert report['passed'] is True",
+    "        with np.load(pathlib.Path(td) / 'fields.npz', allow_pickle=False) as d:",
+    "            assert set(d.files) == {'density', 'velocity', 'iteration'}"
+  ],
+  "verification": {
+    "nodeId": "hawa/cli/main",
+    "state": "passed",
+    "timestamp": 1795780739750,
+    "sourceHash": "sha256:c18f4cd3a1872fe1a96b1d1cb5c538fe6e9fbe8601cc5a30c5a1c4cbd3cce5ab",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import argparse",
+    "import json",
+    "from pathlib import Path",
+    "import platform",
+    "import sys",
+    "from typing import Optional, Sequence",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/backends/select_backend",
+    "hawa/cases/_prelude",
+    "hawa/lbm/VortexConfig",
+    "hawa/lbm/VortexSimulation"
+  ],
+  "code": [
+    "def main(argv: Optional[Sequence[str]] = None) -> int:",
+    "    parser = argparse.ArgumentParser(description='Hawa Python 3.9 Lettuce engine')",
+    "    parser.add_argument('--engine', choices=['lettuce', 'smoke'], default='lettuce')",
+    "    parser.add_argument('--case', choices=sorted(CASES), default='tgv2d-bgk')",
+    "    parser.add_argument('--device', default='auto')",
+    "    parser.add_argument('--size', type=int, default=None)",
+    "    parser.add_argument('--steps', type=int, default=200)",
+    "    parser.add_argument('--output', type=Path, default=Path('results/headless'))",
+    "",
+    "    args = parser.parse_args(argv)",
+    "",
+    "    if args.engine == 'smoke':",
+    "        sim = VortexSimulation(select_backend(args.device), VortexConfig(size=args.size or 64))",
+    "    else:",
+    "        from . import engine",
+    "        sim = engine.LettuceSimulation(case=args.case, device=args.device, size=args.size)",
+    "",
+    "    sim.advance(args.steps)",
+    "    report = sim.diagnostics()",
+    "    report.update({'python': sys.version, 'architecture': platform.machine(), 'host': 'headless'})",
+    "",
+    "    args.output.mkdir(parents=True, exist_ok=True)",
+    "    (args.output / 'report.json').write_text(json.dumps(report, indent=2) + '\\n')",
+    "    np.savez_compressed(args.output / 'fields.npz', **sim.snapshot())",
+    "",
+    "    print(json.dumps(report, indent=2))",
+    "    return 0 if report['passed'] else 1"
+  ]
+}

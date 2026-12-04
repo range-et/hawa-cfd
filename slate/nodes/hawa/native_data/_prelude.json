@@ -1,0 +1,30 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "kind": "prelude",
+  "intent": "Native checkpoint v1 schema tag, byte limits, and shared export lock imports.",
+  "contract": "Expose SCHEMA, MAX_BYTES, MAX_METADATA.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "import json",
+    "import math",
+    "import os",
+    "from pathlib import Path",
+    "import tempfile",
+    "import time",
+    "import uuid",
+    "import zipfile",
+    "import numpy as np",
+    "from hawa import __version__",
+    "from hawa.exports import DESTINATIONS, DESTINATION_LOCK"
+  ],
+  "uses": [],
+  "code": [
+    "SCHEMA = 'hawa-native-data-1'",
+    "MAX_BYTES = 256 * 1024 ** 2",
+    "MAX_METADATA = 16 * 1024 ** 2"
+  ],
+  "order": 0
+}

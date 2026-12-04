@@ -1,0 +1,60 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/plugin/SlipBoundary",
+  "intent": "Store slip boundary mask and reflected stencil population indices along axis.",
+  "contract": "Set `self.mask = mask`; `velocities = np.asarray(flow.stencil.e)`; `reflection = velocities.copy()`; `reflection[:, axis] *= -1`; `self.indices = [int(np.where(np.all(velocities == v, axis=1))[0][0]) for v in reflection]`. Keep <= 8 lines.",
+  "context": [
+    "hawa/plugin/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import torch, lettuce as lt\nf = lt.TaylorGreenVortex(lt.Context(), [4, 4, 4], 10, 0.05)\nb = SlipBoundary(f, f.context.zero_tensor([4, 4, 4], dtype=torch.bool), 2)\nassert len(b.indices) == f.stencil.q"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import torch",
+    "    import lettuce as lt",
+    "    ",
+    "    f = lt.TaylorGreenVortex(lt.Context(), [4, 4, 4], 10, 0.05)",
+    "    b = SlipBoundary(f, f.context.zero_tensor([4, 4, 4], dtype=torch.bool), 2)",
+    "    assert len(b.indices) == f.stencil.q",
+    "    assert b.mask.shape == (4, 4, 4)",
+    "    assert b.mask.dtype == torch.bool",
+    "    assert isinstance(b.indices, list)",
+    "    assert all(isinstance(i, int) for i in b.indices)"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/SlipBoundary/__init__",
+    "state": "passed",
+    "timestamp": 1796160970113,
+    "sourceHash": "sha256:28a6fae36fe0070c5f0a238aaeb536f95a746ed9f813389d6a6376c41be7c101",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude"
+  ],
+  "code": [
+    "def __init__(self, flow: Any, mask: Any, axis: int) -> None:",
+    "    self.mask = mask",
+    "    velocities = np.asarray(flow.stencil.e)",
+    "    reflection = velocities.copy()",
+    "    reflection[:, axis] *= -1",
+    "    self.indices = [int(np.where(np.all(velocities == v, axis=1))[0][0]) for v in reflection]"
+  ]
+}

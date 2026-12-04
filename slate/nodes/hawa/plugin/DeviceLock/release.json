@@ -1,0 +1,53 @@
+{
+  "slate": 3,
+  "name": "release",
+  "language": "python",
+  "classOwner": "hawa/plugin/DeviceLock",
+  "intent": "Decrement DeviceLock re-entry depth and release ownership when depth reaches 0.",
+  "contract": "Under `with self.condition:`: if `self.owner != threading.get_ident()`: raise `RuntimeError('Device lock released by a thread that does not hold it')`. Decrement `self.depth -= 1`; if `not self.depth`: `self.owner = None; self.condition.notify_all()`. In test_release() the VERY FIRST LINE of test_release() MUST be `import pytest, threading` (do NOT omit `import threading`!), then set `lk.owner = threading.get_ident(); lk.depth = 1` before `lk.release()`. Keep <= 10 lines.",
+  "cases": [
+    {
+      "code": "import pytest, threading\nlk = DeviceLock(); lk.owner = threading.get_ident(); lk.depth = 1; lk.release()\nassert lk.owner is None\nwith pytest.raises(RuntimeError, match='does not hold it'):\n    lk.release()"
+    }
+  ],
+  "check": [
+    "def test_release():",
+    "    import pytest, threading",
+    "    lk = DeviceLock()",
+    "    lk.owner = threading.get_ident()",
+    "    lk.depth = 1",
+    "    lk.release()",
+    "    assert lk.owner is None",
+    "    with pytest.raises(RuntimeError, match='does not hold it'):",
+    "        lk.release()"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/DeviceLock/release",
+    "state": "passed",
+    "timestamp": 1796161338040,
+    "sourceHash": "sha256:40acea9c083a423e78e42f18f9bf954a8d79cf6eec93ed56ba7b5f39399b6752",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "import threading"
+  ],
+  "code": [
+    "def release(self) -> None:",
+    "    with self.condition:",
+    "        if self.owner != threading.get_ident():",
+    "            raise RuntimeError('Device lock released by a thread that does not hold it')",
+    "        self.depth -= 1",
+    "        if not self.depth:",
+    "            self.owner = None",
+    "            self.condition.notify_all()"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "slate": 3,
+  "name": "_epilogue_lock",
+  "language": "python",
+  "kind": "epilogue",
+  "intent": "Instantiate module-level MPS_LOCK after DeviceLock is defined.",
+  "contract": "Expose MPS_LOCK = DeviceLock().",
+  "context": [
+    "hawa/plugin/DeviceLock"
+  ],
+  "locked": true,
+  "imports": [],
+  "uses": [
+    "hawa/plugin/DeviceLock"
+  ],
+  "code": [
+    "MPS_LOCK = DeviceLock()"
+  ],
+  "order": 28
+}

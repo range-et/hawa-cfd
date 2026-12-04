@@ -1,0 +1,93 @@
+{
+  "slate": 3,
+  "name": "geometry",
+  "language": "python",
+  "intent": "Validate and extract physical origin, right-handed orthonormal basis, and grid dx from case spec.",
+  "contract": "Compute `spacing = float(spec.get('spacing', spec['dx']))`, `dx = float(spec['dx'])`, `basis = np.asarray(spec.get('basis', np.eye(3)), float)`, `origin = np.asarray(spec.get('origin', [0.0, 0.0, 0.0]), float) * dx / spacing`.\nUse ONE combined validation raising exact message `'Boundary mapping requires a finite right-handed orthonormal basis and positive spacing'` whenever ANY fails:\n`not np.isfinite([spacing, dx]).all() or min(spacing, dx) <= 0 or basis.shape != (3, 3) or not np.isfinite(basis).all() or origin.shape != (3,) or not np.isfinite(origin).all() or not np.allclose(basis @ basis.T, np.eye(3), atol=1e-7) or np.linalg.det(basis) < 0.999999`.\nReturn `origin, basis, dx`. Keep <= 14 lines; in test_geometry import numpy as np and pytest inside test_geometry. In `test_geometry()`, compare against literal `[2.0, 4.0, 6.0]` (never multiply Python list by float).",
+  "cases": [
+    {
+      "code": "import pytest\no, b, dx = geometry({'dx': 0.5})\nassert dx == 0.5 and o.tolist() == [0.0, 0.0, 0.0]\nwith pytest.raises(ValueError, match='orthonormal'):\n    geometry({'dx': 0.5, 'basis': [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, -1.0]]})"
+    }
+  ],
+  "check": [
+    "import pytest",
+    "",
+    "def test_geometry():",
+    "    # Test default case",
+    "    o, b, dx = geometry({'dx': 0.5})",
+    "    assert dx == 0.5",
+    "    assert o.tolist() == [0.0, 0.0, 0.0]",
+    "    ",
+    "    # Test with spacing",
+    "    o, b, dx = geometry({'dx': 0.5, 'spacing': 1.0})",
+    "    assert dx == 0.5",
+    "    assert o.tolist() == [0.0, 0.0, 0.0]",
+    "    ",
+    "    # Test with origin",
+    "    o, b, dx = geometry({'dx': 2.0, 'origin': [1.0, 2.0, 3.0]})",
+    "    assert dx == 2.0",
+    "    assert o.tolist() == [1.0, 2.0, 3.0]",
+    "    ",
+    "    # Test with custom spacing and origin",
+    "    o, b, dx = geometry({'dx': 2.0, 'spacing': 1.0, 'origin': [1.0, 2.0, 3.0]})",
+    "    assert dx == 2.0",
+    "    assert o.tolist() == [2.0, 4.0, 6.0]",
+    "    ",
+    "    # Test invalid basis (left-handed)",
+    "    with pytest.raises(ValueError, match='orthonormal'):",
+    "        geometry({'dx': 0.5, 'basis': [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, -1.0]]})",
+    "    ",
+    "    # Test invalid spacing",
+    "    with pytest.raises(ValueError, match='Boundary mapping requires a finite right-handed orthonormal basis and positive spacing'):",
+    "        geometry({'dx': -1.0})",
+    "    ",
+    "    # Test non-finite spacing",
+    "    with pytest.raises(ValueError, match='Boundary mapping requires a finite right-handed orthonormal basis and positive spacing'):",
+    "        geometry({'dx': float('inf')})",
+    "    ",
+    "    # Test non-orthonormal basis",
+    "    with pytest.raises(ValueError, match='Boundary mapping requires a finite right-handed orthonormal basis and positive spacing'):",
+    "        geometry({'dx': 0.5, 'basis': [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [1.0, 0.0, 1.0]]})"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_data/geometry",
+    "state": "passed",
+    "timestamp": 1796168247914,
+    "sourceHash": "sha256:054d390880f29bd2041672e95651e8da7f1bce3a1e1e18dc30ddef8d206ff317",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple",
+    "import numpy as np"
+  ],
+  "code": [
+    "def geometry(spec: Dict[str, Any]) -> Tuple[np.ndarray, np.ndarray, float]:",
+    "    dx = float(spec['dx'])",
+    "    spacing = float(spec.get('spacing', dx))",
+    "    ",
+    "    if not np.isfinite([spacing, dx]).all() or min(spacing, dx) <= 0:",
+    "        raise ValueError('Boundary mapping requires a finite right-handed orthonormal basis and positive spacing')",
+    "    ",
+    "    basis = np.asarray(spec.get('basis', np.eye(3)), float)",
+    "    if basis.shape != (3, 3) or not np.isfinite(basis).all():",
+    "        raise ValueError('Boundary mapping requires a finite right-handed orthonormal basis and positive spacing')",
+    "    ",
+    "    if not np.allclose(basis @ basis.T, np.eye(3), atol=1e-7) or np.linalg.det(basis) < 0.999999:",
+    "        raise ValueError('Boundary mapping requires a finite right-handed orthonormal basis and positive spacing')",
+    "    ",
+    "    origin = np.asarray(spec.get('origin', [0.0, 0.0, 0.0]), float) * dx / spacing",
+    "    if origin.shape != (3,) or not np.isfinite(origin).all():",
+    "        raise ValueError('Boundary mapping requires a finite right-handed orthonormal basis and positive spacing')",
+    "    ",
+    "    return origin, basis, dx"
+  ]
+}

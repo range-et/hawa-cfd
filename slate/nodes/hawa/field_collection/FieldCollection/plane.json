@@ -1,0 +1,97 @@
+{
+  "slate": 3,
+  "name": "plane",
+  "language": "python",
+  "classOwner": "hawa/field_collection/FieldCollection",
+  "intent": "Partition plane triangles into fluid, solid, invalid, and no_data meshes with contours and areas.",
+  "contract": "_plane_partition, _plane_clip_row, and _plane_finish are ALREADY in scope (do NOT import). Lazily `from hawa.fields import contours` and MUST call `contours(points, np.zeros(len(points)), np.zeros(len(points), bool), shape, levels, self.checkpoint)` first for grid/level validation! Convert points = np.asarray(points, float); vertices = {}; classes = dict(fluid=[], solid=[], invalid=[], no_data=[]). Define emit(fragment, kind): ids = [vertices.setdefault(tuple(np.round(v, 9)), len(vertices)) for v in fragment]; for k in range(1, len(ids) - 1): if np.linalg.norm(np.cross(fragment[k] - fragment[0], fragment[k + 1] - fragment[0])) > 1e-14: classes[kind].append((ids[0], ids[k], ids[k + 1])); if len(vertices) > 100000: raise ValueError('Clipped plane exceeds 100000 vertices; reduce resolution or domains'). Exact indentation MUST be:\n  nx, ny = shape\n  for i in range(nx - 1):\n      self.checkpoint(i)\n      for j in range(ny - 1):\n          a = i * ny + j\n          for tri in ((a, a + ny, a + ny + 1), (a, a + ny + 1, a + 1)):\n              remaining = [list(points[list(tri)])]\n              for row in self.rows:\n                  next_parts = []\n                  for poly in remaining:\n                      inside, outside = _plane_partition(poly, self.origin, self.basis, self.dx, row)\n                      next_parts.extend(outside)\n                      if len(inside) < 3: continue\n                      for frag, kind in _plane_clip_row(inside, self.origin, self.basis, self.dx, row): emit(np.asarray(frag), kind)\n                  remaining = next_parts\n                  if not remaining: break\n              for frag in remaining: emit(np.asarray(frag), 'no_data')   # CRITICAL: aligned with `for row in self.rows:` INSIDE `for tri in ...:`!\nReturn _plane_finish(vertices, classes, levels, self.sample, self.origin, self.basis, self.dx, self.rows). Keep <= 32 lines; keep test_plane <= 18 lines (write ONLY `import numpy as np`, call `FieldCollection.lattice(...)` directly).",
+  "context": [
+    "hawa/field_collection/_prelude",
+    "hawa/field_collection/_plane_partition",
+    "hawa/field_collection/_plane_clip_row",
+    "hawa/field_collection/_plane_finish",
+    "hawa/field_collection/FieldCollection/lattice",
+    "hawa/field_collection/FieldCollection/sample"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\nf = {'velocity': np.ones((3, 3, 3, 3)), 'pressure': np.zeros((3, 3, 3)), 'density': np.ones((3, 3, 3))}\nv = FieldCollection.lattice(f, {'case': {'dx': 1.0}}, 'speed')\npts = [[-1.0, -1.0, 1.0], [-1.0, 3.0, 1.0], [3.0, -1.0, 1.0], [3.0, 3.0, 1.0]]\nout = v.plane(pts, [2, 2], [])\nassert np.isclose(out['class_areas']['fluid'], 4.0) and np.isclose(out['class_areas']['no_data'], 12.0)"
+    }
+  ],
+  "check": [
+    "def test_plane():",
+    "    import numpy as np",
+    "    f = {'velocity': np.ones((3, 3, 3, 3)), 'pressure': np.zeros((3, 3, 3)), 'density': np.ones((3, 3, 3))}",
+    "    v = FieldCollection.lattice(f, {'case': {'dx': 1.0}}, 'speed')",
+    "    pts = [[-1.0, -1.0, 1.0], [-1.0, 3.0, 1.0], [3.0, -1.0, 1.0], [3.0, 3.0, 1.0]]",
+    "    out = v.plane(pts, [2, 2], [])",
+    "    assert np.isclose(out['class_areas']['fluid'], 4.0) and np.isclose(out['class_areas']['no_data'], 12.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/field_collection/FieldCollection/plane",
+    "state": "passed",
+    "timestamp": 1795819368627,
+    "sourceHash": "sha256:7a9915d686d9e1dbd9359aff17739e2e237a7392bbef2ea455a5d83cce3126c8",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/field_collection/_prelude",
+    "hawa/field_collection/_plane_partition",
+    "hawa/field_collection/_plane_clip_row",
+    "hawa/field_collection/_plane_finish",
+    "hawa/field_collection/FieldCollection/lattice",
+    "hawa/field_collection/FieldCollection/sample"
+  ],
+  "code": [
+    "def plane(self, points: Any, shape: Any, levels: Any) -> Dict[str, Any]:",
+    "    from hawa.fields import contours",
+    "    points = np.asarray(points, float)",
+    "    vertices = {}",
+    "    classes = dict(fluid=[], solid=[], invalid=[], no_data=[])",
+    "",
+    "    def emit(fragment, kind):",
+    "        ids = [vertices.setdefault(tuple(np.round(v, 9)), len(vertices)) for v in fragment]",
+    "        for k in range(1, len(ids) - 1):",
+    "            if np.linalg.norm(np.cross(fragment[k] - fragment[0], fragment[k + 1] - fragment[0])) > 1e-14:",
+    "                classes[kind].append((ids[0], ids[k], ids[k + 1]))",
+    "        if len(vertices) > 100000:",
+    "            raise ValueError('Clipped plane exceeds 100000 vertices; reduce resolution or domains')",
+    "",
+    "    contours(points, np.zeros(len(points)), np.zeros(len(points), bool), shape, levels, self.checkpoint)",
+    "    nx, ny = shape",
+    "    for i in range(nx - 1):",
+    "        self.checkpoint(i)",
+    "        for j in range(ny - 1):",
+    "            a = i * ny + j",
+    "            for tri in ((a, a + ny, a + ny + 1), (a, a + ny + 1, a + 1)):",
+    "                remaining = [list(points[list(tri)])]",
+    "                for row in self.rows:",
+    "                    next_parts = []",
+    "                    for poly in remaining:",
+    "                        inside, outside = _plane_partition(poly, self.origin, self.basis, self.dx, row)",
+    "                        next_parts.extend(outside)",
+    "                        if len(inside) < 3:",
+    "                            continue",
+    "                        for frag, kind in _plane_clip_row(inside, self.origin, self.basis, self.dx, row):",
+    "                            emit(np.asarray(frag), kind)",
+    "                    remaining = next_parts",
+    "                    if not remaining:",
+    "                        break",
+    "                for frag in remaining:",
+    "                    emit(np.asarray(frag), 'no_data')",
+    "    return _plane_finish(vertices, classes, levels, self.sample, self.origin, self.basis, self.dx, self.rows)"
+  ]
+}

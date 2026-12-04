@@ -1,0 +1,74 @@
+{
+  "slate": 3,
+  "name": "advance",
+  "language": "python",
+  "classOwner": "hawa/engine/LettuceSimulation",
+  "intent": "Advance LettuceSimulation by steps and accumulate elapsed_seconds.",
+  "contract": "Preserve `@torch.no_grad()` and signature `def advance(self, steps: int) -> LettuceSimulation:`. Require `isinstance(steps, int) and not isinstance(steps, bool) and steps >= 0` else `raise ValueError('steps must be a nonnegative integer')`. Measure real wall-clock elapsed time:\n    self.backend.synchronize()\n    start = time.perf_counter()\n    self.simulation(steps)\n    self.backend.synchronize()\n    self.elapsed_seconds += time.perf_counter() - start\n    return self\n(Measure with `time.perf_counter()`, NEVER multiply `steps * 0.01`!). Keep <= 12 lines.\nCRITICAL for `test_advance()`: Copy the exact `cases` pattern using REAL `sim = LettuceSimulation('tgv2d-bgk', 'cpu', 8)` (NEVER import `unittest.mock` or `MagicMock` — `sim.flow.i` MUST be a real integer that advances to `2` after `sim.advance(2)`!). Override ONLY `time.perf_counter = lambda: next(ticks)` (`ticks = iter([10.0, 10.25])`) and `sim.backend.synchronize` in `try/finally` for `advance(0)` instead of wall-clock `< 0.05` thresholds.\nLine 1 of def test_advance(): MUST be import pytest, time!",
+  "cases": [
+    {
+      "code": "import pytest\nsim = LettuceSimulation('tgv2d-bgk', 'cpu', 8)\nassert sim.advance(2) is sim and sim.flow.i == 2\nwith pytest.raises(ValueError, match='nonnegative integer'):\n    sim.advance(-1)\nwith pytest.raises(ValueError):\n    sim.advance(True)"
+    },
+    {
+      "code": "import pytest, time\ns = LettuceSimulation('tgv2d-bgk', 'cpu', size=8)\norig_pc, orig_sync = time.perf_counter, s.backend.synchronize\nsyncs = []\nticks = iter([10.0, 10.25])\ntime.perf_counter = lambda: next(ticks)\ns.backend.synchronize = lambda: (syncs.append(1), orig_sync())[-1]\ntry:\n    s.advance(0)\n    assert len(syncs) == 2 and s.elapsed_seconds == pytest.approx(0.25)\nfinally:\n    time.perf_counter, s.backend.synchronize = orig_pc, orig_sync"
+    }
+  ],
+  "check": [
+    "import pytest, time",
+    "",
+    "def test_advance():",
+    "    # Case 1: Basic functionality and validation",
+    "    sim = LettuceSimulation('tgv2d-bgk', 'cpu', 8)",
+    "    assert sim.advance(2) is sim and sim.flow.i == 2",
+    "    with pytest.raises(ValueError, match='nonnegative integer'):",
+    "        sim.advance(-1)",
+    "    with pytest.raises(ValueError):",
+    "        sim.advance(True)",
+    "    ",
+    "    # Case 2: Time measurement with mocked perf_counter",
+    "    s = LettuceSimulation('tgv2d-bgk', 'cpu', size=8)",
+    "    orig_pc, orig_sync = time.perf_counter, s.backend.synchronize",
+    "    syncs = []",
+    "    ticks = iter([10.0, 10.25])",
+    "    time.perf_counter = lambda: next(ticks)",
+    "    s.backend.synchronize = lambda: (syncs.append(1), orig_sync())[-1]",
+    "    try:",
+    "        s.advance(0)",
+    "        assert len(syncs) == 2 and s.elapsed_seconds == pytest.approx(0.25)",
+    "    finally:",
+    "        time.perf_counter, s.backend.synchronize = orig_pc, orig_sync"
+  ],
+  "verification": {
+    "nodeId": "hawa/engine/LettuceSimulation/advance",
+    "state": "passed",
+    "timestamp": 1796239602120,
+    "sourceHash": "sha256:6bfa74e7ebbcc96651257fa3596253e33e2ec846eb8d23985ff1bb1877d0b7f7",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "import time",
+    "import torch"
+  ],
+  "code": [
+    "@torch.no_grad()",
+    "def advance(self, steps: int) -> LettuceSimulation:",
+    "    if not isinstance(steps, int) or isinstance(steps, bool) or steps < 0:",
+    "        raise ValueError('steps must be a nonnegative integer')",
+    "    ",
+    "    self.backend.synchronize()",
+    "    start = time.perf_counter()",
+    "    self.simulation(steps)",
+    "    self.backend.synchronize()",
+    "    self.elapsed_seconds += time.perf_counter() - start",
+    "    return self"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "slate": 3,
+  "name": "inject",
+  "language": "python",
+  "classOwner": "hawa/refinement/RefinedStepper",
+  "intent": "Reconstruct coarse populations onto fine boundary cells with scaled non-equilibrium.",
+  "contract": "Set f = self.fine.flow; value = self.interpolate(coarse); eq = self.equilibrium(f, value); value = eq + self.scale * (value - eq); f.f[:, self.boundary] = value[:, self.boundary]. Keep <= 6 lines; in test_inject() ALWAYS put `import types, torch` at line 1; test <= 14 lines.",
+  "context": [
+    "hawa/refinement/RefinedStepper/interpolate",
+    "hawa/refinement/RefinedStepper/equilibrium"
+  ],
+  "cases": [
+    {
+      "code": "import types, torch\nrs = object.__new__(RefinedStepper); rs.scale = 0.5\nrs.boundary = torch.tensor([[True, False], [False, False]])\nrs.fine = types.SimpleNamespace(flow=types.SimpleNamespace(f=torch.zeros((3, 2, 2))))\nrs.interpolate = lambda c: torch.ones((3, 2, 2)); rs.equilibrium = lambda f, v: torch.zeros((3, 2, 2))\nrs.inject(torch.ones((3, 4, 4)))\nassert float(rs.fine.flow.f[0, 0, 0]) == 0.5 and float(rs.fine.flow.f[0, 1, 1]) == 0.0"
+    }
+  ],
+  "check": [
+    "def test_inject():",
+    "    import types, torch",
+    "    rs = object.__new__(RefinedStepper)",
+    "    rs.scale = 0.5",
+    "    rs.boundary = torch.tensor([[True, False], [False, False]])",
+    "    rs.fine = types.SimpleNamespace(flow=types.SimpleNamespace(f=torch.zeros((3, 2, 2))))",
+    "    rs.interpolate = lambda c: torch.ones((3, 2, 2))",
+    "    rs.equilibrium = lambda f, v: torch.zeros((3, 2, 2))",
+    "    rs.inject(torch.ones((3, 4, 4)))",
+    "    assert float(rs.fine.flow.f[0, 0, 0]) == pytest.approx(0.5)",
+    "    assert float(rs.fine.flow.f[0, 1, 1]) == pytest.approx(0.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/refinement/RefinedStepper/inject",
+    "state": "passed",
+    "timestamp": 1795828020699,
+    "sourceHash": "sha256:03f83211b712bbcb516c09d6493b8e60bc288284c44ed2bef25f17f47dc426a6",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/refinement/RefinedStepper/interpolate",
+    "hawa/refinement/RefinedStepper/equilibrium"
+  ],
+  "code": [
+    "def inject(self, coarse: torch.Tensor) -> None:",
+    "    f = self.fine.flow",
+    "    value = self.interpolate(coarse)",
+    "    eq = self.equilibrium(f, value)",
+    "    value = eq + self.scale * (value - eq)",
+    "    f.f[:, self.boundary] = value[:, self.boundary]"
+  ]
+}

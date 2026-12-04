@@ -1,0 +1,67 @@
+{
+  "slate": 3,
+  "name": "_cast_x_rays",
+  "language": "python",
+  "intent": "Intersect YZ lattice rays with triangular faces to gather signed X crossing coordinates.",
+  "contract": "Build rays = np.array([[ys[j], zs[k]] for j, k in pairs]) and intersections = [[] for _ in pairs]. Loop face in faces: if checkpoint is not None: checkpoint(0); triangle = vertices[face]; a, b, c = triangle[:, 1:]; v, w = b - a, c - a; determinant = v[0] * w[1] - v[1] * w[0]; if abs(determinant) <= dx * dx * 1e-14: continue; offset = rays - a; u = (offset[:, 0] * w[1] - offset[:, 1] * w[0]) / determinant; t = (v[0] * offset[:, 1] - v[1] * offset[:, 0]) / determinant; selected = np.flatnonzero((u >= -1e-10) & (t >= -1e-10) & (u + t <= 1.0 + 1e-10)); for ray in selected: x = triangle[0, 0] + u[ray] * (triangle[1, 0] - triangle[0, 0]) + t[ray] * (triangle[2, 0] - triangle[0, 0]); intersections[ray].append((float(x), 1 if determinant > 0 else -1)). Return intersections. Keep <= 22 lines; test__cast_x_rays <= 15 lines.",
+  "cases": [
+    {
+      "code": "import numpy as np\nvs = np.array([[0.0, 0.0, 0.0], [0.0, 2.0, 0.0], [0.0, 0.0, 2.0]])\nfs = np.array([[0, 1, 2]])\nys = np.array([0.5]); zs = np.array([0.5])\ncrossings = _cast_x_rays(vs, fs, [(0, 0)], ys, zs, 0.5)\nassert len(crossings) == 1 and len(crossings[0]) == 1 and crossings[0][0][1] == 1"
+    }
+  ],
+  "check": [
+    "def test__cast_x_rays():",
+    "    import numpy as np",
+    "    vs = np.array([[0.0, 0.0, 0.0], [0.0, 2.0, 0.0], [0.0, 0.0, 2.0]])",
+    "    fs = np.array([[0, 1, 2]])",
+    "    ys = np.array([0.5])",
+    "    zs = np.array([0.5])",
+    "    crossings = _cast_x_rays(vs, fs, [(0, 0)], ys, zs, 0.5)",
+    "    assert len(crossings) == 1 and len(crossings[0]) == 1",
+    "    assert abs(crossings[0][0][0] - 0.0) < 1e-10",
+    "    assert crossings[0][0][1] == 1"
+  ],
+  "verification": {
+    "nodeId": "hawa/mesh_voxel/_cast_x_rays",
+    "state": "passed",
+    "timestamp": 1795802270159,
+    "sourceHash": "sha256:17352d317b6b9e3d2ef7b9ad94efbfa11a32dccc64f59b5a4a826248ff446368",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, List, Tuple",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _cast_x_rays(vertices: np.ndarray, faces: np.ndarray, pairs: List[Tuple[int, int]], ys: np.ndarray, zs: np.ndarray, dx: float, checkpoint: Any = None) -> List[List[Tuple[float, int]]]:",
+    "    rays = np.array([[ys[j], zs[k]] for j, k in pairs])",
+    "    intersections = [[] for _ in pairs]",
+    "    for face in faces:",
+    "        if checkpoint is not None:",
+    "            checkpoint(0)",
+    "        triangle = vertices[face]",
+    "        a, b, c = triangle[:, 1:]",
+    "        v, w = b - a, c - a",
+    "        determinant = v[0] * w[1] - v[1] * w[0]",
+    "        if abs(determinant) <= dx * dx * 1e-14:",
+    "            continue",
+    "        offset = rays - a",
+    "        u = (offset[:, 0] * w[1] - offset[:, 1] * w[0]) / determinant",
+    "        t = (v[0] * offset[:, 1] - v[1] * offset[:, 0]) / determinant",
+    "        selected = np.flatnonzero((u >= -1e-10) & (t >= -1e-10) & (u + t <= 1.0 + 1e-10))",
+    "        for ray in selected:",
+    "            x = triangle[0, 0] + u[ray] * (triangle[1, 0] - triangle[0, 0]) + t[ray] * (triangle[2, 0] - triangle[0, 0])",
+    "            intersections[ray].append((float(x), 1 if determinant > 0 else -1))",
+    "    return intersections"
+  ]
+}

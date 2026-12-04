@@ -1,0 +1,88 @@
+{
+  "slate": 3,
+  "name": "read_polar",
+  "language": "python",
+  "intent": "Parse user-supplied CSV or XFOIL polar table (alpha, cl, cd[, cm]).",
+  "contract": "Read `p = Path(path)`. If `p.stat().st_size > 5_000_000`: raise `ValueError('Polar file exceeds 5 MB')`.\nRead `text = p.read_text(encoding='utf-8-sig')`; `lines = text.splitlines()`; `rows = []`; `header = None`.\nLoop `for line in lines:` `tokens = line.strip().lower().replace(',', ' ').split()`; `if 'alpha' in tokens and 'cl' in tokens and 'cd' in tokens: header = tokens; continue`; `if header is None: continue`; try `[float(v) for v in tokens]` (except `ValueError`: `continue`); if `len(values) != len(header)`: `continue`; `row = dict(zip(header, values))`; `rows.append([row['alpha'], row['cl'], row['cd'], row.get('cm', None)])`.\nIf not `rows`: raise `ValueError('Expected headers alpha, cl, cd and optional cm')`.\nIf `any(not np.isfinite(r[:3]).all() or r[2] < 0.0 or (r[3] is not None and not np.isfinite(r[3])) for r in rows)`: raise `ValueError('Polar values must be finite with nonnegative drag')`.\n`rows.sort(key=lambda r: r[0])`; if `len(set(r[0] for r in rows)) != len(rows)`: raise `ValueError('Select one polar: duplicate angles found')`.\nValidate `reynolds is not None and (not np.isfinite(reynolds) or reynolds <= 0.0)` -> `ValueError('Reynolds number must be positive')`; `mach is not None and (not np.isfinite(mach) or mach < 0.0)` -> `ValueError('Mach must be nonnegative')`.\nReturn `{'source': str(p.resolve()), 'reynolds': reynolds, 'mach': mach, 'columns': ['alpha', 'cl', 'cd', 'cm'], 'rows': rows, 'conditions': 'User supplied. Match Reynolds number, Mach and transition before comparing.'}`.\nKeep <= 28 lines, `test_read_polar()` <= 14 lines.",
+  "cases": [
+    {
+      "code": "import tempfile, pathlib, pytest\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'xfoil.txt'\n    p.write_text('XFOIL v6.99\\nalpha CL CD CDp CM\\n0.0 0.0 0.01 0.002 -0.01\\n2.0 0.2 0.02 0.003 -0.02\\n')\n    r = read_polar(p, 100000.0, 0.0)\n    assert len(r['rows']) == 2 and r['rows'][1] == [2.0, 0.2, 0.02, -0.02]\n    for kw in [{'reynolds': float('nan')}, {'reynolds': float('inf')}, {'mach': float('nan')}, {'mach': float('inf')}]:\n        with pytest.raises(ValueError): read_polar(p, **kw)"
+    }
+  ],
+  "check": [
+    "def test_read_polar():",
+    "    import tempfile, pathlib, pytest",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        p = pathlib.Path(td) / 'xfoil.txt'",
+    "        p.write_text('XFOIL v6.99\\nalpha CL CD CDp CM\\n0.0 0.0 0.01 0.002 -0.01\\n2.0 0.2 0.02 0.003 -0.02\\n')",
+    "        r = read_polar(p, 100000.0, 0.0)",
+    "        assert len(r['rows']) == 2 and r['rows'][1] == [2.0, 0.2, 0.02, -0.02]",
+    "        for kw in [{'reynolds': float('nan')}, {'reynolds': float('inf')}, {'mach': float('nan')}, {'mach': float('inf')}]:",
+    "            with pytest.raises(ValueError): read_polar(p, **kw)"
+  ],
+  "verification": {
+    "nodeId": "hawa/airfoils/read_polar",
+    "state": "passed",
+    "timestamp": 1796205359982,
+    "sourceHash": "sha256:2fa6a28b03f53e42b416000e74d671d23b410b5c1ba8233b1380c0fb9df74e2f",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from typing import Any, Dict, Optional",
+    "import numpy as np"
+  ],
+  "code": [
+    "def read_polar(path: Any, reynolds: Optional[float] = None, mach: Optional[float] = None) -> Dict[str, Any]:",
+    "    p = Path(path)",
+    "    if p.stat().st_size > 5_000_000:",
+    "        raise ValueError('Polar file exceeds 5 MB')",
+    "    text = p.read_text(encoding='utf-8-sig')",
+    "    lines = text.splitlines()",
+    "    rows = []",
+    "    header = None",
+    "    for line in lines:",
+    "        tokens = line.strip().lower().replace(',', ' ').split()",
+    "        if 'alpha' in tokens and 'cl' in tokens and 'cd' in tokens:",
+    "            header = tokens",
+    "            continue",
+    "        if header is None:",
+    "            continue",
+    "        try:",
+    "            values = [float(v) for v in tokens]",
+    "        except ValueError:",
+    "            continue",
+    "        if len(values) != len(header):",
+    "            continue",
+    "        row = dict(zip(header, values))",
+    "        rows.append([row['alpha'], row['cl'], row['cd'], row.get('cm', None)])",
+    "    if not rows:",
+    "        raise ValueError('Expected headers alpha, cl, cd and optional cm')",
+    "    if any(not np.isfinite(r[:3]).all() or r[2] < 0.0 or (r[3] is not None and not np.isfinite(r[3])) for r in rows):",
+    "        raise ValueError('Polar values must be finite with nonnegative drag')",
+    "    rows.sort(key=lambda r: r[0])",
+    "    if len(set(r[0] for r in rows)) != len(rows):",
+    "        raise ValueError('Select one polar: duplicate angles found')",
+    "    if reynolds is not None and (not np.isfinite(reynolds) or reynolds <= 0.0):",
+    "        raise ValueError('Reynolds number must be positive')",
+    "    if mach is not None and (not np.isfinite(mach) or mach < 0.0):",
+    "        raise ValueError('Mach must be nonnegative')",
+    "    return {",
+    "        'source': str(p.resolve()),",
+    "        'reynolds': reynolds,",
+    "        'mach': mach,",
+    "        'columns': ['alpha', 'cl', 'cd', 'cm'],",
+    "        'rows': rows,",
+    "        'conditions': 'User supplied. Match Reynolds number, Mach and transition before comparing.'",
+    "    }"
+  ]
+}

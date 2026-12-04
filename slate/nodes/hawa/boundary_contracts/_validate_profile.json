@@ -1,0 +1,81 @@
+{
+  "slate": 3,
+  "name": "_validate_profile",
+  "language": "python",
+  "intent": "Validate patch profile compatibility, parabolic axis, and BoundarySeries v1/v2 attachment rules.",
+  "contract": "FACES is ALREADY in scope. Set `profile = c.get('profile', 'uniform')`. Check `if profile not in ('uniform', 'parabolic', 'mapped', 'neutral') or (profile != 'uniform' and c['type'] != 'velocity' and not (profile in ('neutral', 'mapped') and c['type'] == 'open' and spec.get('neutral_precursor'))): raise ValueError('Only velocity supports parabolic or mapped profiles')`. Check `if profile == 'neutral' and not spec.get('neutral_precursor'): raise ValueError('Neutral profile requires the neutral model contract')`. If `profile == 'parabolic'`: `a = c.get('profile_axis')`; `if type(a) is not int or a not in (0, 1, 2) or a == FACES.index(p['face']) // 2: raise ValueError('Parabolic profile requires a tangential profile_axis')`. If `profile == 'mapped'`: `ref = spec.get('boundary_field', {})`; if `ref.get('schema') == 'hawa-boundary-series-2'`: `if not spec.get('neutral_precursor') or p['face'] not in ref.get('faces', []): raise ValueError('Mapped v2 face is not present in the attached field')`; elif `p['face'] != 'x-' or not ref`: raise `ValueError('Mapped v1 data requires an attached X- field')`. Keep <= 18 lines; test <= 14 lines.",
+  "context": [
+    "hawa/boundary_contracts/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\n_validate_profile({'face': 'x-'}, {'boundary_field': {'schema': 'hawa-boundary-series-2', 'faces': ['x-']}, 'neutral_precursor': {'schema': 1}}, {'type': 'velocity', 'profile': 'mapped'})\nwith pytest.raises(ValueError, match='attached X- field'):\n    _validate_profile({'face': 'x+'}, {}, {'type': 'velocity', 'profile': 'mapped'})"
+    }
+  ],
+  "check": [
+    "def test__validate_profile():",
+    "    # Case 1: Mapped v2 with valid setup",
+    "    _validate_profile({'face': 'x-'}, {'boundary_field': {'schema': 'hawa-boundary-series-2', 'faces': ['x-']}, 'neutral_precursor': {'schema': 1}}, {'type': 'velocity', 'profile': 'mapped'})",
+    "    ",
+    "    # Case 2: Mapped v2 with invalid face",
+    "    with pytest.raises(ValueError, match='attached field'):",
+    "        _validate_profile({'face': 'y-'}, {'boundary_field': {'schema': 'hawa-boundary-series-2', 'faces': ['x-']}, 'neutral_precursor': {'schema': 1}}, {'type': 'velocity', 'profile': 'mapped'})",
+    "    ",
+    "    # Case 3: Mapped v1 with invalid face",
+    "    with pytest.raises(ValueError, match='attached X- field'):",
+    "        _validate_profile({'face': 'x+'}, {}, {'type': 'velocity', 'profile': 'mapped'})",
+    "    ",
+    "    # Case 4: Parabolic with invalid axis",
+    "    with pytest.raises(ValueError, match='tangential profile_axis'):",
+    "        _validate_profile({'face': 'x-'}, {}, {'type': 'velocity', 'profile': 'parabolic', 'profile_axis': 0})",
+    "    ",
+    "    # Case 5: Neutral without precursor",
+    "    with pytest.raises(ValueError, match='neutral model contract'):",
+    "        _validate_profile({'face': 'x-'}, {}, {'type': 'velocity', 'profile': 'neutral'})"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_contracts/_validate_profile",
+    "state": "passed",
+    "timestamp": 1796163273884,
+    "sourceHash": "sha256:028ac4f3ffcdb2e6ba356caf0278a8c44dff1080f3a38a35566ae6c97631c03d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/boundary_contracts/_prelude"
+  ],
+  "code": [
+    "def _validate_profile(p: Dict[str, Any], spec: Dict[str, Any], c: Dict[str, Any]) -> None:",
+    "    profile = c.get('profile', 'uniform')",
+    "    if profile not in ('uniform', 'parabolic', 'mapped', 'neutral') or (",
+    "        profile != 'uniform' and c['type'] != 'velocity' and not (",
+    "            profile in ('neutral', 'mapped') and c['type'] == 'open' and spec.get('neutral_precursor')",
+    "        )",
+    "    ):",
+    "        raise ValueError('Only velocity supports parabolic or mapped profiles')",
+    "    if profile == 'neutral' and not spec.get('neutral_precursor'):",
+    "        raise ValueError('Neutral profile requires the neutral model contract')",
+    "    if profile == 'parabolic':",
+    "        a = c.get('profile_axis')",
+    "        if type(a) is not int or a not in (0, 1, 2) or a == FACES.index(p['face']) // 2:",
+    "            raise ValueError('Parabolic profile requires a tangential profile_axis')",
+    "    if profile == 'mapped':",
+    "        ref = spec.get('boundary_field', {})",
+    "        if ref.get('schema') == 'hawa-boundary-series-2':",
+    "            if not spec.get('neutral_precursor') or p['face'] not in ref.get('faces', []):",
+    "                raise ValueError('Mapped v2 face is not present in the attached field')",
+    "        elif p['face'] != 'x-' or not ref:",
+    "            raise ValueError('Mapped v1 data requires an attached X- field')"
+  ]
+}

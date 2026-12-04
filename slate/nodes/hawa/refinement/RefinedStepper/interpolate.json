@@ -1,0 +1,53 @@
+{
+  "slate": 3,
+  "name": "interpolate",
+  "language": "python",
+  "classOwner": "hawa/refinement/RefinedStepper",
+  "intent": "Separable 4-point Lagrange cubic interpolation along patch axes from self.maps.",
+  "contract": "Loop axis, (indices, weights) in enumerate(self.maps, 1): shape = [1] * value.ndim; shape[axis] = indices.shape[1]; value = sum(torch.index_select(value, axis, indices[j]) * weights[j].reshape(shape) for j in range(4)). Return value. Keep <= 6 lines.",
+  "cases": [
+    {
+      "code": "import types, torch\nrs = object.__new__(RefinedStepper)\nidx = torch.stack([torch.tensor([0]), torch.tensor([1]), torch.tensor([2]), torch.tensor([3])])\nw = torch.tensor([[0.0], [1.0], [0.0], [0.0]])\nrs.maps = [(idx, w)]\nout = rs.interpolate(torch.arange(5, dtype=torch.float32)[None])\nassert out.shape == (1, 1) and float(out[0, 0]) == 1.0"
+    }
+  ],
+  "check": [
+    "def test_interpolate():",
+    "    import types",
+    "    import torch",
+    "    ",
+    "    rs = object.__new__(RefinedStepper)",
+    "    idx = torch.stack([torch.tensor([0]), torch.tensor([1]), torch.tensor([2]), torch.tensor([3])])",
+    "    w = torch.tensor([[0.0], [1.0], [0.0], [0.0]])",
+    "    rs.maps = [(idx, w)]",
+    "    out = rs.interpolate(torch.arange(5, dtype=torch.float32)[None])",
+    "    assert out.shape == (1, 1)",
+    "    assert float(out[0, 0]) == pytest.approx(1.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/refinement/RefinedStepper/interpolate",
+    "state": "passed",
+    "timestamp": 1795826767414,
+    "sourceHash": "sha256:f784438f6c68b0d75c4911433a66a10ffff15e4407642bd322ecfeca73081e25",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "import torch"
+  ],
+  "code": [
+    "def interpolate(self, value: torch.Tensor) -> torch.Tensor:",
+    "    for axis, (indices, weights) in enumerate(self.maps, 1):",
+    "        shape = [1] * value.ndim",
+    "        shape[axis] = indices.shape[1]",
+    "        value = sum(torch.index_select(value, axis, indices[j]) * weights[j].reshape(shape) for j in range(4))",
+    "    return value"
+  ]
+}

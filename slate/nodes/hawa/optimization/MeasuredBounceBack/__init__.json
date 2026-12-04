@@ -1,0 +1,57 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/optimization/MeasuredBounceBack",
+  "intent": "Precompute fluid-adjacent solid masks for each nonzero stencil velocity and create bounded force history.",
+  "contract": "Call super().__init__(mask). Set self.links = [] and self.history = deque(maxlen=window). Iterate i, e in enumerate(flow.stencil.e): skip if not any(e); compute fluid_source = ~torch.roll(mask, tuple(int(v) for v in e), (0, 1, 2)); append (i, e, mask & fluid_source) to self.links. In test___init__, import torch, lettuce as lt inside test and pass a lt.TaylorGreenVortex flow and bool mask directly to MeasuredBounceBack(flow, mask, 4).",
+  "cases": [
+    {
+      "code": "import torch, lettuce as lt\nctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)\nflow = lt.TaylorGreenVortex(resolution=[6, 6, 6], context=ctx, reynolds_number=10, mach_number=0.05)\nmask = torch.zeros((6, 6, 6), dtype=torch.bool); mask[3, 3, 3] = True\nmbb = MeasuredBounceBack(flow, mask, 5)\nassert mbb.history.maxlen == 5 and len(mbb.links) == flow.stencil.q - 1"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import torch",
+    "    import lettuce as lt",
+    "    ctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)",
+    "    flow = lt.TaylorGreenVortex(resolution=[6, 6, 6], context=ctx, reynolds_number=10, mach_number=0.05)",
+    "    mask = torch.zeros((6, 6, 6), dtype=torch.bool)",
+    "    mask[3, 3, 3] = True",
+    "    mbb = MeasuredBounceBack(flow, mask, 5)",
+    "    assert mbb.history.maxlen == 5",
+    "    assert len(mbb.links) == flow.stencil.q - 1"
+  ],
+  "verification": {
+    "nodeId": "hawa/optimization/MeasuredBounceBack/__init__",
+    "state": "passed",
+    "timestamp": 1795779031338,
+    "sourceHash": "sha256:42adf967fa65ded3b7fb8b1415ea9df2bf0fb6d08035518389a527b50db228e2",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from collections import deque",
+    "from typing import Any",
+    "import torch"
+  ],
+  "code": [
+    "def __init__(self, flow: Any, mask: torch.Tensor, window: int) -> None:",
+    "    super().__init__(mask)",
+    "    self.links: List[Tuple[int, Any, torch.Tensor]] = []",
+    "    self.history: deque = deque(maxlen=window)",
+    "    for i, e in enumerate(flow.stencil.e):",
+    "        if not any(e):",
+    "            continue",
+    "        fluid_source = ~torch.roll(mask, tuple(int(v) for v in e), (0, 1, 2))",
+    "        self.links.append((i, e, mask & fluid_source))"
+  ]
+}

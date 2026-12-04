@@ -1,0 +1,80 @@
+{
+  "slate": 3,
+  "name": "parse_check_mesh",
+  "language": "python",
+  "intent": "Parse checkMesh stdout for Mesh OK, cell count, and SI domain bounding box agreement.",
+  "contract": "Search `r'^\\s*cells:\\s+(\\d+)\\s*$'` (MULTILINE) and `r'Overall domain bounding box\\s+\\(([^)]+)\\)\\s+\\(([^)]+)\\)'`; require both matched else ValueError('checkMesh output missing cell count or bounding box'). Parse cells = int(...), lo/hi floats, `exp_lo = [float(v) for v in expected_origin]`, `exp_hi = [float(expected_origin[i] + expected_size[i]) for i in range(3)]` (ADD origin + size, NEVER raw expected_size!); require len(lo)==3 and len(hi)==3 else ValueError('Malformed checkMesh bounding box'); require 'Mesh OK.' in text else ValueError('checkMesh did not report Mesh OK'); if `not (np.allclose(lo, exp_lo, atol=tol, rtol=0.0) and np.allclose(hi, exp_hi, atol=tol, rtol=0.0))`: raise ValueError(f'checkMesh bounding box {(lo, hi)} does not match contract {(exp_lo, exp_hi)}'). Return {'mesh_ok': True, 'cells': cells, 'min_m': lo, 'max_m': hi}. Keep <= 22 lines; test non-zero origin in <= 12 lines.",
+  "cases": [
+    {
+      "code": "r = parse_check_mesh('cells: 16\\nOverall domain bounding box (0 0 0) (2 1 0.5)\\nMesh OK.\\n', [0, 0, 0], [2, 1, 0.5])\nassert r['mesh_ok'] and r['cells'] == 16"
+    }
+  ],
+  "check": [
+    "def test_parse_check_mesh():",
+    "    # Case 1: zero origin",
+    "    r = parse_check_mesh('cells: 16\\nOverall domain bounding box (0 0 0) (2 1 0.5)\\nMesh OK.\\n', [0, 0, 0], [2, 1, 0.5])",
+    "    assert r['mesh_ok'] and r['cells'] == 16",
+    "    assert r['min_m'] == pytest.approx([0.0, 0.0, 0.0])",
+    "    assert r['max_m'] == pytest.approx([2.0, 1.0, 0.5])",
+    "",
+    "    # Non-zero origin case",
+    "    r2 = parse_check_mesh('cells: 100\\nOverall domain bounding box (1 2 3) (4 3 3.5)\\nMesh OK.\\n', [1, 2, 3], [3, 1, 0.5])",
+    "    assert r2['cells'] == 100",
+    "    assert r2['min_m'] == pytest.approx([1.0, 2.0, 3.0])",
+    "    assert r2['max_m'] == pytest.approx([4.0, 3.0, 3.5])"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/parse_check_mesh",
+    "state": "passed",
+    "timestamp": 1795831209997,
+    "sourceHash": "sha256:841eb87626a05de1e7781bfd043a7ddf380c43f043588c40bcdfacaaf8c88a6a",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 25,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import re",
+    "import numpy as np"
+  ],
+  "code": [
+    "def parse_check_mesh(text: str, expected_origin: Any, expected_size: Any, tol: float = 1e-6) -> Dict[str, Any]:",
+    "    # Extract cell count",
+    "    cell_match = re.search(r'^\\s*cells:\\s+(\\d+)\\s*$', text, re.MULTILINE)",
+    "    if not cell_match:",
+    "        raise ValueError('checkMesh output missing cell count or bounding box')",
+    "    cells = int(cell_match.group(1))",
+    "",
+    "    # Extract bounding box",
+    "    bbox_match = re.search(r'Overall domain bounding box\\s+\\(([^)]+)\\)\\s+\\(([^)]+)\\)', text)",
+    "    if not bbox_match:",
+    "        raise ValueError('checkMesh output missing cell count or bounding box')",
+    "    lo_str, hi_str = bbox_match.groups()",
+    "    lo = [float(v) for v in lo_str.split()]",
+    "    hi = [float(v) for v in hi_str.split()]",
+    "",
+    "    if len(lo) != 3 or len(hi) != 3:",
+    "        raise ValueError('Malformed checkMesh bounding box')",
+    "",
+    "    # Check Mesh OK",
+    "    if 'Mesh OK.' not in text:",
+    "        raise ValueError('checkMesh did not report Mesh OK')",
+    "",
+    "    # Compute expected bounds",
+    "    exp_lo = [float(v) for v in expected_origin]",
+    "    exp_hi = [float(expected_origin[i] + expected_size[i]) for i in range(3)]",
+    "",
+    "    # Validate against expected",
+    "    if not (np.allclose(lo, exp_lo, atol=tol, rtol=0.0) and np.allclose(hi, exp_hi, atol=tol, rtol=0.0)):",
+    "        raise ValueError(f'checkMesh bounding box {(lo, hi)} does not match contract {(exp_lo, exp_hi)}')",
+    "",
+    "    return {'mesh_ok': True, 'cells': cells, 'min_m': lo, 'max_m': hi}"
+  ]
+}

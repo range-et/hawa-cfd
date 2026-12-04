@@ -1,16 +1,1832 @@
 {
   "tool": "mutmut==3.7.0",
-  "mutants": 9,
-  "inventory_sha256": "8ebc704e3923030062f5c819c0727a98cf22e2cb7255bc2e7cbc42f550c7f1c6",
+  "mutants": 1134,
+  "inventory_sha256": "48ede97e7b149103175561867aa5ab00ed8e931823b97d722abf7740b661dee3",
   "scope": "#73 PR study: lines PR #73 changed against origin/main cc407cc in src/hawa/neutral_external.py (node-first FP32 storage sums in the open-face mass budget); the CPU/MPS device test is deselected (#53), and the MPS budget test in test_boundary_reflection.py is device qualification, not a CPU mutation kill",
   "control_test_files": [
     "tests/test_neutral_external.py"
   ],
   "sources": {
-    "src/hawa/neutral_external.py": "62c99b509d1a46daab83fa4980ece0bf5fd0715b4ee02c2138693065ea16f14c",
+    "src/hawa/neutral_external.py": "06e84f8418a8cfbc5618d0edfd3d113a8bc03f12bc849c2e56fa24da84acc447",
     "tests/conftest.py": "b65fe00a71921533958965682f13c6fa142ed2a75c002d909e4fb4084782bd56",
     "tests/test_neutral.py": "287434b4c666f289a99635f216ef47b8c491ed1867c1bc52a8197969bc857bfa",
     "tests/test_neutral_external.py": "5f8085a365602667e8e01e81dfb9cec9e3ba9a58436c6913ba2e533fed1b29ed"
   },
-  "reviewed_survivors": {}
+  "reviewed_survivors": {
+    "hawa.neutral_external.x__validate_external_halo__mutmut_100": {
+      "status": "survived",
+      "diff_sha256": "ca5c33769eecd8ff008117860e5694c37b90892825ccf9ad7515eade468a8f22",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_104": {
+      "status": "survived",
+      "diff_sha256": "888b5b155c3fc9794883ecb56e3291b51f7a770f9613aa6593bb66582105bc7f",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_105": {
+      "status": "survived",
+      "diff_sha256": "f6cc43552ab061753d38512d6282167f34a9bb493b471696595d108881f9239c",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_106": {
+      "status": "survived",
+      "diff_sha256": "f98d0ab23d6469c1409b183a0b18c7d0db58c28261d810e584605139110f9049",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_109": {
+      "status": "survived",
+      "diff_sha256": "e372d57421dc4252d23288844771306e39e36afa93aaab722d12eaddf4584d62",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_112": {
+      "status": "survived",
+      "diff_sha256": "29aae58bccbe21bade2f3b239663c47296a5db6940ee72323d01389fd54b4a4a",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_113": {
+      "status": "survived",
+      "diff_sha256": "d432fd6fed096e8105d10ce362af270d32400ef41489888bb8756a9e4dd1a9cc",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_114": {
+      "status": "survived",
+      "diff_sha256": "9d2388fc77401a60982a6d44c09a742da6d39b24635dde30e34ca8ea1dcd6da7",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_115": {
+      "status": "survived",
+      "diff_sha256": "bd7f77b10a456474309c4720877daecf3c9a8436d3968affb313b6655311cc9a",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_116": {
+      "status": "survived",
+      "diff_sha256": "063dd1c81f248ef1ba2115d54d72c16508b9c9bd9c15067a113502210ed6df4b",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_117": {
+      "status": "survived",
+      "diff_sha256": "cf59f0db0fa92503d46f94dae2b574d2cdb3a1144676eb6707c4330ae0bbc689",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_118": {
+      "status": "survived",
+      "diff_sha256": "88a811f0f33e9b82c219c613dd7045d546ff0d2b7ea96e0c8a0752ca97065f47",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_119": {
+      "status": "survived",
+      "diff_sha256": "7b891ecd57c930478e94bbe53a119a416fc4db1f0e2fe8988a5854c58876261a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_33": {
+      "status": "survived",
+      "diff_sha256": "d1ecf83ef4dc283a3e8a8b515cd705b57bb4b3e0db7aa77d7ac856853956ce1a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_34": {
+      "status": "survived",
+      "diff_sha256": "6f7463a72b5b743c85592928357b5c5dfd3a1fd67d3592a0b92268c95cf5af1b",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "99526618d5ba23fb892b30bde9d6b6b3938dafa4e25344b19f2dc2e4f9c3b4c9",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_46": {
+      "status": "survived",
+      "diff_sha256": "95b1e78050d8b4784dfdab5a82ac214325b3c7ff4a8e4316cbdb940889a07d96",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_47": {
+      "status": "survived",
+      "diff_sha256": "7eef6f05beab4eabccb3bdaec30c709697cc576fec2719f6634df34fae293bd5",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_50": {
+      "status": "survived",
+      "diff_sha256": "8b00c3d06f1f77fd40a1fb79110facdae1d344c112ed477156287eec91d1834c",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_51": {
+      "status": "survived",
+      "diff_sha256": "efea196b5513a5986060a34f8805408316f5c110d031645285e0cd00cf1ce929",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_52": {
+      "status": "survived",
+      "diff_sha256": "382f798194de540bc6c7d7f0c0e916675c453f820469db76a817585ac33c1f00",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_54": {
+      "status": "survived",
+      "diff_sha256": "bdcf442e5e061085a52dba7cb80feaab844a93d2e3e57d1c4321d37adc8c3c4e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_55": {
+      "status": "survived",
+      "diff_sha256": "fcbe86dffef5a08cff4726114a7eea76bc3716527bb4bf1cb8231b714ed90945",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_56": {
+      "status": "survived",
+      "diff_sha256": "1d5107f677a15f36ff97131ab7c4425e54df9ef5fbdb7d41390f8035f32aca6a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_57": {
+      "status": "survived",
+      "diff_sha256": "b45bba24a9149baa90ec8464a13846667b009c9335fc91e2f70208b4ad5a6a66",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_74": {
+      "status": "survived",
+      "diff_sha256": "4ce3dfa9f950cf0c3ea1d761884794bac99ba0dd761cc25dd9cfbf37655fba07",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_75": {
+      "status": "survived",
+      "diff_sha256": "37bd1a5dbafe909a481ab3238518f760677413e2f9942ce0403ef836244100cb",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_76": {
+      "status": "survived",
+      "diff_sha256": "90e5a8ce391cf75c0fbef92470abeb5aee13188c8ade40f85c2e87afd247c3c7",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_77": {
+      "status": "survived",
+      "diff_sha256": "e63f0c38848aeb9c48dd92a8ec54cf88e680ab2ec44b1beb622cdf4a623f6716",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_79": {
+      "status": "survived",
+      "diff_sha256": "bc274b50e6b6d92734fb64ef2bedeca3baecd18cc84a25112c1a4fc5fb588ab8",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_85": {
+      "status": "survived",
+      "diff_sha256": "0e6a98bf59aff63fc1912d60938a117a1172d5555b82c4851201b944ea687a58",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_86": {
+      "status": "survived",
+      "diff_sha256": "d2576a1017492b9782a2d9524db546d5b5bc2d4afa6839b504a3bd345c874394",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_87": {
+      "status": "survived",
+      "diff_sha256": "c1862bb4b0f411c4570cb4d10e4695a6e2b6d47ff37c117cce89222abaf9ab27",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_88": {
+      "status": "survived",
+      "diff_sha256": "b53564f90cdc2c53a579986279c468c5082bf94d2012a58c3c55cbfc62f30c27",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_91": {
+      "status": "survived",
+      "diff_sha256": "181ed1606145115f0cef70319e0e74112f41d8f7e2128f1b0595e91374fa24cb",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_halo`."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_92": {
+      "status": "survived",
+      "diff_sha256": "5762ea0f4412fb26975644ee93644b7168005ccfb0366a3cc83bca766624ee01",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_93": {
+      "status": "survived",
+      "diff_sha256": "c3f80286ea4d1a3d475100a46f1205bec2d681b45185517237f2852c0a3f6c09",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_94": {
+      "status": "survived",
+      "diff_sha256": "7b706da0f72cf743067d16a98014a6d9bd968c39d31ef77444cf3508ec08ad88",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_95": {
+      "status": "survived",
+      "diff_sha256": "2722e03083204e1c1bb7b60214f660ceb7c8d3d50841e66aca92f4c7fd4552a4",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_halo__mutmut_97": {
+      "status": "survived",
+      "diff_sha256": "fba57275c2bd1c9d12ee0a17e3eac8600e6d7f39a0d13e9a4df6e59ca70b4965",
+      "reason": "Iteration count mutation in projection regularization loop: converging in 2 vs 3 idempotent projection passes produces near-identical regularized exterior state (Unresolved exact pass-count test gap)."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_107": {
+      "status": "survived",
+      "diff_sha256": "739930ce273ecdb42ec26ae340e5c34d125ffa648bd16ef69eae44980473ed7a",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_108": {
+      "status": "survived",
+      "diff_sha256": "bac3c12025d4fb1c4f0874cb0a50a5a48ece964263a2cc7097d53d9452f705f0",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_111": {
+      "status": "survived",
+      "diff_sha256": "6c7eb584f851b96b5172cf45a50a78b40ed0f69b7715869104086e2b5e369aa8",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_118": {
+      "status": "survived",
+      "diff_sha256": "a6cc2470cf9c78dfa3ada594eca044beeca1ab014ae3d9f62adf7f188d701346",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_119": {
+      "status": "survived",
+      "diff_sha256": "1000fc73769bc62cd2e4119afed162abdb7132584a1080be4fd66d49fb69d233",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_120": {
+      "status": "survived",
+      "diff_sha256": "3ccf4ae51a2dca589cc31a2abe1019e3565ce05b2fe10741a656edc7ca010711",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_122": {
+      "status": "survived",
+      "diff_sha256": "d8ee01fdae1351ffc19656c9051b056fc785c2ad8093c3848fa44e767b5f4c23",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_123": {
+      "status": "survived",
+      "diff_sha256": "7164bde81ba14bd956674a3dcae820ad1dfdd42af298149740ed86a555944bb5",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_124": {
+      "status": "survived",
+      "diff_sha256": "860920c2ab32978d0ada5708c210b6211a97e0536a476eca7687ce75daf286f7",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_125": {
+      "status": "survived",
+      "diff_sha256": "bf900f12a8b8f9ffc4c2824e45212967a85f2fae26818f50763bfd745be433f4",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_126": {
+      "status": "survived",
+      "diff_sha256": "cb4eecb64d98ea552d193ab65279826d93b3c84d641f0f498db775915268d305",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_128": {
+      "status": "survived",
+      "diff_sha256": "0b519e0215355e1d3562cb7451f132175f5c51d787fda3ab85a6c9462d0b22cb",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_129": {
+      "status": "survived",
+      "diff_sha256": "a02cd78034c16b47239be5426e63bac4dad67945dd65f7fc6f48f780eb0817d2",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_131": {
+      "status": "survived",
+      "diff_sha256": "051faeab13d4118c0017b456759f2783c4c71b98d3a4f67cd406e1a58853a353",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_132": {
+      "status": "survived",
+      "diff_sha256": "ca9a33976526ee596078c134c3fafced67ceb0a7af1bfe7e3bdb1ca4afe5e329",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_133": {
+      "status": "survived",
+      "diff_sha256": "b53f9e2f3540ae9d751e510b14148b76187fb9fff5e203724be3cc3f8c0c78af",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_134": {
+      "status": "survived",
+      "diff_sha256": "83ebf3f1212e2478c1a60b9f5d27e3ea69ec38f0659724b3c67119e8c40fd069",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_138": {
+      "status": "survived",
+      "diff_sha256": "a80ea451810706fc69da0ba4d1b7b615261538a577d5e3a4c9f4de1714296505",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_149": {
+      "status": "survived",
+      "diff_sha256": "9797b725543adee4e4755d2815c559174127700b3d96cd39bf64fcca6de287e1",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_150": {
+      "status": "survived",
+      "diff_sha256": "c805f1c0102d4c4040653aea38b0e338ff6c89322e768e4fcbcb87a1816dd33c",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_151": {
+      "status": "survived",
+      "diff_sha256": "69cda71d454f76842ce21a9655eb92a9248dfab00bd0a242eeb6309425339a36",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_152": {
+      "status": "survived",
+      "diff_sha256": "07b09cd6a193edd9e8691c51cfb7a2212431b60961fbd6c77d371275b1f4350b",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_156": {
+      "status": "survived",
+      "diff_sha256": "4c492bca57ee2ec9f29d5f09faa04e425faa746a4efa741a76770e37eebb6288",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_157": {
+      "status": "survived",
+      "diff_sha256": "bdd43a541ce2d8873bf19613b8158218fe60d3ed9d46216517cab0df54f75aed",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_158": {
+      "status": "survived",
+      "diff_sha256": "92836371ed1aee296d73e61182919eee6fc4fecdd78661d0a94fdbe4394de84e",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_159": {
+      "status": "survived",
+      "diff_sha256": "88f006be204835e31726779b3c76e50895af6241fa88ecc905770885eda03361",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_160": {
+      "status": "survived",
+      "diff_sha256": "ce55b6acfa7718534a9d66deabc17b3ab41cb417816cc32f7c68e80fe5ad4f6d",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_167": {
+      "status": "survived",
+      "diff_sha256": "c387e403be9e6b366ad3578a6e4a48e99d30f259254a9da6ed298e499ca5ba72",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_168": {
+      "status": "survived",
+      "diff_sha256": "509df2279a19107fcea8d43d980a89d4da643cddd35e3ec1c9e3910c995c447a",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_169": {
+      "status": "survived",
+      "diff_sha256": "6e23c16188801cb3b4fd6ba898f386b29d5318660f725b01b85970da62f6ddf4",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_170": {
+      "status": "survived",
+      "diff_sha256": "df45957dc1c3ca6e23056fd0a3b3bb15f62235dcd245ee26b9f465b76eb3ca06",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_171": {
+      "status": "survived",
+      "diff_sha256": "ae8ef2a1c20b39786eafe4f53a673165c9f42c604801b0bf694322da3a668155",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_172": {
+      "status": "survived",
+      "diff_sha256": "908aa87de5405b5edecfbed3e367152d91b17f28753fe8ea5af16d4d3895c571",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_173": {
+      "status": "survived",
+      "diff_sha256": "9aec85df7f2c13a5f0170390835a0a219f07acd0918829f35a57355089c7ccf7",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_174": {
+      "status": "survived",
+      "diff_sha256": "0e12ddd6a9db4f0757a421af3f891a5989fcf188dd8ac4b173fbabeb3c68100a",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_175": {
+      "status": "survived",
+      "diff_sha256": "937134ce8d48669b1670e1b38d912d83e0a7805345f19132910d564a93c5690f",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_176": {
+      "status": "survived",
+      "diff_sha256": "ff185e645b4b1c24d71ba7149f5d6a4dbe357117db757043bc920911a78160a3",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_177": {
+      "status": "survived",
+      "diff_sha256": "1f52e0ff8e16f2a456759f6c4a92cd754c0a37d61ddc17eca92cc3ce121e91e7",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_178": {
+      "status": "survived",
+      "diff_sha256": "0783789f2fa48bd6bc89bf4ff9920e33d31d628daba76d3cb616dbc4350c1d01",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_179": {
+      "status": "survived",
+      "diff_sha256": "4dd247e6b2673db8732cd854c70a9c5584d8a2a11180a305dfce837d2a5071dc",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_181": {
+      "status": "survived",
+      "diff_sha256": "bdcccfc301458a7646b5bd5c9565eb3ec2ae1954da74d1489f283903c08e9d68",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_187": {
+      "status": "survived",
+      "diff_sha256": "ebaaf3bec5f61f69a6e6e30cff188fdaceeb109231cb3067ffd95de64b91b385",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_189": {
+      "status": "survived",
+      "diff_sha256": "b20e02a19bb60d3961accf2add1f88a2480ff62fc146f4d3ee2d9053cc78b4a1",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_19": {
+      "status": "survived",
+      "diff_sha256": "3c562a916954fada901d0c1b761f47835f9fc45b8a3f4a5f2a706bc82e2ed371",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_192": {
+      "status": "survived",
+      "diff_sha256": "896b44003a8d2c38ce8d04c93798d19962574e8c2aa47b825aa266f0ada3dafa",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_193": {
+      "status": "survived",
+      "diff_sha256": "49baeaa3f21cd87d8bd188617092d71016d7b7f209182ffc9053c2ce38e7631f",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_194": {
+      "status": "survived",
+      "diff_sha256": "4c12245ceb6460fa356c032eea28d28bef509e69e354bd1ae579c7c3f28aa912",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_196": {
+      "status": "survived",
+      "diff_sha256": "c70a4ef872abf3340bbdbf00052894823e4e6db326190983792c93b48418f0d0",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_198": {
+      "status": "survived",
+      "diff_sha256": "ebad8590432a3feae6ccf78a2367273836d70663510e8ce736a7bd4cac0ffcdc",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_201": {
+      "status": "survived",
+      "diff_sha256": "72711c54f4b71c3678fd7f3a96be6f396c4e03ca5613db351ccaba0017dbb262",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_202": {
+      "status": "survived",
+      "diff_sha256": "dd62a648d956d0c00c06a93342e610b4e855d583724e5cea762def7a4a17ed4c",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_203": {
+      "status": "survived",
+      "diff_sha256": "f04d36b423573faba970ca6b74eb8d822deb17c862e06064ce0ecfac93968390",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_222": {
+      "status": "survived",
+      "diff_sha256": "f5c28011846eeda673a90af04600363ea119057d9bc260883a4ab5e2f1f4ab63",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_223": {
+      "status": "survived",
+      "diff_sha256": "fb53f40a0b75b91db08394d545cd1d856a335cf90254eacd77746e9f834774da",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_224": {
+      "status": "survived",
+      "diff_sha256": "f48c26ec3c92b8300aa3d749457b77b4867a62d5828cdecfbf4e3dd4740c4c93",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_226": {
+      "status": "survived",
+      "diff_sha256": "2bd30474c9089d2820f54add3d6e4ef6f746f8b7e87bc9ed49f05b335041befc",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_227": {
+      "status": "survived",
+      "diff_sha256": "03b1bdc35b57c6b00b8f9c9d00ff4f116f31b4f1552744a6003ef59a735a719c",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_228": {
+      "status": "survived",
+      "diff_sha256": "c66fa6fddb4f493661431888d3448402447c1e0497abd3f355b5624a291b9f01",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_229": {
+      "status": "survived",
+      "diff_sha256": "1903d285a337be179a0470b2e0a07635241d3c2138c8f46a46bfaf7f3e86595f",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_230": {
+      "status": "survived",
+      "diff_sha256": "e33b7d893f839f0440964b2613ea520a92a7fff5f130f7c402e60e44a85491d0",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_231": {
+      "status": "survived",
+      "diff_sha256": "5ec5061d999b46d1040b00850a4970b68f16a2dad8f89a67966a5ad280a3a0f7",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_232": {
+      "status": "survived",
+      "diff_sha256": "077f75d9386560cc6495bb4c2d009841ca8c897a70c8b3b978bc8fd4f0db91c9",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_233": {
+      "status": "survived",
+      "diff_sha256": "c456314dfa7b913abdc557f06ae0c3eaed9d91a63e4250eea6c9ffe9897d138f",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_234": {
+      "status": "survived",
+      "diff_sha256": "63c3565c77a29b026155cce71fad23e19e4a969306c4f6071882b299d8da91e0",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_235": {
+      "status": "survived",
+      "diff_sha256": "cd637c96fc0c588dd12d9e3aaf5d6bc0a2d9dea2511bb75da2d18a72e4bb4598",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_236": {
+      "status": "survived",
+      "diff_sha256": "fcc78bf40cd8cfd47505842119608997f9e6f4a14cca8f2ac649bda3ab74069a",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_237": {
+      "status": "survived",
+      "diff_sha256": "038c6f7cacc3e302764f9a9c9cb3263fdecec68c95f9c55e10d09cb898be735c",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_238": {
+      "status": "survived",
+      "diff_sha256": "0bf1feae399ecd41568402a3bf14c5d12a574902d52e14c1cca8c9ae9a87da48",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_239": {
+      "status": "survived",
+      "diff_sha256": "9ddb580f190e63bbbc93be5e665c2057502df746ba7d2ecd1277c6d98b91cfac",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_240": {
+      "status": "survived",
+      "diff_sha256": "5faa5d1f8cf9706f8924c075f8b2f6f5b3e030ee317683b179f6cfae41df6221",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_241": {
+      "status": "survived",
+      "diff_sha256": "2140fa5f211f15994e2be1b363bb38b6335cf42dda7a66871cdd06035344075b",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_242": {
+      "status": "survived",
+      "diff_sha256": "eee2fe9286ffa0e03754af758ead9d4e5a329071c406a75128086adefc887e0b",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_243": {
+      "status": "survived",
+      "diff_sha256": "769c61d75b0e15c29bb0869ae978d849fb3c40eb01f5fc52cb37785d19132e75",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_244": {
+      "status": "survived",
+      "diff_sha256": "f8ce10317410b7aade2ab96294de71eade30ca85b2e42405c95b366a957a19c1",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_245": {
+      "status": "survived",
+      "diff_sha256": "9b610be0e1efbc7d18acdd90ce1da580e4001a63f1273529cb0da8893028e34c",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_246": {
+      "status": "survived",
+      "diff_sha256": "42dee1123892c2dbcc1956fda900d96b85c2a8368e0883a72d36ffd5a2b7996b",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_247": {
+      "status": "survived",
+      "diff_sha256": "590545876349f0479f0d60b0bf744e6fbd956c38b366a52351eb7bd9f658e678",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_248": {
+      "status": "survived",
+      "diff_sha256": "8b98a43d4d88235fde351641e7b743d4d73ea5ec8f975b28753518b665323131",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_249": {
+      "status": "survived",
+      "diff_sha256": "b80babca06624adbba145821c865acf6c9edcd55644249a68941aab08718459e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_250": {
+      "status": "survived",
+      "diff_sha256": "1c57ecc214a6ae909cf2e2a12e36f8838258df84655e8f1e4185cb1cf16202fd",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_251": {
+      "status": "survived",
+      "diff_sha256": "06f9053a9fc9ff712cca72ea4838bf6853005e21a6c31cb1e7efa44016eff383",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_252": {
+      "status": "survived",
+      "diff_sha256": "813c0a5348784f43dd9e29a333760c5f4014e8374befe7959829953e337030b1",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_253": {
+      "status": "survived",
+      "diff_sha256": "a4b280e0f40549757743091e809b4afe428a0edad4edcdf37d734e5f19696fd6",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_254": {
+      "status": "survived",
+      "diff_sha256": "2a688f3eb7744b71f5a5614951d7e7f5504e6032406f1377b36ef86189c93762",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_255": {
+      "status": "survived",
+      "diff_sha256": "8a049442db92619b3bacaec896b336c4ffc5837ce3d794dad752ae85efef9788",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_256": {
+      "status": "survived",
+      "diff_sha256": "4052de05eae750b53458dd479e3d0762d67a8e2adeee58a9a7931fe6efb4859b",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_257": {
+      "status": "survived",
+      "diff_sha256": "5f3ba90756562e4651f20c93878ed2f8657a4778adb1404b6bb7c540ea92c4d8",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_258": {
+      "status": "survived",
+      "diff_sha256": "ebf830ecd8e3ffb200a89de0a262dbf751bb45c26a75dbf8af73dd17c0c68082",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_259": {
+      "status": "survived",
+      "diff_sha256": "c9b9f525747ea74b0d183e9f135f6326cdc5b472929f34bcd01e6d35ea4c663c",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_260": {
+      "status": "survived",
+      "diff_sha256": "a304ef25f12410d2679f068b9ebc6055a26b7cb766c471ff3dbc9725d6e08973",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_261": {
+      "status": "survived",
+      "diff_sha256": "451e7a78084ca9a1267f23e65abf09a22c9f75200f7afde593ab1087afb43344",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_262": {
+      "status": "survived",
+      "diff_sha256": "59317688669452aa7aa5b0e8e834c94a2d3345edf39ea084ee980eb6c86954fb",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_263": {
+      "status": "survived",
+      "diff_sha256": "42b0c36d66b9bff436650717cd11fa65831f599dafb0d332eba3dd1c2d1ded73",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_264": {
+      "status": "survived",
+      "diff_sha256": "685870d559c2859cc560a535bed3dda08eedb4b15e63de6ae579a5c1d8ba8e36",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_265": {
+      "status": "survived",
+      "diff_sha256": "b78fe15da5efe3bacdd55f7f0031f74628d434ccbe5b88fc266ede8251187a0e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_266": {
+      "status": "survived",
+      "diff_sha256": "b5e9e13d472813b9e00020f802b74dff7bf7ce7a20e1dedb7459dafa4ff4dbcb",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_267": {
+      "status": "survived",
+      "diff_sha256": "6fc63c7b13acf3d565494509715f9044a14394b2898658552a990bc739b4115b",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_268": {
+      "status": "survived",
+      "diff_sha256": "dd9c326d48d0f1144acc81a1bc1d9c179e27f9f27ff919404906c862bcf89d45",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_269": {
+      "status": "survived",
+      "diff_sha256": "e2d43933b306830ab2b58ea5f1f0fdd372b786a08aec91ff579ad6ec1c1b9c77",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_270": {
+      "status": "survived",
+      "diff_sha256": "edeca693ff196643e67b2e61b3cf79b6eba4ea3da9dd6ad6316f9b5b1fd114b6",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_271": {
+      "status": "survived",
+      "diff_sha256": "74b3f55c9a0892aed6c6ce0a45221caa405b305236729b4749ee473cc19a26af",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_273": {
+      "status": "survived",
+      "diff_sha256": "09270d9f69ba3e02546317a2aabae99a3e90b86291af22e98cf489f6f798b604",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_274": {
+      "status": "survived",
+      "diff_sha256": "fdde36be64fab1f24673fc65511d5ef1678c9a86e8b25bbc1e112ad693ece52e",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_277": {
+      "status": "survived",
+      "diff_sha256": "388a6a58a07054bd65167ea026d001215522ffe6e6865b2293b57512cc7b0c50",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_279": {
+      "status": "survived",
+      "diff_sha256": "5af169dd85fb7059f2f25417ce066afc7a7435337897664670e27dd420b7cccb",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_281": {
+      "status": "survived",
+      "diff_sha256": "1d758d0d3ffb4c03cc19f2d14be9ef9a52c0e3d88d132618332f077bd81554a0",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_283": {
+      "status": "survived",
+      "diff_sha256": "d0b53a2f21b7bfd580b56a69484772eedec409cfdc608b6e4e8da94171a20937",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_286": {
+      "status": "survived",
+      "diff_sha256": "4e84855d2ea0255f97ee8b9dfc79a42836ae493c909c7534a7d5680fc0f522f2",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_287": {
+      "status": "survived",
+      "diff_sha256": "055c0a55c09d7c2bcf4287bc0e95f2ea3147899ed20e21f18d39954dff7a4097",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_288": {
+      "status": "survived",
+      "diff_sha256": "3f2f8076f4b5df3b8d9187c5523fb742830659acdb42582e2da32c9f2b2b26aa",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_289": {
+      "status": "survived",
+      "diff_sha256": "74d643f3780c7881797e41893ad73268d3cd4b89cf68dbee8a4f0dda5e9a825d",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_290": {
+      "status": "survived",
+      "diff_sha256": "c05fb5aca49e9e6b91a7d325a540c6ba95d69d5b0b121e54312e92f58d89126b",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_291": {
+      "status": "survived",
+      "diff_sha256": "0d8e2ad720598cd919e1b31dc9d0f30078f8a84e04615614af24ae76ff935084",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_293": {
+      "status": "survived",
+      "diff_sha256": "5988ef296db31ecef6ae778e026135096230ac1505fcc0e032a93cca1f020e5c",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_294": {
+      "status": "survived",
+      "diff_sha256": "795547ace200db9021c5eef8e11db09f611008d7c986c80d38728d2d7c99496b",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_304": {
+      "status": "survived",
+      "diff_sha256": "dc55784201e169189df08c1a5908697a104ba2171218477d0917cbb648f9f13b",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_319": {
+      "status": "survived",
+      "diff_sha256": "7345cbd3b4d5e376f30ad2340e18398cf8d7d4720c618388bd32a66c0f2029b6",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_32": {
+      "status": "survived",
+      "diff_sha256": "37f01b911451f8057a36f3ed050669ddf90963de8ed1d96a9371ae8c091b2ffb",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_320": {
+      "status": "survived",
+      "diff_sha256": "149b17fd689e9ef5a1beb791c32cb5b7c5310f559ed508dd5c46b89de3e5f4d7",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_322": {
+      "status": "survived",
+      "diff_sha256": "18996bb5324a302b3a5d33dead996ad2fc6bfa209ff84046783b663c6dfb745e",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_323": {
+      "status": "survived",
+      "diff_sha256": "15bfca4a5982bfeebe5a269f223de3000c058930916dae000c355199d96bbdba",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_324": {
+      "status": "survived",
+      "diff_sha256": "431f593bccb508245dc73c7349fb268e4266d77ddcffcf56f1b03f1ed24cff4e",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_325": {
+      "status": "survived",
+      "diff_sha256": "1d85ed83d60b75f6e5e0d991422cc1c91b7526f8178d84042d00a5b62d46ac69",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_328": {
+      "status": "survived",
+      "diff_sha256": "2bbccac48fa28490602ce9a2703abe539b21fbdae1f6861e01e729f7fb68e170",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_329": {
+      "status": "survived",
+      "diff_sha256": "f82a197ebf180776d224d5423177eaa2f069edf7c01314743dfcd9f12ec74d92",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_33": {
+      "status": "survived",
+      "diff_sha256": "166fbbe10ece0843083b68b61d2a2d8454b8662e83cd7278875428685acc7ecd",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_331": {
+      "status": "survived",
+      "diff_sha256": "96e4e90c784b717eb8568af1e143a73dc8ee389aac443af25529f319d70a4a77",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_45": {
+      "status": "survived",
+      "diff_sha256": "c9a176ebb7e4b88e3e2443140665af0318b968e584bc881cb57fca416b7ea057",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_46": {
+      "status": "survived",
+      "diff_sha256": "60beb3cec4dc715866f40947ad75c75c3d44349e420237369091728c30e0a576",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_47": {
+      "status": "survived",
+      "diff_sha256": "fcd70227c981a12144e353d7a8d9945bfc8a4ebe994c6b072de67378ee43a704",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_48": {
+      "status": "survived",
+      "diff_sha256": "4c7e20526438253a206a2bbe4f6f22476d36023d469e03a7008c1cdfaca3a448",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_5": {
+      "status": "survived",
+      "diff_sha256": "0fe339a97d4ba3350deda4c2e3c02ba1d0dda83fbe1d2e3871b73a7dbfd2d66a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_50": {
+      "status": "survived",
+      "diff_sha256": "2031f3cd183a26b54a02f081a35886493cd11bb088d0cfc85ca027a2d5a13467",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_6": {
+      "status": "survived",
+      "diff_sha256": "7f04138e199050b0145b025177d0847c6d038d049f10e30e91d762f9c2ce7cd2",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_66": {
+      "status": "survived",
+      "diff_sha256": "fbb487c4d4941833d2436f2f5c5bf07899ef125d07acb1a8eeedd715adbe3653",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_67": {
+      "status": "survived",
+      "diff_sha256": "61cbb743ea1ee15725208bfa4eaffe6a63a502aa1ee87088a8f5bafcd8945447",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_68": {
+      "status": "survived",
+      "diff_sha256": "63b992fa54dc210745bc9ec91b74cdcb58c5c912efc4d6af9dc18ad7c5901b5f",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_69": {
+      "status": "survived",
+      "diff_sha256": "51bd209250329c4df555bb4b7597e3cbf147f118aee549e5306e339358a2d12a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_7": {
+      "status": "survived",
+      "diff_sha256": "912c6b444575dbc9e927e6a63c3cca1f75ab54169663f46f652e4f168debdbc6",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_74": {
+      "status": "survived",
+      "diff_sha256": "5902282c778c8883529774e9675871ffca3277f96e57bf8f06970fe66eaca17c",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_77": {
+      "status": "survived",
+      "diff_sha256": "b6fc0d328215bd116860a2d6cba2a0a3c15a59afe49e0cb5ca6b36d3ddd90f65",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_78": {
+      "status": "survived",
+      "diff_sha256": "85a81a1e474ce342f27c5208af464d8c9b1a09b5c07cb156f2cba0fba4dc3577",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_79": {
+      "status": "survived",
+      "diff_sha256": "a0860dc7dfa7bf526673a994202c6bbda398b75d032deaf0ef4c29364c750401",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_8": {
+      "status": "survived",
+      "diff_sha256": "acac6c078dfd0d6e39fc89aaa0eb04f15833544bf71a859c365924ce73991c41",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_80": {
+      "status": "survived",
+      "diff_sha256": "b8e9007d2223c73d19eae6c4eccc256f8bb1d1514cecaa82cf645308974b5e4e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_83": {
+      "status": "survived",
+      "diff_sha256": "c2c29317176f692bc84f2a6695773695f4179d39db66b2ed2f1104adbd264db3",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_85": {
+      "status": "survived",
+      "diff_sha256": "aec497c6336d8817df4869482d8733c3337fb4d60047025ce296b45ac1e37ccb",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_89": {
+      "status": "survived",
+      "diff_sha256": "f36fa1b3f39d43aea6807c3537cb02dc7b9a80e434b94ba9e6cd2a20544c609c",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_9": {
+      "status": "survived",
+      "diff_sha256": "d7ad9cac016006e97b6f3d0406ce8f65120bc4e9b8cbe0d9d03a787df4e43e13",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_90": {
+      "status": "survived",
+      "diff_sha256": "e4e91ea05c74d8128f1e5d4b92253f7cf968ef40fb774a79d121263294c28c7b",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x__validate_external_spec__mutmut_91": {
+      "status": "survived",
+      "diff_sha256": "ba88545072c025ddf917c2525f6d9b27add9c3ffc24432046b76da93d82600df",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x__validate_external_spec`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_130": {
+      "status": "survived",
+      "diff_sha256": "6a61279a57c1d14ca35414a85372399e68e6e397af7570ecab9b0346e5586e02",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_132": {
+      "status": "survived",
+      "diff_sha256": "6dbdd2b02baf0e398c55b612bd9f5933bf46f1d53cfd51aed2cd8cea36317b0f",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_133": {
+      "status": "survived",
+      "diff_sha256": "5ac230160369756524683ada880a2758826facd7f189e19a75aa05b921c7fc10",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_134": {
+      "status": "survived",
+      "diff_sha256": "1278ceefa14dd7db0df4f0cd26a76baf7c7dfd94ff3cd4cc971e82ad82ad4fe4",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_135": {
+      "status": "survived",
+      "diff_sha256": "7149209e8187b15f6300363d319f96d0c0c8b5f6fa2fdaecfb148f6ef815ff34",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_137": {
+      "status": "survived",
+      "diff_sha256": "3db1d3bb0ea9400c3a33a2e099e10f72887f19db5d08785b3e2c98902acede45",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_138": {
+      "status": "survived",
+      "diff_sha256": "e380f3f912d4dd821253a8dd306c031c0429a1852d56d8efa3b7c46e40f07de5",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_139": {
+      "status": "survived",
+      "diff_sha256": "6e9e0181ade8f91a23d9d04cb74764b42e0ea24b12f7d96f3c9e0f75fc8ea044",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_140": {
+      "status": "survived",
+      "diff_sha256": "5be4e4854c1929a34f9cef79594eba45a3ad73a04febd7173db07c004003128d",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_142": {
+      "status": "survived",
+      "diff_sha256": "0d2bbdde1db6c5c018e9df568dc74d1f9d90139fed23696d5cb8d97e805aa7e7",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_143": {
+      "status": "survived",
+      "diff_sha256": "821c3bb70b106378b68e3a76addf7cad4dbe5149b3b18b754875cad68cbf718b",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_144": {
+      "status": "survived",
+      "diff_sha256": "a0906686cd01ad0cc911d19c842bcf723b11dde091ec86c85dbbe630d8775a7a",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_147": {
+      "status": "survived",
+      "diff_sha256": "f3e0a816b5100e2ee4e89113ffdf88afd7e184145152db1780c205b050f354bb",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_148": {
+      "status": "survived",
+      "diff_sha256": "1cceb8861714c6c4188684b0b756384c6bf53213835461251b44f5200af5eed2",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_149": {
+      "status": "survived",
+      "diff_sha256": "8acec90c2df459c20ee3fa1d20e3c9a7d3261cb3299ed7b473548ebdb26e54e4",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_16": {
+      "status": "survived",
+      "diff_sha256": "9fb4f65cde371f3721575c8dbf621d0cdf04efe1719a7bb4af056bd7eaa681ee",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_26": {
+      "status": "survived",
+      "diff_sha256": "a5c55de74e4c9b02a679d4fdfca28c254e6e25a01d0cdeeedf1e4b0b243cb824",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_27": {
+      "status": "survived",
+      "diff_sha256": "204862121344f0a55fa7da47de4adb3eb6bc253884ef118509975bdd2a53c4d3",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "3001506907d84244a426bf6be8682ed8c79427319e645ae27360b5eef5982695",
+      "reason": "Iteration count mutation in projection regularization loop: converging in 2 vs 3 idempotent projection passes produces near-identical regularized exterior state (Unresolved exact pass-count test gap)."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "fc8f213067ac6712e5ebcdde9efa4c5c76100abe7c2f51d681571d153a0ae249",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_44": {
+      "status": "survived",
+      "diff_sha256": "33383f11a81d8d6fdb00a60c41a16c37ba7d986727f7169201e8d48e6c659f84",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_46": {
+      "status": "survived",
+      "diff_sha256": "a02640ade034b7645eb762e540a227334ea96661aa5798f8e4836225db939795",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_5": {
+      "status": "survived",
+      "diff_sha256": "984468f15e0ea6b9bbc8993e487cad0594faea59e607158a6ff6b08c8ee72368",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_54": {
+      "status": "survived",
+      "diff_sha256": "f46315f7dc29c51ccc09546e30b1f7b3b08d61b7e183c20557f76e22290fd986",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_68": {
+      "status": "survived",
+      "diff_sha256": "b3025df695dee5f190c0d7da44bf8be142c050874318e65fed3ecece1b32d383",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_7": {
+      "status": "survived",
+      "diff_sha256": "1954098f3d7347d92f5b334c9d6006687c323037e85867cd95796cfd89db34fc",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_71": {
+      "status": "survived",
+      "diff_sha256": "93c3ae831d563dfc7074b2802de890bfed9a4a368f57ee66bf060e7b10c6acc6",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_72": {
+      "status": "survived",
+      "diff_sha256": "f8e7a23ec0726de67a4bdd70d6e66d769db85de5d6adad16908159b8239e84f7",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x_compile_links__mutmut_73": {
+      "status": "survived",
+      "diff_sha256": "13c4dd7d129ee06f81d2af9b0b45dfcfe0bcfbfef5fefd0d83c1908b6067e29b",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x_compile_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1__init____mutmut_2": {
+      "status": "survived",
+      "diff_sha256": "636a1c483e83aa41e92475b1ce604be8bc7f356a58f41eedf222ee3ce6509709",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1__init__`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1__init____mutmut_32": {
+      "status": "survived",
+      "diff_sha256": "fe409923b4574530582faf3f09f7aa4f13b28f960d83e46c571fe299946a4f7d",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1__init__`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1__init____mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "9bcbbc184bbae44a70f6fb9a759fe4b0582c296a46e8cd9b2f1b853f289da7ae",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1__init__`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "b2ab20aaad7a0f99701d71878567fdf470092e509a52da69474df1d8522c9b5a",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_27": {
+      "status": "survived",
+      "diff_sha256": "595ee471d4433c9d7c0106239a3241ccdfb15c9ed20f7cdb3d6d8fd778a79ede",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "587470c34d245f9d772f5e5e17e8e00c2970e6a1fa4497bc073a93f243f8d505",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_32": {
+      "status": "survived",
+      "diff_sha256": "eb93286b760b7829582f381aff78d206ec2976cedb5dd3dc555c98afd52d240d",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_33": {
+      "status": "survived",
+      "diff_sha256": "4e448497dc6273b56743089b7d66b7b9792273d41327b17a73249474b3105795",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_34": {
+      "status": "survived",
+      "diff_sha256": "23cda24b8471d8d797d085402d9fbb76529b20e8fe103d85e83ed63ae80bc741",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_44": {
+      "status": "survived",
+      "diff_sha256": "3ebb83fb0763b77a24f75b0d54f0bddf69d3c52e53e3ecf2f8379192d18841c8",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_47": {
+      "status": "survived",
+      "diff_sha256": "adfd3e6ecc361317dffe90ddded36fec030e465d5406b692d5cb08e30af7797b",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_5": {
+      "status": "survived",
+      "diff_sha256": "6481e806e8d9726799901c50520a5d23792fdffc0da363b48f8fa14b9b65e4ec",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_54": {
+      "status": "survived",
+      "diff_sha256": "754864abe2a03d614ff9617b71543e98f5c4637fc992d59598b0f2dba6e2c1a5",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_55": {
+      "status": "survived",
+      "diff_sha256": "10c1b50759ce949aa49e9867da781686d92fc6c0a6b13abbe4364c6c641f8323",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_56": {
+      "status": "survived",
+      "diff_sha256": "a5553fe6d7806886e1c6efbff5d661598fb8bb2f33db88abcbf30103d12626d9",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_57": {
+      "status": "survived",
+      "diff_sha256": "729f68cff9552eb632ebee2a461c80b36c2feb640676782c62fee7aa01354437",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_58": {
+      "status": "survived",
+      "diff_sha256": "86f864bf379c3e8534d4be7103b97eaeef189dfa705bf4fe37ed0dd81cf83e63",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_59": {
+      "status": "survived",
+      "diff_sha256": "1f34eace6a47ca9a5c713d169e9ffae6ae826ca22449c9f82ef443b399693727",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_60": {
+      "status": "survived",
+      "diff_sha256": "63f5fc90a25eedb24bc2391d1b5b4cd8023ee2f6e96085cce235ec07a6053091",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_61": {
+      "status": "survived",
+      "diff_sha256": "972477b0247948210aa3501b0172dfb0ad54b6eb666a9e3181a0410b479b3e2d",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_link_geometry__mutmut_8": {
+      "status": "survived",
+      "diff_sha256": "9e9e90b384def5dc5e8d93a7a967dfc1d91574f68f999b37e7dc68200e1a9885",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_link_geometry`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_1": {
+      "status": "survived",
+      "diff_sha256": "6b8b71037710fc8116eea3008dab09e32cc21ef85821fff727bf20ed4c76d314",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "a4d277666e93ecbd61912855549272ed5ae00dff2acb04713a5ff832a19f7358",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_14": {
+      "status": "survived",
+      "diff_sha256": "968fe55384299873b5bf7bd38515cebf7738a528e77c1695585213f26af10f90",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_15": {
+      "status": "survived",
+      "diff_sha256": "d405b684e834ac37b60b812677dca523b36908c41530025ac685f7b90e512817",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_17": {
+      "status": "survived",
+      "diff_sha256": "f87b0ef03929b4ae89d1a03b4fbb058d5c90fe01267aaa75104bbb665d11d765",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_19": {
+      "status": "survived",
+      "diff_sha256": "ec766326e757358120e30639d2ac01572e75ea2054a28f9c3fe31cb31e33926a",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_23": {
+      "status": "survived",
+      "diff_sha256": "ee1eaeb83186f713b546f754218b80e9935da65ce0d2e21c9e165b820683c623",
+      "reason": "Moment projection matrix/conditioning guard mutation not discriminated by valid well-conditioned fixtures (Unresolved test gap)."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_25": {
+      "status": "survived",
+      "diff_sha256": "223babd72e6d5e64506abb358d77d51182d412394288670ce478357479ece09f",
+      "reason": "Moment projection matrix/conditioning guard mutation not discriminated by valid well-conditioned fixtures (Unresolved test gap)."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_26": {
+      "status": "survived",
+      "diff_sha256": "40ad258d3d4eeb122ebdae345d610df3ad12cada546481ce009c2b90b80820cb",
+      "reason": "Moment projection matrix/conditioning guard mutation not discriminated by valid well-conditioned fixtures (Unresolved test gap)."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "a2a763a8829d58bfcd2e0d303ab616ffa18b3e10ef80e30b60590dc7e12a5b78",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "87384540e98dc5a12e134740374621b808e9994b54d6accef8a495337a463c32",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_31": {
+      "status": "survived",
+      "diff_sha256": "16563650379263b7c6f5bc3a61d4c3707e0dcc5fc29007b5de330d324ce2f453",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_33": {
+      "status": "survived",
+      "diff_sha256": "026791ba554e94cb48c4e330d8b2730e9d2ddb92ca0d859a39a544963ba02f5f",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_34": {
+      "status": "survived",
+      "diff_sha256": "543875cb150ebbb843e8b813266c0e7c1979ffb56843d3bb98e3489f6a59d41c",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_35": {
+      "status": "survived",
+      "diff_sha256": "a2932a6915e4fb415199dc91b4f798a5f97318438ecf03fb6d065c1701393205",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_36": {
+      "status": "survived",
+      "diff_sha256": "ce56258235e2cfc4c3845c3c5d6b973a49708090c9d838c3d45322d9b87482b7",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_39": {
+      "status": "survived",
+      "diff_sha256": "fd5464dd63681e1d8624d999df2144b33f4d32fcc0c5c6ac3cbb3bd7f64c0c42",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_4": {
+      "status": "survived",
+      "diff_sha256": "8f95c09fdff767238f350039d504fd09ec36fb6173c85351dfbd8ba0cf4dbd42",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "764a0f1a487ba7aa75d3b460503a1ff2917b394647738416dda306fa3df95cb6",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "8f9130bc810e4547d70d90852d0289618e03c065937a17ed836c523988837b50",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "40619cece2acfe0330a10b3735fca6b486ee6cfcd9d96c7bf914db75fa697d0e",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_46": {
+      "status": "survived",
+      "diff_sha256": "0b747ce99dbe77d9aec215c19a2d5d61633e3f8f2bb8e691ff3e98dae56fed0b",
+      "reason": "Moment projection matrix/conditioning guard mutation not discriminated by valid well-conditioned fixtures (Unresolved test gap)."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_62": {
+      "status": "survived",
+      "diff_sha256": "5fccb0478f3b5a638484c410244146f969c62904302dfafbd13a6cc9bdac569c",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_64": {
+      "status": "survived",
+      "diff_sha256": "b10a613507e2286cfc6ab8d04088c9a6f8552fbab91c508d82b8a5d4aaae79d6",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_65": {
+      "status": "survived",
+      "diff_sha256": "a7ee2c6b885da0763e6aa0bda6518655182ed0cde078ef712c3311a71d3863b2",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_7": {
+      "status": "survived",
+      "diff_sha256": "c0b84809a591e644f73f9bb0a7681df02ef9ea1666ad2a54c8855131588d9e1d",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_71": {
+      "status": "survived",
+      "diff_sha256": "56ee53943566883e0a299846e9b136fb79a612a9e6129446babced34775b86a8",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_79": {
+      "status": "survived",
+      "diff_sha256": "65833cfe7705c7cbee37c013679850a89fc9de0e6bf0fbf08980b1d9b09c066b",
+      "reason": "Equivalent einsum contraction: index labels are renamed consistently in uppercase/lowercase."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_82": {
+      "status": "survived",
+      "diff_sha256": "eba71da4f220e60dcdfbb17d935c812d7d408544ec03417699a673444fa686ff",
+      "reason": "Equivalent in this CPU-only study: omitting or upper-casing CPU device or passing use_native=None resolves to CPU execution when CUDA/MPS is excluded."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_83": {
+      "status": "survived",
+      "diff_sha256": "431a8d466be170497760dc3820131a1c177f07b2b3113109f5d18f8a90ae57b7",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_85": {
+      "status": "survived",
+      "diff_sha256": "cb76675491a638136ed5379561a295ab7106dfcc39b1346a6944ff53a62fbfcc",
+      "reason": "Equivalent in this CPU-only study: omitting or upper-casing CPU device or passing use_native=None resolves to CPU execution when CUDA/MPS is excluded."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_86": {
+      "status": "survived",
+      "diff_sha256": "a5ccb71ba2b5932dad4fb965b86c85bd1c0318f67cc453f8eb310cb44b8011ae",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_init_moment_projections__mutmut_88": {
+      "status": "survived",
+      "diff_sha256": "beec5dbac8e5221d10e7f3007c25975adbedd70e82b0053c1b148051232174a4",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_init_moment_projections`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_10": {
+      "status": "survived",
+      "diff_sha256": "45ef08dfe2e7a8ed9cd3abea8801ad898a8113029902194f0d9e74f52dbcb20a",
+      "reason": "Equivalent einsum contraction: index labels are renamed consistently in uppercase/lowercase."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "6cf0520e799bc71996ae722e20d587c2e7ac4aa8a8e1b11fdb9680661d1951bf",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_2": {
+      "status": "survived",
+      "diff_sha256": "3b7f5b12befb5a8d0d7fa2d4e9a7cb9019d621a0f47c62720852a8e69eef2294",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_21": {
+      "status": "survived",
+      "diff_sha256": "1435b658330445c7b81485fd3057261ac65800d45e24dc917870e5c06a16fba4",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_22": {
+      "status": "survived",
+      "diff_sha256": "fce57bd38eb791b22c8279a9971d5ec07a66989113013adb73ff7c2c2ad60a6b",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_23": {
+      "status": "survived",
+      "diff_sha256": "7857e0827e12dffa6972aabe4784dcfa5563c5ff1dd69ef41f0f2d327b7c7e30",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_24": {
+      "status": "survived",
+      "diff_sha256": "310d346d19538e49a6c277d94128ed0ebc5acd0137ccff63f8dc54b042e0bd2d",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_25": {
+      "status": "survived",
+      "diff_sha256": "2072d04b22e19a22eb406a99291fe6dc59fa60d87b9456db9627252cbd2922b1",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_26": {
+      "status": "survived",
+      "diff_sha256": "84c16e37cdd3fb4ec858bcfea193687fede5a93c3b9bed5439e0f56d19fb86f5",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_27": {
+      "status": "survived",
+      "diff_sha256": "cba7f3cc80f3c570cc78c8c830b2f6f1466cdeb61b7564d5a0e4b1aca1e6172f",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "1e8379aa30cf05bc46ad672de443182d2c55c3550c5a32f159076bfb2da4a458",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "d47ae3799aa840d7d5eaa0cd2e958d897e9322c40ce2a93760dfeb9305f1f551",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "14c24de87df37822bb5f9be2841e9d721d377beb1145a4017448aed34077653d",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_49": {
+      "status": "survived",
+      "diff_sha256": "00745c3b3583cdfc1368270fadce905eb60a073b24dd56c56c30f19c92bebfe7",
+      "reason": "Equivalent einsum contraction: index labels are renamed consistently in uppercase/lowercase."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_59": {
+      "status": "survived",
+      "diff_sha256": "e6497fe2d307cf1bd3d3604f8e3a163e89913e6fd39885e9e2193821b27d8517",
+      "reason": "Equivalent einsum contraction: index labels are renamed consistently in uppercase/lowercase."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_68": {
+      "status": "survived",
+      "diff_sha256": "12736694f5094d5039d3e1596ef580a8873c7bc05ef1230df1b10860acc824d4",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_71": {
+      "status": "survived",
+      "diff_sha256": "a173575b4e21932931069f9897e7552d9ec3e1664e76b5272be3694aa7b6a966",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_75": {
+      "status": "survived",
+      "diff_sha256": "f8115cb2ee4d2e85cb51b6b2a54a565e55b4ef625723667450c1c2ae86fbdeda",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_76": {
+      "status": "survived",
+      "diff_sha256": "7a752846868b7ca1d9449a6964ad1d609f811cf5f33a589d08873da2b70235f2",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_85": {
+      "status": "survived",
+      "diff_sha256": "048b159b6ee7f6c2209970e8dc633d8bf3824e2474fa7b73a41834a3ee927d98",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_88": {
+      "status": "survived",
+      "diff_sha256": "7e62552003a01cd30ee6c6197d008aee59f7a6541f0cbb1ee5dc800c7fce4d9e",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_90": {
+      "status": "survived",
+      "diff_sha256": "e1e4b1e1d81c6100abfd6a3a5a9ccbfc31818eab115a821c2c262a5ef20954e0",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_93": {
+      "status": "survived",
+      "diff_sha256": "0d34b79ea8089568835eb3e0acd354fa26fffa5578c8a7e8b63537172bb7e1b5",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_reconstruct_links__mutmut_94": {
+      "status": "survived",
+      "diff_sha256": "263094f85bb07e8034798233f705e67e6d1a5ab6611c39aa8d71ded712f6758a",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_reconstruct_links`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_1": {
+      "status": "survived",
+      "diff_sha256": "4c1da31debba89fb97d2d1ca4253086169aef7cb91e7db41c08864f1a08a364d",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_10": {
+      "status": "survived",
+      "diff_sha256": "fe2630e569d3903bd9dc46f40551aa52b91160f8c1e67ff31875d403f3080d36",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_104": {
+      "status": "survived",
+      "diff_sha256": "7d06611a674359ea2b0d1c911e2c8afb0f890c88273be47aee2aca60d7e69b57",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_11": {
+      "status": "survived",
+      "diff_sha256": "dda1faec42d05bd5e56e42cc946e91a77f326051a6609b87451bb3ff522c5b16",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_112": {
+      "status": "survived",
+      "diff_sha256": "5e66314da61d08346aea0190c34408b794e731e2144c0d7090788e4ff594fadc",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "621d0783afd894418d2ca0a6ae5ee4cdbfd94b897c02befe7e2eac7c964c150e",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_120": {
+      "status": "survived",
+      "diff_sha256": "4f1a17d09f1e0b97bc9a9b774ed80d7ce3a45456267e93a8fe3585437453d1a5",
+      "reason": "Equivalent einsum contraction: index labels are renamed consistently in uppercase/lowercase."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_132": {
+      "status": "survived",
+      "diff_sha256": "fd80643dbd2aab2e4b7ff8a15b0850aa282842142b7466a262e56f1704bfd711",
+      "reason": "Equivalent einsum contraction: index labels are renamed consistently in uppercase/lowercase."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_134": {
+      "status": "survived",
+      "diff_sha256": "e9bfdb99c4514865363ee14ca1d98e38b7ebb03f5e49e9947f8003fdfb460547",
+      "reason": "Iteration count mutation in projection regularization loop: converging in 2 vs 3 idempotent projection passes produces near-identical regularized exterior state (Unresolved exact pass-count test gap)."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_137": {
+      "status": "survived",
+      "diff_sha256": "acecf2baace713e4616d9df5d4a0356742224c4e7e5c243bc727fdefeff2455c",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_2": {
+      "status": "survived",
+      "diff_sha256": "858f1253123b18899e8832233134d7eed3d7b5ce6203089400d012e02e5a14c4",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_23": {
+      "status": "survived",
+      "diff_sha256": "9b20bbd437a867d147d5d13f4e1d42fbe728b09243fed1e47f15f54d1d8b81b8",
+      "reason": "Unresolved (test gap): pinned tests do not assert second-order boundary gradient or dim=(0,1,2) signature differences on 3D velocity tensor."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_26": {
+      "status": "survived",
+      "diff_sha256": "7ac650ddb17a3a16b53a62c5f7fad72173c62fd9b71c9906f82e4eb8fda58259",
+      "reason": "Unresolved (test gap): pinned tests do not assert second-order boundary gradient or dim=(0,1,2) signature differences on 3D velocity tensor."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_27": {
+      "status": "survived",
+      "diff_sha256": "a164f9d1f56f3515aca673ecaf0d571bd5ec9018d1030e0e1176dfa44e6c40df",
+      "reason": "Unresolved (test gap): pinned tests do not assert second-order boundary gradient or dim=(0,1,2) signature differences on 3D velocity tensor."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "83b78ef2bad317d646484cb817691e3a31202a9d5358611d4e04cbb18563c068",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_4": {
+      "status": "survived",
+      "diff_sha256": "0374e2f71dbab0c8958028311deb7e9dfa5be7fdf61324ce09c358c067a7f331",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "8e260dc92b42bceb4f71bd25967b81c127f2e766508d7c76a40cef5dd899eae7",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_46": {
+      "status": "survived",
+      "diff_sha256": "2002167e5f7292f510c169e3226c17b3d1a64aafa7dda55b98e1ff370184979f",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_49": {
+      "status": "survived",
+      "diff_sha256": "73e42db8ee95888eba065e6e4cc81dbea3821a51466f8d85c3234126f071d7a7",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_5": {
+      "status": "survived",
+      "diff_sha256": "d71ffddfbf3df31b55670213696e0d1552893d95018ce412092e835627d67fc6",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_52": {
+      "status": "survived",
+      "diff_sha256": "db816f7378da5d943d8fbc358d13f5782dc0d640f4165866b4d17a7d42dee802",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_53": {
+      "status": "survived",
+      "diff_sha256": "a8f4a28fdbdbeb1268891d4051b1dddfe6a7cbcde4c6c1e90cecc40e23348299",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_54": {
+      "status": "survived",
+      "diff_sha256": "f583a8a4e5bd1e339bce87f3935c69fb8e6d662f00585db81ceec24a7495e3bd",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_58": {
+      "status": "survived",
+      "diff_sha256": "946ddb41ff02fe08b7e0cfdd335afb69b678a81b768bbb16dad3aa39d66214b5",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_59": {
+      "status": "survived",
+      "diff_sha256": "6b82e084a88262f45a4740a04ad9cc6809056e30322bab9bee12fadee57a9915",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_6": {
+      "status": "survived",
+      "diff_sha256": "8700b90ef54f463727f4fad9243422d069eab8c74373feb91d3b101aa77466fc",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_60": {
+      "status": "survived",
+      "diff_sha256": "a8d992d32c55a8b9c13be6968b0e6c5d834d437ac950a4422ca00595818ab039",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_61": {
+      "status": "survived",
+      "diff_sha256": "3f346b05d59c7544b02f9b0ecb9c03908937d71cf7886b30637a2a9d789791a6",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_64": {
+      "status": "survived",
+      "diff_sha256": "bad3a5f007a6f1d7cdcf2ce20b534470cf929c75ff53ae6eac0ef49cabfc2362",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_65": {
+      "status": "survived",
+      "diff_sha256": "1020fc6065f65bb98ad7048dbffe69e386c619af920cd19aed20ac5148ebc715",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_72": {
+      "status": "survived",
+      "diff_sha256": "c536f896e70314ae4dc0d9c51b5d06d1c5c53b8f55ca00493f0840d612db297e",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_73": {
+      "status": "survived",
+      "diff_sha256": "44b7ac231eb83a26d708bd1e117ebc05f5ea4fee51f70e968ff9f4c79257a65e",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_75": {
+      "status": "survived",
+      "diff_sha256": "7dc4b4385d69def454347978cd54129cc2a6ced15b3deb87a84bfdf8c804bf59",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_76": {
+      "status": "survived",
+      "diff_sha256": "263ea6d23771b4708674dc9cfecdfdb72b4f2ed41695c255d1e05288882f889e",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_77": {
+      "status": "survived",
+      "diff_sha256": "11590bd4fa72396c1c40ff1c98800fef2c50f26ae3b0c998807ba2be25a9fb5d",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_78": {
+      "status": "survived",
+      "diff_sha256": "bfecd7eca5965fd4a98419044d981c745e98dd8742fc2c6be7e6674afb735638",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_8": {
+      "status": "survived",
+      "diff_sha256": "8f14c75dc6f77ef051b1de3bfaf01cca6568d21a5ea22e6cd5078dd9a5449c1d",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_81": {
+      "status": "survived",
+      "diff_sha256": "36733600f3d992ef586fad24151ea1a717f8650cb1cfb1dfc046b85cc427aa90",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_9": {
+      "status": "survived",
+      "diff_sha256": "c55e0cbf6fa4088dc1c9308a3c9aeabdc7a8970c760be13821fe3da72e43afe9",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_91": {
+      "status": "survived",
+      "diff_sha256": "6f0aa63495420156bb43cb87848b5f1d9fdc7bc03021c80c60f6bfbb3fcae06b",
+      "reason": "Equivalent einsum contraction: index labels are renamed consistently in uppercase/lowercase."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1_regularize_exterior__mutmut_93": {
+      "status": "survived",
+      "diff_sha256": "988d37b99188defe8329f50a9b2d3980c6a99d10b653b3661379b5574c51095f",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1_regularize_exterior`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "7a7f0607728a764807fbf7cc70691e12f5896565a2d9334de5512b908f647c47",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_13": {
+      "status": "survived",
+      "diff_sha256": "4c8b8f0456b7cace490e18b8865726fec307fc5ac3a2d1b500b1666cf160807a",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_14": {
+      "status": "survived",
+      "diff_sha256": "bae24735f9e6752ff31eb556d027fb2f4e783553b28d4e066b8d48e139c1cc32",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_15": {
+      "status": "survived",
+      "diff_sha256": "c8714b28b4fd1b242fee3cb223b2407ed106a04d61a92f0fa91cb42512810284",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_16": {
+      "status": "survived",
+      "diff_sha256": "446b3ae08c74d255b7c089d7ff8c06f090b3554a94146ef37a8542f3153e71ea",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_17": {
+      "status": "survived",
+      "diff_sha256": "0682a8bd6756a3973ce738166187a91196e3f410a2687aedf7014b57682f27b7",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_18": {
+      "status": "survived",
+      "diff_sha256": "0190d6c291d72d59ea38dd0f5e4e56e39f6b8178a16ac06e5c41f7d966642c53",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_19": {
+      "status": "survived",
+      "diff_sha256": "40ccac7fd072874b6d3832d28680ce67ca30e2afce6a983b109ddaa4b4789152",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_20": {
+      "status": "survived",
+      "diff_sha256": "7aad0dd781a09a5cd8cf5d41fb2f98adb18d9af88705494d8d2fcdbf7ebca256",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_21": {
+      "status": "survived",
+      "diff_sha256": "7a6b5b7e4a64171089372df47da9623e3ea60a1f69921181b59437bb06cd4986",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_22": {
+      "status": "survived",
+      "diff_sha256": "c71c79fe28e482c2c796e66782e4514a1cb6ef18618eff218152c274004bba16",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_23": {
+      "status": "survived",
+      "diff_sha256": "3415ed8938c0d6e9bb048f2a10edcde0696c6fc3bf9cd52b659d3c29c6d1caf8",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_24": {
+      "status": "survived",
+      "diff_sha256": "b2ec4c06337b80718b90b336f910a65a7c0aa8985a48efec68a95f1eb1ad6432",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "c0d6a376c7f057de4f9616757c1377d1acad0e8dd8ab6c95613873dfc23ff1dd",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_37": {
+      "status": "survived",
+      "diff_sha256": "9e67ef9ee9563c5dedcd43ba71bd820ba6cd3b2509265799fc76200ef9604170",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_48": {
+      "status": "survived",
+      "diff_sha256": "e5e6418255fc86e0949639354202314d710cceb6e4c50da1bdef632c44b2f05f",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_53": {
+      "status": "survived",
+      "diff_sha256": "a6a1b49f6dc381be8f1be46d9ec208106686be034200421818cd1c7b6637e913",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_58": {
+      "status": "survived",
+      "diff_sha256": "3a7b9d6fe46fdd8ebfbc7601013596e5299146791c8bde37dc00dee3fd8ae945",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_61": {
+      "status": "survived",
+      "diff_sha256": "25bbb03a1ddaceb3cbc0afe259cebf8a36cfe928c874dc949f426f114d36667a",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_62": {
+      "status": "survived",
+      "diff_sha256": "4df1160f3404f8fcf7957392f73705ac157a83c5f832f006e0dd9615af1935c8",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_64": {
+      "status": "survived",
+      "diff_sha256": "cc472726c7072fea35b48fb8d44216e2c98e5b0dd9d36e57d45f477f1da1c8bc",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_67": {
+      "status": "survived",
+      "diff_sha256": "19cc68e27ece92c50a2820a3151bd10b0ed4db5b134daf0959041101721d63ac",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_68": {
+      "status": "survived",
+      "diff_sha256": "dd3ce611698eb7de46f99285ec75e850d2322cfcdef959e0e1a46bad8bbf4bf3",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    },
+    "hawa.neutral_external.x\u01c1ExternalLinks\u01c1apply__mutmut_71": {
+      "status": "survived",
+      "diff_sha256": "fa6dcb28a30e8e8fb2a204262d95c971d34b1c79717653c8031ef3b0db7bc651",
+      "reason": "Unresolved (test gap): pinned mps-mass-budget tests do not assert this validation/projection/moment edge in `x\u01c1ExternalLinks\u01c1apply`."
+    }
+  }
 }

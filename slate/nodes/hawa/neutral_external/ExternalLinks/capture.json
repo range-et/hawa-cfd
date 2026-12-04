@@ -1,0 +1,48 @@
+{
+  "slate": 3,
+  "name": "capture",
+  "language": "python",
+  "classOwner": "hawa/neutral_external/ExternalLinks",
+  "intent": "Snapshot post-collision populations before streaming.",
+  "contract": "Set self.saved = self.f.f.reshape(19, -1).clone(). Keep <= 3 lines.",
+  "cases": [
+    {
+      "code": "import types, torch\nel = object.__new__(ExternalLinks)\nel.f = types.SimpleNamespace(f=torch.ones((19, 2, 2, 2)), solid=torch.zeros((2, 2, 2), dtype=torch.bool))\nel.capture()\nassert el.saved.shape == (19, 8) and float(el.saved.sum()) == 152.0"
+    }
+  ],
+  "check": [
+    "import types",
+    "import torch",
+    "import pytest",
+    "",
+    "def test_capture():",
+    "    el = object.__new__(ExternalLinks)",
+    "    el.f = types.SimpleNamespace(f=torch.ones((19, 2, 2, 2)), solid=torch.zeros((2, 2, 2), dtype=torch.bool))",
+    "    el.capture()",
+    "    assert el.saved.shape == (19, 8)",
+    "    assert float(el.saved.sum()) == pytest.approx(152.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral_external/ExternalLinks/capture",
+    "state": "passed",
+    "timestamp": 1796289783741,
+    "sourceHash": "sha256:f6e73aacd0bb424567e1adafd472ce328e6a739f5ad60c8cc0650648a9e8a970",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def capture(self) -> None:",
+    "    self.saved = self.f.f.reshape(19, -1).clone()"
+  ]
+}

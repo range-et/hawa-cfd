@@ -1,0 +1,70 @@
+{
+  "slate": 3,
+  "name": "retain_frame",
+  "language": "python",
+  "intent": "Register an immutable field frame from a completed candidate detail payload.",
+  "contract": "Extract `fields = detail.pop('last_field')`; if `fields is None`: return `None`. Lazily `import hawa.fields as _fields`. Extract `stamp = fields.pop('snapshot')`; build `meta = dict(iteration=stamp['steps'], time=stamp['physical_time'], case=dict(entry['spec'], physical_dx=entry['spec']['dx'], reference_pressure=entry['request']['references']['pressure_pa']), mean=False, samples=0, quality=detail['quality'], phase=detail['phase'], identity=detail['identity'], session=detail['session'], snapshot=stamp)`. Return `_fields.store(fields, meta)`. Keep <= 14 lines; test fields is None -> None cleanly without mocking sys.modules.",
+  "context": [
+    "hawa/stationary_study/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "d = {'last_field': None}\nassert retain_frame(d, {}) is None and 'last_field' not in d"
+    }
+  ],
+  "check": [
+    "def test_retain_frame():",
+    "    # Case \"case_1\": fields is None -> return None and last_field removed",
+    "    d = {'last_field': None}",
+    "    assert retain_frame(d, {}) is None",
+    "    assert 'last_field' not in d"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_study/retain_frame",
+    "state": "passed",
+    "timestamp": 1796164005517,
+    "sourceHash": "sha256:b245306eaef8610c0a9b5073235e3eeec6b70c264bdeb9976a3ed9e0f3086eb8",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "uses": [
+    "hawa/stationary_study/_prelude"
+  ],
+  "code": [
+    "def retain_frame(detail: Any, entry: Any) -> Any:",
+    "    fields = detail.pop('last_field', None)",
+    "    if fields is None:",
+    "        return None",
+    "    import hawa.fields as _fields",
+    "    stamp = fields.pop('snapshot')",
+    "    meta = dict(",
+    "        iteration=stamp['steps'],",
+    "        time=stamp['physical_time'],",
+    "        case=dict(",
+    "            entry['spec'],",
+    "            physical_dx=entry['spec']['dx'],",
+    "            reference_pressure=entry['request']['references']['pressure_pa']",
+    "        ),",
+    "        mean=False,",
+    "        samples=0,",
+    "        quality=detail['quality'],",
+    "        phase=detail['phase'],",
+    "        identity=detail['identity'],",
+    "        session=detail['session'],",
+    "        snapshot=stamp",
+    "    )",
+    "    return _fields.store(fields, meta)"
+  ]
+}

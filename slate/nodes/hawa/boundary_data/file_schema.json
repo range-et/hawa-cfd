@@ -1,0 +1,62 @@
+{
+  "slate": 3,
+  "name": "file_schema",
+  "language": "python",
+  "intent": "Inspect archive schema tag safely under expanded size and metadata byte budgets.",
+  "contract": "Lazily `from hawa.boundary_series import SERIES_MAX_BYTES` (or fallback 256*1024**2 only if needed, actually use `from hawa.boundary_series import SERIES_MAX_BYTES` directly!). Convert path = Path(path). Check path.stat().st_size <= SERIES_MAX_BYTES else ValueError('Boundary series exceeds 256 MiB budget'). In ZipFile(path): check sum(v.file_size for v in z.infolist()) <= SERIES_MAX_BYTES else ValueError('Expanded boundary series exceeds 256 MiB') and z.getinfo('metadata.npy').file_size <= 16 * 1024 ** 2 else ValueError('Boundary metadata exceeds 16 MiB'). In np.load(path, allow_pickle=False): return json.loads(str(z['metadata'])).get('schema'). Keep <= 12 lines; test_file_schema <= 15 lines (mock sys.modules['hawa.boundary_series'] with SERIES_MAX_BYTES=256*1024**2 inside test).",
+  "cases": [
+    {
+      "code": "import sys, json, tempfile, pathlib, numpy as np\nsys.modules['hawa.boundary_series'] = type('BS', (), {'SERIES_MAX_BYTES': 256 * 1024 ** 2})()\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'b.npz'\n    np.savez_compressed(p, metadata=np.array(json.dumps({'schema': 'hawa-boundary-series-1'})))\n    assert file_schema(p) == 'hawa-boundary-series-1'"
+    }
+  ],
+  "check": [
+    "def test_file_schema():",
+    "    import sys, json, tempfile, pathlib, numpy as np",
+    "    sys.modules['hawa.boundary_series'] = type('BS', (), {'SERIES_MAX_BYTES': 256 * 1024 ** 2})()",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        p = pathlib.Path(td) / 'b.npz'",
+    "        np.savez_compressed(p, metadata=np.array(json.dumps({'schema': 'hawa-boundary-series-1'})))",
+    "        assert file_schema(p) == 'hawa-boundary-series-1'"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_data/file_schema",
+    "state": "passed",
+    "timestamp": 1795803137237,
+    "sourceHash": "sha256:d38d289a1f41475782b2fb66981b03e14bfb34142871ef4730684c729434bb0d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "import json",
+    "import zipfile",
+    "from pathlib import Path",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "code": [
+    "def file_schema(path: Any) -> Any:",
+    "    from hawa.boundary_series import SERIES_MAX_BYTES",
+    "    p = Path(path)",
+    "    if p.stat().st_size > SERIES_MAX_BYTES:",
+    "        raise ValueError('Boundary series exceeds 256 MiB budget')",
+    "    with zipfile.ZipFile(p) as z:",
+    "        total_expanded = sum(v.file_size for v in z.infolist())",
+    "        if total_expanded > SERIES_MAX_BYTES:",
+    "            raise ValueError('Expanded boundary series exceeds 256 MiB')",
+    "        meta_info = z.getinfo('metadata.npy')",
+    "        if meta_info.file_size > 16 * 1024 ** 2:",
+    "            raise ValueError('Boundary metadata exceeds 16 MiB')",
+    "        with z.open('metadata.npy') as f:",
+    "            metadata = np.load(f, allow_pickle=False)",
+    "            return json.loads(str(metadata.item())).get('schema')"
+  ]
+}

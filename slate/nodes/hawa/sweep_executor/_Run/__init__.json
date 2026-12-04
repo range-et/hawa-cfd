@@ -1,0 +1,56 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/sweep_executor/_Run",
+  "intent": "Initialize queued _Run handle state, condition lock, and control flags.",
+  "contract": "Set self.entry = entry; self.generation = generation; self.condition = threading.Condition(); self.paused = False; self.cancelled = False; self.state = 'queued'; self.reason = ''; self.result = None; self.session = None; self._cap = None; self.thread = None; self.details = None. Keep <= 16 lines. In test___init__(), put `import threading` at line 1 if checking threading.Condition; keep test <= 10 lines.",
+  "cases": [
+    {
+      "code": "r = _Run({'x': 1}, 0)\nassert r.state == 'queued' and r.paused is False and r.cancelled is False"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import threading",
+    "    r = _Run({'x': 1}, 0)",
+    "    assert r.state == 'queued' and r.paused is False and r.cancelled is False",
+    "    assert isinstance(r.condition, threading.Condition)",
+    "    assert r.entry == {'x': 1} and r.generation == 0"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/_Run/__init__",
+    "state": "passed",
+    "timestamp": 1795827256228,
+    "sourceHash": "sha256:6418de5c11431ab762365ea92312186e6c65b07a392063d0d990c659df111dc9",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import threading"
+  ],
+  "code": [
+    "def __init__(self, entry: Dict[str, Any], generation: int) -> None:",
+    "    self.entry = entry",
+    "    self.generation = generation",
+    "    self.condition = threading.Condition()",
+    "    self.paused = False",
+    "    self.cancelled = False",
+    "    self.state = 'queued'",
+    "    self.reason = ''",
+    "    self.result = None",
+    "    self.session = None",
+    "    self._cap = None",
+    "    self.thread = None",
+    "    self.details = None"
+  ]
+}

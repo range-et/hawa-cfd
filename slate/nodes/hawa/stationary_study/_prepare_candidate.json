@@ -1,0 +1,103 @@
+{
+  "slate": 3,
+  "name": "_prepare_candidate",
+  "language": "python",
+  "intent": "Rotate geometry, voxelize solid mask, hash candidate, and validate measurement request for one point.",
+  "contract": "voxelize_mesh, _geometry_hash, case_key, validate_request are ALREADY in scope. Pack dicts concisely (2-3 args per line, NO blank lines) so total function length is STRICTLY <= 32 lines! Compute `a = math.radians(point['angle_deg']); c, s = math.cos(a), math.sin(a); rotation = np.array([[c, 0.0, s], [0.0, 1.0, 0.0], [-s, 0.0, c]])`; `geometry = dict(vertices_m=((vertices - pivot) @ rotation.T + pivot).tolist(), triangles=deepcopy(request['geometry']['triangles']))`; `solid = voxelize_mesh(geometry, domain, checkpoint)`; `spec = deepcopy(request['case']); spec.update(solid=solid, speed=float(point['speed_m_s']), collision='bgk')`; `candidate = dict(candidate_id='study-{:03d}'.format(index), angle_deg=float(point['angle_deg']), speed_m_s=float(point['speed_m_s']), geometry_hash=_geometry_hash(geometry), case_hash=case_key(spec))`; `identity = dict(case_id=request['case_id'], candidate_id=candidate['candidate_id'], revision=0, generation=request['generation'], case_hash=candidate['case_hash'], geometry_hash=candidate['geometry_hash'])`; `refs = dict(request['references'], density_kg_m3=spec['density'], speed_m_s=spec['speed'], drag_axis_world=[1.0, 0.0, 0.0], lift_axis_world=[0.0, 0.0, 1.0])`; `dt = spec.get('mach', 0.05) * spec['dx'] / (math.sqrt(3) * spec['speed'])`; `measurement = dict(schema='hawa-measurement-1', identity=identity, references=refs, bodies=[dict(body_id='body', moment_origin_world_m=request['pivot_world_m'])], window=dict(start_s=request['settling_steps'] * dt, end_s=(request['settling_steps'] + request['sample_steps'] - 1) * dt, minimum_samples=request['sample_steps'], stationarity_absolute_coefficient_tolerance=request['stationarity_tolerance']))`; call `validate_request(measurement)`. Return `(candidate['candidate_id'], dict(candidate=candidate, spec=spec, body_indices={'body': solid}, request=measurement, probes=deepcopy(request['probes']), origin_world_m=domain['origin_world_m'], basis=np.eye(3).tolist(), steps=request['settling_steps'] + request['sample_steps'], selected_body_id='body', dtype='float32', geometry=geometry))`. Keep test <= 18 lines.",
+  "context": [
+    "hawa/stationary_study/_prelude",
+    "hawa/measurements/validate_request"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\nreq = {'case': {'shape': [8, 8, 8], 'dx': 0.5, 'speed': 1.0, 'viscosity': 0.1, 'density': 1.225, 'mach': 0.05}, 'geometry': {'vertices_m': [[1.5,1.5,1.5],[2.5,1.5,1.5],[1.5,2.5,1.5],[1.5,1.5,2.5]], 'triangles': [[0,2,1],[0,1,3],[1,2,3],[2,0,3]]}, 'references': {'area_m2': 1.0, 'chord_m': 1.0, 'pressure_pa': 0.0}, 'pivot_world_m': [1.5,1.5,1.5], 'probes': [], 'settling_steps': 2, 'sample_steps': 4, 'stationarity_tolerance': 0.1, 'case_id': 'c1', 'generation': 0}\ncid, entry = _prepare_candidate(0, {'angle_deg': 0.0, 'speed_m_s': 2.0}, req, {'shape': [8,8,8], 'dx': 0.5, 'origin_world_m': [0.0,0.0,0.0]}, np.array([1.5,1.5,1.5]), np.array(req['geometry']['vertices_m']), lambda _s: None)\nassert cid == 'study-000' and entry['steps'] == 6"
+    }
+  ],
+  "check": [
+    "def test__prepare_candidate():",
+    "    import numpy as np",
+    "    from copy import deepcopy",
+    "",
+    "    req = {'case': {'shape': [8, 8, 8], 'dx': 0.5, 'speed': 1.0, 'viscosity': 0.1, 'density': 1.225, 'mach': 0.05},",
+    "           'geometry': {'vertices_m': [[1.5,1.5,1.5],[2.5,1.5,1.5],[1.5,2.5,1.5],[1.5,1.5,2.5]],",
+    "                        'triangles': [[0,2,1],[0,1,3],[1,2,3],[2,0,3]]},",
+    "           'references': {'area_m2': 1.0, 'chord_m': 1.0, 'pressure_pa': 0.0},",
+    "           'pivot_world_m': [1.5,1.5,1.5], 'probes': [], 'settling_steps': 2, 'sample_steps': 4,",
+    "           'stationarity_tolerance': 0.1, 'case_id': 'c1', 'generation': 0}",
+    "",
+    "    cid, entry = _prepare_candidate(0, {'angle_deg': 0.0, 'speed_m_s': 2.0}, req,",
+    "                                    {'shape': [8,8,8], 'dx': 0.5, 'origin_world_m': [0.0,0.0,0.0]},",
+    "                                    np.array([1.5,1.5,1.5]), np.array(req['geometry']['vertices_m']),",
+    "                                    lambda _s: None)",
+    "    assert cid == 'study-000' and entry['steps'] == 6",
+    "    assert entry['candidate']['candidate_id'] == 'study-000'",
+    "    assert entry['candidate']['angle_deg'] == 0.0",
+    "    assert entry['candidate']['speed_m_s'] == 2.0",
+    "    assert entry['spec']['speed'] == 2.0",
+    "    assert entry['spec']['collision'] == 'bgk'",
+    "    assert entry['dtype'] == 'float32'",
+    "    assert entry['selected_body_id'] == 'body'",
+    "    assert entry['steps'] == req['settling_steps'] + req['sample_steps']"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_study/_prepare_candidate",
+    "state": "passed",
+    "timestamp": 1796164387532,
+    "sourceHash": "sha256:8c9783d701cf84c1eafbc619c96a3c4fd8d13d61199bce92597e2453bf24dc46",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "from copy import deepcopy",
+    "import math",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/stationary_study/_prelude",
+    "hawa/measurements/validate_request"
+  ],
+  "code": [
+    "def _prepare_candidate(index: int, point: Any, request: Any, domain: Any, pivot: Any, vertices: Any, checkpoint: Any) -> Any:",
+    "    import math",
+    "    import numpy as np",
+    "    from copy import deepcopy",
+    "",
+    "    a = math.radians(point['angle_deg']); c, s = math.cos(a), math.sin(a)",
+    "    rotation = np.array([[c, 0.0, s], [0.0, 1.0, 0.0], [-s, 0.0, c]])",
+    "    geometry = dict(vertices_m=((vertices - pivot) @ rotation.T + pivot).tolist(),",
+    "                    triangles=deepcopy(request['geometry']['triangles']))",
+    "    solid = voxelize_mesh(geometry, domain, checkpoint)",
+    "    spec = deepcopy(request['case']); spec.update(solid=solid, speed=float(point['speed_m_s']), collision='bgk')",
+    "    candidate = dict(candidate_id='study-{:03d}'.format(index), angle_deg=float(point['angle_deg']),",
+    "                     speed_m_s=float(point['speed_m_s']), geometry_hash=_geometry_hash(geometry),",
+    "                     case_hash=case_key(spec))",
+    "    identity = dict(case_id=request['case_id'], candidate_id=candidate['candidate_id'], revision=0,",
+    "                    generation=request['generation'], case_hash=candidate['case_hash'],",
+    "                    geometry_hash=candidate['geometry_hash'])",
+    "    refs = dict(request['references'], density_kg_m3=spec['density'], speed_m_s=spec['speed'],",
+    "                drag_axis_world=[1.0, 0.0, 0.0], lift_axis_world=[0.0, 0.0, 1.0])",
+    "    dt = spec.get('mach', 0.05) * spec['dx'] / (math.sqrt(3) * spec['speed'])",
+    "    measurement = dict(schema='hawa-measurement-1', identity=identity, references=refs,",
+    "                       bodies=[dict(body_id='body', moment_origin_world_m=request['pivot_world_m'])],",
+    "                       window=dict(start_s=request['settling_steps'] * dt,",
+    "                                   end_s=(request['settling_steps'] + request['sample_steps'] - 1) * dt,",
+    "                                   minimum_samples=request['sample_steps'],",
+    "                                   stationarity_absolute_coefficient_tolerance=request['stationarity_tolerance']))",
+    "    validate_request(measurement)",
+    "    return (candidate['candidate_id'],",
+    "            dict(candidate=candidate, spec=spec, body_indices={'body': solid}, request=measurement,",
+    "                 probes=deepcopy(request['probes']), origin_world_m=domain['origin_world_m'],",
+    "                 basis=np.eye(3).tolist(), steps=request['settling_steps'] + request['sample_steps'],",
+    "                 selected_body_id='body', dtype='float32', geometry=geometry))"
+  ]
+}

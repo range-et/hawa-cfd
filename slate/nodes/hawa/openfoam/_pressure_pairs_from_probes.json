@@ -1,0 +1,63 @@
+{
+  "slate": 3,
+  "name": "_pressure_pairs_from_probes",
+  "language": "python",
+  "intent": "Compute delta_p_pa, gradient_pa_m, and distance_m for bundle pressure_pairs.",
+  "contract": "Build loc_by_id = {p['id']: np.asarray(p['location_m'], dtype=float) for p in bundle['probes']}. For pair in bundle.get('pressure_pairs', []): pa = float(probe_map[pair['a_probe_id']]['pressure_pa']); pb = float(probe_map[pair['b_probe_id']]['pressure_pa']); dist = float(np.linalg.norm(loc_by_id[pair['b_probe_id']] - loc_by_id[pair['a_probe_id']])); out[pair['id']] = {'delta_p_pa': pa - pb, 'gradient_pa_m': (pb - pa) / dist, 'distance_m': dist}. Return out. Keep <= 12 lines.",
+  "cases": [
+    {
+      "code": "b = {'probes': [{'id': 'a', 'location_m': [0.0,0.0,0.0]}, {'id': 'b', 'location_m': [2.0,0.0,0.0]}], 'pressure_pairs': [{'id': 'dp', 'a_probe_id': 'a', 'b_probe_id': 'b'}]}\nout = _pressure_pairs_from_probes(b, {'a': {'pressure_pa': 10.0}, 'b': {'pressure_pa': 4.0}})\nassert out['dp']['delta_p_pa'] == 6.0 and out['dp']['gradient_pa_m'] == -3.0"
+    }
+  ],
+  "check": [
+    "def test__pressure_pairs_from_probes():",
+    "    # Case \"case_1\"",
+    "    b = {'probes': [{'id': 'a', 'location_m': [0.0, 0.0, 0.0]}, {'id': 'b', 'location_m': [2.0, 0.0, 0.0]}],",
+    "         'pressure_pairs': [{'id': 'dp', 'a_probe_id': 'a', 'b_probe_id': 'b'}]}",
+    "    out = _pressure_pairs_from_probes(b, {'a': {'pressure_pa': 10.0}, 'b': {'pressure_pa': 4.0}})",
+    "    assert out['dp']['delta_p_pa'] == pytest.approx(6.0)",
+    "    assert out['dp']['gradient_pa_m'] == pytest.approx(-3.0)",
+    "    assert out['dp']['distance_m'] == pytest.approx(2.0)",
+    "    ",
+    "    # Edge case: empty pressure_pairs",
+    "    b_empty = {'probes': [{'id': 'x', 'location_m': [0.0, 0.0, 0.0]}],",
+    "               'pressure_pairs': []}",
+    "    out_empty = _pressure_pairs_from_probes(b_empty, {'x': {'pressure_pa': 5.0}})",
+    "    assert out_empty == {}"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_pressure_pairs_from_probes",
+    "state": "passed",
+    "timestamp": 1795825907851,
+    "sourceHash": "sha256:f577ee4edbcd9bb6521883fe14f3479f169c5a52387de45ebae995e84c9f9ada",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 28,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _pressure_pairs_from_probes(bundle: Dict[str, Any], probe_map: Dict[str, Any]) -> Dict[str, Any]:",
+    "    loc_by_id = {p['id']: np.asarray(p['location_m'], dtype=float) for p in bundle['probes']}",
+    "    out = {}",
+    "    for pair in bundle.get('pressure_pairs', []):",
+    "        pa = float(probe_map[pair['a_probe_id']]['pressure_pa'])",
+    "        pb = float(probe_map[pair['b_probe_id']]['pressure_pa'])",
+    "        dist = float(np.linalg.norm(loc_by_id[pair['b_probe_id']] - loc_by_id[pair['a_probe_id']]))",
+    "        out[pair['id']] = {",
+    "            'delta_p_pa': pa - pb,",
+    "            'gradient_pa_m': (pb - pa) / dist,",
+    "            'distance_m': dist",
+    "        }",
+    "    return out"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "slate": 3,
+  "name": "validate_bodies",
+  "language": "python",
+  "intent": "Validate 1..4 moving bodies, uniform BGK/cell cap, SDF padding, speed Mach bound, and unique IDs.",
+  "contract": "Body and check are ALREADY in scope. Check `bodies = spec.get('moving_bodies', [])`; if `not isinstance(bodies, list) or not (1 <= len(bodies) <= 4)`: raise `ValueError('Use one to four moving bodies')`. Check uniform BGK without `wall_links` or `refinement_lower`, and `np.prod(spec['shape']) <= 150000`.\nLoop `idx, body in enumerate(bodies)`: `check(Body, body, 'Moving body {}'.format(idx + 1))`; check unique `body['id']` (`ValueError('Body IDs must be unique')`).\nFor `g['type'] == 'sdf'`: `grid = np.asarray(g['values']).reshape(g['shape'])`; `if not np.any(grid < 0.0): raise ValueError('SDF requires a resolved interior')`;\nCheck all 6 outer faces for positive padding using exact expression:\n`if any(bool(np.any(np.take(grid, side, axis=axis) <= 0.0)) for axis in range(3) for side in (0, -1)): raise ValueError('SDF needs a positive exterior padding layer')` (notice `<= 0.0` MUST be INSIDE `np.any(...)`!).\nCheck Mach bound `(spec['speed'] + speed_bound(body)) * spec.get('mach', 0.05) / spec['speed'] > 0.15` (`ValueError('Inlet plus maximum wall speed exceeds lattice Mach 0.15; reduce lattice Mach or motion speed')`).\nKeep <= 26 lines, test <= 14 lines.",
+  "context": [
+    "hawa/motion/Body",
+    "hawa/motion/check",
+    "hawa/motion/speed_bound"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nspec = {'shape': [8, 8, 8], 'speed': 1.0, 'mach': 0.05, 'moving_bodies': [{'id': 'b1', 'pivot': [1.0, 1.0, 1.0], 'geometry': {'type': 'sphere', 'center': [1.0, 1.0, 1.0], 'radius': 0.5}}]}\nvalidate_bodies(spec)\nspec['moving_bodies'][0]['geometry'] = {'type': 'sdf', 'origin': [0.0, 0.0, 0.0], 'spacing': 0.25, 'shape': [4, 4, 4], 'values': [1.0] * 64}\nwith pytest.raises(ValueError, match='resolved interior'):\n    validate_bodies(spec)"
+    }
+  ],
+  "check": [
+    "def test_validate_bodies():",
+    "    spec = {'shape': [8, 8, 8], 'speed': 1.0, 'mach': 0.05, 'moving_bodies': [{'id': 'b1', 'pivot': [1.0, 1.0, 1.0], 'geometry': {'type': 'sphere', 'center': [1.0, 1.0, 1.0], 'radius': 0.5}}]}",
+    "    validate_bodies(spec)",
+    "    spec['moving_bodies'][0]['geometry'] = {'type': 'sdf', 'origin': [0.0, 0.0, 0.0], 'spacing': 0.25, 'shape': [4, 4, 4], 'values': [1.0] * 64}",
+    "    with pytest.raises(ValueError, match='resolved interior'):",
+    "        validate_bodies(spec)",
+    "    spec['moving_bodies'][0]['geometry'] = {'type': 'sdf', 'origin': [0.0, 0.0, 0.0], 'spacing': 0.25, 'shape': [4, 4, 4], 'values': [-0.1] * 64}",
+    "    with pytest.raises(ValueError, match='positive exterior padding'):",
+    "        validate_bodies(spec)"
+  ],
+  "verification": {
+    "nodeId": "hawa/motion/validate_bodies",
+    "state": "passed",
+    "timestamp": 1796167087377,
+    "sourceHash": "sha256:c3cc98e56987ef08d8897dbf0bf9cbe64fc5762f6d8c504904278078ca72ab4f",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 14,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/motion/Body",
+    "hawa/motion/check",
+    "hawa/motion/speed_bound"
+  ],
+  "code": [
+    "def validate_bodies(spec: Dict[str, Any]) -> None:",
+    "    bodies = spec.get('moving_bodies', [])",
+    "    if not isinstance(bodies, list) or not (1 <= len(bodies) <= 4):",
+    "        raise ValueError('Use one to four moving bodies')",
+    "    if spec.get('collision', 'bgk') != 'bgk' or spec.get('wall_links') or 'refinement_lower' in spec:",
+    "        raise ValueError('Moving bodies require uniform BGK without stationary curved links or refinement')",
+    "    if np.prod(spec['shape']) > 150000:",
+    "        raise ValueError('Experimental moving domains are limited to 150000 cells')",
+    "    ids = set()",
+    "    for idx, body in enumerate(bodies):",
+    "        check(Body, body, f'Moving body {idx + 1}')",
+    "        if body['id'] in ids:",
+    "            raise ValueError('Body IDs must be unique')",
+    "        ids.add(body['id'])",
+    "        g = body['geometry']",
+    "        if g['type'] == 'sdf':",
+    "            grid = np.asarray(g['values']).reshape(g['shape'])",
+    "            if not np.any(grid < 0.0):",
+    "                raise ValueError('SDF requires a resolved interior')",
+    "            if any(np.any(np.take(grid, side, axis=axis) <= 0.0) for axis in range(3) for side in (0, -1)):",
+    "                raise ValueError('SDF needs a positive exterior padding layer')",
+    "        if (spec['speed'] + speed_bound(body)) * spec.get('mach', 0.05) / spec['speed'] > 0.15:",
+    "            raise ValueError('Inlet plus maximum wall speed exceeds lattice Mach 0.15; reduce lattice Mach or motion speed')"
+  ]
+}

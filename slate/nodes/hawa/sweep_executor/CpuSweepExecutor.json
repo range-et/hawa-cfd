@@ -1,0 +1,36 @@
+{
+  "slate": 3,
+  "name": "CpuSweepExecutor",
+  "language": "python",
+  "kind": "class",
+  "intent": "Opt-in synchronous-admission, non-blocking-control CPU sweep executor with private Sessions.",
+  "contract": "class CpuSweepExecutor:",
+  "context": [
+    "hawa/sweep_executor/_prelude",
+    "hawa/sweep_executor/_budget",
+    "hawa/sweep_executor/_prepare",
+    "hawa/sweep_executor/_Run",
+    "hawa/sweep_executor/_Capture"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Any, Dict, List",
+    "from copy import deepcopy",
+    "import threading",
+    "import uuid",
+    "import numpy as np",
+    "import lettuce as lt"
+  ],
+  "uses": [
+    "hawa/sweep_executor/_prelude",
+    "hawa/sweep_executor/_budget",
+    "hawa/sweep_executor/_prepare",
+    "hawa/sweep_executor/_Run",
+    "hawa/sweep_executor/_Capture"
+  ],
+  "code": [
+    "class CpuSweepExecutor:",
+    "    \"\"\"One fresh private Session per candidate; methods never join a live worker.\"\"\""
+  ],
+  "order": 7
+}

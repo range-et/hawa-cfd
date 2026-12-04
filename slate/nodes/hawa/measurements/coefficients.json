@@ -1,0 +1,82 @@
+{
+  "slate": 3,
+  "name": "coefficients",
+  "language": "python",
+  "intent": "Project signed SI force and moment onto wind axes and nondimensionalize without abs() repair.",
+  "contract": "validate_request, finite_vectors, finite_result are ALREADY in scope. Call req = validate_request(request), values = finite_vectors([force, moment], 2), ref = req.references, drag = np.asarray(ref.drag_axis_world), lift = np.asarray(ref.lift_axis_world), side = np.cross(lift, drag), q = 0.5 * ref.density_kg_m3 * ref.speed_m_s * ref.speed_m_s. Compute d, y, l = np.asarray([drag, side, lift]) @ values[0]; load_axis = drag if req.load_axis_world is None else np.asarray(req.load_axis_world). Return finite_result(dict(q_pa=q, D=float(d), Y=float(y), L=float(l), CD=float(d/(q*ref.area_m2)), CY=float(y/(q*ref.area_m2)), CL=float(l/(q*ref.area_m2)), Cm=float(values[1] @ side/(q*ref.area_m2*ref.chord_m)), load_cell_n=float(values[0] @ load_axis))). Keep <= 16 lines; test_coefficients <= 15 lines (pass plain request dicts directly to coefficients(req, force, moment); NEVER import Request or anything from hawa or hawa_measurement!).",
+  "context": [
+    "hawa/measurements/validate_request",
+    "hawa/measurements/finite_vectors",
+    "hawa/measurements/finite_result"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nreq = {'schema': 'hawa-measurement-1', 'identity': {'case_id': 'c', 'candidate_id': 'k', 'case_hash': 'h', 'geometry_hash': 'g', 'revision': 0, 'generation': 0}, 'references': {'density_kg_m3': 2.0, 'speed_m_s': 2.0, 'area_m2': 2.0, 'chord_m': 1.0, 'pressure_pa': 0.0, 'drag_axis_world': [1.0, 0.0, 0.0], 'lift_axis_world': [0.0, 0.0, 1.0]}, 'bodies': [{'body_id': 'b', 'moment_origin_world_m': [0.0, 0.0, 0.0]}], 'window': {'start_s': 0.0, 'end_s': 1.0, 'minimum_samples': 4, 'stationarity_absolute_coefficient_tolerance': 0.01}}\nc = coefficients(req, [8.0, 0.0, 16.0], [0.0, -8.0, 0.0])\nassert c['q_pa'] == 4.0 and c['CD'] == pytest.approx(1.0) and c['CL'] == pytest.approx(2.0) and c['Cm'] == pytest.approx(-1.0)"
+    }
+  ],
+  "check": [
+    "def test_coefficients():",
+    "    import pytest",
+    "    req = {",
+    "        'schema': 'hawa-measurement-1',",
+    "        'identity': {'case_id': 'c', 'candidate_id': 'k', 'case_hash': 'h', 'geometry_hash': 'g', 'revision': 0, 'generation': 0},",
+    "        'references': {'density_kg_m3': 2.0, 'speed_m_s': 2.0, 'area_m2': 2.0, 'chord_m': 1.0, 'pressure_pa': 0.0,",
+    "                       'drag_axis_world': [1.0, 0.0, 0.0], 'lift_axis_world': [0.0, 0.0, 1.0]},",
+    "        'bodies': [{'body_id': 'b', 'moment_origin_world_m': [0.0, 0.0, 0.0]}],",
+    "        'window': {'start_s': 0.0, 'end_s': 1.0, 'minimum_samples': 4, 'stationarity_absolute_coefficient_tolerance': 0.01}",
+    "    }",
+    "    c = coefficients(req, [8.0, 0.0, 16.0], [0.0, -8.0, 0.0])",
+    "    assert c['q_pa'] == 4.0",
+    "    assert c['CD'] == pytest.approx(1.0)",
+    "    assert c['CL'] == pytest.approx(2.0)",
+    "    assert c['Cm'] == pytest.approx(-1.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/measurements/coefficients",
+    "state": "passed",
+    "timestamp": 1795802602330,
+    "sourceHash": "sha256:d8d2355f54e45482f760babb802b51938df517ad4a49b2b45fca8acfe22eabf5",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 14,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/measurements/validate_request",
+    "hawa/measurements/finite_vectors",
+    "hawa/measurements/finite_result"
+  ],
+  "code": [
+    "def coefficients(request: Any, force: Any, moment: Any) -> Dict[str, float]:",
+    "    req = validate_request(request)",
+    "    values = finite_vectors([force, moment], 2)",
+    "    ref = req.references",
+    "    drag = np.asarray(ref.drag_axis_world)",
+    "    lift = np.asarray(ref.lift_axis_world)",
+    "    side = np.cross(lift, drag)",
+    "    q = 0.5 * ref.density_kg_m3 * ref.speed_m_s * ref.speed_m_s",
+    "    d, y, l = np.asarray([drag, side, lift]) @ values[0]",
+    "    load_axis = drag if req.load_axis_world is None else np.asarray(req.load_axis_world)",
+    "    return finite_result(dict(",
+    "        q_pa=q,",
+    "        D=float(d),",
+    "        Y=float(y),",
+    "        L=float(l),",
+    "        CD=float(d / (q * ref.area_m2)),",
+    "        CY=float(y / (q * ref.area_m2)),",
+    "        CL=float(l / (q * ref.area_m2)),",
+    "        Cm=float(values[1] @ side / (q * ref.area_m2 * ref.chord_m)),",
+    "        load_cell_n=float(values[0] @ load_axis)",
+    "    ))"
+  ]
+}

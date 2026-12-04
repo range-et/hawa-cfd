@@ -1,0 +1,88 @@
+{
+  "slate": 3,
+  "name": "__call__",
+  "language": "python",
+  "classOwner": "hawa/stationary_loads/StationaryLoads",
+  "intent": "Accumulate pre-stream float64 momentum-exchange forces/torques into bounded history and delegate bounce-back.",
+  "contract": "If flow is not self.flow: raise ValueError('Collector belongs to a different flow'). If len(self.history) >= self.capacity: raise ValueError('Measurement history capacity exhausted; no samples discarded'). Build loads = []: for body_id, links in self.links: force = torch.zeros(3, dtype=torch.float64, device='cpu'); torque = torch.zeros(3, dtype=torch.float64, device='cpu'); for direction, mask, arm, vector in links: transfer = (2 * flow.f[direction][mask]).to(torch.float64)[:, None] * vector; force += transfer.sum(0); torque += torch.linalg.cross(arm, transfer, dim=-1).sum(0); force *= self.scale; torque *= self.scale; if not bool(torch.isfinite(force).all()) or not bool(torch.isfinite(torque).all()): raise ValueError('Nonfinite population-derived loads'); loads.append(dict(body_id=body_id, force_world_n=force.tolist(), torque_world_nm=torque.tolist())). Append dict(source_step=int(flow.i), source_time_s=float(flow.i * self.dt), loads=loads, solver_dtype=self.dtype, reduction_dtype='float64', method='full-way momentum exchange; pre-stream source state') to self.history. Return super().__call__(flow). Keep <= 25 lines; test___call__ <= 15 lines (if testing capacity exhausted, set sl.flow = flow BEFORE calling sl(flow)).",
+  "cases": [
+    {
+      "code": "import torch\nfrom collections import deque\nsl = object.__new__(StationaryLoads); sl.capacity = 5; sl.history = deque()\nflow = type('F', (), {})()\nsl.flow = type('Other', (), {})()\nimport pytest\nwith pytest.raises(ValueError, match='different flow'):\n    sl(flow)"
+    }
+  ],
+  "check": [
+    "def test___call__():",
+    "    import torch",
+    "    from collections import deque",
+    "    ",
+    "    # Case 1: different flow",
+    "    sl = object.__new__(StationaryLoads)",
+    "    sl.capacity = 5",
+    "    sl.history = deque()",
+    "    sl.flow = type('Other', (), {})()",
+    "    flow = type('F', (), {})()",
+    "    with pytest.raises(ValueError, match='different flow'):",
+    "        sl(flow)",
+    "    ",
+    "    # Case 2: capacity exhausted",
+    "    sl = object.__new__(StationaryLoads)",
+    "    sl.capacity = 2",
+    "    sl.history = deque([{}, {}])",
+    "    sl.flow = flow = type('F', (), {'i': 1, 'f': [torch.zeros((1,), dtype=torch.float64)]})()",
+    "    sl.links = []",
+    "    sl.scale = 1.0",
+    "    sl.dt = 1.0",
+    "    sl.dtype = torch.float64",
+    "    with pytest.raises(ValueError, match='capacity exhausted'):",
+    "        sl(flow)"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_loads/StationaryLoads/__call__",
+    "state": "passed",
+    "timestamp": 1795802590136,
+    "sourceHash": "sha256:cfbf1820c0b5950f6be36f764776325d197312999f22bfeae441052541f693a9",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import torch"
+  ],
+  "code": [
+    "def __call__(self, flow: Any) -> Any:",
+    "    if flow is not self.flow:",
+    "        raise ValueError('Collector belongs to a different flow')",
+    "    if len(self.history) >= self.capacity:",
+    "        raise ValueError('Measurement history capacity exhausted; no samples discarded')",
+    "    loads = []",
+    "    for body_id, links in self.links:",
+    "        force = torch.zeros(3, dtype=torch.float64, device='cpu')",
+    "        torque = torch.zeros(3, dtype=torch.float64, device='cpu')",
+    "        for direction, mask, arm, vector in links:",
+    "            transfer = (2 * flow.f[direction][mask]).to(torch.float64)[:, None] * vector",
+    "            force += transfer.sum(0)",
+    "            torque += torch.linalg.cross(arm, transfer, dim=-1).sum(0)",
+    "        force *= self.scale",
+    "        torque *= self.scale",
+    "        if not bool(torch.isfinite(force).all()) or not bool(torch.isfinite(torque).all()):",
+    "            raise ValueError('Nonfinite population-derived loads')",
+    "        loads.append(dict(body_id=body_id, force_world_n=force.tolist(), torque_world_nm=torque.tolist()))",
+    "    self.history.append(dict(",
+    "        source_step=int(flow.i),",
+    "        source_time_s=float(flow.i * self.dt),",
+    "        loads=loads,",
+    "        solver_dtype=self.dtype,",
+    "        reduction_dtype='float64',",
+    "        method='full-way momentum exchange; pre-stream source state'",
+    "    ))",
+    "    return super().__call__(flow)"
+  ]
+}

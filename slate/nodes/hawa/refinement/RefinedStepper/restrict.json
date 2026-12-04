@@ -1,0 +1,62 @@
+{
+  "slate": 3,
+  "name": "restrict",
+  "language": "python",
+  "classOwner": "hawa/refinement/RefinedStepper",
+  "intent": "Filter fine non-equilibrium across stencil neighbors and restrict back to coarse interior slice.",
+  "contract": "Set f = self.fine.flow; c = self.coarse.flow; eq = self.equilibrium(f, f.f); neq = f.f - eq; filtered = sum(torch.roll(neq, tuple(int(x) for x in e), tuple(range(1, self.d + 1))) for e in f.stencil.e) / f.stencil.q; c.f[self.c_slice] = (eq + filtered / self.scale)[self.f_slice]. Keep <= 7 lines; test <= 14 lines.",
+  "context": [
+    "hawa/refinement/RefinedStepper/equilibrium"
+  ],
+  "cases": [
+    {
+      "code": "import types, lettuce as lt, torch\nst = lt.D2Q9(); rs = object.__new__(RefinedStepper); rs.d = 2; rs.scale = 0.5\nrs.c_slice = (slice(None), slice(1, 2), slice(1, 2)); rs.f_slice = (slice(None), slice(2, 4, 2), slice(2, 4, 2))\nrs.fine = types.SimpleNamespace(flow=types.SimpleNamespace(f=torch.ones((9, 5, 5)), stencil=st))\nrs.coarse = types.SimpleNamespace(flow=types.SimpleNamespace(f=torch.zeros((9, 4, 4))))\nrs.equilibrium = lambda fl, p: torch.ones_like(p) * 0.5\nrs.restrict()\nassert float(rs.coarse.flow.f[0, 1, 1]) == 1.5"
+    }
+  ],
+  "check": [
+    "def test_restrict():",
+    "    import types, lettuce as lt, torch",
+    "    st = lt.D2Q9()",
+    "    rs = object.__new__(RefinedStepper)",
+    "    rs.d = 2",
+    "    rs.scale = 0.5",
+    "    rs.c_slice = (slice(None), slice(1, 2), slice(1, 2))",
+    "    rs.f_slice = (slice(None), slice(2, 4, 2), slice(2, 4, 2))",
+    "    rs.fine = types.SimpleNamespace(flow=types.SimpleNamespace(f=torch.ones((9, 5, 5)), stencil=st))",
+    "    rs.coarse = types.SimpleNamespace(flow=types.SimpleNamespace(f=torch.zeros((9, 4, 4))))",
+    "    rs.equilibrium = lambda fl, p: torch.ones_like(p) * 0.5",
+    "    rs.restrict()",
+    "    assert rs.coarse.flow.f[0, 1, 1] == pytest.approx(1.5)"
+  ],
+  "verification": {
+    "nodeId": "hawa/refinement/RefinedStepper/restrict",
+    "state": "passed",
+    "timestamp": 1795826870544,
+    "sourceHash": "sha256:a2107f0ffcf955cbce881264f93b88e2511ccee55e224e4353ed436c201bb165",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/refinement/RefinedStepper/equilibrium"
+  ],
+  "code": [
+    "def restrict(self) -> None:",
+    "    f = self.fine.flow",
+    "    c = self.coarse.flow",
+    "    eq = self.equilibrium(f, f.f)",
+    "    neq = f.f - eq",
+    "    filtered = sum(torch.roll(neq, tuple(int(x) for x in e), tuple(range(1, self.d + 1))) for e in f.stencil.e) / f.stencil.q",
+    "    c.f[self.c_slice] = (eq + filtered / self.scale)[self.f_slice]"
+  ]
+}

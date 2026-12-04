@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "kind": "prelude",
+  "intent": "Cancellable in-process evaluation jobs registry, semaphores, and device lock wiring.",
+  "contract": "Expose copy, threading, uuid, torch, Session, SESSIONS, REGISTRY_LOCK, MPS_LOCK, case_key, evaluate, DEVICE_SLOT, SHARE_DEVICE_LOCK, JOBS, LOCK.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "from typing import Any, Dict",
+    "import copy",
+    "import threading",
+    "import uuid",
+    "import torch",
+    "from hawa.plugin import Session, SESSIONS, REGISTRY_LOCK, MPS_LOCK, case_key",
+    "from hawa.optimization import evaluate"
+  ],
+  "uses": [],
+  "code": [
+    "DEVICE_SLOT = threading.Semaphore(1)",
+    "# Only Apple's MPS backend needs one thread at a time across jobs and sessions.",
+    "SHARE_DEVICE_LOCK = torch.backends.mps.is_available()",
+    "JOBS: Dict[str, Any] = {}",
+    "LOCK = threading.Lock()"
+  ],
+  "order": 0
+}

@@ -1,0 +1,29 @@
+{
+  "slate": 3,
+  "name": "Window",
+  "language": "python",
+  "kind": "class",
+  "intent": "Measurement averaging window specification matching measurement-request.schema.json.",
+  "contract": "Exact Window fields; validator `ordered` requires end_s > start_s.",
+  "context": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/MeasurementPayload"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Annotated",
+    "from pydantic import Field, StrictInt"
+  ],
+  "uses": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/MeasurementPayload"
+  ],
+  "code": [
+    "class Window(MeasurementPayload):",
+    "    start_s: NonNegative",
+    "    end_s: Positive",
+    "    minimum_samples: Annotated[StrictInt, Field(ge=4, le=100000)]",
+    "    stationarity_absolute_coefficient_tolerance: NonNegative"
+  ],
+  "order": 8
+}

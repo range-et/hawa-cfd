@@ -1,0 +1,77 @@
+{
+  "slate": 3,
+  "name": "lattice",
+  "language": "python",
+  "classOwner": "hawa/field_collection/FieldCollection",
+  "intent": "Construct single-frame FieldCollection in lattice coordinates (lifting 2D frames to one flat layer).",
+  "contract": "Lazily `from hawa.fields import display_solid, scalar, validity_mask`. If checkpoint is None: checkpoint = lambda _n: None. Allocate view = cls.__new__(cls); flat = fields['pressure'].ndim == 2; lift = (lambda a: a[..., None] if flat else a); velocity = fields['velocity']; if flat: velocity = np.concatenate([velocity, np.zeros((1,) + velocity.shape[1:])])[..., None]; invalid = lift(validity_mask(fields, name)); view.origin = np.zeros(3); view.basis = np.eye(3); view.dx = 1.0; view.checkpoint = checkpoint; view.name = name; view.rows = [dict(order=0, fields=dict(velocity=velocity), meta=meta, origin=np.zeros(3), basis=np.eye(3), dx=1.0, values=lift(scalar(fields, name, meta['case'])), invalid=invalid, display=lift(display_solid(fields)), blocked=np.argwhere(invalid), shape=np.array(invalid.shape), flat=flat)]; view.meta = dict(meta, collection=dict(domains=1, selection='one frame in lattice coordinates')); return view. MUST decorate `@classmethod`. Keep <= 18 lines. CRITICAL: velocity is stored under v.rows[0]['fields']['velocity'] with shape (3, nx, ny, 1) (NOT v.rows[0]['velocity']!). In test_lattice(), assert ONLY v.rows[0]['flat'] is True and v.rows[0]['shape'].tolist() == [3, 3, 1]. FieldCollection is ALREADY in scope inside test_lattice() — NEVER import FieldCollection anywhere! Keep test <= 10 lines.",
+  "cases": [
+    {
+      "code": "import numpy as np\nf = {'velocity': np.ones((2, 3, 3)), 'pressure': np.zeros((3, 3)), 'density': np.ones((3, 3))}\nv = FieldCollection.lattice(f, {'case': {'dx': 1.0}}, 'speed')\nassert v.rows[0]['flat'] is True and v.rows[0]['shape'].tolist() == [3, 3, 1]"
+    }
+  ],
+  "check": [
+    "def test_lattice():",
+    "    import numpy as np",
+    "    f = {'velocity': np.ones((2, 3, 3)), 'pressure': np.zeros((3, 3)), 'density': np.ones((3, 3))}",
+    "    v = FieldCollection.lattice(f, {'case': {'dx': 1.0}}, 'speed')",
+    "    assert v.rows[0]['flat'] is True",
+    "    assert v.rows[0]['shape'].tolist() == [3, 3, 1]",
+    "    assert v.rows[0]['fields']['velocity'].shape == (3, 3, 3, 1)"
+  ],
+  "verification": {
+    "nodeId": "hawa/field_collection/FieldCollection/lattice",
+    "state": "passed",
+    "timestamp": 1795810207420,
+    "sourceHash": "sha256:d6f68413ac857b3ad4fe9fd20d55d1bbb735fbc9f22390460569cd2b99e601fd",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "@classmethod",
+    "def lattice(cls, fields: Dict[str, Any], meta: Dict[str, Any], name: str, checkpoint: Any = None) -> Any:",
+    "    from hawa.fields import display_solid, scalar, validity_mask",
+    "    if checkpoint is None:",
+    "        checkpoint = lambda _n: None",
+    "    view = cls.__new__(cls)",
+    "    flat = fields['pressure'].ndim == 2",
+    "    lift = (lambda a: a[..., None] if flat else a)",
+    "    velocity = fields['velocity']",
+    "    if flat:",
+    "        velocity = np.concatenate([velocity, np.zeros((1,) + velocity.shape[1:])])[..., None]",
+    "    invalid = lift(validity_mask(fields, name))",
+    "    view.origin = np.zeros(3)",
+    "    view.basis = np.eye(3)",
+    "    view.dx = 1.0",
+    "    view.checkpoint = checkpoint",
+    "    view.name = name",
+    "    view.rows = [dict(",
+    "        order=0,",
+    "        fields=dict(velocity=velocity),",
+    "        meta=meta,",
+    "        origin=np.zeros(3),",
+    "        basis=np.eye(3),",
+    "        dx=1.0,",
+    "        values=lift(scalar(fields, name, meta['case'])),",
+    "        invalid=invalid,",
+    "        display=lift(display_solid(fields)),",
+    "        blocked=np.argwhere(invalid),",
+    "        shape=np.array(invalid.shape),",
+    "        flat=flat",
+    "    )]",
+    "    view.meta = dict(meta, collection=dict(domains=1, selection='one frame in lattice coordinates'))",
+    "    return view"
+  ]
+}

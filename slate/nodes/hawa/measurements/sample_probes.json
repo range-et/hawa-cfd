@@ -1,0 +1,101 @@
+{
+  "slate": 3,
+  "name": "sample_probes",
+  "language": "python",
+  "intent": "Evaluate pressure probes via sampler returning Pa or None, preserving invalid samples and Cp.",
+  "contract": "SCHEMA, Probe, validate_request, check, finite_result are ALREADY in scope (do NOT import). Call req = validate_request(request). If type(time_s) not in (int, float) or not np.isfinite(time_s) or time_s < 0: raise ValueError('Probe time must be finite nonnegative seconds'). If not isinstance(probes, list) or not 1 <= len(probes) <= 256: raise ValueError('Provide 1..256 probes'). Parse parsed = [check(Probe, probe, 'Probe') for probe in probes]. If len({p.probe_id for p in parsed}) != len(parsed): raise ValueError('Probe IDs must be unique'). Let ids = {b.body_id for b in req.bodies}; if any(p.body_id is not None and p.body_id not in ids for p in parsed): raise ValueError('Unknown probe body'). Compute q = 0.5 * req.references.density_kg_m3 * req.references.speed_m_s * req.references.speed_m_s. For probe in parsed: pressure = sampler(list(probe.position_world_m)); if pressure is not None and (type(pressure) not in (int, float) or not np.isfinite(pressure)): raise ValueError('Sampler must return finite pressure Pa or None'); append dict(schema=SCHEMA, identity=req.identity.model_dump(), time_s=float(time_s), **probe.model_dump(), valid=pressure is not None, reason='' if pressure is not None else 'sample invalid or outside fluid', pressure_pa=pressure, Cp=None if pressure is None else (pressure - req.references.pressure_pa) / q, approximate_surface=probe.body_id is not None). Return finite_result(results). Keep <= 28 lines, test_sample_probes <= 16 lines.",
+  "context": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/Probe",
+    "hawa/measurements/Probe/attachment",
+    "hawa/measurements/validate_request",
+    "hawa/measurements/finite_result",
+    "hawa/motion/check"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nident = {'case_id': 'c', 'candidate_id': 'k', 'case_hash': 'h', 'geometry_hash': 'g', 'revision': 0, 'generation': 0}\nreq = {'schema': 'hawa-measurement-1', 'identity': ident, 'references': {'density_kg_m3': 2.0, 'speed_m_s': 2.0, 'area_m2': 2.0, 'chord_m': 1.0, 'pressure_pa': 100.0, 'drag_axis_world': [1.0, 0.0, 0.0], 'lift_axis_world': [0.0, 0.0, 1.0]}, 'bodies': [{'body_id': 'b', 'moment_origin_world_m': [0.0, 0.0, 0.0]}], 'window': {'start_s': 0.0, 'end_s': 1.0, 'minimum_samples': 4, 'stationarity_absolute_coefficient_tolerance': 0.01}}\nout = sample_probes(req, [{'probe_id': 'p1', 'position_world_m': [0.0, 0.0, 0.0]}, {'probe_id': 'p2', 'position_world_m': [1.0, 0.0, 0.0]}], 0.5, lambda pos: 104.0 if pos[0] == 0.0 else None)\nassert out[0]['Cp'] == pytest.approx(1.0) and out[0]['valid'] is True and out[1]['valid'] is False and out[1]['Cp'] is None"
+    }
+  ],
+  "check": [
+    "def test_sample_probes():",
+    "    import pytest",
+    "    ident = {'case_id': 'c', 'candidate_id': 'k', 'case_hash': 'h', 'geometry_hash': 'g', 'revision': 0, 'generation': 0}",
+    "    req = {",
+    "        'schema': 'hawa-measurement-1',",
+    "        'identity': ident,",
+    "        'references': {'density_kg_m3': 2.0, 'speed_m_s': 2.0, 'area_m2': 2.0, 'chord_m': 1.0, 'pressure_pa': 100.0,",
+    "                       'drag_axis_world': [1.0, 0.0, 0.0], 'lift_axis_world': [0.0, 0.0, 1.0]},",
+    "        'bodies': [{'body_id': 'b', 'moment_origin_world_m': [0.0, 0.0, 0.0]}],",
+    "        'window': {'start_s': 0.0, 'end_s': 1.0, 'minimum_samples': 4, 'stationarity_absolute_coefficient_tolerance': 0.01}",
+    "    }",
+    "    out = sample_probes(req, [",
+    "        {'probe_id': 'p1', 'position_world_m': [0.0, 0.0, 0.0]},",
+    "        {'probe_id': 'p2', 'position_world_m': [1.0, 0.0, 0.0]}",
+    "    ], 0.5, lambda pos: 104.0 if pos[0] == 0.0 else None)",
+    "    assert out[0]['Cp'] == pytest.approx(1.0)",
+    "    assert out[0]['valid'] is True",
+    "    assert out[1]['valid'] is False",
+    "    assert out[1]['Cp'] is None"
+  ],
+  "verification": {
+    "nodeId": "hawa/measurements/sample_probes",
+    "state": "passed",
+    "timestamp": 1795802601810,
+    "sourceHash": "sha256:6b6897b083807bacbca582ba7c7576714d0fcc0332a54d2cb3b1ef127ea060a1",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 17,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/Probe",
+    "hawa/measurements/Probe/attachment",
+    "hawa/measurements/validate_request",
+    "hawa/measurements/finite_result",
+    "hawa/motion/check"
+  ],
+  "code": [
+    "def sample_probes(request: Any, probes: Any, time_s: Any, sampler: Any) -> List[Dict[str, Any]]:",
+    "    req = validate_request(request)",
+    "    if type(time_s) not in (int, float) or not np.isfinite(time_s) or time_s < 0:",
+    "        raise ValueError('Probe time must be finite nonnegative seconds')",
+    "    if not isinstance(probes, list) or not 1 <= len(probes) <= 256:",
+    "        raise ValueError('Provide 1..256 probes')",
+    "    parsed = [check(Probe, probe, 'Probe') for probe in probes]",
+    "    if len({p.probe_id for p in parsed}) != len(parsed):",
+    "        raise ValueError('Probe IDs must be unique')",
+    "    ids = {b.body_id for b in req.bodies}",
+    "    if any(p.body_id is not None and p.body_id not in ids for p in parsed):",
+    "        raise ValueError('Unknown probe body')",
+    "    q = 0.5 * req.references.density_kg_m3 * req.references.speed_m_s * req.references.speed_m_s",
+    "    results = []",
+    "    for probe in parsed:",
+    "        pressure = sampler(list(probe.position_world_m))",
+    "        if pressure is not None and (type(pressure) not in (int, float) or not np.isfinite(pressure)):",
+    "            raise ValueError('Sampler must return finite pressure Pa or None')",
+    "        results.append(dict(",
+    "            schema=SCHEMA,",
+    "            identity=req.identity.model_dump(),",
+    "            time_s=float(time_s),",
+    "            **probe.model_dump(),",
+    "            valid=pressure is not None,",
+    "            reason='' if pressure is not None else 'sample invalid or outside fluid',",
+    "            pressure_pa=pressure,",
+    "            Cp=None if pressure is None else (pressure - req.references.pressure_pa) / q,",
+    "            approximate_surface=probe.body_id is not None",
+    "        ))",
+    "    return finite_result(results)"
+  ]
+}

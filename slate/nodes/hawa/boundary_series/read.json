@@ -1,0 +1,98 @@
+{
+  "slate": 3,
+  "name": "read",
+  "language": "python",
+  "intent": "Read and verify BoundarySeries v2 archive integrity, schema, array contents, quality, and provenance.",
+  "contract": "SCHEMA, SERIES_MAX_BYTES, digest, _validate_read_arrays, and numerical_quality are ALREADY in scope (do NOT import). Convert path = Path(path). If expected_hash and digest(path) != expected_hash: raise ValueError('Boundary file changed; import again'). If path.stat().st_size > SERIES_MAX_BYTES: raise ValueError('Boundary series exceeds 256 MiB budget'). With zipfile.ZipFile(path) as z: if sum(v.file_size for v in z.infolist()) > SERIES_MAX_BYTES: raise ValueError('Expanded boundary series exceeds 256 MiB'). Names = ('times', 'indices', 'solid', 'velocity', 'pressure', 'initial_velocity', 'initial_pressure', 'world_m', 'strain_rate', 'initial_strain_rate', 'initial_wall_velocity'). With np.load(path, allow_pickle=False) as z: meta = json.loads(str(z['metadata'])); arrays = {name: z[name] for name in names if name in z}. If meta.get('schema') != SCHEMA: raise ValueError('Unsupported boundary schema'). If not set(names[:8]).issubset(arrays): raise ValueError('Boundary series is missing required arrays'). Call _validate_read_arrays(arrays, meta). If not numerical_quality(meta.get('quality', {})): raise ValueError('Source numerical quality does not permit transfer'). Set source = meta.get('source', {}); require isinstance(source.get('case'), dict) and isinstance(source.get('frame_sha256'), list) and len(source['frame_sha256']) == len(arrays['times']) else ValueError('Boundary source provenance is incomplete'). Check `any(not isinstance(source.get(k), (float, int)) or not np.isfinite(source[k]) or source[k] < 0 for k in ('absolute_start_seconds', 'time_offset_seconds'))` -> ValueError('Boundary source clock must be finite and nonnegative'). Return arrays, meta. Keep <= 24 lines. In test_read(), do NOT reference bare SCHEMA or layout — use literal 'hawa-boundary-series-2'.",
+  "context": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/_validate_read_arrays",
+    "hawa/boundary_series/numerical_quality"
+  ],
+  "cases": [
+    {
+      "code": "import json, pathlib, tempfile, numpy as np\nspec = {'shape': [3, 3, 3], 'dx': 1.0, 'origin': [0.0, 0.0, 0.0], 'basis': np.eye(3).tolist()}\nidx = np.array([[0, j, k] for j in range(3) for k in range(3)]); sol = np.zeros(9, bool); m = len(idx)\nmeta = {'schema': 'hawa-boundary-series-2', 'grid': {'shape': [3, 3, 3], 'dx_m': 1.0, 'origin_m': [0.0, 0.0, 0.0], 'basis': np.eye(3).tolist()}, 'faces': ['x-'], 'quality': {'policy': 'hawa-low-mach-v1', 'status': 'within-tested-envelope', 'finite': True, 'positive_density': True}, 'source': {'case': spec, 'frame_sha256': ['a', 'b'], 'absolute_start_seconds': 0.0, 'time_offset_seconds': 0.0}}\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'bs.npz'\n    np.savez_compressed(p, times=np.array([0.0, 1.0]), indices=idx, solid=sol, velocity=np.zeros((2,3,m)), pressure=np.zeros((2,m)), initial_velocity=np.zeros((3,3,3,3)), initial_pressure=np.zeros((3,3,3)), world_m=idx.astype(float), metadata=np.array(json.dumps(meta)))\n    arr, md = read(p)\n    assert md['schema'] == 'hawa-boundary-series-2'"
+    }
+  ],
+  "check": [
+    "def test_read():",
+    "    import json, pathlib, tempfile, numpy as np",
+    "    spec = {'shape': [3, 3, 3], 'dx': 1.0, 'origin': [0.0, 0.0, 0.0], 'basis': np.eye(3).tolist()}",
+    "    idx = np.array([[0, j, k] for j in range(3) for k in range(3)])",
+    "    sol = np.zeros(9, bool)",
+    "    m = len(idx)",
+    "    meta = {",
+    "        'schema': 'hawa-boundary-series-2',",
+    "        'grid': {'shape': [3, 3, 3], 'dx_m': 1.0, 'origin_m': [0.0, 0.0, 0.0], 'basis': np.eye(3).tolist()},",
+    "        'faces': ['x-'],",
+    "        'quality': {'policy': 'hawa-low-mach-v1', 'status': 'within-tested-envelope', 'finite': True, 'positive_density': True},",
+    "        'source': {'case': spec, 'frame_sha256': ['a', 'b'], 'absolute_start_seconds': 0.0, 'time_offset_seconds': 0.0}",
+    "    }",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        p = pathlib.Path(td) / 'bs.npz'",
+    "        np.savez_compressed(p, times=np.array([0.0, 1.0]), indices=idx, solid=sol, velocity=np.zeros((2,3,m)), pressure=np.zeros((2,m)), initial_velocity=np.zeros((3,3,3,3)), initial_pressure=np.zeros((3,3,3)), world_m=idx.astype(float), metadata=np.array(json.dumps(meta)))",
+    "        arr, md = read(p)",
+    "        assert md['schema'] == 'hawa-boundary-series-2'",
+    "        assert np.allclose(arr['times'], [0.0, 1.0])",
+    "        assert arr['indices'].shape == (9, 3)",
+    "        assert arr['solid'].dtype == bool"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/read",
+    "state": "passed",
+    "timestamp": 1795808638071,
+    "sourceHash": "sha256:fd6a5518a11d2d72d406936e6d34eaa2fbdb43661b29da2ba9a8316b40efd475",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple",
+    "import json",
+    "from pathlib import Path",
+    "import zipfile",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/_validate_read_arrays",
+    "hawa/boundary_series/numerical_quality"
+  ],
+  "code": [
+    "def read(path: Any, expected_hash: Any = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:",
+    "    path = Path(path)",
+    "    if expected_hash is not None and digest(path) != expected_hash:",
+    "        raise ValueError('Boundary file changed; import again')",
+    "    if path.stat().st_size > SERIES_MAX_BYTES:",
+    "        raise ValueError('Boundary series exceeds 256 MiB budget')",
+    "    with zipfile.ZipFile(path) as z:",
+    "        if sum(v.file_size for v in z.infolist()) > SERIES_MAX_BYTES:",
+    "            raise ValueError('Expanded boundary series exceeds 256 MiB')",
+    "    names = ('times', 'indices', 'solid', 'velocity', 'pressure', 'initial_velocity', 'initial_pressure', 'world_m', 'strain_rate', 'initial_strain_rate', 'initial_wall_velocity')",
+    "    with np.load(path, allow_pickle=False) as z:",
+    "        meta = json.loads(str(z['metadata']))",
+    "        arrays = {name: z[name] for name in names if name in z}",
+    "    if meta.get('schema') != SCHEMA:",
+    "        raise ValueError('Unsupported boundary schema')",
+    "    if not set(names[:8]).issubset(arrays):",
+    "        raise ValueError('Boundary series is missing required arrays')",
+    "    _validate_read_arrays(arrays, meta)",
+    "    if not numerical_quality(meta.get('quality', {})):",
+    "        raise ValueError('Source numerical quality does not permit transfer')",
+    "    source = meta.get('source', {})",
+    "    if not isinstance(source.get('case'), dict) or not isinstance(source.get('frame_sha256'), list) or len(source['frame_sha256']) != len(arrays['times']):",
+    "        raise ValueError('Boundary source provenance is incomplete')",
+    "    for k in ('absolute_start_seconds', 'time_offset_seconds'):",
+    "        v = source.get(k)",
+    "        if not isinstance(v, (float, int)) or not np.isfinite(v) or v < 0:",
+    "            raise ValueError('Boundary source clock must be finite and nonnegative')",
+    "    return arrays, meta"
+  ]
+}

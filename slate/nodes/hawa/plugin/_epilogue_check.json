@@ -1,0 +1,20 @@
+{
+  "slate": 3,
+  "name": "_epilogue_check",
+  "language": "python",
+  "kind": "epilogue",
+  "intent": "Export public check_case alias after _check_case is defined.",
+  "contract": "Expose check_case = _check_case.",
+  "context": [
+    "hawa/plugin/_check_case"
+  ],
+  "locked": true,
+  "imports": [],
+  "uses": [
+    "hawa/plugin/_check_case"
+  ],
+  "code": [
+    "check_case = _check_case"
+  ],
+  "order": 27
+}

@@ -1,0 +1,56 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/engine/LettuceSimulation",
+  "intent": "Initialize LettuceSimulation for named benchmark case, device, and optional grid size.",
+  "contract": "Select self.backend = select_backend(device), create self.context = lt.Context(device=self.backend.device, dtype=torch.float32, use_native=False), unpack self.flow, self.simulation = make_case(case, self.context, size), set self.case = case, self.elapsed_seconds = 0.0. In test___init__, call LettuceSimulation('tgv2d-bgk', 'cpu', size=8).",
+  "context": [
+    "hawa/backends/select_backend",
+    "hawa/cases/make_case"
+  ],
+  "cases": [
+    {
+      "code": "sim = LettuceSimulation('tgv2d-bgk', 'cpu', 8)\nassert sim.case == 'tgv2d-bgk' and tuple(sim.flow.resolution) == (8, 8)"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    sim = LettuceSimulation('tgv2d-bgk', 'cpu', size=8)",
+    "    assert sim.case == 'tgv2d-bgk'",
+    "    assert tuple(sim.flow.resolution) == (8, 8)"
+  ],
+  "verification": {
+    "nodeId": "hawa/engine/LettuceSimulation/__init__",
+    "state": "passed",
+    "timestamp": 1795779795544,
+    "sourceHash": "sha256:5e14934dafbad3255dc0e82241c1275d3100d8ea4f50c87639a1d5ad0b0f33fb",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Optional",
+    "import lettuce as lt",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/backends/select_backend",
+    "hawa/cases/make_case"
+  ],
+  "code": [
+    "def __init__(self, case: str = \"tgv2d-bgk\", device: str = \"auto\", size: Optional[int] = None) -> None:",
+    "    self.backend = select_backend(device)",
+    "    self.context = lt.Context(device=self.backend.device, dtype=torch.float32, use_native=False)",
+    "    self.flow, self.simulation = make_case(case, self.context, size)",
+    "    self.case = case",
+    "    self.elapsed_seconds = 0.0"
+  ]
+}

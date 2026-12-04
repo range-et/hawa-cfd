@@ -1,0 +1,93 @@
+{
+  "slate": 3,
+  "name": "summarize",
+  "language": "python",
+  "intent": "Validate request + bounded sample list and reduce stationarity-checked window summaries for all bodies.",
+  "contract": "SCHEMA, Sample, validate_request, check, _summarize_body, finite_result are ALREADY in scope (do NOT import). Call req = validate_request(request). Require isinstance(samples, list) and samples and len(samples) <= 100000 * len(req.bodies) else raise ValueError('A bounded nonempty sample list is required'). Parse parsed = [check(Sample, sample, 'Sample') for sample in samples]. Let ids = [b.body_id for b in req.bodies]; if any(s.identity != req.identity or s.body_id not in ids for s in parsed): raise ValueError('Sample identity/body does not match the request'). Build results = [_summarize_body(req, body, parsed) for body in req.bodies]. Return finite_result(dict(schema=SCHEMA, identity=req.identity.model_dump(), references=req.references.model_dump(), window=req.window.model_dump(), bodies=results, usable=all(r['usable'] for r in results), statistic='equal-weight population standard deviation; not confidence bounds')). Keep <= 18 lines, test_summarize <= 18 lines.",
+  "context": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/Sample",
+    "hawa/measurements/Sample/validity",
+    "hawa/measurements/validate_request",
+    "hawa/measurements/_summarize_body",
+    "hawa/measurements/finite_result",
+    "hawa/motion/check"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nident = {'case_id': 'c', 'candidate_id': 'k', 'case_hash': 'h', 'geometry_hash': 'g', 'revision': 0, 'generation': 0}\nreq = {'schema': 'hawa-measurement-1', 'identity': ident, 'references': {'density_kg_m3': 2.0, 'speed_m_s': 2.0, 'area_m2': 2.0, 'chord_m': 1.0, 'pressure_pa': 0.0, 'drag_axis_world': [1.0, 0.0, 0.0], 'lift_axis_world': [0.0, 0.0, 1.0]}, 'bodies': [{'body_id': 'b', 'moment_origin_world_m': [0.0, 0.0, 0.0]}], 'window': {'start_s': 0.0, 'end_s': 3.0, 'minimum_samples': 4, 'stationarity_absolute_coefficient_tolerance': 0.01}}\nsamps = [{'schema': 'hawa-measurement-1', 'identity': ident, 'body_id': 'b', 'step': i, 'time_s': float(i), 'force_world_n': [8.0, 0.0, 16.0], 'torque_world_nm': [0.0, 0.0, 0.0], 'valid': True, 'reason': '', 'quality': 'accepted'} for i in range(4)]\nout = summarize(req, samps)\nassert out['usable'] and out['schema'] == 'hawa-measurement-1' and len(out['bodies']) == 1"
+    }
+  ],
+  "check": [
+    "def test_summarize():",
+    "    import pytest",
+    "    ident = {'case_id': 'c', 'candidate_id': 'k', 'case_hash': 'h', 'geometry_hash': 'g', 'revision': 0, 'generation': 0}",
+    "    req = {",
+    "        'schema': 'hawa-measurement-1',",
+    "        'identity': ident,",
+    "        'references': {'density_kg_m3': 2.0, 'speed_m_s': 2.0, 'area_m2': 2.0, 'chord_m': 1.0, 'pressure_pa': 0.0,",
+    "                       'drag_axis_world': [1.0, 0.0, 0.0], 'lift_axis_world': [0.0, 0.0, 1.0]},",
+    "        'bodies': [{'body_id': 'b', 'moment_origin_world_m': [0.0, 0.0, 0.0]}],",
+    "        'window': {'start_s': 0.0, 'end_s': 3.0, 'minimum_samples': 4,",
+    "                   'stationarity_absolute_coefficient_tolerance': 0.01}",
+    "    }",
+    "    samps = [",
+    "        {'schema': 'hawa-measurement-1', 'identity': ident, 'body_id': 'b', 'step': i, 'time_s': float(i),",
+    "         'force_world_n': [8.0, 0.0, 16.0], 'torque_world_nm': [0.0, 0.0, 0.0], 'valid': True, 'reason': '', 'quality': 'accepted'}",
+    "        for i in range(4)",
+    "    ]",
+    "    out = summarize(req, samps)",
+    "    assert out['usable'] and out['schema'] == 'hawa-measurement-1' and len(out['bodies']) == 1",
+    "    assert out['bodies'][0]['count'] == 4",
+    "    assert out['bodies'][0]['stationarity']['passed']",
+    "    assert out['bodies'][0]['quality'] == 'accepted'"
+  ],
+  "verification": {
+    "nodeId": "hawa/measurements/summarize",
+    "state": "passed",
+    "timestamp": 1795802690300,
+    "sourceHash": "sha256:2e8eb069c08a661be9a28feb94335de713c4717984b4818c3db1b5b3c94d8295",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 16,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/Sample",
+    "hawa/measurements/Sample/validity",
+    "hawa/measurements/validate_request",
+    "hawa/measurements/_summarize_body",
+    "hawa/measurements/finite_result",
+    "hawa/motion/check"
+  ],
+  "code": [
+    "def summarize(request: Any, samples: Any) -> Dict[str, Any]:",
+    "    req = validate_request(request)",
+    "    if not isinstance(samples, list) or not samples or len(samples) > 100000 * len(req.bodies):",
+    "        raise ValueError('A bounded nonempty sample list is required')",
+    "    parsed = [check(Sample, sample, 'Sample') for sample in samples]",
+    "    ids = [b.body_id for b in req.bodies]",
+    "    if any(s.identity != req.identity or s.body_id not in ids for s in parsed):",
+    "        raise ValueError('Sample identity/body does not match the request')",
+    "    results = [_summarize_body(req, body, parsed) for body in req.bodies]",
+    "    return finite_result(dict(",
+    "        schema=SCHEMA,",
+    "        identity=req.identity.model_dump(),",
+    "        references=req.references.model_dump(),",
+    "        window=req.window.model_dump(),",
+    "        bodies=results,",
+    "        usable=all(r['usable'] for r in results),",
+    "        statistic='equal-weight population standard deviation; not confidence bounds'",
+    "    ))"
+  ]
+}

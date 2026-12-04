@@ -1,0 +1,59 @@
+{
+  "slate": 3,
+  "name": "pause",
+  "language": "python",
+  "classOwner": "hawa/plugin/Session",
+  "intent": "Signal worker stop and join thread while temporarily suspending shared MPS_LOCK.",
+  "contract": "MPS_LOCK and Session are ALREADY module globals in scope. Call `self.stop.set(); worker = self.thread`. If `worker is not None and worker.is_alive()`: `held = MPS_LOCK.suspend()`; try `worker.join(timeout=30)` finally `MPS_LOCK.restore(held)`; if `worker.is_alive()`: raise `RuntimeError('Solver has not yet reached a cancellation boundary')`. In test_pause(), test ONLY `s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu'); s.pause(); assert s.stop.is_set()` using ZERO extra imports and WITHOUT calling s.start(). Keep <= 14 lines.",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/DeviceLock",
+    "hawa/plugin/_epilogue_lock"
+  ],
+  "cases": [
+    {
+      "code": "s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')\ns.pause()\nassert s.stop.is_set()"
+    }
+  ],
+  "check": [
+    "def test_pause():",
+    "    s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')",
+    "    s.pause()",
+    "    assert s.stop.is_set()"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/Session/pause",
+    "state": "passed",
+    "timestamp": 1796162180129,
+    "sourceHash": "sha256:fb06b0a6ed86a6df96eed98729b094853d25e1d0fe54488cbaa8b40a996dc735",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/DeviceLock"
+  ],
+  "code": [
+    "def pause(self) -> None:",
+    "    self.stop.set()",
+    "    worker = self.thread",
+    "    if worker is not None and worker.is_alive():",
+    "        held = MPS_LOCK.suspend()",
+    "        try:",
+    "            worker.join(timeout=30)",
+    "        finally:",
+    "            MPS_LOCK.restore(held)",
+    "        if worker.is_alive():",
+    "            raise RuntimeError('Solver has not yet reached a cancellation boundary')"
+  ]
+}

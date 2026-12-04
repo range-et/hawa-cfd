@@ -1,0 +1,78 @@
+{
+  "slate": 3,
+  "name": "work",
+  "language": "python",
+  "classOwner": "hawa/jobs/Job",
+  "intent": "Run job worker with cancellable DEVICE_SLOT acquisition, exception state tracking, and session cleanup.",
+  "contract": "Cancelled and DEVICE_SLOT are ALREADY in scope. Inside `try:`: if `self.request.get('kind') == 'query'`: call `self._work_query(); return`. Loop `while not DEVICE_SLOT.acquire(timeout=0.05): self.checkpoint(self.steps, 'queued')`. Inside nested `try:`: `self.checkpoint(0); self.take_device(); self._work_session_job()`, `finally: self.drop_device(); DEVICE_SLOT.release()`. Catch `Cancelled`: under `with self.condition: self.state = 'cancelled'`. Catch `Exception as exc`: under `with self.condition: self.error = str(exc); self.state = 'failed'`. Outer `finally:`: `self.drop_device(); clean = False`; under `with self.condition:`: if `(self.state != 'completed' or self.disposed) and not self.cleanup_pending`: `self.result = None; self.cleanup_pending = True; clean = True`; `if clean: self.release_owned_session()`. Keep <= 32 lines; in test_work() use ONLY a simple 3-line check without unittest.mock: `j = Job({'kind': 'query', 'request': {'op': 'info'}}); j.work(); assert j.state == 'completed'`.",
+  "context": [
+    "hawa/jobs/_prelude",
+    "hawa/jobs/Cancelled"
+  ],
+  "cases": [
+    {
+      "code": "j = Job({'kind': 'query', 'request': {'op': 'info'}})\nj.work()\nassert j.state == 'completed'"
+    }
+  ],
+  "check": [
+    "def test_work():",
+    "    j = Job({'kind': 'query', 'request': {'op': 'info'}})",
+    "    j.work()",
+    "    assert j.state == 'completed'"
+  ],
+  "verification": {
+    "nodeId": "hawa/jobs/Job/work",
+    "state": "passed",
+    "timestamp": 1796164176337,
+    "sourceHash": "sha256:e7f69021cde6e66746177e7e08f05245fe203d1504cd1548c20657a2bc0be010",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/jobs/_prelude",
+    "hawa/jobs/Cancelled"
+  ],
+  "code": [
+    "def work(self) -> None:",
+    "    try:",
+    "        if self.request.get('kind') == 'query':",
+    "            self._work_query()",
+    "            return",
+    "        while not DEVICE_SLOT.acquire(timeout=0.05):",
+    "            self.checkpoint(self.steps, 'queued')",
+    "        try:",
+    "            self.checkpoint(0)",
+    "            self.take_device()",
+    "            self._work_session_job()",
+    "        finally:",
+    "            self.drop_device()",
+    "            DEVICE_SLOT.release()",
+    "    except Cancelled:",
+    "        with self.condition:",
+    "            self.state = 'cancelled'",
+    "    except Exception as exc:",
+    "        with self.condition:",
+    "            self.error = str(exc)",
+    "            self.state = 'failed'",
+    "    finally:",
+    "        self.drop_device()",
+    "        clean = False",
+    "        with self.condition:",
+    "            if (self.state != 'completed' or self.disposed) and not self.cleanup_pending:",
+    "                self.result = None",
+    "                self.cleanup_pending = True",
+    "                clean = True",
+    "        if clean:",
+    "            self.release_owned_session()"
+  ]
+}

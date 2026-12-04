@@ -1,0 +1,105 @@
+{
+  "slate": 3,
+  "name": "_capture_metadata",
+  "language": "python",
+  "intent": "Build BoundarySeries v2 archive metadata dictionary from capture provenance and sampling summaries.",
+  "contract": "SCHEMA, grid_key, and geometry_key are ALREADY in scope. Compute offset = float(times[0]); dt = np.diff(np.asarray(times) - offset); meta = dict(schema=SCHEMA, grid=grid_key(spec), faces=faces, child_geometry_sha256=geometry_key(spec), units='m/s; gauge Pa; seconds; metres', source=dict(manifest_sha256=source_hash, frame_sha256=hashes, case=recording['case'], time_offset_seconds=offset, absolute_start_seconds=float(recording['case'].get('time_origin_seconds', 0.0)) + offset, physical_model_status=qualities[0].get('physical_model_status', 'not-assessed'), numerical_quality_checked_frames=len(qualities)), quality=dict(qualities[-1], transfer_eligible=True, transfer_scope='experimental-neutral-nesting'), sampling=dict(method='trilinear fluid-normalized; neutral-ground extension; linear time; no side/top extrapolation', stress_sources=sorted(stress_sources), initial=initial_report, wall_history='mapped at equal physical sample height' if initial_wall is not None else 'reset from mapped initial velocity; spin-up required', ground_extended=max(r['ground_extended'] for r in sampling), partial_fluid_stencil=max(r['partial_fluid_stencil'] for r in sampling), minimum_fluid_support=min(r['minimum_fluid_support'] for r in sampling), max_frame_interval_seconds=float(dt.max()), parent_to_child_spacing_ratio=recording['case']['dx'] / spec['dx'])). If initial_wall is not None: c = spec['neutral_precursor']; meta['initial_wall_model'] = dict(sample_height_m=(c.get('wall_sample_index', 0) + 0.5) * spec['dx'], filter_seconds=c.get('wall_filter_seconds', 0.0)). Return meta. Keep <= 20 lines. Inside test__capture_metadata(), use literal 'hawa-boundary-series-2' (do NOT reference bare SCHEMA).",
+  "context": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/geometry_key"
+  ],
+  "cases": [
+    {
+      "code": "spec = {'shape': [3, 3, 3], 'dx': 1.0}\nrec = {'case': {'dx': 2.0}}\nm = _capture_metadata(spec, rec, ['x-'], [2.0, 3.0], 'h', ['f1', 'f2'], [{'physical_model_status': 'unvalidated'}], [{'ground_extended': 0, 'partial_fluid_stencil': 0, 'minimum_fluid_support': 1.0}], {}, {'finite-difference'}, None)\nassert m['schema'] == 'hawa-boundary-series-2' and m['source']['time_offset_seconds'] == 2.0"
+    }
+  ],
+  "check": [
+    "def test__capture_metadata():",
+    "    spec = {'shape': [3, 3, 3], 'dx': 1.0}",
+    "    rec = {'case': {'dx': 2.0}}",
+    "    m = _capture_metadata(",
+    "        spec, rec, ['x-'], [2.0, 3.0], 'h', ['f1', 'f2'],",
+    "        [{'physical_model_status': 'unvalidated'}],",
+    "        [{'ground_extended': 0, 'partial_fluid_stencil': 0, 'minimum_fluid_support': 1.0}],",
+    "        {}, {'finite-difference'}, None",
+    "    )",
+    "    assert m['schema'] == 'hawa-boundary-series-2'",
+    "    assert m['source']['time_offset_seconds'] == pytest.approx(2.0)",
+    "    assert m['source']['absolute_start_seconds'] == pytest.approx(2.0)",
+    "    assert m['source']['physical_model_status'] == 'unvalidated'",
+    "    assert m['source']['numerical_quality_checked_frames'] == 1",
+    "    assert m['quality']['transfer_eligible'] is True",
+    "    assert m['quality']['transfer_scope'] == 'experimental-neutral-nesting'",
+    "    assert m['sampling']['ground_extended'] == 0",
+    "    assert m['sampling']['partial_fluid_stencil'] == 0",
+    "    assert m['sampling']['minimum_fluid_support'] == pytest.approx(1.0)",
+    "    assert m['sampling']['max_frame_interval_seconds'] == pytest.approx(1.0)",
+    "    assert m['sampling']['parent_to_child_spacing_ratio'] == pytest.approx(2.0)",
+    "    assert 'initial_wall_model' not in m"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/_capture_metadata",
+    "state": "passed",
+    "timestamp": 1795807987258,
+    "sourceHash": "sha256:0dc0f0111af9bfefccf7bf3714341292770168b5a8fe5672725d2320158ce408",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 13,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/geometry_key"
+  ],
+  "code": [
+    "def _capture_metadata(spec: Dict[str, Any], recording: Dict[str, Any], faces: List[str], times: Any, source_hash: str, hashes: List[str], qualities: List[Dict[str, Any]], sampling: List[Dict[str, Any]], initial_report: Dict[str, Any], stress_sources: Any, initial_wall: Any) -> Dict[str, Any]:",
+    "    offset = float(times[0])",
+    "    dt = np.diff(np.asarray(times) - offset)",
+    "    meta = dict(",
+    "        schema='hawa-boundary-series-2',",
+    "        grid=grid_key(spec),",
+    "        faces=faces,",
+    "        child_geometry_sha256=geometry_key(spec),",
+    "        units='m/s; gauge Pa; seconds; metres',",
+    "        source=dict(",
+    "            manifest_sha256=source_hash,",
+    "            frame_sha256=hashes,",
+    "            case=recording['case'],",
+    "            time_offset_seconds=offset,",
+    "            absolute_start_seconds=float(recording['case'].get('time_origin_seconds', 0.0)) + offset,",
+    "            physical_model_status=qualities[0].get('physical_model_status', 'not-assessed'),",
+    "            numerical_quality_checked_frames=len(qualities)",
+    "        ),",
+    "        quality=dict(qualities[-1], transfer_eligible=True, transfer_scope='experimental-neutral-nesting'),",
+    "        sampling=dict(",
+    "            method='trilinear fluid-normalized; neutral-ground extension; linear time; no side/top extrapolation',",
+    "            stress_sources=sorted(stress_sources),",
+    "            initial=initial_report,",
+    "            wall_history='mapped at equal physical sample height' if initial_wall is not None else 'reset from mapped initial velocity; spin-up required',",
+    "            ground_extended=max(r['ground_extended'] for r in sampling),",
+    "            partial_fluid_stencil=max(r['partial_fluid_stencil'] for r in sampling),",
+    "            minimum_fluid_support=min(r['minimum_fluid_support'] for r in sampling),",
+    "            max_frame_interval_seconds=float(dt.max()),",
+    "            parent_to_child_spacing_ratio=recording['case']['dx'] / spec['dx']",
+    "        )",
+    "    )",
+    "    if initial_wall is not None:",
+    "        c = spec['neutral_precursor']",
+    "        meta['initial_wall_model'] = dict(",
+    "            sample_height_m=(c.get('wall_sample_index', 0) + 0.5) * spec['dx'],",
+    "            filter_seconds=c.get('wall_filter_seconds', 0.0)",
+    "        )",
+    "    return meta"
+  ]
+}

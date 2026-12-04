@@ -1,0 +1,63 @@
+{
+  "slate": 3,
+  "name": "display_solid",
+  "language": "python",
+  "intent": "Combine solid obstacle mask and optional boundary_nodes mask for display suppression.",
+  "contract": "solid = fields.get('solid', np.zeros(fields['pressure'].shape, bool)); nodes = fields.get('boundary_nodes'); return solid if nodes is None else solid | nodes. Keep <= 6 lines.",
+  "cases": [
+    {
+      "code": "import numpy as np\ns = np.array([[True, False], [False, False]]); b = np.array([[False, True], [False, False]])\nassert display_solid({'pressure': np.zeros((2, 2)), 'solid': s, 'boundary_nodes': b})[0, 1]"
+    }
+  ],
+  "check": [
+    "def test_display_solid():",
+    "    import numpy as np",
+    "    ",
+    "    # Case 1: both solid and boundary_nodes present",
+    "    s = np.array([[True, False], [False, False]])",
+    "    b = np.array([[False, True], [False, False]])",
+    "    result = display_solid({'pressure': np.zeros((2, 2)), 'solid': s, 'boundary_nodes': b})",
+    "    assert result[0, 1] == True",
+    "    assert result[0, 0] == True",
+    "    assert result[1, 0] == False",
+    "    assert result[1, 1] == False",
+    "    ",
+    "    # Case 2: only solid present",
+    "    result = display_solid({'pressure': np.zeros((2, 2)), 'solid': s})",
+    "    assert np.array_equal(result, s)",
+    "    ",
+    "    # Case 3: neither solid nor boundary_nodes present",
+    "    result = display_solid({'pressure': np.zeros((2, 2))})",
+    "    assert np.array_equal(result, np.zeros((2, 2), dtype=bool))",
+    "    ",
+    "    # Case 4: boundary_nodes present but no solid",
+    "    result = display_solid({'pressure': np.zeros((2, 2)), 'boundary_nodes': b})",
+    "    assert np.array_equal(result, b)"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/display_solid",
+    "state": "passed",
+    "timestamp": 1795806076829,
+    "sourceHash": "sha256:14ce7e148a7b62a6cf8698288f1d8857b605dca8c9f0edec6a596eb5a8e7a159",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def display_solid(fields: Dict[str, Any]) -> np.ndarray:",
+    "    solid = fields.get('solid', np.zeros(fields['pressure'].shape, bool))",
+    "    nodes = fields.get('boundary_nodes')",
+    "    return solid if nodes is None else solid | nodes"
+  ]
+}

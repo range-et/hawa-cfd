@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "Session",
+  "language": "python",
+  "kind": "class",
+  "intent": "Stateful LBM simulation session owning flow, solver, background thread, averaging, and device lock.",
+  "contract": "class Session:",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/DeviceLock",
+    "hawa/plugin/make_solver"
+  ],
+  "locked": true,
+  "imports": [],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/DeviceLock",
+    "hawa/plugin/make_solver"
+  ],
+  "code": [
+    "class Session:",
+    "    \"\"\"Stateful in-process LBM simulation session.\"\"\""
+  ],
+  "order": 11
+}

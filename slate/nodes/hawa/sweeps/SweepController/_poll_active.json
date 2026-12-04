@@ -1,0 +1,77 @@
+{
+  "slate": 3,
+  "name": "_poll_active",
+  "language": "python",
+  "classOwner": "hawa/sweeps/SweepController",
+  "intent": "Poll active executor handle, ignore stale callbacks, validate reply, and transition active candidate.",
+  "contract": "CallbackIdentity, Poll, and _completed_result are ALREADY in scope (do NOT import). Inside try: reply = self._executor.poll(self._handle); if not isinstance(reply, dict): raise ValueError('Poll reply must be a dictionary'); identity = CallbackIdentity.model_validate({k: reply[k] for k in ('candidate_id', 'generation')}); candidate = self._candidates[self._active]; if identity.candidate_id != candidate['candidate_id'] or identity.generation != self.generation: return; Poll.model_validate(reply); state = reply['state']; if state == 'completed': state, reason = _completed_result(reply.get('result'), candidate, self.generation); self._terminal(state, reason, reply['result']); elif state in ('failed', 'cancelled', 'rejected'): self._terminal(state, reply.get('reason') or 'Executor ' + state); else: self._records[self._active]['state'] = state; self._records[self._active]['reason'] = reply.get('reason', ''); except Exception as exc: self._terminal('failed', 'poll/result failed: ' + str(exc), cancel=True). Keep <= 25 lines; test__poll_active <= 16 lines using object.__new__(SweepController).",
+  "context": [
+    "hawa/sweeps/CallbackIdentity",
+    "hawa/sweeps/Poll",
+    "hawa/sweeps/_completed_result"
+  ],
+  "cases": [
+    {
+      "code": "sc = object.__new__(SweepController); sc._candidates = [{'candidate_id': 'c0', 'case_hash': 'h', 'geometry_hash': 'g'}]; sc._active = 0; sc.generation = 1; sc._handle = 'h'; sc._pending = None; sc._records = [{'state': 'running', 'reason': ''}]\nsc._executor = type('E', (), {'poll': lambda s, h: {'candidate_id': 'old', 'generation': 0, 'state': 'failed'}})()\nsc._poll_active()\nassert sc._pending is None and sc._records[0]['state'] == 'running'"
+    }
+  ],
+  "check": [
+    "def test__poll_active():",
+    "    sc = object.__new__(SweepController)",
+    "    sc._candidates = [{'candidate_id': 'c0', 'case_hash': 'h', 'geometry_hash': 'g'}]",
+    "    sc._active = 0",
+    "    sc.generation = 1",
+    "    sc._handle = 'h'",
+    "    sc._pending = None",
+    "    sc._records = [{'state': 'running', 'reason': ''}]",
+    "    sc._executor = type('E', (), {'poll': lambda s, h: {'candidate_id': 'old', 'generation': 0, 'state': 'failed'}})()",
+    "    sc._poll_active()",
+    "    assert sc._pending is None and sc._records[0]['state'] == 'running'"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/SweepController/_poll_active",
+    "state": "passed",
+    "timestamp": 1795801951286,
+    "sourceHash": "sha256:f66f21d739cd85264702864b10cd43ce9904ff347a8ef60e8a9f8ae73e9a391c",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 9,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/sweeps/CallbackIdentity",
+    "hawa/sweeps/Poll",
+    "hawa/sweeps/_completed_result"
+  ],
+  "code": [
+    "def _poll_active(self) -> None:",
+    "    try:",
+    "        reply = self._executor.poll(self._handle)",
+    "        if not isinstance(reply, dict):",
+    "            raise ValueError('Poll reply must be a dictionary')",
+    "        identity = CallbackIdentity.model_validate({k: reply[k] for k in ('candidate_id', 'generation')})",
+    "        candidate = self._candidates[self._active]",
+    "        if identity.candidate_id != candidate['candidate_id'] or identity.generation != self.generation:",
+    "            return",
+    "        Poll.model_validate(reply)",
+    "        state = reply['state']",
+    "        if state == 'completed':",
+    "            state, reason = _completed_result(reply.get('result'), candidate, self.generation)",
+    "            self._terminal(state, reason, reply['result'])",
+    "        elif state in ('failed', 'cancelled', 'rejected'):",
+    "            self._terminal(state, reply.get('reason') or 'Executor ' + state)",
+    "        else:",
+    "            self._records[self._active]['state'] = state",
+    "            self._records[self._active]['reason'] = reply.get('reason', '')",
+    "    except Exception as exc:",
+    "        self._terminal('failed', 'poll/result failed: ' + str(exc), cancel=True)"
+  ]
+}

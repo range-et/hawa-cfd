@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "LettuceSimulation",
+  "language": "python",
+  "kind": "class",
+  "intent": "Hawa compatibility wrapper around Python 3.9 Lettuce simulation runs.",
+  "contract": "Wraps Backend selection, lt.Context(use_native=False), make_case flow/simulation, advance, snapshot, and diagnostics.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "from __future__ import annotations",
+    "import time",
+    "from typing import Any, Dict, Optional",
+    "import lettuce as lt",
+    "import torch"
+  ],
+  "uses": [],
+  "code": [
+    "class LettuceSimulation:",
+    "    backend: Any",
+    "    context: Any",
+    "    flow: Any",
+    "    simulation: Any",
+    "    case: str",
+    "    elapsed_seconds: float"
+  ],
+  "order": 1
+}

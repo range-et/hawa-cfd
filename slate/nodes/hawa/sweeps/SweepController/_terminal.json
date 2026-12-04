@@ -1,0 +1,58 @@
+{
+  "slate": 3,
+  "name": "_terminal",
+  "language": "python",
+  "classOwner": "hawa/sweeps/SweepController",
+  "intent": "Stage pending terminal candidate record and cancel flag for next cleanup drain.",
+  "contract": "Set self._pending = dict(candidate=deepcopy(self._candidates[self._active]), generation=self.generation, state=state, reason=reason, result=deepcopy(result)) and self._needs_cancel = cancel. Keep <= 6 lines; test__terminal <= 10 lines using object.__new__(SweepController).",
+  "cases": [
+    {
+      "code": "sc = object.__new__(SweepController); sc._candidates = [{'candidate_id': 'c0'}]; sc._active = 0; sc.generation = 2\nsc._terminal('failed', 'boom', None, True)\nassert sc._pending['state'] == 'failed' and sc._needs_cancel is True"
+    }
+  ],
+  "check": [
+    "def test__terminal():",
+    "    sc = object.__new__(SweepController)",
+    "    sc._candidates = [{'candidate_id': 'c0'}]",
+    "    sc._active = 0",
+    "    sc.generation = 2",
+    "    sc._terminal('failed', 'boom', None, True)",
+    "    assert sc._pending['state'] == 'failed'",
+    "    assert sc._pending['reason'] == 'boom'",
+    "    assert sc._pending['generation'] == 2",
+    "    assert sc._pending['candidate'] == {'candidate_id': 'c0'}",
+    "    assert sc._pending['result'] is None",
+    "    assert sc._needs_cancel is True"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/SweepController/_terminal",
+    "state": "passed",
+    "timestamp": 1795801873312,
+    "sourceHash": "sha256:995bce51f57e49ac763efa62d47134cc3069017a12d0fd87a4ff53d2f39b0255",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from copy import deepcopy",
+    "from typing import Any"
+  ],
+  "code": [
+    "def _terminal(self, state: str, reason: str, result: Any = None, cancel: bool = False) -> None:",
+    "    self._pending = {",
+    "        'candidate': deepcopy(self._candidates[self._active]),",
+    "        'generation': self.generation,",
+    "        'state': state,",
+    "        'reason': reason,",
+    "        'result': deepcopy(result)",
+    "    }",
+    "    self._needs_cancel = cancel"
+  ]
+}

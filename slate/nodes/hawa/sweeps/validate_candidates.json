@@ -1,0 +1,77 @@
+{
+  "slate": 3,
+  "name": "validate_candidates",
+  "language": "python",
+  "intent": "Validate 1..64 unique, non-blank sweep candidate descriptors and return detached deep copies.",
+  "contract": "Candidate is ALREADY in scope (do NOT import). Check isinstance(candidates, list) and 1 <= len(candidates) <= 64 else ValueError('Sweep requires 1..64 candidate descriptors'). For c in candidates: if not isinstance(c, dict): raise ValueError('Candidate descriptors must be dictionaries'); Candidate.model_validate(c); if any(not c[k].strip() for k in ('candidate_id', 'case_hash', 'geometry_hash')): raise ValueError('Candidate identities must not be blank'). If len({c['candidate_id'] for c in candidates}) != len(candidates): raise ValueError('Candidate IDs must be unique'). Return deepcopy(candidates). Keep <= 16 lines, test_validate_candidates <= 15 lines.",
+  "context": [
+    "hawa/sweeps/Candidate"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nc = {'candidate_id': 'c0', 'angle_deg': 2.0, 'speed_m_s': 3.0, 'geometry_hash': 'g0', 'case_hash': 'h0'}\nout = validate_candidates([c])\nout[0]['angle_deg'] = 99.0\nassert c['angle_deg'] == 2.0\nwith pytest.raises(ValueError, match='not be blank'):\n    validate_candidates([{**c, 'candidate_id': '   '}])"
+    }
+  ],
+  "check": [
+    "def test_validate_candidates():",
+    "    c = {'candidate_id': 'c0', 'angle_deg': 2.0, 'speed_m_s': 3.0, 'geometry_hash': 'g0', 'case_hash': 'h0'}",
+    "    out = validate_candidates([c])",
+    "    out[0]['angle_deg'] = 99.0",
+    "    assert c['angle_deg'] == pytest.approx(2.0)",
+    "    ",
+    "    with pytest.raises(ValueError, match='not be blank'):",
+    "        validate_candidates([{**c, 'candidate_id': '   '}])",
+    "    ",
+    "    with pytest.raises(ValueError, match='must be dictionaries'):",
+    "        validate_candidates(['not a dict'])",
+    "    ",
+    "    with pytest.raises(ValueError, match='1..64'):",
+    "        validate_candidates([])",
+    "    ",
+    "    with pytest.raises(ValueError, match='unique'):",
+    "        validate_candidates([c, {**c, 'candidate_id': 'c0'}])"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/validate_candidates",
+    "state": "passed",
+    "timestamp": 1795801812020,
+    "sourceHash": "sha256:21eb12827ab14a67abb29f3f20b3565ea380048d735096496af43ea516d88938",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "from __future__ import annotations",
+    "from copy import deepcopy",
+    "from typing import Any, Dict, List"
+  ],
+  "uses": [
+    "hawa/sweeps/Candidate"
+  ],
+  "code": [
+    "def validate_candidates(candidates: Any) -> List[Dict[str, Any]]:",
+    "    if not isinstance(candidates, list):",
+    "        raise ValueError('Sweep requires 1..64 candidate descriptors')",
+    "    if not (1 <= len(candidates) <= 64):",
+    "        raise ValueError('Sweep requires 1..64 candidate descriptors')",
+    "    ",
+    "    for c in candidates:",
+    "        if not isinstance(c, dict):",
+    "            raise ValueError('Candidate descriptors must be dictionaries')",
+    "        Candidate.model_validate(c)",
+    "        if any(not c[k].strip() for k in ('candidate_id', 'case_hash', 'geometry_hash')):",
+    "            raise ValueError('Candidate identities must not be blank')",
+    "    ",
+    "    ids = [c['candidate_id'] for c in candidates]",
+    "    if len(ids) != len(set(ids)):",
+    "        raise ValueError('Candidate IDs must be unique')",
+    "    ",
+    "    return deepcopy(candidates)"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "slate": 3,
+  "name": "check_capture_budget",
+  "language": "python",
+  "intent": "Verify estimated peak memory plus boundary-series reserve fits memory_limit_mb.",
+  "contract": "estimate_case_budget is ALREADY in scope. Call report = estimate_case_budget(spec). Let limit_mb = report['memory_limit_mb'], total_mb = report['estimated_peak_mb'] + (0.0 if spec.get('boundary_field') else reserve_mb). If total_mb > limit_mb: raise ValueError('Estimated peak allocation {:.0f} MiB (including {} MiB boundary series reserve) exceeds the {:.0f} MiB case budget; increase dx, shrink the domain, or raise memory_limit_mb'.format(total_mb, reserve_mb, limit_mb)). Return report.",
+  "context": [
+    "hawa/admission/estimate_case_budget"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nr = check_capture_budget({'shape': [8, 8, 8], 'memory_limit_mb': 128}, 64)\nassert r['valid'] is True\nwith pytest.raises(ValueError, match='boundary series reserve'):\n    check_capture_budget({'shape': [8, 8, 8], 'memory_limit_mb': 32}, 64)"
+    }
+  ],
+  "check": [
+    "def test_check_capture_budget():",
+    "    # Case 1: within budget",
+    "    r = check_capture_budget({'shape': [8, 8, 8], 'memory_limit_mb': 128}, 64)",
+    "    assert r['valid'] is True",
+    "    ",
+    "    # Case 2: exceeds budget due to boundary reserve",
+    "    with pytest.raises(ValueError, match='boundary series reserve'):",
+    "        check_capture_budget({'shape': [8, 8, 8], 'memory_limit_mb': 32}, 64)"
+  ],
+  "verification": {
+    "nodeId": "hawa/admission/check_capture_budget",
+    "state": "passed",
+    "timestamp": 1795781406155,
+    "sourceHash": "sha256:4c6febc1e4b09da5b664bcd7613cb7df94590c56c897799f5e863a5e44da4231",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/admission/estimate_case_budget"
+  ],
+  "code": [
+    "def check_capture_budget(spec: Dict[str, Any], reserve_mb: int) -> Dict[str, Any]:",
+    "    report = estimate_case_budget(spec)",
+    "    limit_mb = report['memory_limit_mb']",
+    "    total_mb = report['estimated_peak_mb'] + (0.0 if spec.get('boundary_field') else reserve_mb)",
+    "    if total_mb > limit_mb:",
+    "        raise ValueError(",
+    "            'Estimated peak allocation {:.0f} MiB (including {} MiB boundary series reserve) exceeds the {:.0f} MiB case budget; increase dx, shrink the domain, or raise memory_limit_mb'.format(",
+    "                total_mb, reserve_mb, limit_mb",
+    "            )",
+    "        )",
+    "    return report"
+  ]
+}

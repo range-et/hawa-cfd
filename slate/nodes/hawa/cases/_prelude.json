@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "kind": "prelude",
+  "intent": "Supported benchmark case catalog for compatibility and validation runs.",
+  "contract": "Defines module-level CASES mapping exact case names to (flow_type, collision_type) tuples.",
+  "context": [],
+  "locked": true,
+  "imports": [],
+  "uses": [],
+  "code": [
+    "CASES = {",
+    "    \"tgv2d-bgk\": (\"tgv2d\", \"bgk\"),",
+    "    \"tgv2d-trt\": (\"tgv2d\", \"trt\"),",
+    "    \"tgv2d-smagorinsky\": (\"tgv2d\", \"smagorinsky\"),",
+    "    \"tgv3d-bgk\": (\"tgv3d\", \"bgk\"),",
+    "    \"tgv3d-smagorinsky\": (\"tgv3d\", \"smagorinsky\"),",
+    "    \"cavity2d-bgk\": (\"cavity2d\", \"bgk\"),",
+    "    \"poiseuille2d-guo\": (\"poiseuille2d\", \"bgk\"),",
+    "}"
+  ],
+  "order": 0
+}

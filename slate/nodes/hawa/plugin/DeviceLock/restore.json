@@ -1,0 +1,54 @@
+{
+  "slate": 3,
+  "name": "restore",
+  "language": "python",
+  "classOwner": "hawa/plugin/DeviceLock",
+  "intent": "Reacquire DeviceLock and restore previous re-entry depth when depth > 0.",
+  "contract": "CRITICAL: When `depth == 0`, return immediately without touching `self.depth` or `self.condition`!\nExact implementation (5 lines):\n    if depth:\n        self.acquire()\n        with self.condition:\n            self.depth = depth\nKeep `test_restore()` <= 10 lines.",
+  "cases": [
+    {
+      "code": "lk = DeviceLock(); lk.restore(0); assert lk.owner is None\nlk.restore(3); assert lk.depth == 3"
+    },
+    {
+      "code": "lk = DeviceLock(); lk.depth = 3\nlk.restore(0)\nassert lk.depth == 3"
+    }
+  ],
+  "check": [
+    "def test_restore():",
+    "    lk = DeviceLock()",
+    "    lk.restore(0)",
+    "    assert lk.owner is None",
+    "    lk.restore(3)",
+    "    assert lk.depth == 3",
+    "    ",
+    "    lk2 = DeviceLock()",
+    "    lk2.depth = 3",
+    "    lk2.restore(0)",
+    "    assert lk2.depth == 3"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/DeviceLock/restore",
+    "state": "passed",
+    "timestamp": 1796205421755,
+    "sourceHash": "sha256:b727bccfe086ad2a639048c04614c2d3edd69cb27cac7337bd122af33de6e78c",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def restore(self, depth: int) -> None:",
+    "    if depth:",
+    "        self.acquire()",
+    "        with self.condition:",
+    "            self.depth = depth"
+  ]
+}

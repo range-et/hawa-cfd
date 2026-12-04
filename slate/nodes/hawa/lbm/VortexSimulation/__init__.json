@@ -1,0 +1,77 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/lbm/VortexSimulation",
+  "intent": "Initialize D2Q9 Taylor-Green vortex equilibrium state on selected Backend.",
+  "contract": "Backend, VortexConfig, VELOCITIES, WEIGHTS are ALREADY in scope — NEVER import them from slate.* or any other module! Set self.backend = backend, self.config = config or VortexConfig(), self.iteration = 0, self.elapsed_seconds = 0.0, self.dtype = torch.float32. Build kwargs = {'device': backend.device, 'dtype': self.dtype}. Set self.c = torch.tensor(VELOCITIES, **kwargs), self.w = torch.tensor(WEIGHTS, **kwargs)[:, None, None], n = self.config.size, axis = torch.arange(n, **kwargs) * (2 * math.pi / n), y, x = torch.meshgrid(axis, axis, indexing='ij'). Set self.initial_u = torch.stack((self.config.speed * torch.sin(x) * torch.cos(y), -self.config.speed * torch.cos(x) * torch.sin(y))), rho = 1.0 + 0.75 * self.config.speed ** 2 * (torch.cos(2 * x) + torch.cos(2 * y)), self.f = self._equilibrium(rho, self.initial_u), self._next = torch.empty_like(self.f), self.initial_mass = float(self.f.sum().cpu()). In test___init__, construct Backend(torch.device('cpu'), 'cpu') directly and import torch inside test (do NOT write import statements inside __init__).",
+  "context": [
+    "hawa/lbm/_prelude",
+    "hawa/lbm/VortexConfig",
+    "hawa/backends/Backend"
+  ],
+  "cases": [
+    {
+      "code": "import torch\nsim = VortexSimulation(Backend(torch.device('cpu'), 'cpu'), VortexConfig(size=16))\nassert tuple(sim.f.shape) == (9, 16, 16) and sim.iteration == 0"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import torch",
+    "    sim = VortexSimulation(Backend(torch.device('cpu'), 'cpu'), VortexConfig(size=16))",
+    "    assert tuple(sim.f.shape) == (9, 16, 16)",
+    "    assert sim.iteration == 0",
+    "    assert isinstance(sim.elapsed_seconds, float)",
+    "    assert sim.elapsed_seconds == pytest.approx(0.0)",
+    "    assert sim.dtype == torch.float32",
+    "    assert sim.initial_mass > 0.0"
+  ],
+  "verification": {
+    "nodeId": "hawa/lbm/VortexSimulation/__init__",
+    "state": "passed",
+    "timestamp": 1795779797733,
+    "sourceHash": "sha256:2d2f6f6e0671fa0e000e69cfd5d88766a8594216b742876fe711af6e6998245a",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Optional",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/lbm/_prelude",
+    "hawa/lbm/VortexConfig",
+    "hawa/backends/Backend"
+  ],
+  "code": [
+    "def __init__(self, backend: Backend, config: Optional[VortexConfig] = None) -> None:",
+    "    self.backend = backend",
+    "    self.config = config if config is not None else VortexConfig()",
+    "    self.iteration = 0",
+    "    self.elapsed_seconds = 0.0",
+    "    self.dtype = torch.float32",
+    "    kwargs = {'device': backend.device, 'dtype': self.dtype}",
+    "    self.c = torch.tensor(VELOCITIES, **kwargs)",
+    "    self.w = torch.tensor(WEIGHTS, **kwargs)[:, None, None]",
+    "    n = self.config.size",
+    "    axis = torch.arange(n, **kwargs) * (2 * math.pi / n)",
+    "    y, x = torch.meshgrid(axis, axis, indexing='ij')",
+    "    self.initial_u = torch.stack((",
+    "        self.config.speed * torch.sin(x) * torch.cos(y),",
+    "        -self.config.speed * torch.cos(x) * torch.sin(y)",
+    "    ))",
+    "    rho = 1.0 + 0.75 * self.config.speed ** 2 * (torch.cos(2 * x) + torch.cos(2 * y))",
+    "    self.f = self._equilibrium(rho, self.initial_u)",
+    "    self._next = torch.empty_like(self.f)",
+    "    self.initial_mass = float(self.f.sum().cpu())"
+  ]
+}

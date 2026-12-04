@@ -1,0 +1,81 @@
+{
+  "slate": 3,
+  "name": "_plane_clip_row",
+  "language": "python",
+  "intent": "Split a domain-clipped polygon into fluid, solid, and invalid fragments around blocked half-cells.",
+  "contract": "_plane_partition is ALREADY in scope (do NOT import). Start pieces = [(inside, 'fluid')]. If len(row['blocked']) and not row['meta']['case'].get('wall_links'): world = origin + np.asarray(inside) @ basis * dx; local = (world - row['origin']) @ row['basis'].T / row['dx']; if row.get('flat'): local[:, 2] = 0.0; blocked = row['blocked']; near = np.all(np.hstack((blocked + 0.5 >= local.min(0) - 1e-10, blocked - 0.5 <= local.max(0) + 1e-10)), axis=1) (use np.hstack without `&`); for cell in blocked[near]: box = dict(row, origin=row['origin'] + (cell - 0.5) @ row['basis'] * row['dx'], shape=np.array([2, 2, 2])); kind = 'solid' if row['display'][tuple(cell)] else 'invalid'; cut = []; for fragment, old in pieces: if old != 'fluid': cut.append((fragment, old)); continue; ic, oc = _plane_partition(fragment, origin, basis, dx, box); cut.extend((part, 'fluid') for part in oc); if len(ic) >= 3: cut.append((ic, kind)); pieces = cut. Return pieces. Keep <= 22 lines.",
+  "context": [
+    "hawa/field_collection/_plane_partition"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\nblk = np.array([[0, 0, 0]]); disp = np.zeros((2, 2, 2), bool); disp[0, 0, 0] = True\nrow = {'origin': np.zeros(3), 'basis': np.eye(3), 'dx': 1.0, 'shape': np.array([2, 2, 2]), 'blocked': blk, 'display': disp, 'meta': {'case': {}}}\npoly = [np.array([0.0, 0.0, 0.2]), np.array([1.0, 0.0, 0.2]), np.array([0.0, 1.0, 0.2])]\npcs = _plane_clip_row(poly, np.zeros(3), np.eye(3), 1.0, row)\nassert any(k == 'solid' for _, k in pcs) and any(k == 'fluid' for _, k in pcs)"
+    }
+  ],
+  "check": [
+    "def test__plane_clip_row():",
+    "    import numpy as np",
+    "    blk = np.array([[0, 0, 0]])",
+    "    disp = np.zeros((2, 2, 2), bool)",
+    "    disp[0, 0, 0] = True",
+    "    row = {",
+    "        'origin': np.zeros(3),",
+    "        'basis': np.eye(3),",
+    "        'dx': 1.0,",
+    "        'shape': np.array([2, 2, 2]),",
+    "        'blocked': blk,",
+    "        'display': disp,",
+    "        'meta': {'case': {}}",
+    "    }",
+    "    poly = [np.array([0.0, 0.0, 0.2]), np.array([1.0, 0.0, 0.2]), np.array([0.0, 1.0, 0.2])]",
+    "    pcs = _plane_clip_row(poly, np.zeros(3), np.eye(3), 1.0, row)",
+    "    assert any(k == 'solid' for _, k in pcs) and any(k == 'fluid' for _, k in pcs)"
+  ],
+  "verification": {
+    "nodeId": "hawa/field_collection/_plane_clip_row",
+    "state": "passed",
+    "timestamp": 1796297390681,
+    "sourceHash": "sha256:af9f68456503475b866981f05784b31ae3793c66c9b7b242e210fc4ec14683db",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List, Tuple",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/field_collection/_plane_partition"
+  ],
+  "code": [
+    "def _plane_clip_row(inside: List[Any], origin: np.ndarray, basis: np.ndarray, dx: float, row: Dict[str, Any]) -> List[Tuple[Any, str]]:",
+    "    pieces = [(inside, 'fluid')]",
+    "    if len(row['blocked']) and not row['meta']['case'].get('wall_links'):",
+    "        world = origin + np.asarray(inside) @ basis * dx",
+    "        local = (world - row['origin']) @ row['basis'].T / row['dx']",
+    "        if row.get('flat'):",
+    "            local[:, 2] = 0.0",
+    "        near = np.all(np.hstack((row['blocked'] + 0.5 >= local.min(0) - 1e-10, row['blocked'] - 0.5 <= local.max(0) + 1e-10)), axis=1)",
+    "        for cell in row['blocked'][near]:",
+    "            box = dict(row, origin=row['origin'] + (cell - 0.5) @ row['basis'] * row['dx'], shape=np.array([2, 2, 2]))",
+    "            kind = 'solid' if row['display'][tuple(cell)] else 'invalid'",
+    "            cut = []",
+    "            for fragment, old in pieces:",
+    "                if old != 'fluid':",
+    "                    cut.append((fragment, old))",
+    "                    continue",
+    "                ic, oc = _plane_partition(fragment, origin, basis, dx, box)",
+    "                cut.extend((part, 'fluid') for part in oc)",
+    "                if len(ic) >= 3:",
+    "                    cut.append((ic, kind))",
+    "            pieces = cut",
+    "    return pieces"
+  ]
+}

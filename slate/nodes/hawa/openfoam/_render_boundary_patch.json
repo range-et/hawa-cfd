@@ -1,0 +1,109 @@
+{
+  "slate": 3,
+  "name": "_render_boundary_patch",
+  "language": "python",
+  "intent": "Render one face's blockMesh, 0/U, and 0/p entries with exact OpenFOAM v2606 alignment.",
+  "contract": "CYCLIC = {'x-':'xMax','x+':'xMin','y-':'yMax','y+':'yMin','z-':'zMax','z+':'zMin'}. Look up `bm = f'    {name}\\n    {{\\n        type cyclic;\\n        neighbourPatch {CYCLIC[face]};\\n        faces ({verts});\\n    }}'` if `ptype == 'cyclic'` else (`f'    {name}\\n    {{\\n        type {ptype};\\n        faces ({verts});\\n    }}'`). For `u_entry, p_entry`: if `ptype in ('cyclic', 'empty')`: both get `f'    {name}\\n    {{\\n        type            {ptype};\\n    }}'`. Else check `ctype = cond['type']`: if `ctype == 'wall'`: `v = cond.get('velocity', [0.0, 0.0, 0.0])`; if zero (`all(abs(c) <= 1e-15 for c in v)`): `u_entry = f'    {name}\\n    {{\\n        type            noSlip;\\n    }}'` else `fixedValue` with `        value           uniform ({v[0]:.12g} {v[1]:.12g} {v[2]:.12g});`; `p_entry` gets `zeroGradient`. If `ctype == 'velocity'`: `v = cond.get('velocity', [0.0, 0.0, 0.0])`; if `cond.get('profile') == 'parabolic'`: `body = _render_parabolic_u_field(origin, size, cells, face, v, cond['profile_axis']); u_entry = f'    {name}\\n    {{\\n{body}\\n    }}'` else `fixedValue`; `p_entry` gets `zeroGradient`. If `ctype == 'pressure'`: `p_kin = float(cond.get('pressure_pa', 0.0)) / float(rho)`; `u_entry` gets `zeroGradient`; `p_entry` gets `fixedValue` + `        value           uniform {p_kin:.12g};`. Else (`slip`): `u_entry` gets `type            slip;`, `p_entry` gets `type            zeroGradient;`. CRITICAL: preserve exact 12 spaces after `type` and 11 after `value`! Return `(bm, u_entry, p_entry)`. Keep <= 34 lines; test <= 14 lines.",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_foam_patch_type",
+    "hawa/openfoam/_render_parabolic_u_field"
+  ],
+  "cases": [
+    {
+      "code": "bm, u, p = _render_boundary_patch('y+', 'yMax', '(3 7 6 2)', {'type': 'slip'}, 3, [0,0,0], [1,1,1], [2,2,2], 1.0)\nassert 'faces ((3 7 6 2));' in bm and 'type            slip;' in u and 'zeroGradient' in p"
+    }
+  ],
+  "check": [
+    "def test__render_boundary_patch():",
+    "    # Case 1: slip patch",
+    "    bm, u, p = _render_boundary_patch('y+', 'yMax', '(3 7 6 2)', {'type': 'slip'}, 3, [0,0,0], [1,1,1], [2,2,2], 1.0)",
+    "    assert 'faces ((3 7 6 2));' in bm",
+    "    assert 'type            slip;' in u",
+    "    assert 'zeroGradient' in p",
+    "    ",
+    "    # Case 2: wall with zero velocity",
+    "    bm, u, p = _render_boundary_patch('x-', 'inlet', '(0 4 5 1)', {'type': 'wall'}, 3, [0,0,0], [1,1,1], [2,2,2], 1.0)",
+    "    assert 'type            noSlip;' in u",
+    "    assert 'zeroGradient' in p",
+    "    ",
+    "    # Case 3: wall with non-zero velocity",
+    "    bm, u, p = _render_boundary_patch('x-', 'inlet', '(0 4 5 1)', {'type': 'wall', 'velocity': [1.0, 0.0, 0.0]}, 3, [0,0,0], [1,1,1], [2,2,2], 1.0)",
+    "    assert 'type            fixedValue;' in u",
+    "    assert 'value           uniform (1 0 0);' in u",
+    "    ",
+    "    # Case 4: pressure inlet",
+    "    bm, u, p = _render_boundary_patch('z+', 'outlet', '(4 5 6 7)', {'type': 'pressure', 'pressure_pa': 101325.0}, 3, [0,0,0], [1,1,1], [2,2,2], 1.0)",
+    "    assert 'type            zeroGradient;' in u",
+    "    assert 'type            fixedValue;' in p",
+    "    assert 'value           uniform 101325;' in p",
+    "    ",
+    "    # Case 5: cyclic patch",
+    "    bm, u, p = _render_boundary_patch('x+', 'periodicX', '(1 5 6 2)', {'type': 'periodic'}, 3, [0,0,0], [1,1,1], [2,2,2], 1.0)",
+    "    assert 'neighbourPatch xMin' in bm",
+    "    assert 'type            cyclic;' in u",
+    "    assert 'type            cyclic;' in p"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_render_boundary_patch",
+    "state": "passed",
+    "timestamp": 1795831206887,
+    "sourceHash": "sha256:ac8f718e35a0c453cfe2c4da62c5f313578874d8390d93fc0f8637d0a0c38f63",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 18,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_foam_patch_type",
+    "hawa/openfoam/_render_parabolic_u_field"
+  ],
+  "code": [
+    "def _render_boundary_patch(face: str, name: str, verts: str, cond: Dict[str, Any], dims: int, origin: Any, size: Any, cells: Any, rho: float) -> Tuple[str, str, str]:",
+    "    CYCLIC = {'x-':'xMax','x+':'xMin','y-':'yMax','y+':'yMin','z-':'zMax','z+':'zMin'}",
+    "    ptype = _foam_patch_type(face, cond, dims)",
+    "    ",
+    "    if ptype == 'cyclic':",
+    "        bm = f'    {name}\\n    {{\\n        type cyclic;\\n        neighbourPatch {CYCLIC[face]};\\n        faces ({verts});\\n    }}'",
+    "    else:",
+    "        bm = f'    {name}\\n    {{\\n        type {ptype};\\n        faces ({verts});\\n    }}'",
+    "    ",
+    "    ctype = cond.get('type', 'patch')",
+    "    if ptype in ('cyclic', 'empty'):",
+    "        u_entry = p_entry = f'    {name}\\n    {{\\n        type            {ptype};\\n    }}'",
+    "    elif ctype == 'wall':",
+    "        v = cond.get('velocity', [0.0, 0.0, 0.0])",
+    "        if all(abs(c) <= 1e-15 for c in v):",
+    "            u_entry = f'    {name}\\n    {{\\n        type            noSlip;\\n    }}'",
+    "        else:",
+    "            u_entry = f'    {name}\\n    {{\\n        type            fixedValue;\\n        value           uniform ({v[0]:.12g} {v[1]:.12g} {v[2]:.12g});\\n    }}'",
+    "        p_entry = f'    {name}\\n    {{\\n        type            zeroGradient;\\n    }}'",
+    "    elif ctype == 'velocity':",
+    "        v = cond.get('velocity', [0.0, 0.0, 0.0])",
+    "        if cond.get('profile') == 'parabolic':",
+    "            body = _render_parabolic_u_field(origin, size, cells, face, v, cond['profile_axis'])",
+    "            u_entry = f'    {name}\\n    {{\\n{body}\\n    }}'",
+    "        else:",
+    "            u_entry = f'    {name}\\n    {{\\n        type            fixedValue;\\n        value           uniform ({v[0]:.12g} {v[1]:.12g} {v[2]:.12g});\\n    }}'",
+    "        p_entry = f'    {name}\\n    {{\\n        type            zeroGradient;\\n    }}'",
+    "    elif ctype == 'pressure':",
+    "        p_kin = float(cond.get('pressure_pa', 0.0)) / float(rho)",
+    "        u_entry = f'    {name}\\n    {{\\n        type            zeroGradient;\\n    }}'",
+    "        p_entry = f'    {name}\\n    {{\\n        type            fixedValue;\\n        value           uniform {p_kin:.12g};\\n    }}'",
+    "    else:  # slip",
+    "        u_entry = f'    {name}\\n    {{\\n        type            slip;\\n    }}'",
+    "        p_entry = f'    {name}\\n    {{\\n        type            zeroGradient;\\n    }}'",
+    "    ",
+    "    return bm, u_entry, p_entry"
+  ]
+}

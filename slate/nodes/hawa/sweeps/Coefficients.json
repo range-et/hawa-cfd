@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "Coefficients",
+  "language": "python",
+  "kind": "class",
+  "intent": "CL/CD pair matching sweep-poll.schema.json.",
+  "contract": "Exact Coefficients fields matching sweeps.py.",
+  "context": [
+    "hawa/sweeps/_prelude",
+    "hawa/sweeps/Payload"
+  ],
+  "locked": true,
+  "imports": [
+    "from pydantic import Field, StrictFloat"
+  ],
+  "uses": [
+    "hawa/sweeps/_prelude",
+    "hawa/sweeps/Payload"
+  ],
+  "code": [
+    "class Coefficients(Payload):",
+    "    CL: StrictFloat = Field(allow_inf_nan=False)",
+    "    CD: StrictFloat = Field(allow_inf_nan=False)"
+  ],
+  "order": 4
+}

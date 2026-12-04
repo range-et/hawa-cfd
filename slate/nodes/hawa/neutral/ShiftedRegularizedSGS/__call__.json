@@ -1,0 +1,74 @@
+{
+  "slate": 3,
+  "name": "__call__",
+  "language": "python",
+  "classOwner": "hawa/neutral/ShiftedRegularizedSGS",
+  "intent": "Collide shifted populations with regularized relaxation and exact-difference forcing.",
+  "contract": "_relaxed_fraction and _relaxation_state are ALREADY in scope. Compute u, eq, pi, delta, neq = self._relaxation_state(flow); self.relaxation_margin = delta; result = (eq - neq) + _relaxed_fraction(delta) * neq; a = flow.context.convert_to_tensor(self.acceleration)[:, None, None, None]; result += flow.equilibrium(flow, u=u + a) - eq; return result. Keep <= 9 lines.",
+  "context": [
+    "hawa/neutral/_relaxed_fraction",
+    "hawa/neutral/ShiftedRegularizedSGS/__init__",
+    "hawa/neutral/ShiftedRegularizedSGS/_relaxation_state"
+  ],
+  "cases": [
+    {
+      "code": "import types, lettuce as lt, torch\nst = lt.D3Q19()\nfl = types.SimpleNamespace(f=torch.zeros((19,2,2,2)), rho=lambda: torch.ones((1,2,2,2)), u=lambda: torch.zeros((3,2,2,2)), equilibrium=lambda f, u=None: torch.zeros((19,2,2,2)), shear_tensor=lambda g: torch.zeros((3,3,2,2,2)), stencil=st, torch_stencil=types.SimpleNamespace(e=torch.tensor(st.e, dtype=torch.float32), w=torch.tensor(st.w, dtype=torch.float32)), context=types.SimpleNamespace(convert_to_tensor=lambda x: torch.tensor(x, dtype=torch.float32)))\nsgs = ShiftedRegularizedSGS(0.1); out = sgs(fl)\nassert out.shape == (19, 2, 2, 2) and torch.allclose(sgs.relaxation_margin, torch.full((2,2,2), 0.1))"
+    }
+  ],
+  "check": [
+    "def test___call__():",
+    "    import types, lettuce as lt, torch",
+    "    st = lt.D3Q19()",
+    "    fl = types.SimpleNamespace(",
+    "        f=torch.zeros((19, 2, 2, 2)),",
+    "        rho=lambda: torch.ones((1, 2, 2, 2)),",
+    "        u=lambda: torch.zeros((3, 2, 2, 2)),",
+    "        equilibrium=lambda f, u=None: torch.zeros((19, 2, 2, 2)),",
+    "        shear_tensor=lambda g: torch.zeros((3, 3, 2, 2, 2)),",
+    "        stencil=st,",
+    "        torch_stencil=types.SimpleNamespace(",
+    "            e=torch.tensor(st.e, dtype=torch.float32),",
+    "            w=torch.tensor(st.w, dtype=torch.float32)",
+    "        ),",
+    "        context=types.SimpleNamespace(convert_to_tensor=lambda x: torch.tensor(x, dtype=torch.float32))",
+    "    )",
+    "    sgs = ShiftedRegularizedSGS(0.1)",
+    "    out = sgs(fl)",
+    "    assert out.shape == (19, 2, 2, 2)",
+    "    assert torch.allclose(sgs.relaxation_margin, torch.full((2, 2, 2), 0.1))"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/ShiftedRegularizedSGS/__call__",
+    "state": "passed",
+    "timestamp": 1795821916158,
+    "sourceHash": "sha256:12c78501684c4b6de25aa020dd819e75d1af4edac60a34589698069064dcdbbe",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/neutral/_relaxed_fraction",
+    "hawa/neutral/ShiftedRegularizedSGS/__init__",
+    "hawa/neutral/ShiftedRegularizedSGS/_relaxation_state"
+  ],
+  "code": [
+    "def __call__(self, flow: Any) -> torch.Tensor:",
+    "    u, eq, pi, delta, neq = self._relaxation_state(flow)",
+    "    self.relaxation_margin = delta",
+    "    result = (eq - neq) + _relaxed_fraction(delta) * neq",
+    "    a = flow.context.convert_to_tensor(self.acceleration)[:, None, None, None]",
+    "    result += flow.equilibrium(flow, u=u + a) - eq",
+    "    return result"
+  ]
+}

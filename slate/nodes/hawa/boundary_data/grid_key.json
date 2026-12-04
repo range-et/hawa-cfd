@@ -1,0 +1,58 @@
+{
+  "slate": 3,
+  "name": "grid_key",
+  "language": "python",
+  "intent": "Serialize canonical shape, physical origin, basis, and dx key for child grid matching.",
+  "contract": "geometry is ALREADY in scope (do NOT import). Call o, b, dx = geometry(spec) and return {'shape': list(spec['shape']), 'origin_m': o.tolist(), 'basis': b.tolist(), 'dx_m': dx}. Keep <= 5 lines, test_grid_key <= 8 lines.",
+  "context": [
+    "hawa/boundary_data/geometry"
+  ],
+  "cases": [
+    {
+      "code": "k = grid_key({'shape': [6, 4, 4], 'dx': 0.25})\nassert k['shape'] == [6, 4, 4] and k['dx_m'] == 0.25"
+    }
+  ],
+  "check": [
+    "def test_grid_key():",
+    "    from numpy import array, allclose",
+    "    spec = {'shape': [6, 4, 4], 'dx': 0.25}",
+    "    k = grid_key(spec)",
+    "    assert k['shape'] == [6, 4, 4]",
+    "    assert k['dx_m'] == pytest.approx(0.25)",
+    "    assert len(k['origin_m']) == 3",
+    "    assert len(k['basis']) == 3",
+    "    assert allclose(k['basis'], [[1, 0, 0], [0, 1, 0], [0, 0, 1]], atol=1e-7)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_data/grid_key",
+    "state": "passed",
+    "timestamp": 1795803707062,
+    "sourceHash": "sha256:fc47277c62ce4ddedc086373c27527ec7cb5e187a694c9dc356b19eb4136b8ab",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/boundary_data/geometry"
+  ],
+  "code": [
+    "def grid_key(spec: Dict[str, Any]) -> Dict[str, Any]:",
+    "    o, b, dx = geometry(spec)",
+    "    return {",
+    "        'shape': list(spec['shape']),",
+    "        'origin_m': o.tolist(),",
+    "        'basis': b.tolist(),",
+    "        'dx_m': dx",
+    "    }"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "slate": 3,
+  "name": "record",
+  "language": "python",
+  "intent": "Record periodic compressed field snapshots and atomic manifest.json to a fresh output directory.",
+  "contract": "_save_frame is ALREADY in scope (do NOT import). Lazily `from hawa.admission import validate_new_output_dir`. Check strict `type(steps) is not int or not 1 <= steps <= 100000` (NEVER isinstance!) else raise ValueError('Recording steps must be 1..100000'); `type(interval) is not int or interval < 1` else raise ValueError('Frame interval must be positive'); `steps < session.flow.i` else raise ValueError('Recording target precedes the current simulation time'). Compute frame_count = 1 + steps // interval - session.flow.i // interval + int(steps % interval != 0 and steps > session.flow.i); if frame_count > 1000: raise ValueError('Recording exceeds 1000 frame budget'). Set case = {**session.spec, 'physical_dx': float(session.flow.units.convert_length_to_pu(1))}, root = validate_new_output_dir(directory); root.mkdir(parents=True, exist_ok=False). Define helper save() calling `_save_frame(session, root, case, len(frames), saved_bytes, checkpoint)`, appending entry, and writing manifest = {'case': case, 'frames': frames, 'complete': session.flow.i == steps} atomically via temporary = root / 'manifest.tmp'; temporary.write_text(json.dumps(manifest, indent=2)); temporary.replace(root / 'manifest.json') (MUST include 'case': case and NEVER read/unlink). Call save(); loop while session.flow.i < steps: checkpoint(session.flow.i); n = min(5, steps - session.flow.i, interval - session.flow.i % interval); session.advance(n); if session.flow.i % interval == 0 or session.flow.i == steps: save(). Set session.target = steps; session.state = 'completed'. Return {'manifest': str(root / 'manifest.json'), 'frames': len(frames)}. Keep <= 32 lines, test_record <= 20 lines (use simple mock session + tempfile directory inside test).",
+  "context": [
+    "hawa/recording/_save_frame"
+  ],
+  "cases": [
+    {
+      "code": "import json, tempfile, pathlib, numpy as np\nu = type('U', (), {'convert_time_to_pu': lambda s, i: float(i), 'convert_length_to_pu': lambda s, n: float(n)})()\nclass S:\n    spec = {'dx': 1.0}; quality = {}\n    def __init__(self): self.flow = type('F', (), {'i': 0, 'units': u})(); self.solver = type('Sol', (), {})()\n    def fields(self): return {'velocity': np.zeros((3,2,2,2)), 'pressure': np.zeros((2,2,2)), 'density': np.ones((2,2,2))}\n    def advance(self, n): self.flow.i += n\nwith tempfile.TemporaryDirectory() as td:\n    out = record(S(), 4, 2, pathlib.Path(td) / 'rec', lambda n: None)\n    m = json.loads(pathlib.Path(out['manifest']).read_text())\n    assert out['frames'] == 3 and m['case']['physical_dx'] == 1.0 and m['complete'] is True"
+    }
+  ],
+  "check": [
+    "def test_record():",
+    "    import json, tempfile, pathlib, numpy as np",
+    "    u = type('U', (), {'convert_time_to_pu': lambda s, i: float(i), 'convert_length_to_pu': lambda s, n: float(n)})()",
+    "    class S:",
+    "        spec = {'dx': 1.0}; quality = {}",
+    "        def __init__(self): self.flow = type('F', (), {'i': 0, 'units': u})(); self.solver = type('Sol', (), {})()",
+    "        def fields(self): return {'velocity': np.zeros((3,2,2,2)), 'pressure': np.zeros((2,2,2)), 'density': np.ones((2,2,2))}",
+    "        def advance(self, n): self.flow.i += n",
+    "",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        out = record(S(), 4, 2, pathlib.Path(td) / 'rec', lambda n: None)",
+    "        m = json.loads(pathlib.Path(out['manifest']).read_text())",
+    "        assert out['frames'] == 3",
+    "        assert m['case']['physical_dx'] == pytest.approx(1.0)",
+    "        assert m['complete'] is True"
+  ],
+  "verification": {
+    "nodeId": "hawa/recording/record",
+    "state": "passed",
+    "timestamp": 1795805321700,
+    "sourceHash": "sha256:ad4b2d32659c048f053e5441cbc54cc4e1729062a70e4e31078af371adde93bc",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "import json",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/recording/_save_frame"
+  ],
+  "code": [
+    "def record(session: Any, steps: Any, interval: Any, directory: Any, checkpoint: Any) -> Dict[str, Any]:",
+    "    if type(steps) is not int or not 1 <= steps <= 100000:",
+    "        raise ValueError('Recording steps must be 1..100000')",
+    "    if type(interval) is not int or interval < 1:",
+    "        raise ValueError('Frame interval must be positive')",
+    "    if steps < session.flow.i:",
+    "        raise ValueError('Recording target precedes the current simulation time')",
+    "",
+    "    frame_count = 1 + steps // interval - session.flow.i // interval + int(steps % interval != 0 and steps > session.flow.i)",
+    "    if frame_count > 1000:",
+    "        raise ValueError('Recording exceeds 1000 frame budget')",
+    "",
+    "    from hawa.admission import validate_new_output_dir",
+    "    case = {**session.spec, 'physical_dx': float(session.flow.units.convert_length_to_pu(1))}",
+    "    root = validate_new_output_dir(directory)",
+    "    root.mkdir(parents=True, exist_ok=False)",
+    "",
+    "    frames = []",
+    "    saved_bytes = 0",
+    "",
+    "    def save():",
+    "        nonlocal saved_bytes",
+    "        result = _save_frame(session, root, case, len(frames), saved_bytes, checkpoint)",
+    "        saved_bytes, entry = result[0], result[1]",
+    "        frames.append(entry)",
+    "        manifest = {'case': case, 'frames': frames, 'complete': session.flow.i == steps}",
+    "        temporary = root / 'manifest.tmp'",
+    "        temporary.write_text(json.dumps(manifest, indent=2))",
+    "        temporary.replace(root / 'manifest.json')",
+    "",
+    "    save()",
+    "    while session.flow.i < steps:",
+    "        checkpoint(session.flow.i)",
+    "        n = min(5, steps - session.flow.i, interval - session.flow.i % interval)",
+    "        session.advance(n)",
+    "        if session.flow.i % interval == 0 or session.flow.i == steps:",
+    "            save()",
+    "",
+    "    session.target = steps",
+    "    session.state = 'completed'",
+    "    return {'manifest': str(root / 'manifest.json'), 'frames': len(frames)}"
+  ]
+}

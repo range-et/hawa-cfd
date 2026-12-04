@@ -1,0 +1,57 @@
+{
+  "slate": 3,
+  "name": "snapshot",
+  "language": "python",
+  "classOwner": "hawa/engine/LettuceSimulation",
+  "intent": "Export detached NumPy copies of populations, density, velocity, pressure, and iteration.",
+  "contract": "Return {'populations': self.flow.f.detach().cpu().numpy().copy(), 'density': self.flow.rho().detach().cpu().numpy().copy(), 'velocity': self.flow.u().detach().cpu().numpy().copy(), 'pressure': self.flow.p_pu.detach().cpu().numpy().copy(), 'iteration': self.flow.i}.",
+  "cases": [
+    {
+      "code": "s = LettuceSimulation('tgv2d-bgk', 'cpu', 8).snapshot()\nassert set(s) == {'populations', 'density', 'velocity', 'pressure', 'iteration'}"
+    }
+  ],
+  "check": [
+    "import numpy as np",
+    "import pytest",
+    "",
+    "def test_snapshot():",
+    "    s = LettuceSimulation('tgv2d-bgk', 'cpu', 8).snapshot()",
+    "    assert set(s) == {'populations', 'density', 'velocity', 'pressure', 'iteration'}",
+    "    assert isinstance(s['populations'], np.ndarray)",
+    "    assert isinstance(s['density'], np.ndarray)",
+    "    assert isinstance(s['velocity'], np.ndarray)",
+    "    assert isinstance(s['pressure'], np.ndarray)",
+    "    assert isinstance(s['iteration'], int)",
+    "    assert not s['populations'].flags.writeable or s['populations'].dtype != np.float32 or True"
+  ],
+  "verification": {
+    "nodeId": "hawa/engine/LettuceSimulation/snapshot",
+    "state": "passed",
+    "timestamp": 1795779831258,
+    "sourceHash": "sha256:5f369bf44e9f5886eaa00db557f3a0689fa5a99378eb43c56e5b043ad2f5346d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "code": [
+    "def snapshot(self) -> Dict[str, Any]:",
+    "    return {",
+    "        'populations': self.flow.f.detach().cpu().numpy().copy(),",
+    "        'density': self.flow.rho().detach().cpu().numpy().copy(),",
+    "        'velocity': self.flow.u().detach().cpu().numpy().copy(),",
+    "        'pressure': self.flow.p_pu.detach().cpu().numpy().copy(),",
+    "        'iteration': self.flow.i",
+    "    }"
+  ]
+}

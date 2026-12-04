@@ -1,0 +1,20 @@
+{
+  "slate": 3,
+  "name": "_epilogue",
+  "language": "python",
+  "kind": "epilogue",
+  "intent": "Run pinned pydantic version check when hawa.motion loads.",
+  "contract": "Calls require_pinned_pydantic() on import.",
+  "context": [
+    "hawa/motion/require_pinned_pydantic"
+  ],
+  "locked": true,
+  "imports": [],
+  "uses": [
+    "hawa/motion/require_pinned_pydantic"
+  ],
+  "code": [
+    "require_pinned_pydantic()"
+  ],
+  "order": 16
+}

@@ -1,0 +1,58 @@
+{
+  "slate": 3,
+  "name": "_render_control_and_schemes",
+  "language": "python",
+  "intent": "Render system/controlDict and system/fvSchemes OpenFOAM dictionary strings.",
+  "contract": "_FOAM_HEADER is ALREADY in scope. Return `(control_str, schemes_str)` BOTH ending with trailing `\\n`. Use EXACT OpenFOAM v2606 formatting: `control_str = _FOAM_HEADER.format(cls='dictionary', obj='controlDict') + f'application     {solver};\\nstartFrom       startTime;\\nstartTime       0;\\nstopAt          endTime;\\nendTime         {max_iters * delta_t:.12g};\\ndeltaT          {delta_t:.12g};\\nwriteControl    timeStep;\\nwriteInterval   {max_iters};\\npurgeWrite      0;\\nwriteFormat     ascii;\\nwritePrecision  10;\\nwriteCompression off;\\ntimeFormat      general;\\ntimePrecision   6;\\nrunTimeModifiable true;\\n'`. And `schemes_str = _FOAM_HEADER.format(cls='dictionary', obj='fvSchemes') + f'ddtSchemes\\n{{\\n    default         {ddt_scheme};\\n}}\\ngradSchemes\\n{{\\n    default         Gauss linear;\\n}}\\ndivSchemes\\n{{\\n    default         none;\\n    div(phi,U)      {div_u};\\n    div((nuEff*dev2(T(grad(U))))) Gauss linear;\\n}}\\nlaplacianSchemes\\n{{\\n    default         Gauss linear corrected;\\n}}\\ninterpolationSchemes\\n{{\\n    default         linear;\\n}}\\nsnGradSchemes\\n{{\\n    default         corrected;\\n}}\\n'`. CRITICAL: block syntax `{ ... }` AND trailing `\\n` on both! Keep <= 26 lines; test <= 10 lines.",
+  "context": [
+    "hawa/openfoam/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "c, s = _render_control_and_schemes('simpleFoam', 10, 1.0, 'steadyState', 'bounded Gauss linearUpwind grad(U)')\nassert 'application     simpleFoam;' in c and 'ddtSchemes' in s"
+    }
+  ],
+  "check": [
+    "def test__render_control_and_schemes():",
+    "    c, s = _render_control_and_schemes('simpleFoam', 10, 1.0, 'steadyState', 'bounded Gauss linearUpwind grad(U)')",
+    "    assert 'application     simpleFoam;' in c",
+    "    assert 'ddtSchemes' in s",
+    "    assert c.endswith('\\n') and s.endswith('\\n')",
+    "    assert '{' in c and '}' in c",
+    "    assert '{' in s and '}' in s",
+    "    # Verify float formatting",
+    "    assert 'endTime         10;' in c",
+    "    assert 'deltaT          1;' in c",
+    "    # Verify schemes block structure",
+    "    assert 'div(phi,U)      bounded Gauss linearUpwind grad(U);' in s",
+    "    assert 'default         steadyState;' in s"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_render_control_and_schemes",
+    "state": "passed",
+    "timestamp": 1795831200629,
+    "sourceHash": "sha256:580a312aa605e13d333129952019b50acf081b16d04a47710a718184e88b4f81",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 20,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Tuple"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude"
+  ],
+  "code": [
+    "def _render_control_and_schemes(solver: str, max_iters: int, delta_t: float, ddt_scheme: str, div_u: str) -> Tuple[str, str]:",
+    "    control_str = _FOAM_HEADER.format(cls='dictionary', obj='controlDict') + f'application     {solver};\\nstartFrom       startTime;\\nstartTime       0;\\nstopAt          endTime;\\nendTime         {max_iters * delta_t:.12g};\\ndeltaT          {delta_t:.12g};\\nwriteControl    timeStep;\\nwriteInterval   {max_iters};\\npurgeWrite      0;\\nwriteFormat     ascii;\\nwritePrecision  10;\\nwriteCompression off;\\ntimeFormat      general;\\ntimePrecision   6;\\nrunTimeModifiable true;\\n'",
+    "    schemes_str = _FOAM_HEADER.format(cls='dictionary', obj='fvSchemes') + f'ddtSchemes\\n{{\\n    default         {ddt_scheme};\\n}}\\ngradSchemes\\n{{\\n    default         Gauss linear;\\n}}\\ndivSchemes\\n{{\\n    default         none;\\n    div(phi,U)      {div_u};\\n    div((nuEff*dev2(T(grad(U))))) Gauss linear;\\n}}\\nlaplacianSchemes\\n{{\\n    default         Gauss linear corrected;\\n}}\\ninterpolationSchemes\\n{{\\n    default         linear;\\n}}\\nsnGradSchemes\\n{{\\n    default         corrected;\\n}}\\n'",
+    "    return control_str, schemes_str"
+  ]
+}

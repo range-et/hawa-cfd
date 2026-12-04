@@ -1,0 +1,52 @@
+{
+  "slate": 3,
+  "name": "sample_count",
+  "language": "python",
+  "classOwner": "hawa/motion/Sdf",
+  "intent": "Validate Sdf sample product <= 200000 and len(values) == math.prod(shape).",
+  "contract": "Use @model_validator(mode='after'). If math.prod(self.shape) > 200000: raise ValueError('SDF shape exceeds 200000 samples'). If len(self.values) != math.prod(self.shape): raise ValueError('SDF values must match its shape'). Return self. Keep <= 8 lines; in test_sample_count construct Sdf directly.",
+  "cases": [
+    {
+      "code": "import pytest\ns = Sdf(type='sdf', origin=[0.0, 0.0, 0.0], shape=[3, 3, 3], spacing=0.1, values=[0.1] * 27)\nassert len(s.values) == 27\nwith pytest.raises(ValueError, match='match its shape'):\n    Sdf(type='sdf', origin=[0.0, 0.0, 0.0], shape=[3, 3, 3], spacing=0.1, values=[0.1] * 10)\nwith pytest.raises(ValueError, match='200000'):\n    Sdf(type='sdf', origin=[0.0, 0.0, 0.0], shape=[100, 100, 100], spacing=0.1, values=[0.1])"
+    }
+  ],
+  "check": [
+    "def test_sample_count():",
+    "    s = Sdf(type='sdf', origin=[0.0, 0.0, 0.0], shape=[3, 3, 3], spacing=0.1, values=[0.1] * 27)",
+    "    assert len(s.values) == 27",
+    "    import pytest",
+    "    with pytest.raises(ValueError, match='match its shape'):",
+    "        Sdf(type='sdf', origin=[0.0, 0.0, 0.0], shape=[3, 3, 3], spacing=0.1, values=[0.1] * 10)",
+    "    with pytest.raises(ValueError, match='200000'):",
+    "        Sdf(type='sdf', origin=[0.0, 0.0, 0.0], shape=[100, 100, 100], spacing=0.1, values=[0.1])"
+  ],
+  "verification": {
+    "nodeId": "hawa/motion/Sdf/sample_count",
+    "state": "passed",
+    "timestamp": 1795781289099,
+    "sourceHash": "sha256:704f023665eb2d55c4246e617f5099c77ce58d33670c4717369008cce12ba8ce",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from pydantic import model_validator"
+  ],
+  "code": [
+    "@model_validator(mode='after')",
+    "def sample_count(self) -> Sdf:",
+    "    if math.prod(self.shape) > 200000:",
+    "        raise ValueError('SDF shape exceeds 200000 samples')",
+    "    if len(self.values) != math.prod(self.shape):",
+    "        raise ValueError('SDF values must match its shape')",
+    "    return self"
+  ]
+}

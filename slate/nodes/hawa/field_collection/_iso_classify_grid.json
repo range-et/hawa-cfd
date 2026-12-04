@@ -1,0 +1,83 @@
+{
+  "slate": 3,
+  "name": "_iso_classify_grid",
+  "language": "python",
+  "intent": "Sample rectilinear axes across FieldCollection and mark cells reached by blocked half-cells.",
+  "contract": "Lazily `from hawa.fields import cell_corners`. Add added = math.prod(len(a) for a in axes); new_budget = total_budget + added. If new_budget > max_budget: raise ValueError('Multi-domain isosurface exceeds 250000 display samples; change stride or select fewer frames'). Compute points = lo + np.stack(np.meshgrid(*axes, indexing='ij'), -1).reshape(-1, 3) * h; values = []; valid = []. For start in range(0, len(points), 8192): checkpoint(start); v, ok, _, _ = sample_fn(points[start:start + 8192]); values.extend(v); valid.extend(ok). Reshape size = tuple(len(a) for a in axes); values = np.asarray(values).reshape(size); valid = np.asarray(valid, bool).reshape(size); reached = np.zeros(tuple(n - 1 for n in size), bool). Loop t, reach in walls: t_sub = t[np.searchsorted(t[:, 0], axes[0][0] - reach[0]):np.searchsorted(t[:, 0], axes[0][-1] + reach[0], 'right')]; first = [np.searchsorted(a, t_sub[:, k] - reach[k] + 1e-9, 'right') - 1 for k, a in enumerate(axes)]; last = [np.searchsorted(a, t_sub[:, k] + reach[k] - 1e-9, 'left') - 1 for k, a in enumerate(axes)]; for offset in itertools.product(*[range(int(np.max(b - a, initial=0)) + 1) for a, b in zip(first, last)]): ix = [a + o for a, o in zip(first, offset)]; keep = np.all([(i <= b) & (i >= 0) & (i < n) for i, b, n in zip(ix, last, reached.shape)], axis=0); reached[tuple(i[keep] for i in ix)] = True. Set ok = cell_corners(valid); return values, valid, ok.all(axis=0) & ~reached, ok.any(axis=0) | reached, new_budget. Keep <= 26 lines. CRITICAL: for 3 axes of length L each, returned (values, valid) have shape (L, L, L) and (full, mixed) have shape (L-1, L-1, L-1) — NEVER shape (..., 8)! Keep test__iso_classify_grid <= 14 lines; import numpy as np inside test and use real compiled hawa.fields.cell_corners.",
+  "cases": [
+    {
+      "code": "import numpy as np\naxes = [np.array([0.0, 1.0])] * 3\nvals, ok, full, mix, b = _iso_classify_grid(axes, np.zeros(3), 1.0, [], lambda pts: (np.zeros(len(pts)), np.ones(len(pts), bool), None, None), lambda _n: None, 0)\nassert b == 8 and bool(full[0, 0, 0]) and bool(mix[0, 0, 0])"
+    }
+  ],
+  "check": [
+    "def test__iso_classify_grid():",
+    "    import numpy as np",
+    "    from hawa.fields import cell_corners",
+    "",
+    "    axes = [np.array([0.0, 1.0])] * 3",
+    "    vals, ok, full, mix, b = _iso_classify_grid(",
+    "        axes, np.zeros(3), 1.0, [],",
+    "        lambda pts: (np.zeros(len(pts)), np.ones(len(pts), bool), None, None),",
+    "        lambda _n: None, 0",
+    "    )",
+    "    assert b == 8",
+    "    assert bool(full[0, 0, 0])",
+    "    assert bool(mix[0, 0, 0])",
+    "    assert vals.shape == (2, 2, 2)",
+    "    assert ok.shape == (2, 2, 2)",
+    "    assert full.shape == (1, 1, 1)",
+    "    assert mix.shape == (1, 1, 1)"
+  ],
+  "verification": {
+    "nodeId": "hawa/field_collection/_iso_classify_grid",
+    "state": "passed",
+    "timestamp": 1795808706995,
+    "sourceHash": "sha256:82930f81e4603c86d74ce87229a7543cd2451bade594a92aaa5214726bcb986c",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Tuple",
+    "import itertools",
+    "import math",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _iso_classify_grid(axes: Any, lo: np.ndarray, h: float, walls: Any, sample_fn: Any, checkpoint: Any, total_budget: int, max_budget: int = 250000) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, int]:",
+    "    from hawa.fields import cell_corners",
+    "    added = math.prod(len(a) for a in axes)",
+    "    new_budget = total_budget + added",
+    "    if new_budget > max_budget:",
+    "        raise ValueError('Multi-domain isosurface exceeds 250000 display samples; change stride or select fewer frames')",
+    "    points = lo + np.stack(np.meshgrid(*axes, indexing='ij'), -1).reshape(-1, 3) * h",
+    "    values = []",
+    "    valid = []",
+    "    for start in range(0, len(points), 8192):",
+    "        checkpoint(start)",
+    "        v, ok, _, _ = sample_fn(points[start:start + 8192])",
+    "        values.extend(v)",
+    "        valid.extend(ok)",
+    "    size = tuple(len(a) for a in axes)",
+    "    values = np.asarray(values).reshape(size)",
+    "    valid = np.asarray(valid, bool).reshape(size)",
+    "    reached = np.zeros(tuple(n - 1 for n in size), bool)",
+    "    for t, reach in walls:",
+    "        t_sub = t[np.searchsorted(t[:, 0], axes[0][0] - reach[0]):np.searchsorted(t[:, 0], axes[0][-1] + reach[0], 'right')]",
+    "        first = [np.searchsorted(a, t_sub[:, k] - reach[k] + 1e-9, 'right') - 1 for k, a in enumerate(axes)]",
+    "        last = [np.searchsorted(a, t_sub[:, k] + reach[k] - 1e-9, 'left') - 1 for k, a in enumerate(axes)]",
+    "        for offset in itertools.product(*[range(int(np.max(b - a, initial=0)) + 1) for a, b in zip(first, last)]):",
+    "            ix = [a + o for a, o in zip(first, offset)]",
+    "            keep = np.all([(i <= b) & (i >= 0) & (i < n) for i, b, n in zip(ix, last, reached.shape)], axis=0)",
+    "            reached[tuple(i[keep] for i in ix)] = True",
+    "    ok = cell_corners(valid)",
+    "    return values, valid, ok.all(axis=0) & ~reached, ok.any(axis=0) | reached, new_budget"
+  ]
+}

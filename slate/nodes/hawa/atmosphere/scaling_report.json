@@ -1,0 +1,96 @@
+{
+  "slate": 3,
+  "name": "scaling_report",
+  "intent": "Compute LBM relaxation tau and FP32 representation diagnostics.",
+  "contract": "Use in-scope `_positive`. Call `dx = _positive(dx, 'cell width'); speed = _positive(speed, 'speed'); viscosity = _positive(viscosity, 'viscosity'); mach = _positive(mach, 'Mach')`.\nUnder `try: dt = mach * dx / (math.sqrt(3.0) * speed); margin = 3.0 * viscosity * dt / dx ** 2` catch `(OverflowError, ZeroDivisionError)`: `raise ValueError('Scaling parameters exceed numerical range') from None`.\n`if not math.isfinite(dt) or not math.isfinite(margin) or dt <= 0.0 or margin <= 0.0: raise ValueError('Scaling parameters exceed numerical range')`.\n`tau = 0.5 + margin`; `if tau > np.finfo(np.float32).max: raise ValueError('Relaxation exceeds FP32 numerical range')`.\n`tau32 = float(np.float32(tau)); represented = tau32 - 0.5`.\nReturn dict (`time_step_seconds, tau, tau_minus_half, tau_fp32, tau_minus_half_fp32, relative_margin_rounding_error: abs(represented - margin) / margin, fp32_rounds_to_half: tau32 == 0.5, production_supported: tau > 0.500001 and mach <= 0.15, policy: 'hawa-fp32-relaxation-v1', qualification: 'scaling only; no turbulence or wall-model validation'`).\nKeep <= 24 lines, test <= 12 lines matching structured cases.",
+  "context": [
+    "hawa/atmosphere/_positive"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nassert [scaling_report(d, 5.0, 1.5e-5)['production_supported'] for d in (0.1, 1.0, 10.0)] == [True, False, False]\nwith pytest.raises(ValueError, match='finite positive number'): scaling_report(True, 5.0, 1.5e-5)"
+    }
+  ],
+  "check": [
+    "def test_scaling_report():",
+    "    # Case 1: production_supported should be True only for small dx and mach",
+    "    r1 = scaling_report(0.1, 5.0, 1.5e-5)",
+    "    assert r1['production_supported'] is True",
+    "    assert r1['time_step_seconds'] > 0",
+    "    assert r1['tau'] > 0.5",
+    "    ",
+    "    r2 = scaling_report(1.0, 5.0, 1.5e-5)",
+    "    assert r2['production_supported'] is False",
+    "    ",
+    "    r3 = scaling_report(10.0, 5.0, 1.5e-5)",
+    "    assert r3['production_supported'] is False",
+    "    ",
+    "    # Invalid input tests",
+    "    with pytest.raises(ValueError, match='finite positive number'):",
+    "        scaling_report(True, 5.0, 1.5e-5)",
+    "    ",
+    "    with pytest.raises(ValueError, match='finite positive number'):",
+    "        scaling_report(-1.0, 5.0, 1.5e-5)"
+  ],
+  "verification": {
+    "nodeId": "hawa/atmosphere/scaling_report",
+    "state": "passed",
+    "timestamp": 1796167077851,
+    "sourceHash": "sha256:8283948bf978312bc2c1a67becc34501034075a059dc0a55fa8bfb5f0bf1d476",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/atmosphere/_positive"
+  ],
+  "code": [
+    "def scaling_report(dx: Any, speed: Any, viscosity: Any, mach: Any = 0.05) -> Dict[str, Any]:",
+    "    dx = _positive(dx, 'cell width')",
+    "    speed = _positive(speed, 'speed')",
+    "    viscosity = _positive(viscosity, 'viscosity')",
+    "    mach = _positive(mach, 'Mach')",
+    "    ",
+    "    try:",
+    "        dt = mach * dx / (math.sqrt(3.0) * speed)",
+    "        margin = 3.0 * viscosity * dt / dx ** 2",
+    "    except (OverflowError, ZeroDivisionError):",
+    "        raise ValueError('Scaling parameters exceed numerical range') from None",
+    "    ",
+    "    if not math.isfinite(dt) or not math.isfinite(margin) or dt <= 0.0 or margin <= 0.0:",
+    "        raise ValueError('Scaling parameters exceed numerical range')",
+    "    ",
+    "    tau = 0.5 + margin",
+    "    if tau > np.finfo(np.float32).max:",
+    "        raise ValueError('Relaxation exceeds FP32 numerical range')",
+    "    ",
+    "    tau32 = float(np.float32(tau))",
+    "    represented = tau32 - 0.5",
+    "    rel_err = abs(represented - margin) / margin if margin != 0.0 else 0.0",
+    "    ",
+    "    return {",
+    "        \"time_step_seconds\": dt,",
+    "        \"tau\": tau,",
+    "        \"tau_minus_half\": margin,",
+    "        \"tau_fp32\": tau32,",
+    "        \"tau_minus_half_fp32\": represented,",
+    "        \"relative_margin_rounding_error\": rel_err,",
+    "        \"fp32_rounds_to_half\": tau32 == 0.5,",
+    "        \"production_supported\": tau > 0.500001 and mach <= 0.15,",
+    "        \"policy\": \"hawa-fp32-relaxation-v1\",",
+    "        \"qualification\": \"scaling only; no turbulence or wall-model validation\"",
+    "    }"
+  ]
+}

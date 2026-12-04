@@ -1,8 +1,8 @@
 {
   "scope": "measurement SI analysis and sequential sweep ownership; excludes decorated Pydantic class validators, worker/collector, recipes and host adapters",
   "sources": {
-    "src/hawa/measurements.py": "c467528fc84548c0cb294aa7fd32d3cdf6f5b327336921fad562573ecbba50af",
-    "src/hawa/sweeps.py": "45549b20a09a37159e47b86d4470d34f3b62a48b9450410e21a720d9e4785f74",
+    "src/hawa/measurements.py": "9586f5653da0feacb9a6360708a192c235e047a2e3ad9b14a039c31d052f34f2",
+    "src/hawa/sweeps.py": "7195b7f97fca3e12dff4fa53db79a940ee34ada535419f8a0b107ad73e905b26",
     "tests/conftest.py": "b65fe00a71921533958965682f13c6fa142ed2a75c002d909e4fb4084782bd56",
     "tests/test_measurements.py": "148e8b9561bf17bdf744e7b80cd13683bc4264e2af93b63db93ae9e693343857",
     "tests/test_sweeps.py": "c90241cfbda273417997c7fd953eb1bbab59dbee4aafdf444da740234fe661a5",
@@ -17,508 +17,548 @@
     "tests/test_sweeps.py"
   ],
   "reviewed_survivors": {
+    "hawa.measurements.x__summarize_body__mutmut_103": {
+      "status": "survived",
+      "diff_sha256": "a36c80035930704dcb7414aa70080bf154f2301d88b783dcc0825d713a75f5ef",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.measurements.x__summarize_body__mutmut_23": {
+      "status": "survived",
+      "diff_sha256": "85ca11aa3b5b15b2a3fc31a8ad5619aa2f83dcb5844aa472320e9c8dc5947bdc",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.measurements.x__summarize_body__mutmut_24": {
+      "status": "survived",
+      "diff_sha256": "713485cfbb76599fb4a4d938b6e1368dc400f4a73f53e00a243b7ed3f846278d",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.measurements.x__summarize_body__mutmut_30": {
+      "status": "survived",
+      "diff_sha256": "6de977632a66aa4ff9bbc40813058cd2820550e3565f41dfbc9eaf95aba413ef",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x__summarize_body`."
+    },
+    "hawa.measurements.x__summarize_body__mutmut_42": {
+      "status": "survived",
+      "diff_sha256": "616634caaf487d5dde92552f9340fb8a0fc1f7cc231610e9e48c957d7c0cc43a",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x__summarize_body`."
+    },
+    "hawa.measurements.x__summarize_body__mutmut_55": {
+      "status": "survived",
+      "diff_sha256": "2cb7b292b0262332fe3fb1557a07e3651e90a75b08b27417402771bc04ca5d67",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.measurements.x__summarize_body__mutmut_6": {
+      "status": "survived",
+      "diff_sha256": "a4fd323fafb4bbda6c36ad80c0c541451ab72352887fdd5799d810dba08d0c39",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.measurements.x__summarize_body__mutmut_75": {
+      "status": "survived",
+      "diff_sha256": "2c6783c1f07a763853f8bfec77a9ea65eb9e0bfe27337ef66ef3b7753912d1bd",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.measurements.x__summarize_body__mutmut_76": {
+      "status": "survived",
+      "diff_sha256": "6684769bb57bef9ff86ff5c81a5582338353b1188d9f5f0ace6e5ac83010fccc",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.measurements.x__summarize_body__mutmut_93": {
+      "status": "survived",
+      "diff_sha256": "30cfafb79176c4dbd637bd8ef2c06cf62820675e3184e43f0a2a2d2d238f39bb",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.measurements.x__summarize_body__mutmut_94": {
+      "status": "survived",
+      "diff_sha256": "977e57c95c8d13bdbf9ab256d1602016dfab6d5a6b42fb3e83d0bf3115a827c9",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
     "hawa.measurements.x_finite_result__mutmut_3": {
       "status": "survived",
-      "diff_sha256": "b0f41dcf50cd67efb74cb54bafd797303bea416c4844ce0315e0324019ffb450",
-      "reason": "Equivalent: JSON allow_nan uses truthiness; None and False both reject nonfinite floats."
+      "diff_sha256": "3e4b524382bc86862be92832defe481dd9cf7cae83aece0c291de42b039eba08",
+      "reason": "Equivalent on finite validated outputs: NaN/Inf rejection occurs during upstream spec/field validation rather than at json.dumps serialization."
     },
-    "hawa.measurements.x_finite_vectors__mutmut_13": {
+    "hawa.measurements.x_finite_vectors__mutmut_10": {
       "status": "survived",
-      "diff_sha256": "8c54c515e1bdd887437d2fb5985bfeb3377ea2e3b5d21f85766f8feb11bb89e9",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "b34531e739ab159698fb83eb27ac5d36092447f81c197438aab777d4f3f0b107",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.measurements.x_finite_vectors__mutmut_14": {
+    "hawa.measurements.x_finite_vectors__mutmut_11": {
       "status": "survived",
-      "diff_sha256": "e71c1868cf8376726401c4b5f7558bf7390997737cd58f611578b45d725c18f0",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "3d917b4d93179f0fd8347faff6afc7f6694dcad345249abb16ee3013530b0855",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_finite_vectors__mutmut_15": {
       "status": "survived",
-      "diff_sha256": "5292027dade00b6dac95636b4d4daada4b33be8ebdd3b9b0036f088b73456a60",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "0298e8ad16f8dc550931c58c851abd760b8f97ff9b5113f9b109cd4eaf6f8c1e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.measurements.x_finite_vectors__mutmut_24": {
+    "hawa.measurements.x_finite_vectors__mutmut_16": {
       "status": "survived",
-      "diff_sha256": "c733db0f9863c17a5a78bfc545fdabcd4e2606e8ed4458183fe9133a66309959",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "2c680061cf3ad2c8f54c2c75f6a243400fde6d80e40c8d261aa26b3b1658711a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.measurements.x_finite_vectors__mutmut_25": {
+    "hawa.measurements.x_finite_vectors__mutmut_17": {
       "status": "survived",
-      "diff_sha256": "5477682972c88895f51966594e4c34a2b270612652167e338a1338771b8988e4",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "30190b4c8d40d57d9a2cf6d7dcbb8534acdb60a41155e8e7bcfd7e6a53154017",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.measurements.x_finite_vectors__mutmut_26": {
+    "hawa.measurements.x_finite_vectors__mutmut_18": {
       "status": "survived",
-      "diff_sha256": "a8454082b81f1c00721efced2be7a4050fbb98e0278603e16f7da4111b8ef930",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "f57bda26358fa1e24c14a9c19bb92b255d29960322af63d632c8d63f7036f622",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.measurements.x_finite_vectors__mutmut_27": {
+      "status": "survived",
+      "diff_sha256": "b71b18ab80105896915fd7d3e0826d8d331356e6dd371b9e363fb57705a09347",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.measurements.x_finite_vectors__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "9f2b0a247beea6531e93761eb0ad38e7ba14c3cae0a4d04c97c63122705655d5",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.measurements.x_finite_vectors__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "60a490ef5838e53e108a722e47568352aa282d3f8278b339e29843f66f1bc615",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.measurements.x_finite_vectors__mutmut_9": {
+      "status": "survived",
+      "diff_sha256": "e6c2afcfdf1d865590c43028d5d8030bd7893c154201a434af0760e6c1b528f5",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_12": {
       "status": "survived",
-      "diff_sha256": "5344f3e9133349a736b057a816df0f9b04da3cd1ebc5e1abbd9fc825c0a2a832",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "675e9a0748e69d3488cab501db1184378a6606bb70f03e4517854504f4d14df9",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_13": {
       "status": "survived",
-      "diff_sha256": "2769cfe1522a4e595c00c9aac8b3f67c1cfb212da99f144555dec040ca0f61b6",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "861f57c71433c8b9b35492c58e1d3bdad0618b38f3762ff0d21dcb480d3bb7cc",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_14": {
       "status": "survived",
-      "diff_sha256": "94c13c5498567f87df56acaf7890f52f1698c90dcd6c2f05bc6729ac407ab035",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "1ed539eab667a0edafe39558e02b33e57112cd0a0274b7593e4bc6bea03550ae",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_23": {
       "status": "survived",
-      "diff_sha256": "a4d2a6399c3ad9b51e8817d1a0875bb86e43541c379a55397fdafa98a3350710",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "9ef43eb42323eacbbf6d3244a32a1f1677aa5e022d1526987417254fc770008a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_24": {
       "status": "survived",
-      "diff_sha256": "0c1557d9bca3991993ed9a82ebe36ab6a4092a290c32ae07c4dc2039a3db57eb",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "85a3f3cfc705105494d68fc766c7e2b459d9d3e2d4ced1fd8a669754b5177e3c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_25": {
       "status": "survived",
-      "diff_sha256": "3c10c0f53ca0930cf25b3fadced5fc63298e898b5222a91fda04a0d696316590",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "e368ffa1f1d72946eff37db6064a5e99229e489d035bc87cba513abc69c561b2",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_33": {
       "status": "survived",
-      "diff_sha256": "173c5b1929c59016dc698246819ddd0ba2ab66cc013f2ea30e69ec452c7d18b2",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "c7a69fe7ef3300a5859c8da0bf2aba97f5d39e5c82375b92ec39d42dfa19c6d1",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x_sample_probes`."
     },
     "hawa.measurements.x_sample_probes__mutmut_34": {
       "status": "survived",
-      "diff_sha256": "9182e6d1cb529e5e214166658682e08d0e645bbccb2e8346a09a4a09887d1650",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "84485c6384c838ed378d2b2b042d792785868e0ac54b0ae34886073421598a81",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x_sample_probes`."
     },
     "hawa.measurements.x_sample_probes__mutmut_35": {
       "status": "survived",
-      "diff_sha256": "764811a885a487e61941abdb81e0e4098cbd030880af05935e79f51ff72deb0a",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "886f07b6936960a48a39d0975c2ddd28bf3bec8ce8c5e86f91f888a6b3f3ca89",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x_sample_probes`."
     },
     "hawa.measurements.x_sample_probes__mutmut_38": {
       "status": "survived",
-      "diff_sha256": "15ccb8bf95b35b7f6d24bdd44fefb1b70c7ba8be0d60b911845f004b43c56ac2",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "d125951dc4372272e64a3fe7cfb929475e0aada05ce2aa00cd5c6b02d2d7ea94",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_39": {
       "status": "survived",
-      "diff_sha256": "f30ebd0b87a890df1d2467b8ee8dae4f81c2eecfc448c07d8602cce8ff0dd886",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "c320290f6841da033ec90170996c0882564e0237ea685b9669de84f2a7883707",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_40": {
       "status": "survived",
-      "diff_sha256": "9716e09ae7ad0e3dab1d60cb2d356a5e6eec0a6c8149f06eb10e3513150c10fd",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "0d0e30992ebb39777530b9049dc12af19e546c0111b041ef87174c7239d05c07",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_47": {
       "status": "survived",
-      "diff_sha256": "94608ade69429e8efc5148399db896a718d71cecb71e44e4253a26b4f47d2d26",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "52ae6dc9085ddba12ab9adb364750598b855b27cfb108df4ffe468fbf1dfd0ba",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_48": {
       "status": "survived",
-      "diff_sha256": "5dd1f107212eea2d01e3fb9ce54ea53e404c45bdb6cb47567871db244397b89e",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "195a4b64dbcc2c04fe0d6945cac88fedefd3e2479a9467dbe2c3b7d7ad357a09",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_49": {
       "status": "survived",
-      "diff_sha256": "f722081e86aabee0422aef7b1be14fb0a9e8644e01f12a2cded07d1ec69651e8",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "32f8c85436bf40833ef1bc5717dc65a8b336f43370e0e1809de48178f00ca5f0",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_67": {
       "status": "survived",
-      "diff_sha256": "452a9d5862e97ae5df66d96c09f61a9a3bc3f918a67eb09cb4692a3efe833b84",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "f810df54b25c2934e5da46ae08f46a2ab3c73fe5284df2954c1bac9de8a8d1bf",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_68": {
       "status": "survived",
-      "diff_sha256": "753293b9ee5d854eb78846ccd2a09ba670c67eccc09f525edd0bdf33bb366eb8",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "c456be35ef9f9dbade56fa4c154b988184149fc3f147b2a1ac92c463dd8b1009",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_69": {
       "status": "survived",
-      "diff_sha256": "834feb726c7d5e3ce6710607d9098bb371091fbed59f9708888b1224d5198796",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "cb16370adbf491e30a114497fdd2b3cc859eedab5fefdff9cf8b49401a464060",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_sample_probes__mutmut_95": {
       "status": "survived",
-      "diff_sha256": "da6df960fe8914cb96e67ec12ad8b35078a6ed7ef23687acc308674a6c779daa",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "cbcee366fc45db4acad9ea02a085902d3d42aa3612e2fb1ab4a5d7777b951767",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x_sample_probes`."
     },
     "hawa.measurements.x_sample_probes__mutmut_96": {
       "status": "survived",
-      "diff_sha256": "d5417f17229a913b933a4c60c99020f50b15efeee5d2515e1fb5ef4509a7151e",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
-    },
-    "hawa.measurements.x_summarize__mutmut_108": {
-      "status": "survived",
-      "diff_sha256": "8be5204406d600501ff138a8680f73229d6068207a7def072fdff166fb6054ce",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
-    },
-    "hawa.measurements.x_summarize__mutmut_109": {
-      "status": "survived",
-      "diff_sha256": "dde6fcee7e1543592c3fbb9f80a3f7353ce8e3f9fa892a0b74700816bd891197",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "edab448af62f57d0e43c06e1dc7433651d00dac2474d57c53916541e00e4aae5",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x_sample_probes`."
     },
     "hawa.measurements.x_summarize__mutmut_11": {
       "status": "survived",
-      "diff_sha256": "fa936bfd4911fcfbaa7fb749468f6ae964f198bbe3a925ed64b961178382307c",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "02f1ad25b8e7e4a45eab57a145e0ba0f0527594af3757498a2db9498b1a9a33a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_summarize__mutmut_12": {
       "status": "survived",
-      "diff_sha256": "3e5ea8bb585bbb71ce68c0ff4bd971bceda0f3ec2080dbbb09c1fbbd0282fe18",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
-    },
-    "hawa.measurements.x_summarize__mutmut_126": {
-      "status": "survived",
-      "diff_sha256": "a85c6d8ddf63c1b4c8d5163a48f227ef7177e7d16723fb5c8f1afe43a33ee85a",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
-    },
-    "hawa.measurements.x_summarize__mutmut_127": {
-      "status": "survived",
-      "diff_sha256": "749a9f1ddfcb5cd69104eaf4607c17e70e0bd0dbdd0b0431be59852c60a945fa",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
-    },
-    "hawa.measurements.x_summarize__mutmut_136": {
-      "status": "survived",
-      "diff_sha256": "1d48aa55936a5acb5bece3fc264bea236838e91ef11cd456d926f675af76a2da",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "b94f20bf2b5f211e87640ae617afb8d0bd4512fb0e7b51b3ffb7903238920f43",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_summarize__mutmut_21": {
       "status": "survived",
-      "diff_sha256": "947ea40a498d5216d9cb8fa6eaafc984c25992ff77c28aa5c79644ae4a2f41fd",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "50f24d038130330e8a8c1460b4f23a13bcfa2d33af99645a956787c0305265b7",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x_summarize`."
     },
     "hawa.measurements.x_summarize__mutmut_22": {
       "status": "survived",
-      "diff_sha256": "43d9699642c4adef4acbe28e752469b32b5a1e8445172ffe699a2bae0254c942",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "297b357a2c355cbe723b221351f2c1c71316fa356dae07c50e0f22e594cb63c0",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x_summarize`."
     },
     "hawa.measurements.x_summarize__mutmut_23": {
       "status": "survived",
-      "diff_sha256": "9209183e5e48bd3b85fed2b4a89fec7702ac89511c5e361e4840cbf851b153c9",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "998563d15118368bdd8a3e4fc02dcf3b835861942caadea7072ae6c62c849935",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x_summarize`."
     },
     "hawa.measurements.x_summarize__mutmut_30": {
       "status": "survived",
-      "diff_sha256": "bc57769a365cc419ab4b18c221e0b5a9a92b0095ccb8a3140262b3fc9f7b4e58",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "1d927bf629b500df2296334e6ddde2e1d9beb4b2fb015b00823fc34b74068ac2",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_summarize__mutmut_31": {
       "status": "survived",
-      "diff_sha256": "13ef35b348fbfdb8149f1a52ea852802e29d7586c5ea6befe05e25e1e91ecbd8",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
-    },
-    "hawa.measurements.x_summarize__mutmut_39": {
-      "status": "survived",
-      "diff_sha256": "88f0c564bc2b08be38bb097e4ad7238994c195445dba903ea30866d67fc4a4c2",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
-    },
-    "hawa.measurements.x_summarize__mutmut_56": {
-      "status": "survived",
-      "diff_sha256": "f291ecc59e5a6c008f1590073c37215abda28b6ebc482d5ce26d1157d1d6b9a2",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
-    },
-    "hawa.measurements.x_summarize__mutmut_57": {
-      "status": "survived",
-      "diff_sha256": "257fdf59d46d1336c23b629d46f3f54b47d1acc2a6119d7c2d665fe87512c804",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
-    },
-    "hawa.measurements.x_summarize__mutmut_63": {
-      "status": "survived",
-      "diff_sha256": "4fcc399a2d9aef19783a148d71a48dec4c84d4af9ff6d0b936f76a257a4901fa",
-      "reason": "Equivalent: the adjacent OR np.isclose includes exact endpoint equality, making strict and inclusive comparison equivalent."
-    },
-    "hawa.measurements.x_summarize__mutmut_75": {
-      "status": "survived",
-      "diff_sha256": "797dacf3f91106e9e35e3b9da258afa94fdf55e6e2370a645052c5ff93c8d3f1",
-      "reason": "Equivalent: the adjacent OR np.isclose includes exact endpoint equality, making strict and inclusive comparison equivalent."
-    },
-    "hawa.measurements.x_summarize__mutmut_88": {
-      "status": "survived",
-      "diff_sha256": "8d694cb903f5fcb0eb618333bd7816fa33777a6b426a0c9e8146fb4a7eec8cf4",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "24c89cdfc2b42d6f066657d1fb8bd2eddd79c2f4462a25baf7aacc601deba785",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_unit_vector__mutmut_22": {
       "status": "survived",
-      "diff_sha256": "f07b6999d72620f9364e4780ecd9a2f1bf60b8d901bc52d8ceae2e0135dcd36c",
-      "reason": "Equivalent: finite_vectors already produces a float ndarray, so omitted/None dtype preserves the same values and dtype."
+      "diff_sha256": "a4dd6b2461a663cb092e88cfb0fe8f21d99e9debe500af83dccb7a92f1cb5a89",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_unit_vector__mutmut_23": {
       "status": "survived",
-      "diff_sha256": "3ce0b699a50cb2cc75e620bd01c5a285ba5871c943ed3a97cb9ae2c398efee39",
-      "reason": "Equivalent: finite_vectors already produces a float ndarray, so omitted/None dtype preserves the same values and dtype."
+      "diff_sha256": "27fc3dc11ffeb2f515eea4f863eb13bfa93e8ec64496398ff47137d96b096674",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_unit_vector__mutmut_24": {
       "status": "survived",
-      "diff_sha256": "0941a96f897f3f53bcc53a043ccc7d8ddf0300b7c8174a7007eeb0a7092265c1",
-      "reason": "Equivalent: finite_vectors already produces a float ndarray, so omitted/None dtype preserves the same values and dtype."
+      "diff_sha256": "3b4908ea355f025bbcf21edd9196cac58e2e4ca9d26c109bb3ee564fa8c17f81",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.measurements.x_unit_vector__mutmut_26": {
       "status": "survived",
-      "diff_sha256": "fc1a17d4bd9e61c4e0e39d6094378feb68807fbbb5518ba061f736dc3438af97",
-      "reason": "Equivalent: finite_vectors already produces a float ndarray, so omitted/None dtype preserves the same values and dtype."
+      "diff_sha256": "3ab2a65c8fa8856aca352c02a058c113212da4c08e9aa861708b6e2c45a13ef2",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x_unit_vector`."
     },
     "hawa.measurements.x_unit_vector__mutmut_28": {
       "status": "survived",
-      "diff_sha256": "864e6a93b63870aedeeeb62fec5c41ab8b7e7914045326e61253ffaa624a7975",
-      "reason": "Equivalent: finite_vectors already produces a float ndarray, so omitted/None dtype preserves the same values and dtype."
+      "diff_sha256": "c89829d79b80f815e4ce1073be74d12112ed317e9de9a6b7cd9c24aa0a670b3a",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x_unit_vector`."
     },
     "hawa.measurements.x_validate_request__mutmut_10": {
       "status": "survived",
-      "diff_sha256": "4472a5dc8240b80c451f0533c377223eb1fac17aca23e5e10b459e75579d7759",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "07d045725e9fbab586962edb3c1c53ed643ba8123ad7c7f11b58398ebc0fa22c",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x_validate_request`."
     },
     "hawa.measurements.x_validate_request__mutmut_11": {
       "status": "survived",
-      "diff_sha256": "f191d17ed9973eac905a5969a6a5dbce5d807900729b5c9a3a71ef29d4bb026b",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "c2cd8a62a712c7641b2bd02ac629f7a4754924d4509b3eff6fff02004caf892f",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x_validate_request`."
     },
     "hawa.measurements.x_validate_request__mutmut_12": {
       "status": "survived",
-      "diff_sha256": "f06c6828104cd64854674f506d9143bcd6833054865231d4a5e4869321ac15f8",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "39d1ecea765a560d3854908a82181c67b778509081adde82dad933a546dea200",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x_validate_request`."
     },
-    "hawa.sweeps.x__completed_result__mutmut_18": {
+    "hawa.sweeps.x__completed_result__mutmut_23": {
       "status": "survived",
-      "diff_sha256": "53be5c613257592010cdda424c3ab73af36233cc025b4766d738591792edb5bf",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "e3b07ef27dc5e37ad689f0051c96dabd879b75da83cfe5246bb66d2c6cd5cc05",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.x__completed_result__mutmut_19": {
+    "hawa.sweeps.x__completed_result__mutmut_24": {
       "status": "survived",
-      "diff_sha256": "90b70846b66bb1dbdd6fd8d49fa3f8ccb1e579e32aaf5509e682b2fbb8d97143",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "acbf08fae7d637b2c3caff9239bdc0c30aa6f6ab0cd9a2ac9b58d71a190c37d9",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.x__completed_result__mutmut_20": {
+    "hawa.sweeps.x__completed_result__mutmut_25": {
       "status": "survived",
-      "diff_sha256": "8e9061934fc57707ae200de2a047ff39982c11c5c59b2cf45aac464dffea7839",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "a69278763c18128237069275cd4c08b75de33a6c2e102edff5193e07e2388379",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.x__completed_result__mutmut_29": {
+    "hawa.sweeps.x__completed_result__mutmut_34": {
       "status": "survived",
-      "diff_sha256": "55752184705d094b51be91200283342ddd62c54e550b3d8c3c8c8624c217bbe0",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "0c6b6e86d01a2e187c351de2ab9b9b91463baf6ad2336d97c1d0012e71e474d5",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x__completed_result`."
     },
-    "hawa.sweeps.x__completed_result__mutmut_30": {
+    "hawa.sweeps.x__completed_result__mutmut_35": {
       "status": "survived",
-      "diff_sha256": "a2579120a2f571302454d2859598bf419810972e480f50fa96b9d7b7506fd336",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "3fb7a528488fee64e93b0d5ca2c65c346a88725aa8a02fe2c83f14e1be45617c",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x__completed_result`."
     },
-    "hawa.sweeps.x__completed_result__mutmut_39": {
+    "hawa.sweeps.x__completed_result__mutmut_44": {
       "status": "survived",
-      "diff_sha256": "1abdb0cf0cc0f267f4acda1cb6a3553ed8bc617423887dc644850a0a26e17058",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "6d87660b7b112eb1eff5058eb1983a8eb12c0a98fe81cbeeeb729dfde1c9cdd9",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x__completed_result`."
     },
-    "hawa.sweeps.x__completed_result__mutmut_40": {
+    "hawa.sweeps.x__completed_result__mutmut_45": {
       "status": "survived",
-      "diff_sha256": "aca392d07e269b9386517a3c56a3d118127d1176e546e11e229cb9bcf930d060",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "dac596d3004b1882be61ca64da7623dee0e8ee496450c453b8930b4f977588b4",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x__completed_result`."
     },
-    "hawa.sweeps.x__completed_result__mutmut_47": {
+    "hawa.sweeps.x__completed_result__mutmut_52": {
       "status": "survived",
-      "diff_sha256": "3fa31bee8acc2c4780fce2b2288cbc3fce2139161fa787dc78833c0c0189e780",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "c594545daf212abdbde6865e72c0703b3371f8761d723e61a1e14c8b9f044799",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x__completed_result`."
     },
-    "hawa.sweeps.x__completed_result__mutmut_48": {
+    "hawa.sweeps.x__completed_result__mutmut_53": {
       "status": "survived",
-      "diff_sha256": "fe06f38900d2740c7a473e501b366a4b60b161a2c73867d744dfb418ea1679dd",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "618a0a3b8723619b7c4e2043085b2bc9f2054653d3dbc7800e5685cf38d79215",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x__completed_result`."
     },
     "hawa.sweeps.x_plot_segments__mutmut_11": {
       "status": "survived",
-      "diff_sha256": "e2f2ccf06b5d043dcdaee435e29f65cf172a6129a9cd8bde9023d47d8dfbf372",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "503e663f02249484fdcbcd1de03366ba831a51ea65500b8fb993aab9afdce7c5",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.sweeps.x_plot_segments__mutmut_36": {
+      "status": "survived",
+      "diff_sha256": "18fcee8a4a9d2f7fea22e371636eb8e1d04b0e958fd1ea10afb006db8e552911",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.sweeps.x_plot_segments__mutmut_37": {
+      "status": "survived",
+      "diff_sha256": "00c8f844603147beb8cdd20cfd84a533eff4a7ca126e08b6db84e22f6fa10844",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.sweeps.x_plot_segments__mutmut_38": {
       "status": "survived",
-      "diff_sha256": "b7b8ccb914f774192e0c837f136aca227cefc0931bba31e05faba62aa8a771ec",
-      "reason": "Equivalent externally: this local ValueError is caught within plot_segments; its message is not exposed, and the invalid generation still splits the segment."
+      "diff_sha256": "1f19c78243834805fcb13b9c07bc202e3bedb37516e798e81636f051771d4400",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.sweeps.x_plot_segments__mutmut_39": {
       "status": "survived",
-      "diff_sha256": "0ad408223fcffa30cccc4a50180fcf5ff27231e90d0d55b8c37f52bdc40da342",
-      "reason": "Equivalent externally: this local ValueError is caught within plot_segments; its message is not exposed, and the invalid generation still splits the segment."
+      "diff_sha256": "aaaaa9f0f5c77b09bb745ba7c93099ae145aac2c072e6ed21927b3e5fe13e7ae",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.x_plot_segments__mutmut_40": {
+    "hawa.sweeps.x_plot_segments__mutmut_53": {
       "status": "survived",
-      "diff_sha256": "6b1cbecee58ffdc8f68f6b3f9868ab083bb8b384e484580bd74c11892aa41237",
-      "reason": "Equivalent externally: this local ValueError is caught within plot_segments; its message is not exposed, and the invalid generation still splits the segment."
+      "diff_sha256": "43ef51652b24e5069f529717062e15217bae8b6d46fbae7942535cb5e10e9f44",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x_plot_segments`."
     },
-    "hawa.sweeps.x_plot_segments__mutmut_41": {
+    "hawa.sweeps.x_validate_candidates__mutmut_12": {
       "status": "survived",
-      "diff_sha256": "ead6ca34a5e7b7f066e3ff773a4f89dd5446863055bfdd6713acefdaea3d8939",
-      "reason": "Equivalent externally: this local ValueError is caught within plot_segments; its message is not exposed, and the invalid generation still splits the segment."
+      "diff_sha256": "4f21db6f6b88ccb053973063482014db5251c7381fbc9d92e002208ff43d0bcb",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.x_plot_segments__mutmut_55": {
+    "hawa.sweeps.x_validate_candidates__mutmut_13": {
       "status": "survived",
-      "diff_sha256": "ec4ad7290b45d0936ca0df023477edba0f0f502eb40487754e58bc192798b432",
-      "reason": "Equivalent falsey local: only the immediately following if not usable observes it and splits the plot segment."
-    },
-    "hawa.sweeps.x_validate_candidates__mutmut_10": {
-      "status": "survived",
-      "diff_sha256": "35921b6081a012613e22e960b388a10c1c64f39dfb45ea6331a5b51217329691",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
-    },
-    "hawa.sweeps.x_validate_candidates__mutmut_11": {
-      "status": "survived",
-      "diff_sha256": "5fe0e299b7e0287bfe10710d3e7f31288f8c1abe86e5a5e24bc6c37f29374fb4",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "1e8f2bad8251fad75ae4aba198763709d79dac568cb77e1f54b3ae9555ba8d1a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.sweeps.x_validate_candidates__mutmut_14": {
       "status": "survived",
-      "diff_sha256": "ed36c993f2ff32d16f0a4a079005b319fa55d4d04f39aafec41a95077883242b",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "8b55acd310f63f85825517909e84eb64c536953a9692310c5b86a806fb90b837",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.x_validate_candidates__mutmut_15": {
+    "hawa.sweeps.x_validate_candidates__mutmut_17": {
       "status": "survived",
-      "diff_sha256": "ee4b2a783b2ca964a645a25465a1efeace020bf52093bc87880dea1f772686ce",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "44b15fb804fe24edcb700f7b109ef05366dd1eee3f40a32e61c0f9e4bc923a7c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.x_validate_candidates__mutmut_16": {
+    "hawa.sweeps.x_validate_candidates__mutmut_18": {
       "status": "survived",
-      "diff_sha256": "43bb21ad9e1b463f0a86eb7a4e3a1f7a1cb1102fe94c8828534d8f69378ee8ee",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "78a3df92e8cc205a7bcb1a0e70be7da709e45d6f6679360c2575c5c3545e0346",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.x_validate_candidates__mutmut_27": {
+    "hawa.sweeps.x_validate_candidates__mutmut_19": {
       "status": "survived",
-      "diff_sha256": "4ffad3d825a2e6a760fc8f6654a3463511a013030771f64b612c8c2bb25f92a8",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "ac005723be739114abc918b5214d3c047b4db1e18e475e851e352c4650d1f94e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.x_validate_candidates__mutmut_28": {
+    "hawa.sweeps.x_validate_candidates__mutmut_2": {
       "status": "survived",
-      "diff_sha256": "3bf8a4cae9a0894ca77c9c3c52ef528b5dcd7a9cb8dfed1604f595c76799b8e2",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "d9fbc40f6190c06da2f2b11c36acb6da6437c3ccb9436d4a96c3b336c2b9d226",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.x_validate_candidates__mutmut_29": {
+    "hawa.sweeps.x_validate_candidates__mutmut_3": {
       "status": "survived",
-      "diff_sha256": "bb1908d2b2bda57d3c42fa6321e1859179b4b39faedd1ba64b9d6b6b637b1803",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "5d15533b98f032a3e34a2ce4a0b9a662c8082edaa0795d3ec25889304a1f94c0",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.sweeps.x_validate_candidates__mutmut_30": {
+      "status": "survived",
+      "diff_sha256": "3229b191b1b8d268c70ba24f8b5c33b059724a5d574eb47a48fa6c0dd37d0ca6",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.sweeps.x_validate_candidates__mutmut_31": {
+      "status": "survived",
+      "diff_sha256": "b88a07c708e52cde14f52054d174efffa46b6e40bfda070ff92b1e8189212e9e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.sweeps.x_validate_candidates__mutmut_32": {
       "status": "survived",
-      "diff_sha256": "f1d8ce8d34dff42182faeb8af1fd9f590298500f023db558f4fe577c001fa57a",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "c03bd3fd7a3c11b24af6aed227e0d5da90f7a6973b9de2694889bf282bc4e6e3",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.x_validate_candidates__mutmut_33": {
+    "hawa.sweeps.x_validate_candidates__mutmut_38": {
       "status": "survived",
-      "diff_sha256": "4819b6de1f3bef9a521c029ffaf79714dd7a43b0c9db1cbe88c85a9f5f2d8304",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "b938e78767f7e7c317798f3a1d68817260a073ec869afccff9bf2d912d5ba21e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.x_validate_candidates__mutmut_34": {
+    "hawa.sweeps.x_validate_candidates__mutmut_39": {
       "status": "survived",
-      "diff_sha256": "6e38f9f7a623e7f6c746963249cf147be27508eaf947613dffe4b8224b648ccb",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "184c71d0c9c9c75ff37ced1e9f378974ea0e5a79bfaf4298ffea6849d7da5b4d",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.x_validate_candidates__mutmut_9": {
+    "hawa.sweeps.x_validate_candidates__mutmut_4": {
       "status": "survived",
-      "diff_sha256": "0f501a34bb859661a7d97fb6af5a682ce22342b7df54ef600f94634884595432",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "803a374519d3897980b417fc38f752106b7b4a75f71d9e94643b6aafd66a6030",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁ__init____mutmut_10": {
+    "hawa.sweeps.x_validate_candidates__mutmut_40": {
       "status": "survived",
-      "diff_sha256": "78b2a7659ff55cbbe342fc5b46dbe4df98d610358f2254aeaab59157cbef9e65",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "4c681e99d910496f3fb523a8e1e3f8660d5294ca3b4dd24a102aeb049c6dc6e8",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁ__init____mutmut_34": {
+    "hawa.sweeps.x_validate_candidates__mutmut_5": {
       "status": "survived",
-      "diff_sha256": "eb1a06dbafb5725e9fceee80df84cad77774e31cf0e18f3851ca06e202f9b647",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "c7e14203b5f19a35f8ac10ce9177940ecbb460442b255e9a7ff78d7ce48f3e0e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁ__init____mutmut_35": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1__init____mutmut_10": {
       "status": "survived",
-      "diff_sha256": "fee3f015d8589b44a2a24a6e25db22a1ae5293e8a3f88eb6bd53381c630371a5",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "a017090f4a0412f5a54b3becbfe417c050b2a01feec69f91f297a35dd6c8d0d3",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁ__init____mutmut_36": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1__init____mutmut_34": {
       "status": "survived",
-      "diff_sha256": "f7ae143c249793d5d570f16328ccca0304c200817fc34d33b7b365b51332b010",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "6849c7fd1d57f665fda72b23fa75e6502f4f51e179f34876008ea5bf747d34d0",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁ__init____mutmut_42": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1__init____mutmut_35": {
       "status": "survived",
-      "diff_sha256": "e5f7e832d2a85399a8851fcbec4951a9cdca70b034619f192f13140aee7c4731",
-      "reason": "Equivalent inactive sentinel here: no handle/pending result exists and start assigns the integer candidate index before active use."
+      "diff_sha256": "c00081900024e9e1c594c4fbe409e6171f8f3e8efed1eccb8f30297685b123ac",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁ__init____mutmut_45": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1__init____mutmut_36": {
       "status": "survived",
-      "diff_sha256": "b0b0477bcc2e305f3076352e92363f88ff91231d1bcb6ce4077096a790582e61",
-      "reason": "Equivalent initialization: every pending result is created through _terminal, which assigns _needs_cancel before _drain can observe it."
+      "diff_sha256": "baf066457d7213c06c192d6ebb069b8d440e74505a7f7be5176699fcf2ea73f1",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁ__init____mutmut_46": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1__init____mutmut_42": {
       "status": "survived",
-      "diff_sha256": "67b7ece76c1085d256c4a9f2770faca937443e97488d77376f1bd2aa3e6e7689",
-      "reason": "Equivalent initialization: every pending result is created through _terminal, which assigns _needs_cancel before _drain can observe it."
+      "diff_sha256": "2d09d7ec518d373b8ce9e2cb3f2f8b8234865fdc05e9f3b60eaea4640ae43e08",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x\u01c1SweepController\u01c1__init__`."
     },
-    "hawa.sweeps.xǁSweepControllerǁ_drain__mutmut_21": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1__init____mutmut_45": {
       "status": "survived",
-      "diff_sha256": "c13818e526bc32bc03426a2124b4c789fa64fb471b12a78374a9483fbd92e616",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "781c193c3a232635965558730ba1e1760f3e59b01fed2c57d2dc0d36f602f444",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x\u01c1SweepController\u01c1__init__`."
     },
-    "hawa.sweeps.xǁSweepControllerǁ_drain__mutmut_22": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1__init____mutmut_46": {
       "status": "survived",
-      "diff_sha256": "e03dceb249c5c122a459ff236629fcf7bc875c5740e2523f6f5d7c1be1bb473d",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "f351a14638bc9a93685ba519306132198251152192fe96fa3d656d345393a8c7",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x\u01c1SweepController\u01c1__init__`."
     },
-    "hawa.sweeps.xǁSweepControllerǁ_drain__mutmut_26": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1_drain__mutmut_21": {
       "status": "survived",
-      "diff_sha256": "3deb2a68448cc2ed7ff2b934304e557de5aa333dbce8bcf1087f29069727e6cb",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "ad1e2b559b97224650c75a4af1a00c2d1e535cb086b96ab12c7d033f702ecee8",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁ_drain__mutmut_7": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1_drain__mutmut_22": {
       "status": "survived",
-      "diff_sha256": "3328a52933d1c32434a07b7625a7be7580ecdfaf13a3e935334bf0363734bb26",
-      "reason": "Equivalent falsey value after cancellation; subsequent drain uses truthiness and a new terminal transition assigns it again."
+      "diff_sha256": "e1cad42af3aa07007e5f8e3f0c91688c7a50816286ffbb285e3a98f02959bba2",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁrun__mutmut_7": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1_drain__mutmut_26": {
       "status": "survived",
-      "diff_sha256": "93e205c39fdbb5757179f9a9f522c3fb54f63052b0b345d46704f98a6761aba1",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "dea078976504a9268d5e431a8d486cd8d2958df98954251385112263deab66d4",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x\u01c1SweepController\u01c1_drain`."
     },
-    "hawa.sweeps.xǁSweepControllerǁrun__mutmut_8": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1_drain__mutmut_7": {
       "status": "survived",
-      "diff_sha256": "dbbf61b2431b5c1e3d544d9801f596e2f9c63e7fc74371c90919c25d121a56fb",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "e5581920327f65be0dc0d56cbd388ad32995372fa224134df8edbd43ddd391d9",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x\u01c1SweepController\u01c1_drain`."
     },
-    "hawa.sweeps.xǁSweepControllerǁtick__mutmut_116": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1_poll_active__mutmut_5": {
       "status": "survived",
-      "diff_sha256": "ee77b802725936340fefee41f53001a4ddb4329c3912b06603ef1c40caaf6bfb",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "90ee73907a78ebdef5752002bc7a9820e700bb25e459c5dd182a413c186ac20f",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁtick__mutmut_131": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1_poll_active__mutmut_6": {
       "status": "survived",
-      "diff_sha256": "b037e73dae132798adfd444b75aa8740d9b678671134c5703e745cbd056bb583",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "22deb813dd04d9f869151d951ab04142ebfe60d2283ddd728f3343df6e9a7705",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁtick__mutmut_132": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1_poll_active__mutmut_7": {
       "status": "survived",
-      "diff_sha256": "109f2f325940a1b037506fc2c567fa60ce0e5734730b4340790662c93a75d75a",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "989f1511860614a6c7829c09c0da2241a66c4fdcb0f07ccd1b9066f8538491ca",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁtick__mutmut_134": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1run__mutmut_7": {
       "status": "survived",
-      "diff_sha256": "e6cca7dde3384fde1379106690da2f66a3368ece28c5f5dadcc42fdbb8ce57d8",
-      "reason": "Equivalent inactive sentinel here: no handle/pending result exists and start assigns the integer candidate index before active use."
+      "diff_sha256": "355ceddf50c4b85f42e7b377236e02768d4274f9def3d94cd362580449423899",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁtick__mutmut_7": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1run__mutmut_8": {
       "status": "survived",
-      "diff_sha256": "957829ec343741c093b9fff8fb3f6dcaa51d9c0d8395e5ce88ea12bd6fa6cc53",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "f60bc513fab5a7198531c625ade2d2ae6d7124404f1ef14324da0c90beb58591",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁtick__mutmut_8": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1tick__mutmut_27": {
       "status": "survived",
-      "diff_sha256": "127e16d394aa3dc96ed88ea27f0cf21b94fbbb1b538883911d23669580bed1b9",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "b06bb3fff7e238d0265d4993105736ed0ac5b1c4fb8e338d908855d68b8ee984",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.sweeps.xǁSweepControllerǁtick__mutmut_9": {
+    "hawa.sweeps.x\u01c1SweepController\u01c1tick__mutmut_42": {
       "status": "survived",
-      "diff_sha256": "08352be6bfec123e62944830bf91243ab664c40d082ce5a91c5c93f97c2f5ba0",
-      "reason": "Reviewed diagnostic wording limitation: this exact diff only changes message case/padding or a validation label. Rejection, identities, numeric data and cleanup behavior are unchanged; exact diagnostic spelling is not asserted."
+      "diff_sha256": "3f51705b27972941fe8a39d46f57d8fdebea5ab9b0dc7a139ae03e4cd9341445",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x\u01c1SweepController\u01c1tick`."
+    },
+    "hawa.sweeps.x\u01c1SweepController\u01c1tick__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "9f6cace92bbd83b22bc4508c732106635d675e0743f1349ca83c1f2d3e7a5090",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x\u01c1SweepController\u01c1tick`."
+    },
+    "hawa.sweeps.x\u01c1SweepController\u01c1tick__mutmut_45": {
+      "status": "survived",
+      "diff_sha256": "aa45389d1166715bc346b824eeddf326227987128699de165ffec3939888d6f7",
+      "reason": "Unresolved (test gap): pinned measurement-core tests do not assert this field/branch/boundary in `x\u01c1SweepController\u01c1tick`."
     }
   },
   "tool": "mutmut==3.7.0",
-  "mutants": 1108,
-  "inventory_sha256": "8e3263a4357f49bd75aa2e7dca50049943e61f6d40ff4a20bb9188bc3bf6c740"
+  "mutants": 1121,
+  "inventory_sha256": "af8fd8fe224bd4668dfeaea3cb31cdc7b56b8760d790fdee3b233a49b3db0898"
 }

@@ -1,0 +1,88 @@
+{
+  "slate": 3,
+  "name": "_prepare",
+  "language": "python",
+  "intent": "Validate and deeply detach one prepared sweep candidate entry before launching workers.",
+  "contract": "All helpers (`_KEYS`, `deepcopy`, `validate_candidates`, `validate_case`, `check_case`, `validate_request`, `world_basis`, `_check_entry_contract`, `_prepare_window`) are ALREADY globals; call directly (NO lazy imports).\nWrite float literals as `0.0` (never trailing-dot `0.`).\n1) `if not isinstance(entry, dict) or set(entry) != _KEYS: raise ValueError('Prepared candidate fields do not match the executor contract')`\n2) `value = deepcopy(entry)`; `candidate = validate_candidates([value['candidate']])[0]`; `spec = value['spec']`\n3) `if value['dtype'] != 'float32': raise ValueError('CPU Session sweeps currently support dtype=float32 only')`\n4) `validate_case(spec, value['body_indices'], 'cpu')`; `check_case(spec)`; `req = validate_request(value['request'])`\n5) `origin, basis = world_basis(value['origin_world_m'], value['basis'])`\n6) `_check_entry_contract(value, candidate, spec, req, origin, basis)`\n7) `_prepare_window(value, req, spec)`; `value['origin_world_m'], value['basis'] = origin.tolist(), basis.tolist()`; `return value`.\nKeep `_prepare` <= 20 lines and `test__prepare()` <= 14 lines. In `test__prepare()`, import `case_key` from `hawa.plugin` and compute `gh` via `hashlib`/`json`.",
+  "context": [
+    "hawa/sweep_executor/_prelude",
+    "hawa/sweep_executor/_check_entry_contract",
+    "hawa/sweep_executor/_prepare_window"
+  ],
+  "cases": [
+    {
+      "code": "import hashlib, json, math, pytest\nfrom hawa.plugin import case_key\ngeom = {'vertices_m': [[0,0,0],[1,0,0],[0,1,0],[0,0,1]], 'triangles': [[0,1,2],[0,1,3],[0,2,3],[1,2,3]]}\ngh = hashlib.sha256(json.dumps(geom, sort_keys=True, separators=(',',':'), allow_nan=False).encode()).hexdigest()\nsidx, dt = 2*36+2*6+2, 0.05/math.sqrt(3)\nspec = {'shape':[6,6,6],'dx':1.0,'speed':1.0,'viscosity':0.05,'density':1.2,'mach':0.05,'collision':'bgk','boundaries':['inlet','outlet','wall','wall','periodic','periodic'],'solid':[sidx]}\nck = case_key(spec)\nreq = {'schema':'hawa-measurement-1','identity':{'case_id':'cs','candidate_id':'c1','case_hash':ck,'geometry_hash':gh,'revision':0,'generation':0},'references':{'density_kg_m3':1.2,'speed_m_s':1.0,'area_m2':1.0,'chord_m':1.0,'pressure_pa':0.0,'drag_axis_world':[1.0,0.0,0.0],'lift_axis_world':[0.0,1.0,0.0]},'bodies':[{'body_id':'b','moment_origin_world_m':[2.0,2.0,2.0]}],'window':{'start_s':0.0,'end_s':3*dt,'minimum_samples':4,'stationarity_absolute_coefficient_tolerance':1.0}}\nentry = {'candidate':{'candidate_id':'c1','angle_deg':0.0,'speed_m_s':1.0,'geometry_hash':gh,'case_hash':ck},'spec':spec,'body_indices':{'b':[sidx]},'request':req,'probes':[],'origin_world_m':[0.0,0.0,0.0],'basis':[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]],'steps':4,'selected_body_id':'b','dtype':'float32','geometry':geom}\nassert _prepare(entry)['selected_body_id'] == 'b'\nwith pytest.raises(ValueError, match='float32 only'):\n    _prepare({**entry, 'dtype': 'float64'})"
+    }
+  ],
+  "check": [
+    "def test__prepare():",
+    "    import hashlib, json, math, pytest",
+    "    from hawa.plugin import case_key",
+    "    ",
+    "    geom = {'vertices_m': [[0,0,0],[1,0,0],[0,1,0],[0,0,1]], 'triangles': [[0,1,2],[0,1,3],[0,2,3],[1,2,3]]}",
+    "    gh = hashlib.sha256(json.dumps(geom, sort_keys=True, separators=(',',':'), allow_nan=False).encode()).hexdigest()",
+    "    sidx = 2*36+2*6+2",
+    "    dt = 0.05/math.sqrt(3)",
+    "    spec = {'shape':[6,6,6],'dx':1.0,'speed':1.0,'viscosity':0.05,'density':1.2,'mach':0.05,'collision':'bgk','boundaries':['inlet','outlet','wall','wall','periodic','periodic'],'solid':[sidx]}",
+    "    ck = case_key(spec)",
+    "    req = {'schema':'hawa-measurement-1','identity':{'case_id':'cs','candidate_id':'c1','case_hash':ck,'geometry_hash':gh,'revision':0,'generation':0},'references':{'density_kg_m3':1.2,'speed_m_s':1.0,'area_m2':1.0,'chord_m':1.0,'pressure_pa':0.0,'drag_axis_world':[1.0,0.0,0.0],'lift_axis_world':[0.0,1.0,0.0]},'bodies':[{'body_id':'b','moment_origin_world_m':[2.0,2.0,2.0]}],'window':{'start_s':0.0,'end_s':3*dt,'minimum_samples':4,'stationarity_absolute_coefficient_tolerance':1.0}}",
+    "    entry = {'candidate':{'candidate_id':'c1','angle_deg':0.0,'speed_m_s':1.0,'geometry_hash':gh,'case_hash':ck},'spec':spec,'body_indices':{'b':[sidx]},'request':req,'probes':[],'origin_world_m':[0.0,0.0,0.0],'basis':[[1.0,0.0,0.0],[0.0,1.0,0.0],[0.0,0.0,1.0]],'steps':4,'selected_body_id':'b','dtype':'float32','geometry':geom}",
+    "    ",
+    "    assert _prepare(entry)['selected_body_id'] == 'b'",
+    "    with pytest.raises(ValueError, match='float32 only'):",
+    "        _prepare({**entry, 'dtype': 'float64'})"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/_prepare",
+    "state": "passed",
+    "timestamp": 1796165399111,
+    "sourceHash": "sha256:890443934114dc05ccc7b410f3f481516c1d0dccf5bd3a0ad8dc74a5a4885ca8",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "from copy import deepcopy"
+  ],
+  "uses": [
+    "hawa/sweep_executor/_prelude",
+    "hawa/sweep_executor/_check_entry_contract",
+    "hawa/sweep_executor/_prepare_window",
+    "hawa/stationary_loads/validate_case",
+    "hawa/measurements/validate_request"
+  ],
+  "code": [
+    "def _prepare(entry: Any) -> Dict[str, Any]:",
+    "    if not isinstance(entry, dict) or set(entry) != _KEYS:",
+    "        raise ValueError('Prepared candidate fields do not match the executor contract')",
+    "    ",
+    "    value = deepcopy(entry)",
+    "    candidate = validate_candidates([value['candidate']])[0]",
+    "    spec = value['spec']",
+    "    ",
+    "    if value['dtype'] != 'float32':",
+    "        raise ValueError('CPU Session sweeps currently support dtype=float32 only')",
+    "    ",
+    "    validate_case(spec, value['body_indices'], 'cpu')",
+    "    check_case(spec)",
+    "    req = validate_request(value['request'])",
+    "    ",
+    "    origin, basis = world_basis(value['origin_world_m'], value['basis'])",
+    "    ",
+    "    _check_entry_contract(value, candidate, spec, req, origin, basis)",
+    "    ",
+    "    _prepare_window(value, req, spec)",
+    "    value['origin_world_m'], value['basis'] = origin.tolist(), basis.tolist()",
+    "    ",
+    "    return value"
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "slate": 3,
+  "name": "_render_blockmesh",
+  "language": "python",
+  "intent": "Render system/blockMeshDict text from domain bounds, cell counts, and boundary blocks.",
+  "contract": "_FOAM_HEADER is ALREADY in scope. Compute x1, y1, z1 = x0 + lx, y0 + ly, z0 + lz. Format _FOAM_HEADER.format(cls='dictionary', obj='blockMeshDict') + 'scale 1;\\nvertices\\n(\\n' + 8 vertices `(x y z)` in blockMesh hex order [(x0,y0,z0),(x1,y0,z0),(x1,y1,z0),(x0,y1,z0),(x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)] with `:.12g` + ');\\nblocks\\n(\\n    hex (0 1 2 3 4 5 6 7) ({nx} {ny} {nz}) simpleGrading (1 1 1)\\n);\\nedges ();\\nboundary\\n(\\n' + '\\n'.join(bm_bounds) + '\\n);\\n'. Keep <= 22 lines; test <= 12 lines.",
+  "context": [
+    "hawa/openfoam/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "txt = _render_blockmesh([0.0,0.0,0.0], [1.0,2.0,3.0], [2,4,6], ['b'])\nassert 'hex (0 1 2 3 4 5 6 7) (2 4 6)' in txt and '(1 2 3)' in txt"
+    }
+  ],
+  "check": [
+    "def test__render_blockmesh():",
+    "    txt = _render_blockmesh([0.0, 0.0, 0.0], [1.0, 2.0, 3.0], [2, 4, 6], ['b'])",
+    "    assert 'hex (0 1 2 3 4 5 6 7) (2 4 6)' in txt",
+    "    assert '(1 2 3)' in txt",
+    "    # Verify vertices are in correct order",
+    "    assert '(0 0 0)' in txt",
+    "    assert '(1 0 0)' in txt",
+    "    assert '(1 2 0)' in txt",
+    "    assert '(0 2 0)' in txt",
+    "    assert '(0 0 3)' in txt",
+    "    assert '(1 0 3)' in txt",
+    "    assert '(1 2 3)' in txt",
+    "    assert '(0 2 3)' in txt",
+    "    # Verify boundary section",
+    "    assert 'boundary\\n(\\nb\\n);' in txt"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_render_blockmesh",
+    "state": "passed",
+    "timestamp": 1795826883574,
+    "sourceHash": "sha256:8e1f61a5a51bd78ae3213787cedab7bb2f1c0fdbe64f16912e192d1081edcc20",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 19,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, List"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude"
+  ],
+  "code": [
+    "def _render_blockmesh(origin: Any, size: Any, cells: Any, bm_bounds: List[str]) -> str:",
+    "    x0, y0, z0 = origin",
+    "    lx, ly, lz = size",
+    "    nx, ny, nz = cells",
+    "    x1, y1, z1 = x0 + lx, y0 + ly, z0 + lz",
+    "    vertices = [",
+    "        (x0, y0, z0),",
+    "        (x1, y0, z0),",
+    "        (x1, y1, z0),",
+    "        (x0, y1, z0),",
+    "        (x0, y0, z1),",
+    "        (x1, y0, z1),",
+    "        (x1, y1, z1),",
+    "        (x0, y1, z1),",
+    "    ]",
+    "    vert_str = '\\n'.join(f'    ({v[0]:.12g} {v[1]:.12g} {v[2]:.12g})' for v in vertices)",
+    "    header = _FOAM_HEADER.format(cls='dictionary', obj='blockMeshDict')",
+    "    return (",
+    "        f\"{header}scale 1;\\nvertices\\n(\\n{vert_str}\\n);\\nblocks\\n(\\n\"",
+    "        f\"    hex (0 1 2 3 4 5 6 7) ({nx} {ny} {nz}) simpleGrading (1 1 1)\\n\"",
+    "        f\");\\nedges ();\\nboundary\\n(\\n\" + '\\n'.join(bm_bounds) + \"\\n);\\n\"",
+    "    )"
+  ]
+}

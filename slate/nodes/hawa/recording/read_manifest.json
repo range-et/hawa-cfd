@@ -1,0 +1,86 @@
+{
+  "slate": 3,
+  "name": "read_manifest",
+  "language": "python",
+  "intent": "Read and validate recording manifest.json, path traversal confinement, frame times, and positive spacing.",
+  "contract": "Set path = Path(manifest).resolve(). If path.stat().st_size > 16 * 1024 ** 2: raise ValueError('Recording manifest exceeds 16 MiB'). Load data = json.loads(path.read_text()). Check isinstance(data, dict) and isinstance(data.get('case'), dict) else ValueError('Recording requires case metadata'). Read frames = data.get('frames'); check isinstance(frames, list) and 1 <= len(frames) <= 1000 else ValueError('Recording requires 1..1000 frames'). Initialize previous = -float('inf'); loop entry in frames: verify dict + str file else ValueError('Recording frame requires a filename'); target = (path.parent / entry['file']).resolve(); if target.parent != path.parent: raise ValueError('Frame path must stay in the recording directory'); time = entry.get('time'); check isinstance(time, (int, float)) and not isinstance(time, bool) and np.isfinite(time) and time > previous else ValueError('Recording times must be finite and increase'); previous = time. Check dx = data['case'].get('physical_dx', data['case'].get('dx', 1.0)) finite positive else ValueError('Recording spacing must be finite and positive'). Return path, data, dx. Keep <= 26 lines, test_read_manifest <= 18 lines.",
+  "cases": [
+    {
+      "code": "import json, tempfile, pathlib, pytest\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'manifest.json'\n    p.write_text(json.dumps({'case': {'dx': 0.5}, 'frames': [{'file': 'frame-000000.npz', 'time': 0.0}]}))\n    _, d, dx = read_manifest(p)\n    assert dx == 0.5 and len(d['frames']) == 1\n    p.write_text(json.dumps({'case': {'dx': 0.5}, 'frames': [{'file': '../x.npz', 'time': 0.0}]}))\n    with pytest.raises(ValueError, match='stay in the recording directory'):\n        read_manifest(p)"
+    }
+  ],
+  "check": [
+    "def test_read_manifest():",
+    "    import tempfile",
+    "    import json",
+    "    import pathlib",
+    "    import pytest",
+    "    ",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        p = pathlib.Path(td) / 'manifest.json'",
+    "        p.write_text(json.dumps({'case': {'dx': 0.5}, 'frames': [{'file': 'frame-000000.npz', 'time': 0.0}]}))",
+    "        path, data, dx = read_manifest(p)",
+    "        assert dx == pytest.approx(0.5) and len(data['frames']) == 1",
+    "        ",
+    "        p.write_text(json.dumps({'case': {'dx': 0.5}, 'frames': [{'file': '../x.npz', 'time': 0.0}]}))",
+    "        with pytest.raises(ValueError, match='stay in the recording directory'):",
+    "            read_manifest(p)",
+    "        ",
+    "        p.write_text(json.dumps({'case': {'dx': 0.5}, 'frames': [{'file': 'frame.npz', 'time': 1.0}]}))",
+    "        path, data, dx = read_manifest(p)",
+    "        assert dx == pytest.approx(0.5)",
+    "        ",
+    "        p.write_text(json.dumps({'case': {'dx': -1.0}, 'frames': [{'file': 'frame.npz', 'time': 0.0}]}))",
+    "        with pytest.raises(ValueError, match='Recording spacing must be finite and positive'):",
+    "            read_manifest(p)"
+  ],
+  "verification": {
+    "nodeId": "hawa/recording/read_manifest",
+    "state": "passed",
+    "timestamp": 1795803153498,
+    "sourceHash": "sha256:02021d60214828a687fc003da1f0184418cad091af05db24052487e8e77e08ed",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "import json",
+    "from pathlib import Path",
+    "from typing import Any, Dict, Tuple",
+    "import numpy as np"
+  ],
+  "code": [
+    "def read_manifest(manifest: Any) -> Tuple[Path, Dict[str, Any], float]:",
+    "    path = Path(manifest).resolve()",
+    "    if path.stat().st_size > 16 * 1024 ** 2:",
+    "        raise ValueError('Recording manifest exceeds 16 MiB')",
+    "    data = json.loads(path.read_text())",
+    "    if not isinstance(data, dict) or not isinstance(data.get('case'), dict):",
+    "        raise ValueError('Recording requires case metadata')",
+    "    frames = data.get('frames')",
+    "    if not isinstance(frames, list) or not (1 <= len(frames) <= 1000):",
+    "        raise ValueError('Recording requires 1..1000 frames')",
+    "    previous = -float('inf')",
+    "    for entry in frames:",
+    "        if not isinstance(entry, dict) or 'file' not in entry or not isinstance(entry['file'], str):",
+    "            raise ValueError('Recording frame requires a filename')",
+    "        target = (path.parent / entry['file']).resolve()",
+    "        if target.parent != path.parent:",
+    "            raise ValueError('Frame path must stay in the recording directory')",
+    "        time = entry.get('time')",
+    "        if not isinstance(time, (int, float)) or isinstance(time, bool) or not np.isfinite(time) or time <= previous:",
+    "            raise ValueError('Recording times must be finite and increase')",
+    "        previous = time",
+    "    dx = data['case'].get('physical_dx', data['case'].get('dx', 1.0))",
+    "    if not isinstance(dx, (int, float)) or isinstance(dx, bool) or not np.isfinite(dx) or dx <= 0:",
+    "        raise ValueError('Recording spacing must be finite and positive')",
+    "    return path, data, float(dx)"
+  ]
+}

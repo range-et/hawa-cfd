@@ -1,0 +1,29 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "kind": "prelude",
+  "intent": "Constants and shared imports for BoundarySeries v2.",
+  "contract": "Expose SCHEMA and SERIES_MAX_BYTES.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "import copy",
+    "import hashlib",
+    "import itertools",
+    "import json",
+    "import math",
+    "from pathlib import Path",
+    "import zipfile",
+    "import numpy as np",
+    "import torch",
+    "from hawa.boundary_data import MAX_BYTES, digest, geometry, grid_key",
+    "from hawa.boundary_contracts import FACES"
+  ],
+  "uses": [],
+  "code": [
+    "SCHEMA = 'hawa-boundary-series-2'",
+    "SERIES_MAX_BYTES = 256 * 1024 ** 2"
+  ],
+  "order": 0
+}

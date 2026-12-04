@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "_epilogue_sample",
+  "language": "python",
+  "kind": "epilogue",
+  "intent": "Export public boundary_nodes and sample_arrays aliases.",
+  "contract": "Expose boundary_nodes = _boundary_nodes and sample_arrays = _sample_arrays.",
+  "context": [
+    "hawa/plugin/_boundary_nodes",
+    "hawa/plugin/_sample_arrays"
+  ],
+  "locked": true,
+  "imports": [],
+  "uses": [
+    "hawa/plugin/_boundary_nodes",
+    "hawa/plugin/_sample_arrays"
+  ],
+  "code": [
+    "boundary_nodes = _boundary_nodes",
+    "sample_arrays = _sample_arrays"
+  ],
+  "order": 29
+}

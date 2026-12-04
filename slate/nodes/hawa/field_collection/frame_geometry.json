@@ -1,0 +1,50 @@
+{
+  "slate": 3,
+  "name": "frame_geometry",
+  "language": "python",
+  "intent": "Convert a stored frame case specification into (origin, basis, dx) display geometry.",
+  "contract": "geometry is ALREADY in scope (do NOT import). MUST delegate directly: return geometry(dict(spec, dx=spec.get('physical_dx', spec.get('dx', 1.0)), spacing=spec.get('spacing', spec.get('dx', 1.0)))) (do NOT re-implement origin/basis/dx manually!). Note geometry scales origin by dx / spacing! Keep <= 4 lines. Put `import numpy as np` on line 1 inside test_frame_geometry(), pass {'physical_dx': 0.5, 'spacing': 1.0, 'origin': [1, 2, 3]}, and verify dx == 0.5 and np.allclose(o, [0.5, 1.0, 1.5]).",
+  "context": [
+    "hawa/field_collection/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\no, b, dx = frame_geometry({'physical_dx': 0.5, 'spacing': 1.0, 'origin': [1, 2, 3]})\nassert dx == 0.5 and np.allclose(o, [0.5, 1.0, 1.5]) and b.shape == (3, 3)"
+    }
+  ],
+  "check": [
+    "def test_frame_geometry():",
+    "    import numpy as np",
+    "    o, b, dx = frame_geometry({'physical_dx': 0.5, 'spacing': 1.0, 'origin': [1, 2, 3]})",
+    "    assert dx == pytest.approx(0.5)",
+    "    assert np.allclose(o, [0.5, 1.0, 1.5])",
+    "    assert b.shape == (3, 3)"
+  ],
+  "verification": {
+    "nodeId": "hawa/field_collection/frame_geometry",
+    "state": "passed",
+    "timestamp": 1795819418702,
+    "sourceHash": "sha256:1a9eacaaf80fbaf36e64875884b15d79398e9ac6cffcb8ed234482fa7eae04c5",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/field_collection/_prelude"
+  ],
+  "code": [
+    "def frame_geometry(spec: Dict[str, Any]) -> Tuple[np.ndarray, np.ndarray, float]:",
+    "    return geometry(dict(spec, dx=spec.get('physical_dx', spec.get('dx', 1.0)), spacing=spec.get('spacing', spec.get('dx', 1.0))))"
+  ]
+}

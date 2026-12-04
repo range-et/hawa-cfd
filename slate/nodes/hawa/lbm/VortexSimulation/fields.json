@@ -1,0 +1,48 @@
+{
+  "slate": 3,
+  "name": "fields",
+  "language": "python",
+  "classOwner": "hawa/lbm/VortexSimulation",
+  "intent": "Compute macroscopic density rho and velocity u from populations f.",
+  "contract": "Compute rho = self.f.sum(dim=0) and momentum = (self.f[:, None] * self.c[:, :, None, None]).sum(dim=0), return (rho, momentum / rho[None]). Note: VortexSimulation, Backend, VortexConfig are ALREADY in scope — NEVER import from slate.* inside fields() or test_fields(). In test_fields, import torch inside test.",
+  "cases": [
+    {
+      "code": "import torch\nsim = VortexSimulation(Backend(torch.device('cpu'), 'cpu'), VortexConfig(size=16))\nrho, u = sim.fields()\nassert tuple(rho.shape) == (16, 16) and tuple(u.shape) == (2, 16, 16)"
+    }
+  ],
+  "check": [
+    "def test_fields():",
+    "    import torch",
+    "    sim = VortexSimulation(Backend(torch.device('cpu'), 'cpu'), VortexConfig(size=16))",
+    "    rho, u = sim.fields()",
+    "    assert tuple(rho.shape) == (16, 16)",
+    "    assert tuple(u.shape) == (2, 16, 16)"
+  ],
+  "verification": {
+    "nodeId": "hawa/lbm/VortexSimulation/fields",
+    "state": "passed",
+    "timestamp": 1795779972820,
+    "sourceHash": "sha256:13f17f28ee9e15ad22e06e88f22c1bec8db82a55ee623467b4ca5ca12052aadd",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Tuple",
+    "import torch"
+  ],
+  "code": [
+    "def fields(self) -> Tuple[torch.Tensor, torch.Tensor]:",
+    "    rho = self.f.sum(dim=0)",
+    "    momentum = (self.f[:, None] * self.c[:, :, None, None]).sum(dim=0)",
+    "    u = momentum / rho[None]",
+    "    return rho, u"
+  ]
+}

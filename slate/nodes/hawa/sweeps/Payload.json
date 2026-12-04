@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "Payload",
+  "language": "python",
+  "kind": "class",
+  "intent": "Strict Pydantic base payload for sweep schemas.",
+  "contract": "Subclasses BaseModel with extra='forbid'.",
+  "context": [
+    "hawa/sweeps/_prelude"
+  ],
+  "locked": true,
+  "imports": [
+    "from pydantic import BaseModel, ConfigDict"
+  ],
+  "uses": [
+    "hawa/sweeps/_prelude"
+  ],
+  "code": [
+    "class Payload(BaseModel):",
+    "    model_config = ConfigDict(extra='forbid')"
+  ],
+  "order": 1
+}

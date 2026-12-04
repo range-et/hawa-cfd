@@ -1,0 +1,20 @@
+{
+  "slate": 3,
+  "name": "_epilogue_key",
+  "language": "python",
+  "kind": "epilogue",
+  "intent": "Export public case_key alias after _case_key is defined.",
+  "contract": "Expose case_key = _case_key.",
+  "context": [
+    "hawa/plugin/_case_key"
+  ],
+  "locked": true,
+  "imports": [],
+  "uses": [
+    "hawa/plugin/_case_key"
+  ],
+  "code": [
+    "case_key = _case_key"
+  ],
+  "order": 26
+}

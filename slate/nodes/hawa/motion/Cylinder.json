@@ -1,0 +1,31 @@
+{
+  "slate": 3,
+  "name": "Cylinder",
+  "language": "python",
+  "kind": "class",
+  "intent": "Cylinder moving-body geometry payload along local z axis.",
+  "contract": "Subclasses Payload with type='cylinder', center, radius, length.",
+  "context": [
+    "hawa/motion/_prelude",
+    "hawa/motion/Payload"
+  ],
+  "locked": true,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Literal",
+    "from pydantic import Field"
+  ],
+  "uses": [
+    "hawa/motion/_prelude",
+    "hawa/motion/Payload"
+  ],
+  "code": [
+    "class Cylinder(Payload):",
+    "    \"\"\"Cylinder along the body's local z axis.\"\"\"",
+    "    type: Literal['cylinder']",
+    "    center: Vector = Field(description='Centre, m')",
+    "    radius: Positive = Field(description='Radius, m')",
+    "    length: Positive = Field(description='Length, m')"
+  ],
+  "order": 5
+}

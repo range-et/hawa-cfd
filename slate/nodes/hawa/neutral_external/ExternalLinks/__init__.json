@@ -1,0 +1,78 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/neutral_external/ExternalLinks",
+  "intent": "Initialize ExternalLinks tensor indices and moment projections from solver and compiled link plan.",
+  "contract": "_init_link_geometry and _init_moment_projections are ALREADY defined as sibling methods on ExternalLinks. Set self.f = solver.flow; self.plan = plan; f = self.f; e = np.asarray(f.stencil.e); opposite = np.array([np.flatnonzero(np.all(e == -d, axis=1))[0] for d in e]); shape = tuple(f.resolution); self.faces = [dict(c, density_delta=float(f.units.convert_pressure_to_lu(c.get('pressure_pa', 0.0)) / f.stencil.cs ** 2)) for c in plan['conditions']]. Call bq, bi, ix, donor_indices = self._init_link_geometry(f, plan, e, opposite, shape); self._init_moment_projections(f, plan, e, shape, bq, bi, ix, donor_indices); self.report = dict(plan['report']). Keep <= 14 lines; test <= 18 lines.",
+  "context": [
+    "hawa/neutral_external/ExternalLinks/_init_link_geometry",
+    "hawa/neutral_external/ExternalLinks/_init_moment_projections"
+  ],
+  "cases": [
+    {
+      "code": "import types, lettuce as lt, numpy as np, torch\nst = lt.D3Q19()\nf = types.SimpleNamespace(context=types.SimpleNamespace(device=torch.device('cpu'), dtype=torch.float32, convert_to_tensor=lambda a: torch.tensor(a, dtype=torch.float32)), stencil=st, torch_stencil=types.SimpleNamespace(e=torch.tensor(st.e, dtype=torch.float32)), resolution=(4,4,4), solid=torch.zeros((4,4,4), dtype=torch.bool), spec={'dx': 1.0, 'neutral_precursor': {'reference_height_m': 2.0, 'roughness_length_m': 0.01}}, units=types.SimpleNamespace(convert_pressure_to_lu=lambda p: p, convert_velocity_to_lu=lambda u: u))\nplan = {'conditions': [{'type': 'open'}], 'links': [{'body': np.array([], int), 'external': np.array([0], int), 'owner': np.array([0])}] + [{'body': np.array([], int), 'external': np.array([], int), 'owner': np.array([], np.int8)} for _ in range(18)], 'wall_masks': [np.zeros((19,4,4), bool), np.zeros((19,4,4), bool)], 'report': {'method': 'shifted-links-v1'}}\nel = ExternalLinks(types.SimpleNamespace(flow=f), plan)\nassert el.report['method'] == 'shifted-links-v1'"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import types, lettuce as lt, numpy as np, torch",
+    "    st = lt.D3Q19()",
+    "    f = types.SimpleNamespace(",
+    "        context=types.SimpleNamespace(device=torch.device('cpu'), dtype=torch.float32, convert_to_tensor=lambda a: torch.tensor(a, dtype=torch.float32)),",
+    "        stencil=st,",
+    "        torch_stencil=types.SimpleNamespace(e=torch.tensor(st.e, dtype=torch.float32)),",
+    "        resolution=(4,4,4),",
+    "        solid=torch.zeros((4,4,4), dtype=torch.bool),",
+    "        spec={'dx': 1.0, 'neutral_precursor': {'reference_height_m': 2.0, 'roughness_length_m': 0.01}},",
+    "        units=types.SimpleNamespace(convert_pressure_to_lu=lambda p: p, convert_velocity_to_lu=lambda u: u)",
+    "    )",
+    "    plan = {",
+    "        'conditions': [{'type': 'open'}],",
+    "        'links': [{'body': np.array([], int), 'external': np.array([0], int), 'owner': np.array([0])}] +",
+    "                 [{'body': np.array([], int), 'external': np.array([], int), 'owner': np.array([], np.int8)} for _ in range(18)],",
+    "        'wall_masks': [np.zeros((19,4,4), bool), np.zeros((19,4,4), bool)],",
+    "        'report': {'method': 'shifted-links-v1'}",
+    "    }",
+    "    el = ExternalLinks(types.SimpleNamespace(flow=f), plan)",
+    "    assert el.report['method'] == 'shifted-links-v1'",
+    "    assert el.projection.shape == (1, 19, 4)",
+    "    assert el.moments.shape == (4, 19)"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral_external/ExternalLinks/__init__",
+    "state": "passed",
+    "timestamp": 1795821728440,
+    "sourceHash": "sha256:ba2845627e72635579af7d1444675d8baaaaf30110d88b73467ac84d808e0b58",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/neutral_external/ExternalLinks/_init_link_geometry",
+    "hawa/neutral_external/ExternalLinks/_init_moment_projections"
+  ],
+  "code": [
+    "def __init__(self, solver: Any, plan: Dict[str, Any]) -> None:",
+    "    f = self.f = solver.flow",
+    "    self.plan = plan",
+    "    e = np.asarray(f.stencil.e)",
+    "    opposite = np.array([np.flatnonzero(np.all(e == -d, axis=1))[0] for d in e])",
+    "    shape = tuple(f.resolution)",
+    "    self.faces = [dict(c, density_delta=float(f.units.convert_pressure_to_lu(c.get('pressure_pa', 0.0)) / f.stencil.cs ** 2)) for c in plan['conditions']]",
+    "    bq, bi, ix, donor_indices = self._init_link_geometry(f, plan, e, opposite, shape)",
+    "    self._init_moment_projections(f, plan, e, shape, bq, bi, ix, donor_indices)",
+    "    self.report = dict(plan['report'])"
+  ]
+}

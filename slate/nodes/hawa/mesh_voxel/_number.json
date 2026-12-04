@@ -1,0 +1,53 @@
+{
+  "slate": 3,
+  "name": "_number",
+  "language": "python",
+  "intent": "Validate a strict finite int/float (excluding bool) and optional positivity.",
+  "contract": "If type(value) not in (int, float) or not math.isfinite(value): raise ValueError(name + ' must be a finite number'). If positive and value <= 0: raise ValueError(name + ' must be positive'). Return float(value). Keep <= 8 lines; test__number <= 10 lines.",
+  "cases": [
+    {
+      "code": "import pytest\nassert _number(2, 'dx', True) == 2.0\nwith pytest.raises(ValueError, match='finite number'):\n    _number(True, 'dx')\nwith pytest.raises(ValueError, match='positive'):\n    _number(0, 'dx', True)"
+    }
+  ],
+  "check": [
+    "def test__number():",
+    "    assert _number(2, 'dx', True) == 2.0",
+    "    assert _number(3.5, 'dy') == pytest.approx(3.5)",
+    "    with pytest.raises(ValueError, match='finite number'):",
+    "        _number(True, 'dx')",
+    "    with pytest.raises(ValueError, match='finite number'):",
+    "        _number(float('inf'), 'dx')",
+    "    with pytest.raises(ValueError, match='positive'):",
+    "        _number(0, 'dx', True)",
+    "    with pytest.raises(ValueError, match='positive'):",
+    "        _number(-1, 'dx', True)"
+  ],
+  "verification": {
+    "nodeId": "hawa/mesh_voxel/_number",
+    "state": "passed",
+    "timestamp": 1795802256670,
+    "sourceHash": "sha256:95bff323aaa0b83b64e6f21a3da3c9ab04fd319dc40c76a711a8baacc52c20e4",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any"
+  ],
+  "code": [
+    "def _number(value: Any, name: str, positive: bool = False) -> float:",
+    "    if type(value) not in (int, float) or not math.isfinite(value):",
+    "        raise ValueError(name + ' must be a finite number')",
+    "    if positive and value <= 0:",
+    "        raise ValueError(name + ' must be positive')",
+    "    return float(value)"
+  ]
+}

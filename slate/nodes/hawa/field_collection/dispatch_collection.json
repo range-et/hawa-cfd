@@ -1,0 +1,81 @@
+{
+  "slate": 3,
+  "name": "dispatch_collection",
+  "language": "python",
+  "intent": "Dispatch multi-domain FieldCollection sample, plane, contours, trace, or isosurface action.",
+  "contract": "FieldCollection is ALREADY in scope (do NOT import). If checkpoint is None: checkpoint = lambda _n: None. Build view = FieldCollection(request['frames'], request.get('field', 'speed'), checkpoint); action = request['action']. If action in ('sample', 'plane', 'contours'): values, valid, velocity, owner = view.sample(request['points']); result = dict(values=values.tolist(), valid=valid.tolist(), velocity=velocity.tolist(), domain_index=owner.tolist()); if action != 'sample': result.update(view.plane(request['points'], request['shape'], request.get('levels', []))). Elseif action == 'trace': result = view.trace(request['seeds'], request.get('steps', 200), request.get('step', 0.4), request.get('direction', 1)). Elseif action == 'isosurface': result = view.isosurface(request['level'], request.get('stride', 1)). Else: raise ValueError('Multi-domain views support sample, plane, contours, trace and isosurface'). Return dict(result, **view.meta). Keep <= 16 lines. Inside test_dispatch_collection(), import numpy as np and `from hawa.fields import FRAMES, store`, clear FRAMES in try/finally, pass velocity=np.ones((3,4,4,4)) (so speed equals float(np.sqrt(3.0)), NOT 0.0!), and assert out['valid'] == [True] and np.isclose(out['values'][0], np.sqrt(3.0)) and out['domain_index'] == [0]. Keep test <= 14 lines.",
+  "context": [
+    "hawa/field_collection/FieldCollection"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\nfrom hawa.fields import FRAMES, store\nFRAMES.clear()\ntry:\n    spec = {'shape': [4, 4, 4], 'dx': 1.0, 'physical_dx': 1.0}\n    k = store({'velocity': np.ones((3,4,4,4)), 'pressure': np.zeros((4,4,4)), 'density': np.ones((4,4,4))}, {'case': spec, 'time': 1.0})['frame']\n    out = dispatch_collection({'action': 'sample', 'frames': [k], 'points': [[1.0, 1.0, 1.0]]})\n    assert out['valid'] == [True] and np.isclose(out['values'][0], np.sqrt(3.0)) and out['domain_index'] == [0]\nfinally:\n    FRAMES.clear()"
+    }
+  ],
+  "check": [
+    "def test_dispatch_collection():",
+    "    import numpy as np",
+    "    from hawa.fields import FRAMES, store",
+    "    FRAMES.clear()",
+    "    try:",
+    "        spec = {'shape': [4, 4, 4], 'dx': 1.0, 'physical_dx': 1.0}",
+    "        k = store({'velocity': np.ones((3,4,4,4)), 'pressure': np.zeros((4,4,4)), 'density': np.ones((4,4,4))}, {'case': spec, 'time': 1.0})['frame']",
+    "        out = dispatch_collection({'action': 'sample', 'frames': [k], 'points': [[1.0, 1.0, 1.0]]})",
+    "        assert out['valid'] == [True]",
+    "        assert np.isclose(out['values'][0], np.sqrt(3.0))",
+    "        assert out['domain_index'] == [0]",
+    "    finally:",
+    "        FRAMES.clear()"
+  ],
+  "verification": {
+    "nodeId": "hawa/field_collection/dispatch_collection",
+    "state": "passed",
+    "timestamp": 1795818534464,
+    "sourceHash": "sha256:88e30362dc1efae389734ec34f78e2583996d2a3156da33f12ec84cfa9911c0c",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/field_collection/FieldCollection"
+  ],
+  "code": [
+    "def dispatch_collection(request: Dict[str, Any], checkpoint: Any = None) -> Dict[str, Any]:",
+    "    if checkpoint is None:",
+    "        checkpoint = lambda _n: None",
+    "    view = FieldCollection(request['frames'], request.get('field', 'speed'), checkpoint)",
+    "    action = request['action']",
+    "    if action in ('sample', 'plane', 'contours'):",
+    "        values, valid, velocity, owner = view.sample(request['points'])",
+    "        result = dict(",
+    "            values=values.tolist(),",
+    "            valid=valid.tolist(),",
+    "            velocity=velocity.tolist(),",
+    "            domain_index=owner.tolist()",
+    "        )",
+    "        if action != 'sample':",
+    "            result.update(view.plane(request['points'], request['shape'], request.get('levels', [])))",
+    "    elif action == 'trace':",
+    "        result = view.trace(",
+    "            request['seeds'],",
+    "            request.get('steps', 200),",
+    "            request.get('step', 0.4),",
+    "            request.get('direction', 1)",
+    "        )",
+    "    elif action == 'isosurface':",
+    "        result = view.isosurface(request['level'], request.get('stride', 1))",
+    "    else:",
+    "        raise ValueError('Multi-domain views support sample, plane, contours, trace and isosurface')",
+    "    return dict(result, **view.meta)"
+  ]
+}

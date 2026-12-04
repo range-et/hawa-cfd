@@ -1,0 +1,56 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/stationary_study/StationaryStudyJob",
+  "intent": "Initialize StationaryStudyJob target count and frame/detail/progress/cleanup containers.",
+  "contract": "Call `super().__init__(request)`; set `self.target = len(request['operating_points'])`, `self.details = {}`, `self.frames = set()`, `self.progress = None`, `self.cleanup = None`. Keep <= 8 lines.",
+  "context": [
+    "hawa/stationary_study/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "j = StationaryStudyJob({'operating_points': [{'angle_deg': 0.0, 'speed_m_s': 1.0}]})\nassert j.target == 1 and j.frames == set() and j.cleanup is None"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    j = StationaryStudyJob({'operating_points': [{'angle_deg': 0.0, 'speed_m_s': 1.0}]})",
+    "    assert j.target == 1",
+    "    assert j.frames == set()",
+    "    assert j.cleanup is None",
+    "    assert j.details == {}",
+    "    assert j.progress is None"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_study/StationaryStudyJob/__init__",
+    "state": "passed",
+    "timestamp": 1796164278571,
+    "sourceHash": "sha256:f79720eab9a43d09c0a279eb1a58501c2cf539bcdb3f8c9ceb7604460bcf6651",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "uses": [
+    "hawa/stationary_study/_prelude"
+  ],
+  "code": [
+    "def __init__(self, request: Any) -> None:",
+    "    super().__init__(request)",
+    "    self.target = len(request['operating_points'])",
+    "    self.details = {}",
+    "    self.frames = set()",
+    "    self.progress = None",
+    "    self.cleanup = None"
+  ]
+}

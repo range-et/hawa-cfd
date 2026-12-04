@@ -1,0 +1,43 @@
+{
+  "slate": 3,
+  "name": "finite_result",
+  "language": "python",
+  "intent": "Round-trip structure through strict JSON (allow_nan=False) to reject NaN/Inf overflow.",
+  "contract": "Return `json.loads(json.dumps(value, allow_nan=False))`. Keep <= 6 lines; in test_finite_result import pytest inside test (<= 10 lines).",
+  "cases": [
+    {
+      "code": "import pytest\nassert finite_result({'a': 1.5}) == {'a': 1.5}\nwith pytest.raises(ValueError):\n    finite_result({'a': float('inf')})"
+    }
+  ],
+  "check": [
+    "def test_finite_result():",
+    "    import pytest",
+    "    assert finite_result({'a': 1.5}) == {'a': 1.5}",
+    "    with pytest.raises(ValueError):",
+    "        finite_result({'a': float('inf')})"
+  ],
+  "verification": {
+    "nodeId": "hawa/measurements/finite_result",
+    "state": "passed",
+    "timestamp": 1795801795336,
+    "sourceHash": "sha256:e4e04fe2336cc7342bfdc56e8d719091e9872881cf82ba8fa33ae42fe2876042",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "import json",
+    "from typing import Any"
+  ],
+  "code": [
+    "def finite_result(value: Any) -> Any:",
+    "    return json.loads(json.dumps(value, allow_nan=False))"
+  ]
+}

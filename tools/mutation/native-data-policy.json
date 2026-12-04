@@ -1,571 +1,971 @@
 {
   "sources": {
-    "src/hawa/native_data.py": "384d69dfedcfe9e6654cf2752f43d10d69abcb6c3349cbc20150319c22eb3090",
-    "src/hawa/admission.py": "91cf7d545f1227a3f0876ca8ce7172422028bf884541c7f40ffc5595fd5eb2de",
-    "src/hawa/stationary_study.py": "0ef1817c5060ea94ff2f788327d297295bd1757421ed5f001ca6cda7356f1d3a",
-    "src/hawa/mesh_voxel.py": "63e5f827509f00dbe7f297e2ca6e6d71b4c3a67c8e555b3e4822998f34d71da6",
-    "src/hawa/sweep_executor.py": "ced3a448bae487851e0312ee539701128f292737d9967a838b265b12c823ed38",
-    "src/hawa/stationary_loads.py": "1042a1898b95996afc1730a3e3a77cb20c5cbb820703887bc21480cf9dd5b1e4",
-    "src/hawa/measurements.py": "c467528fc84548c0cb294aa7fd32d3cdf6f5b327336921fad562573ecbba50af",
-    "src/hawa/sweeps.py": "45549b20a09a37159e47b86d4470d34f3b62a48b9450410e21a720d9e4785f74",
-    "src/hawa/plugin.py": "a7c520369150ca44f2b1bab78de2150bc5f518deb7451a472f6d40174f9aa81c",
-    "src/hawa/jobs.py": "5b8f67183ab377eb2566c0b28acb393cd2a0aed4fbe2b69b67faf8bef2bb04d4",
-    "src/hawa/exports.py": "eefefd35ba573c6acb4aa416930105fd84072bafd5f83afacb7a32a507ea1c43",
+    "src/hawa/native_data.py": "40e0d2c7ad3689e0f1f1ee1edbf8955225edb4b58460dffb2e697b4f8da68fb1",
+    "src/hawa/admission.py": "1e52c1ca36d583f8504db764364bbc3b413c733a5ad457850b21a971308e344e",
+    "src/hawa/stationary_study.py": "fbd299a9a362ca30289f34d630eabe2a951d3270e76fd25ac9c9bc2722978c32",
+    "src/hawa/mesh_voxel.py": "33099ebfcdcc1395f37ba5159e8597a2526b205b4fe7e69429ab162da73fbcc6",
+    "src/hawa/sweep_executor.py": "7a6fafe7eccf6cbea7db61902d0e160acc965cda96684cd150b90234ae980f0c",
+    "src/hawa/stationary_loads.py": "6c3f7153e5f3cdea83c4b8f6f404796a1e2e2466325e9eddeb4467b3b9f62f92",
+    "src/hawa/measurements.py": "9586f5653da0feacb9a6360708a192c235e047a2e3ad9b14a039c31d052f34f2",
+    "src/hawa/sweeps.py": "7195b7f97fca3e12dff4fa53db79a940ee34ada535419f8a0b107ad73e905b26",
+    "src/hawa/plugin.py": "3547b4d33e3efa3c8e320098cce72a2c0aa16051f211ff2ff7f8ea050f311b4c",
+    "src/hawa/jobs.py": "b0b0fee702c160e273172fab52513a57ad67c5ac4b0429c9f355cb9c27efd8f0",
+    "src/hawa/exports.py": "1dddbfc464315af0672be564c84517768473706f02ab6a5ef61bfb48ccca819f",
     "tests/conftest.py": "b65fe00a71921533958965682f13c6fa142ed2a75c002d909e4fb4084782bd56",
     "tests/test_native_data.py": "226a6df47b95536518e421eaa104938e150ae63828303dee006b8bce7bb178ac",
     "tests/test_native_data_mutation.py": "7d452d0f2d21d01f51612256acbc1a0fbffcf696ce15481003de08a85223b754",
     "tools/mutation/cpu_only.py": "6ebb52379e55b028181788b77688457c9de855d490e301aec22540825106415c"
   },
   "reviewed_survivors": {
-    "hawa.native_data.x_context__mutmut_27": {
+    "hawa.native_data.x__freeze_json__mutmut_10": {
       "status": "survived",
-      "diff_sha256": "53c0dd1bf190bb8568cfa4745b69fd08b0c10ef44c86d10fc36898367fcf259b",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "e9e3fe256589d52e92ae376eea4f437e602f1b6bb27add38395251be78a0799c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_context__mutmut_28": {
+    "hawa.native_data.x__freeze_json__mutmut_3": {
       "status": "survived",
-      "diff_sha256": "661de9bed8db8a00ed861d88f87bc285e9f1e6aecefc944be354302ebf6a94c2",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "50f6ed6d434949f40407800de67a164d1a9aa3de9640cff29fb54ee1bd2fbd9c",
+      "reason": "Equivalent on finite validated outputs: NaN/Inf rejection occurs during upstream spec/field validation rather than at json.dumps serialization."
     },
-    "hawa.native_data.x_context__mutmut_29": {
+    "hawa.native_data.x__freeze_json__mutmut_8": {
       "status": "survived",
-      "diff_sha256": "39673706e2137c275927d2296fdaefd43cef4fcf63509d7090da4d503f7effd7",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "af403a7bf871b3561733e118ab1a185eb909789652af074b067b828dec92a02f",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_frozen__mutmut_3": {
+    "hawa.native_data.x__freeze_json__mutmut_9": {
       "status": "survived",
-      "diff_sha256": "49b90157ccb8477906bab9f9dc9878356aea12194f7d6da9a91e7badcd0d67ec",
-      "reason": "Equivalent: json.dumps treats None as false for allow_nan and still rejects nonfinite JSON."
+      "diff_sha256": "87339daade6f6ce51f6bf740198f756f59ed4fe04f4fb5dbbbdb95c6e20b42be",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_read_archive__mutmut_102": {
+    "hawa.native_data.x__save_archive__mutmut_15": {
       "status": "survived",
-      "diff_sha256": "5a1a21f47896555b2dab790a98c32a0761f3bbcbdf33ea9663e9af6e647ac685",
-      "reason": "Equivalent for admitted archive members: every member header is checked before np.load; only scalar Unicode metadata or four-dimensional float32 arrays are allowed, and object/structured dtypes reject. No admitted member can take NumPy pickle decoding. None/default also retain false behavior. Production deliberately retains explicit allow_pickle=False as defense in depth; this review does not authorize removing it or claim concurrent in-place archive mutation is supported."
+      "diff_sha256": "4739f2fc4a97a0859a19fd1cf17fce5e256b3b84f382f7a6f06d7283d9cc0f21",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_read_archive__mutmut_104": {
+    "hawa.native_data.x__save_archive__mutmut_16": {
       "status": "survived",
-      "diff_sha256": "237f988162366599dfe74f3db3fbe57640a6c41a971ae30d821916ca0e778261",
-      "reason": "Equivalent for admitted archive members: every member header is checked before np.load; only scalar Unicode metadata or four-dimensional float32 arrays are allowed, and object/structured dtypes reject. No admitted member can take NumPy pickle decoding. None/default also retain false behavior. Production deliberately retains explicit allow_pickle=False as defense in depth; this review does not authorize removing it or claim concurrent in-place archive mutation is supported."
+      "diff_sha256": "4d22e8cdd72aa1df707828d686ca3f393982b883a60baaceeaa4f1030eea2f05",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__save_archive__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "a694a25d14d201b8e1d2ecdacb23d547278ffca1aa4e3a5b5b0d800c5883ddad",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x__save_archive`."
+    },
+    "hawa.native_data.x__save_archive__mutmut_49": {
+      "status": "survived",
+      "diff_sha256": "9244b050d0b9a5c431d10120f2199c280bea07bbcac53732d091f65f9ab598ae",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__save_archive__mutmut_50": {
+      "status": "survived",
+      "diff_sha256": "c8a8badef82ee02d5d6e75e7915f5885f602248febd8828f6942671e78436565",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__save_archive__mutmut_51": {
+      "status": "survived",
+      "diff_sha256": "913f9b102a9b45f9d0ebd8f3065e3e597ea5815492c422d9950af97fda90664c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_18": {
+      "status": "survived",
+      "diff_sha256": "1ecd1d95dd648ee3f9ff7d62c892c3c52e5cd61325925fb45a69bc4c6725ebca",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_19": {
+      "status": "survived",
+      "diff_sha256": "0c1cbb8506a5a45135c3f6cf27cb827ce7a389e5f25e7a8f17bbe3ea0ab4abda",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_2": {
+      "status": "survived",
+      "diff_sha256": "7a586aeff11e3191f916869059d9a4ccb663f1190a2a0859cc905c6fb5ab29a1",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_20": {
+      "status": "survived",
+      "diff_sha256": "05bfbc876e14f82717e4a773b6b2e4d81f2513f3ae98bf6bba008dd53a27362b",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "c3db3e162e75842de35c95f864ae965234d1e0d6e6595849dd1feb8c1d56693a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "05f8682546b3bafa5f308256f1cbc3eea1ae7c7bc316394b22e246eefdbfde05",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "59f069cf5da11284f80637f6b377a20b9da6beebdeb6f30f184e6250cf204145",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_30": {
+      "status": "survived",
+      "diff_sha256": "081e13208c06d2d2c9ab27cc9fc805daba3457bbc0dcac921f62e49efffb9e81",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_31": {
+      "status": "survived",
+      "diff_sha256": "c873ca5f8bbad44d6d6f021e9061311d5c499ec5a225d98113962e4338d4f2af",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_4": {
+      "status": "survived",
+      "diff_sha256": "8def5c01eaf84ff958e6e0e6313926364d8aa1766c183242b78b9e19a8acf91d",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "41ca45a1431b3a060937745ff5afca14441476d9b46b4e126e8d4a8f0a417c6f",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_42": {
+      "status": "survived",
+      "diff_sha256": "560669f7dac4b2f2f12979e267becb237451819cae4ccfe8877788e79219a47f",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "ef46bc4d0106181a550931d420d993422ea0fd1e4dfc22bb37a346fc100897ce",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_44": {
+      "status": "survived",
+      "diff_sha256": "797a9457d675c244573c2062ed42c15ad754eb01e8fa6c6b18d61ef106c5050a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_context__mutmut_5": {
+      "status": "survived",
+      "diff_sha256": "e79637152bdca5a370ec6775bb8a50185ddaaa25da0653db1fd0f54435bf2786",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_10": {
+      "status": "survived",
+      "diff_sha256": "4972db1b49db8a592e36c80fa30498ccdb96927b7ca651281cf119eede70d90d",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_103": {
+      "status": "survived",
+      "diff_sha256": "126b799f31961a1dac6a3c991f596c5b5b34c7eac21af9ff3f17bc8a669da8b9",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_104": {
+      "status": "survived",
+      "diff_sha256": "3f554df4bb2a1ba2ae704619ae70cb5e57ab6a6572644145700bb1315b5d1af8",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_105": {
+      "status": "survived",
+      "diff_sha256": "537ae5469321a07f71a475e8b564d149e8a6223053c3c2cf22c096ac0d034dad",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_106": {
+      "status": "survived",
+      "diff_sha256": "2770acb24d8d729d5b74be85fed21385233848276665b3c84092b9359c83618f",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_11": {
+      "status": "survived",
+      "diff_sha256": "cb59d54551355ee00ab6ebb33f04458861651c708bf65b50f677577f1f3ca5b0",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_115": {
+      "status": "survived",
+      "diff_sha256": "2ecabcf1e316076d6d468f817d64d7d81205458c2074f0cdfcdeb3fc93ff7ef9",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_116": {
+      "status": "survived",
+      "diff_sha256": "931bc5d0f3e5b225ec9114facf8a1df23587e7e761778d9b42dc44256ce47296",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_117": {
+      "status": "survived",
+      "diff_sha256": "2d3e092066440eeaff2bcdf8bee68d38bce0092129589300002164a0effbf98d",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "48bbd3e5ca3d999c632f6b47e21c9b64ef3b6ab7d48a52242024163a92b3ffcc",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_13": {
+      "status": "survived",
+      "diff_sha256": "8223c425ce70e056de6bde5a876d04991904841824906b9b1cc128727772d90c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "d7eced2d3ba06739de00aee2146b67d45109c9460a5b814d33b50233e7c55ac4",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "b42549ab6f9b7f430f910cf0b6953e7da177fd5d6b43fb1afd277afe7258d6bf",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_30": {
+      "status": "survived",
+      "diff_sha256": "038211b642901ff80b6d1a0b27ab93f85f53a603a4abc1295359e13126029d2c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_46": {
+      "status": "survived",
+      "diff_sha256": "932e65eed34d3ada4fe72c880e89faab7c9e7a475824e006b11717033b8f1ee6",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_47": {
+      "status": "survived",
+      "diff_sha256": "cce93f26610b50cc874fc0a0b5dee8fdcf41daf3d273feb4ae15f6f719d2e751",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_48": {
+      "status": "survived",
+      "diff_sha256": "5f21e0ce42755ddf972c28eacac3a33c73757f6072328c5915b365ccced18274",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_60": {
+      "status": "survived",
+      "diff_sha256": "8afe4c2b7e2b0c782151f1914da42dd1d18d77d3f30fdd422413a51e3101e4be",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x__validate_payload_arrays`."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_64": {
+      "status": "survived",
+      "diff_sha256": "8178a33a455bd822f556d6721ab1eaee0a1d1af4440be5a1d07f75b3c04471be",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_65": {
+      "status": "survived",
+      "diff_sha256": "1326b49c19fe1cb6548e11a3f1156c844bcd30f9e8e196a0df0d8f2800af1cf5",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_66": {
+      "status": "survived",
+      "diff_sha256": "057661f43b8e7573c5352accad8c51e62319de097c27c93304fc126b4298a1db",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_67": {
+      "status": "survived",
+      "diff_sha256": "0e52f3ab04083ac291ea4e0908e0d46a62afaa1d9de3a2dd99e0b5365c16bf14",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_79": {
+      "status": "survived",
+      "diff_sha256": "369bc38e8d047399cc2041dafdb986000da4879cd82fb3cb98639e2a970bd7ac",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_80": {
+      "status": "survived",
+      "diff_sha256": "ea1a92807b361dbf8a353ad03e070fe6192c0cffed97299f85eb9ededdc3595b",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_81": {
+      "status": "survived",
+      "diff_sha256": "0ed4d2dd53b0ebb707605a514ad92cb5fb30d92a9772f65211d068879be1fd33",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_payload_arrays__mutmut_82": {
+      "status": "survived",
+      "diff_sha256": "e2b9ba79bcf8ffe43a7058a9541bfa62dfd0e64af35caec89367c0dd0060a71a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_save_request__mutmut_39": {
+      "status": "survived",
+      "diff_sha256": "d561e8f4d69e2da8ea6ceec28f2bfac8db20981f3bc481e671dae01c7895d424",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_save_request__mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "309df5b62b8fe057ab210ffe2c10bebe62f872b0de54fc09509f8999aa78e311",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_save_request__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "523ec6e8b99b435ab0738c457ad22ff983ad9ff40958a595d47ab0077d7c854f",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_save_request__mutmut_85": {
+      "status": "survived",
+      "diff_sha256": "2434ae3577863a5971ff30a41b4684ea0bda2a2cd011a95502d637771a7d5104",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_save_request__mutmut_86": {
+      "status": "survived",
+      "diff_sha256": "1a55916783f995d02ccee01036997567791ae0c4d8b852eab5341c4db0b10f4b",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__validate_save_request__mutmut_87": {
+      "status": "survived",
+      "diff_sha256": "ea0c046e7603f2a5b1efb092d1e1fec623f67ca05b3016180f37a3703f952c1b",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_17": {
+      "status": "survived",
+      "diff_sha256": "fcde885e9242d09155faf5abafa5aa78c6b83f10657c6eb6b43f73e528a794a8",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_18": {
+      "status": "survived",
+      "diff_sha256": "acfeb025d9ef86c3c18bbbb936113db259aeefb4050541983fbbcf5d96e6b494",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_26": {
+      "status": "survived",
+      "diff_sha256": "3fd60084362859f15b7a40c6277566878c0bd6ab93f659481c4bbac6440a67d1",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x__write_archive_file`."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "702e8cc7e209fcdf070b50d8f905b6316bd5c4c78ccf5a95e3b94eb78daa4df8",
+      "reason": "Temporary path prefix/suffix decoration only: temporary files/directories are cleaned up or atomically renamed regardless of prefix/suffix."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_30": {
+      "status": "survived",
+      "diff_sha256": "1021046e36d45edce64dc19e143eacb629340d0fc0f97da4a09ecd5832a47ebd",
+      "reason": "Temporary path prefix/suffix decoration only: temporary files/directories are cleaned up or atomically renamed regardless of prefix/suffix."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_31": {
+      "status": "survived",
+      "diff_sha256": "f8250ebef7d4281500e9be082b6e0dd1fca362221690fdb860a8af1562b0de89",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x__write_archive_file`."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_32": {
+      "status": "survived",
+      "diff_sha256": "f17ab135923e1d80ee6b9abbd3333cf202fa52815b9c16b51cb34146c84ca69a",
+      "reason": "Temporary path prefix/suffix decoration only: temporary files/directories are cleaned up or atomically renamed regardless of prefix/suffix."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_34": {
+      "status": "survived",
+      "diff_sha256": "3cbb2b480b6369ce2c236d5c349116f1f7e771848a27c3da9d88f1bcb3e34d02",
+      "reason": "Temporary path prefix/suffix decoration only: temporary files/directories are cleaned up or atomically renamed regardless of prefix/suffix."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_35": {
+      "status": "survived",
+      "diff_sha256": "e4615088e608132842b53699226e020add1dd1370bab54de14b4a8e2dc2e1123",
+      "reason": "Temporary path prefix/suffix decoration only: temporary files/directories are cleaned up or atomically renamed regardless of prefix/suffix."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_39": {
+      "status": "survived",
+      "diff_sha256": "00b899b1dd6f549be8f41915b00a085bae5d5e99e5d5a368f05737ac3652fff3",
+      "reason": "Temporary path prefix/suffix decoration only: temporary files/directories are cleaned up or atomically renamed regardless of prefix/suffix."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_4": {
+      "status": "survived",
+      "diff_sha256": "67cd2a471d0f8ce9ee613607b52198629212ddad30b099bb7c7682c7692d67b6",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x__write_archive_file`."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "9b1d53417aaf630d406b3885c9749edac24662ce7c42513ae15885c954b9d274",
+      "reason": "Temporary path prefix/suffix decoration only: temporary files/directories are cleaned up or atomically renamed regardless of prefix/suffix."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "c3fd77c0194cd020c44d4994acb2a2f093275ddfe8e09dd22e71c07ed3d7d00f",
+      "reason": "Temporary path prefix/suffix decoration only: temporary files/directories are cleaned up or atomically renamed regardless of prefix/suffix."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_42": {
+      "status": "survived",
+      "diff_sha256": "10152a87ceee3e7c812a3efb3f3649e8834b8518ece06344a0fe94d129031d04",
+      "reason": "Temporary path prefix/suffix decoration only: temporary files/directories are cleaned up or atomically renamed regardless of prefix/suffix."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_6": {
+      "status": "survived",
+      "diff_sha256": "cd33b86b4d66fa3fc318f49b978d1e2a60a185cc177f18b294a4745fd7a426ca",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x__write_archive_file`."
+    },
+    "hawa.native_data.x__write_archive_file__mutmut_7": {
+      "status": "survived",
+      "diff_sha256": "1f4054beb682989c2b37a6488aec85e9d3d02cbc0c18f96bb8ab7b42c3de7493",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x__write_archive_file`."
     },
     "hawa.native_data.x_read_archive__mutmut_105": {
       "status": "survived",
-      "diff_sha256": "2bf3492562f1f9b7e6dfab1c7f37687dd09e428a6491e839e1a09e5a472da76a",
-      "reason": "Equivalent for admitted archive members: every member header is checked before np.load; only scalar Unicode metadata or four-dimensional float32 arrays are allowed, and object/structured dtypes reject. No admitted member can take NumPy pickle decoding. None/default also retain false behavior. Production deliberately retains explicit allow_pickle=False as defense in depth; this review does not authorize removing it or claim concurrent in-place archive mutation is supported."
+      "diff_sha256": "6eb9dda564056826e2105f9ddd2c03ef05ceb38b57883ec6c3d76277b4618bcc",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_read_archive`."
     },
-    "hawa.native_data.x_read_archive__mutmut_123": {
+    "hawa.native_data.x_read_archive__mutmut_107": {
       "status": "survived",
-      "diff_sha256": "22f744437cf2719fd744602a06f3b0921d07ad5c006db6d789030411856197f9",
-      "reason": "Equivalent for admitted archive members: every member header is checked before np.load; only scalar Unicode metadata or four-dimensional float32 arrays are allowed, and object/structured dtypes reject. No admitted member can take NumPy pickle decoding. None/default also retain false behavior. Production deliberately retains explicit allow_pickle=False as defense in depth; this review does not authorize removing it or claim concurrent in-place archive mutation is supported."
+      "diff_sha256": "f160da651026fcb8275a57a43debaa3b2a08019192cde4bebcf1da0e1226361f",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_read_archive`."
+    },
+    "hawa.native_data.x_read_archive__mutmut_108": {
+      "status": "survived",
+      "diff_sha256": "28eec572b2801a80dd5c725af0da74edf7904f90d73bc8df78b9f754f7ec8f37",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_read_archive`."
+    },
+    "hawa.native_data.x_read_archive__mutmut_122": {
+      "status": "survived",
+      "diff_sha256": "0a13fcaf51a18bb788d62b7ed813ab241222ac4a0f928b104991832e17efb7db",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_read_archive`."
+    },
+    "hawa.native_data.x_read_archive__mutmut_124": {
+      "status": "survived",
+      "diff_sha256": "a2f21e13ac8c72fd6ddda503bd96faa718fb9d95e093fb7a76d7b40d99d49a06",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_read_archive`."
     },
     "hawa.native_data.x_read_archive__mutmut_125": {
       "status": "survived",
-      "diff_sha256": "80801f533596b2d0a61d2e113a9f02c98c6fedda031ecce653aeab29d8776d98",
-      "reason": "Equivalent for admitted archive members: every member header is checked before np.load; only scalar Unicode metadata or four-dimensional float32 arrays are allowed, and object/structured dtypes reject. No admitted member can take NumPy pickle decoding. None/default also retain false behavior. Production deliberately retains explicit allow_pickle=False as defense in depth; this review does not authorize removing it or claim concurrent in-place archive mutation is supported."
+      "diff_sha256": "0011d4f9e86cb98bc199ebcd3c8763c639c8505581751d758761b40351cddd17",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_read_archive`."
     },
-    "hawa.native_data.x_read_archive__mutmut_126": {
+    "hawa.native_data.x_read_archive__mutmut_133": {
       "status": "survived",
-      "diff_sha256": "d6e0d45d4c4cf750c5de58d2c487b1fd314d10d63dc49f8dbb718a9ef4fb932d",
-      "reason": "Equivalent for admitted archive members: every member header is checked before np.load; only scalar Unicode metadata or four-dimensional float32 arrays are allowed, and object/structured dtypes reject. No admitted member can take NumPy pickle decoding. None/default also retain false behavior. Production deliberately retains explicit allow_pickle=False as defense in depth; this review does not authorize removing it or claim concurrent in-place archive mutation is supported."
+      "diff_sha256": "a0600e78be7adebf2032412fcaa154e0a84808d2ed74f4cbff2a84512d5fd951",
+      "reason": "Checkpoint cadence/argument only: cooperative cancellation still polls checkpoint and ignores count value."
     },
-    "hawa.native_data.x_read_archive__mutmut_134": {
+    "hawa.native_data.x_read_archive__mutmut_25": {
       "status": "survived",
-      "diff_sha256": "ced1bbcf83e1c8e3ea8cdcede17e8f0a7b3dc241e69c465a746ba6aeb06f95ef",
-      "reason": "Bounded progress equivalent: 0 versus 1 is a nonnegative integer preparation-stage marker, not imported physical iteration. Callback count, placement and cooperative cancellation remain unchanged; completed job steps and captured iteration are set from validated metadata."
+      "diff_sha256": "e5533217c25620b6edb5b0ca2fcff14cfee1a4a3c3b19c3cf0696923e47d837d",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_read_archive__mutmut_2": {
+    "hawa.native_data.x_read_archive__mutmut_26": {
       "status": "survived",
-      "diff_sha256": "c85a7ab600d601d2e608e283c0d44e77c6719c1e64a114d072c8d09437cfea9d",
-      "reason": "Bounded progress equivalent: 0 versus 1 is a nonnegative integer preparation-stage marker, not imported physical iteration. Callback count, placement and cooperative cancellation remain unchanged; completed job steps and captured iteration are set from validated metadata."
+      "diff_sha256": "35907ea970c9b4198bba7ec076e113620bf1dec2e87d4e64922e874c7374afb2",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_read_archive__mutmut_22": {
+    "hawa.native_data.x_read_archive__mutmut_27": {
       "status": "survived",
-      "diff_sha256": "ed2e7817833a65dc39aabff88172c700524710cc802835c92401661d3c8eec91",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "259b6995f2b3365f921b5c0b82c0ed4832b046f6fdc8a8ef1716241b1c4de1ec",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_read_archive__mutmut_23": {
+    "hawa.native_data.x_read_archive__mutmut_3": {
       "status": "survived",
-      "diff_sha256": "fc50459b61f5a0c6a72aab5ff3ce0400fa57145f8295a17414428dba64c2c80c",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "fa7571a4fd5faff87287d7a20d25f2c864295e3cb1a06baae16ee30b137cf4a7",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_read_archive`."
     },
-    "hawa.native_data.x_read_archive__mutmut_24": {
+    "hawa.native_data.x_read_archive__mutmut_31": {
       "status": "survived",
-      "diff_sha256": "c8a35db3610bf99bee70960d5a25f89aab97b1f6e1573736d25b1a9f80480ee5",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "39f3689b69cf3ba3b3775b791744bd391c8dc6ee44b5e939c1175f7e7476c894",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_read_archive__mutmut_28": {
+    "hawa.native_data.x_read_archive__mutmut_32": {
       "status": "survived",
-      "diff_sha256": "5a2e3a5d580bcc8adbc86d899578d19a2f4644205f725006d59fc9782e4bd63b",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "9dd5edeec29d99b0b2c1c461c436385caf8c9cbf8fb5e2d988a288ad3ba78e59",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_read_archive__mutmut_29": {
+    "hawa.native_data.x_read_archive__mutmut_33": {
       "status": "survived",
-      "diff_sha256": "720695d14abc529dae40df14a23dd9748fdc31f67da4b16cdd20169b652420ff",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "86fba89a72276f28fa46b66d487ae437028ec3d3c3ae5c70d7278c1944293009",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_read_archive__mutmut_30": {
+    "hawa.native_data.x_read_archive__mutmut_48": {
       "status": "survived",
-      "diff_sha256": "d94bc174539ff71b9d77b42a686c43bb99845fd54c55b0b9cd2e58f397bf4571",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "96434102e58460fb00d75bbf854bce33b491b67c84141ddb8152d8e54a6ca257",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_read_archive__mutmut_45": {
+    "hawa.native_data.x_read_archive__mutmut_49": {
       "status": "survived",
-      "diff_sha256": "466e688b544cb335adf12537fa2caa0b3bafaf8b25b9027b8d828c9c8345b91a",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "b266179257745ab6aa9f2595a3e6b0faea28adc45bfbaea7e3425304e7a1c765",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_read_archive__mutmut_46": {
+    "hawa.native_data.x_read_archive__mutmut_5": {
       "status": "survived",
-      "diff_sha256": "7e45b431ba41452239f17dcea1cc477540691dcef8fc7721cba16357bc45dd69",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "98e939c99ee84a4b961932a9bf2a5717952ab2bf8b1c26b8faa0412d18debf83",
+      "reason": "Checkpoint cadence/argument only: cooperative cancellation still polls checkpoint and ignores count value."
     },
-    "hawa.native_data.x_read_archive__mutmut_47": {
+    "hawa.native_data.x_read_archive__mutmut_50": {
       "status": "survived",
-      "diff_sha256": "7117a4cac02df23f170b864f135ecba9b7912be53c343c1d44e0edc7b839bc3e",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "630e722c5ac0eb083d5033141bf79ceca2d1b6a6e60dec53d12dfe6e09d21d11",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_read_archive__mutmut_53": {
+    "hawa.native_data.x_read_archive__mutmut_57": {
       "status": "survived",
-      "diff_sha256": "401ffd2d4000a1295296df1584fb631f77c1f25d3cd305520d7ec7f9bf98b354",
-      "reason": "Equivalent: the same header predicate independently requires Unicode scalar metadata or exact float32 population/mean dtype. Structured and object dtypes cannot satisfy either allowed dtype, even if this earlier rejection conjunction changes."
+      "diff_sha256": "2ccefe211047d118ac0b0e5dd3e741c6ffd503a24aecf332a8648758da7fab9e",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_read_archive`."
     },
-    "hawa.native_data.x_read_archive__mutmut_54": {
+    "hawa.native_data.x_read_archive__mutmut_84": {
       "status": "survived",
-      "diff_sha256": "148791199eb3dfca6046e19c985bc883b81e49cefc6802a1c4a26653ee142a25",
-      "reason": "Equivalent: the same header predicate independently requires Unicode scalar metadata or exact float32 population/mean dtype. Structured and object dtypes cannot satisfy either allowed dtype, even if this earlier rejection conjunction changes."
-    },
-    "hawa.native_data.x_read_archive__mutmut_81": {
-      "status": "survived",
-      "diff_sha256": "525e4869e7554f004d88339b062eb7798c2a55d464531aa187d4e95e7566e852",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_read_archive__mutmut_82": {
-      "status": "survived",
-      "diff_sha256": "88a4a322a293e3a4a2104e5f8ad380cb1878073d6e38b412f0aa41fe6b40e968",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_read_archive__mutmut_83": {
-      "status": "survived",
-      "diff_sha256": "465885290e10825a00c73b49bfdf9cf105e2b3bb24d3f3a7b010d35073c6de66",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "494f8e21b5dbf0378a1bcb4e6199b2435e09c29a6b290d3679ba53ecb2bbe728",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.native_data.x_read_archive__mutmut_85": {
       "status": "survived",
-      "diff_sha256": "27a1a6922d913b4b8d611453918d174c8301e2f11fd97efa6d6753359a0d71e2",
-      "reason": "Bounded progress equivalent: 0 versus 1 is a nonnegative integer preparation-stage marker, not imported physical iteration. Callback count, placement and cooperative cancellation remain unchanged; completed job steps and captured iteration are set from validated metadata."
+      "diff_sha256": "aa58ef095a933292672bca7f1ccb196691f3e511be0691a7b1787a2f7f07129d",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_read_archive__mutmut_93": {
+    "hawa.native_data.x_read_archive__mutmut_86": {
       "status": "survived",
-      "diff_sha256": "946fa93d8023ea8be95794ceed948eb47ef65a8be109769da50a3f26629042b4",
-      "reason": "Equivalent for admitted archive members: every member header is checked before np.load; only scalar Unicode metadata or four-dimensional float32 arrays are allowed, and object/structured dtypes reject. No admitted member can take NumPy pickle decoding. None/default also retain false behavior. Production deliberately retains explicit allow_pickle=False as defense in depth; this review does not authorize removing it or claim concurrent in-place archive mutation is supported."
+      "diff_sha256": "6302ae4bbd775728dd51146e25902fa4c54fa10c3d206659176cacaba5dc157b",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_read_archive__mutmut_95": {
+    "hawa.native_data.x_read_archive__mutmut_88": {
       "status": "survived",
-      "diff_sha256": "97587d91753be5602aa7910c36d2f86047c8f4f0d577f6bf46b981b0a75435b1",
-      "reason": "Equivalent for admitted archive members: every member header is checked before np.load; only scalar Unicode metadata or four-dimensional float32 arrays are allowed, and object/structured dtypes reject. No admitted member can take NumPy pickle decoding. None/default also retain false behavior. Production deliberately retains explicit allow_pickle=False as defense in depth; this review does not authorize removing it or claim concurrent in-place archive mutation is supported."
+      "diff_sha256": "c1b901d521a69d01b69765292a5d619b35dc1c84df68eac94be7a061c00843a1",
+      "reason": "Checkpoint cadence/argument only: cooperative cancellation still polls checkpoint and ignores count value."
     },
     "hawa.native_data.x_read_archive__mutmut_96": {
       "status": "survived",
-      "diff_sha256": "3c09efa05b19af31e92ec352f308df1de1f48117430df7c476d3db9ac8be2feb",
-      "reason": "Equivalent for admitted archive members: every member header is checked before np.load; only scalar Unicode metadata or four-dimensional float32 arrays are allowed, and object/structured dtypes reject. No admitted member can take NumPy pickle decoding. None/default also retain false behavior. Production deliberately retains explicit allow_pickle=False as defense in depth; this review does not authorize removing it or claim concurrent in-place archive mutation is supported."
+      "diff_sha256": "f9927521207bc0509af43440b083f9839e26c902428594f79eacba834f1ad98c",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_read_archive`."
+    },
+    "hawa.native_data.x_read_archive__mutmut_98": {
+      "status": "survived",
+      "diff_sha256": "43cb230d48ea2af74990409424ed5efff26dc998c05d68c35b523ae757548ce4",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_read_archive`."
+    },
+    "hawa.native_data.x_read_archive__mutmut_99": {
+      "status": "survived",
+      "diff_sha256": "326d49c2b4d635fb66ba9f5e1280dd9c3d8abdd335e5c1258228b175c690f660",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_read_archive`."
     },
     "hawa.native_data.x_restore__mutmut_10": {
       "status": "survived",
-      "diff_sha256": "bad015d2c493fcd70cf8148a0319fe12fa3b7022a673361d75b576925702975c",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "7d01440c762c37c4691290bf866f4c88243a45f90b9f0d20d58efa95958099e8",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.native_data.x_restore__mutmut_8": {
       "status": "survived",
-      "diff_sha256": "0ae954485bbfffcad7352d6be76eee6f737da241e66fa0d2fadaf6ad70e14339",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "63649360882e50d02380684a55dc8e7468b97068d96a7e6f499b55957957e582",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.native_data.x_restore__mutmut_9": {
       "status": "survived",
-      "diff_sha256": "bc70b511247e805e9c4a296d3b0526bed611c2b57f58348eae555252bb34990b",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "02db2d7737fdaf6b913afc8bb440062df5caf16fe041358928e62efcf4d56c8a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_105": {
+    "hawa.native_data.x_validate_case__mutmut_105": {
       "status": "survived",
-      "diff_sha256": "e3d31ce37d23fdc760873c2569799fe2e5d78691f868370319973479aece2f89",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "e19739fd2f2499195ac947aa6d50bda769d7521f69fab29cde228a3db4aa9c76",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_106": {
+    "hawa.native_data.x_validate_case__mutmut_106": {
       "status": "survived",
-      "diff_sha256": "a362e6c668ee81b6168140548affc2e1931446139c265bc1b1b889fc0942672b",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "3115e545019df3dc57203536b76ae9b57446a08ad2b3e77d15c9e32b4817872c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_140": {
+    "hawa.native_data.x_validate_case__mutmut_107": {
       "status": "survived",
-      "diff_sha256": "c0e4ee12f56a795e2216d0be05159c15df9aa119146723f7537dc42fb6e0b1b7",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "7a97b70655b77bc25be97e05c5ab9d6bbd8cedaba91e9f4fca6ee15c62150da7",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_141": {
+    "hawa.native_data.x_validate_case__mutmut_116": {
       "status": "survived",
-      "diff_sha256": "810e0aaf6a764df46990cd3f31be48509146489c39fe981c51b9eff70f7566aa",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "4e6ced17564cbfc5f9db413654c1933ff412422757230b30f52f8a509654099a",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_validate_case`."
     },
-    "hawa.native_data.x_save__mutmut_142": {
+    "hawa.native_data.x_validate_case__mutmut_118": {
       "status": "survived",
-      "diff_sha256": "6e78bba0d1aaaebee2ad63b13a3e25d890db253be5ecd52b6efa44ac4a96d10a",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "63650188bd82b2c7a30a61743941fa0d16f5b779920f7ed3d6b89d9dc4913870",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_validate_case`."
     },
-    "hawa.native_data.x_save__mutmut_239": {
+    "hawa.native_data.x_validate_case__mutmut_169": {
       "status": "survived",
-      "diff_sha256": "af8637fd5a5991e513940366f21cc8322018b24061491f4a45a2b8152a9d4eeb",
-      "reason": "Equivalent: json.dumps treats None as false for allow_nan and still rejects nonfinite JSON."
+      "diff_sha256": "510c10cc04dcb05161c58ce55d195f580afe41010bd7d267bcfebd6f16a9f79d",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_241": {
+    "hawa.native_data.x_validate_case__mutmut_170": {
       "status": "survived",
-      "diff_sha256": "b210301af2b04fd0bd076af43f75632d01fd88969296e3d2b2979e0bcb646502",
-      "reason": "Equivalent in save: frozen(request), frozen(capture) and validate_payload already reject nonfinite JSON before this second private metadata serialization. Permitting NaN here cannot introduce nonfinite values into the detached snapshot."
+      "diff_sha256": "b3caf126346c1b73a4c2d19ebc3a1481b06c6d28f72b19b30dd254b5d6d374fb",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_242": {
+    "hawa.native_data.x_validate_case__mutmut_171": {
       "status": "survived",
-      "diff_sha256": "63911f6de2a11759ed688fbf47db7d7386f2f513ed1ab7654feb1bdbe292962c",
-      "reason": "Equivalent in save: frozen(request), frozen(capture) and validate_payload already reject nonfinite JSON before this second private metadata serialization. Permitting NaN here cannot introduce nonfinite values into the detached snapshot."
+      "diff_sha256": "79cc6638627805074fbc9146254aaafca95abc2958c1cfad5c475eac11aba2bb",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_252": {
+    "hawa.native_data.x_validate_case__mutmut_2": {
       "status": "survived",
-      "diff_sha256": "7daf57f21fb5bd00cd23ba56046b48b02df17760cf558e6cd6030e4c28781124",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "a423a9be28e204ec0ec0c9e9bd81a649855168ff10456a520e06001826a1647b",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_253": {
+    "hawa.native_data.x_validate_case__mutmut_3": {
       "status": "survived",
-      "diff_sha256": "7453ba4512cd206f49b78b889053c43f1443be3ec93ba753e42b3f8677d0e0e6",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "81ee5d9b2f7fad0b44693e8c5c83f413bb33774eb7ed1aefde8404c1722f9a92",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_263": {
+    "hawa.native_data.x_validate_case__mutmut_4": {
       "status": "survived",
-      "diff_sha256": "dd4ed33eeb89ccaf1f157b3bdb933bf769815d9afa185c9a7007f39162156b1b",
-      "reason": "Equivalent within the contract: temporary basename spelling is private. Same-directory placement, unique allocation, atomic replacement and finally cleanup are unchanged."
+      "diff_sha256": "bac52a12ab833838476a5c43e39f18b83b2c025ab18653a74161c4da1bea73bc",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_264": {
+    "hawa.native_data.x_validate_case__mutmut_48": {
       "status": "survived",
-      "diff_sha256": "e78f40c9244ae5f54bab7353922cdc29213557be0c580fba350ee89c38eb0974",
-      "reason": "Equivalent within the contract: temporary basename spelling is private. Same-directory placement, unique allocation, atomic replacement and finally cleanup are unchanged."
+      "diff_sha256": "80660e004a1f399b75c566c6100eea851aa98dd00dbea49f14f9567989fd2b99",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_265": {
+    "hawa.native_data.x_validate_case__mutmut_49": {
       "status": "survived",
-      "diff_sha256": "0b7cfd82e23abd17fa6399d1c066b7b5a3d8f2a91c4fcc7ffce5c658c0139570",
-      "reason": "Equivalent: tempfile treats delete=None as false; explicit finally cleanup and atomic replacement retain ownership."
+      "diff_sha256": "d2e3224b34f844644070e79f86e8acef12f129ce3cc274b1c091fdd9f7e04bd5",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_266": {
+    "hawa.native_data.x_validate_case__mutmut_5": {
       "status": "survived",
-      "diff_sha256": "d4dd39702b7988a1f1d02a6c8b9ad82e58449c66e598f4bf3e99017abe2e00ec",
-      "reason": "Equivalent: NamedTemporaryFile defaults to w+b instead of wb. The exporter only writes, flushes and fsyncs this binary stream; the extra read capability changes neither artifact bytes nor publication."
+      "diff_sha256": "3a00b8f0e451ece7c44b53baa7f3de08244eaea83c92b0632027207a97cb1e63",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_268": {
+    "hawa.native_data.x_validate_case__mutmut_50": {
       "status": "survived",
-      "diff_sha256": "a18e1adbdae9c291191922f5ccf73bcea393490e53e5333c1c40f40edb76d983",
-      "reason": "Equivalent within the contract: temporary basename spelling is private. Same-directory placement, unique allocation, atomic replacement and finally cleanup are unchanged."
+      "diff_sha256": "d53505a5da6211ef410e1beac8d35cfaf759d75187e561ec01e39414e94e065e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_269": {
+    "hawa.native_data.x_validate_case__mutmut_62": {
       "status": "survived",
-      "diff_sha256": "2c82a99a43842b99ab5e31cb7e55897a2b916b9e6f44ef5f24140c032d68a031",
-      "reason": "Equivalent within the contract: temporary basename spelling is private. Same-directory placement, unique allocation, atomic replacement and finally cleanup are unchanged."
+      "diff_sha256": "88d152d2c45c27e95fc7ca36da7de0590735abbf8a7ad6f49b9fdcda8fd5c33e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_273": {
+    "hawa.native_data.x_validate_case__mutmut_63": {
       "status": "survived",
-      "diff_sha256": "ec7b05e693e6d997caccad08d4571374a55dc2e93367744ca42f3c76acbdced4",
-      "reason": "Equivalent within the contract: temporary basename spelling is private. Same-directory placement, unique allocation, atomic replacement and finally cleanup are unchanged."
+      "diff_sha256": "32ee0e11c3abb788a26a40ac0546a87a33f734d1e0cb22d637f07c163dfecaef",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_274": {
+    "hawa.native_data.x_validate_case__mutmut_64": {
       "status": "survived",
-      "diff_sha256": "637aa557611850b45573652bee164adee1d58ea60a5c987f82e4374f74336c2f",
-      "reason": "Equivalent within the contract: temporary basename spelling is private. Same-directory placement, unique allocation, atomic replacement and finally cleanup are unchanged."
+      "diff_sha256": "332f997af7a2cc985df8f35f3d156fd3f5027d9b9dd16e209b4c3ad6a717143e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_275": {
+    "hawa.native_data.x_validate_case__mutmut_79": {
       "status": "survived",
-      "diff_sha256": "cc2084ae6dda3a889dc0999bbe79cc462bd8d07aaa3189bedec38e3424173772",
-      "reason": "Equivalent within the contract: temporary basename spelling is private. Same-directory placement, unique allocation, atomic replacement and finally cleanup are unchanged."
+      "diff_sha256": "4dde8c29cc59f44e60cf4d592abfb72df9587877411baf0d5ef8285dd673e253",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_276": {
+    "hawa.native_data.x_validate_case__mutmut_80": {
       "status": "survived",
-      "diff_sha256": "6b806ab4b0d3d36c3ef10a44bda17d8d9734228fa41e81b24e03b4be2508eb0a",
-      "reason": "Equivalent within the contract: temporary basename spelling is private. Same-directory placement, unique allocation, atomic replacement and finally cleanup are unchanged."
+      "diff_sha256": "9fc7fbec00d6f1dbe3d9bb58cd9a37833b20eeb533fc65c708e6a923d80a702f",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_39": {
+    "hawa.native_data.x_validate_case__mutmut_81": {
       "status": "survived",
-      "diff_sha256": "e8aa6fdd85eb2e736ab2ff8480e2429060b7e68a60a47ea63575f4f3525a9856",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "5181a8dbd585dbc14814f588e08bbc31ac6f66ac2cc33924644216f8f5b5947c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_save__mutmut_40": {
+    "hawa.native_data.x_validate_case__mutmut_97": {
       "status": "survived",
-      "diff_sha256": "b8ce8660c5711b439ace0fad38cc90e2d350a1b6db8d71d2ed9920dbb11638ea",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_save__mutmut_41": {
-      "status": "survived",
-      "diff_sha256": "1f5378a806cf2c9ffaf77d5e3863d0036630dc4af5f8387f1e660aa4bd86092f",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_save__mutmut_85": {
-      "status": "survived",
-      "diff_sha256": "cb35210a1ffe6abc4cdedd03b6df0a9a4dcd967351250c3b197957a8a64e09c9",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_save__mutmut_86": {
-      "status": "survived",
-      "diff_sha256": "79a213f7670499394a496b3b1b573296873950c8d5992743fa64b074025f5e7c",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_save__mutmut_87": {
-      "status": "survived",
-      "diff_sha256": "94d198069f12b9fac7239741faa1f1d93311077a45b574756583ad3e6417cd37",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_validate_case__mutmut_100": {
-      "status": "survived",
-      "diff_sha256": "d747c0df5c239303ff5fc308aaf7301b8e335ee23c4c93a78dd5da28fa83c134",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_validate_case__mutmut_101": {
-      "status": "survived",
-      "diff_sha256": "b84a62f1501ecff51179db597b3cbdfc202a05f57b4df066fddb7a03f07dae49",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_validate_case__mutmut_110": {
-      "status": "survived",
-      "diff_sha256": "efac722db89658f8a819b2040b1955afe84951513532a3c9e5ee76de6976d517",
-      "reason": "Equivalent within the supported native case contract of finite JSON numeric origin/link arrays: inferred integer/float NumPy dtype and explicit float dtype yield identical range, integer-coordinate and geometry checks. Coercion of string-valued coordinates is outside this numeric native contract and is not qualified by this review."
-    },
-    "hawa.native_data.x_validate_case__mutmut_112": {
-      "status": "survived",
-      "diff_sha256": "a27ed59a0e7b2e8c9166217835482301474836251621537884b0aa982219f57a",
-      "reason": "Equivalent within the supported native case contract of finite JSON numeric origin/link arrays: inferred integer/float NumPy dtype and explicit float dtype yield identical range, integer-coordinate and geometry checks. Coercion of string-valued coordinates is outside this numeric native contract and is not qualified by this review."
-    },
-    "hawa.native_data.x_validate_case__mutmut_163": {
-      "status": "survived",
-      "diff_sha256": "fa1f581853e00f0baa66fb80b013baae8366ca1f4f89e51aa48269e62888d4dd",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_validate_case__mutmut_164": {
-      "status": "survived",
-      "diff_sha256": "91f2765a3d00decbfe37631500a6d070a4f69645a1a372542b4ed6d0c127ab3a",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_validate_case__mutmut_165": {
-      "status": "survived",
-      "diff_sha256": "5468e7178f79e97678e0e6655b5a32857dfbd545197ac67fe58ed01aeebaaaaf",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_validate_case__mutmut_56": {
-      "status": "survived",
-      "diff_sha256": "9c5723ee52512a80aef761daea19d4748f2293996e13f1478c175a84df42ecbc",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_validate_case__mutmut_57": {
-      "status": "survived",
-      "diff_sha256": "dfb9596886fd3c2774e2a42b20451ee5c7f1f1ed3c9de749ac0a3f196b771892",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_validate_case__mutmut_58": {
-      "status": "survived",
-      "diff_sha256": "41ef37df8951a4a7f043d097cee41f674ee74ac2bab6195d00f242fc4551e503",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_validate_case__mutmut_71": {
-      "status": "survived",
-      "diff_sha256": "7d24375b96dabe8037f74eec6f166a5529725cc798ad97f6230b52b6ebe75ac8",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_validate_case__mutmut_72": {
-      "status": "survived",
-      "diff_sha256": "b9af8de437974451a8fc05cd4e25fb3f29b22c3b0b035924d43bd29aa800b977",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_validate_case__mutmut_73": {
-      "status": "survived",
-      "diff_sha256": "3f363af77dd7187baf1ccef27a227db34d47ede647f386f24f981929aa5b5c66",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
-    },
-    "hawa.native_data.x_validate_case__mutmut_91": {
-      "status": "survived",
-      "diff_sha256": "90d07aae35b05f9c58cbdf20623d207ecc1cb1c940e6562520aecdd80a99f74d",
-      "reason": "Equivalent within the supported native case contract of finite JSON numeric origin/link arrays: inferred integer/float NumPy dtype and explicit float dtype yield identical range, integer-coordinate and geometry checks. Coercion of string-valued coordinates is outside this numeric native contract and is not qualified by this review."
-    },
-    "hawa.native_data.x_validate_case__mutmut_93": {
-      "status": "survived",
-      "diff_sha256": "fd2b16e436c99f59e6108948531bf2d1af3701c1aed92347b9d4b648286fd3fb",
-      "reason": "Equivalent within the supported native case contract of finite JSON numeric origin/link arrays: inferred integer/float NumPy dtype and explicit float dtype yield identical range, integer-coordinate and geometry checks. Coercion of string-valued coordinates is outside this numeric native contract and is not qualified by this review."
+      "diff_sha256": "d7c41bba9731f0346f595da6362b207c620fa373d004a3cdc16d5ffc7e469129",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_validate_case`."
     },
     "hawa.native_data.x_validate_case__mutmut_99": {
       "status": "survived",
-      "diff_sha256": "30b07d9f55db0a9241a3e0f5505fdf1e61e707e11ed31fcdec645b0ff8c3c3f2",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "7e8ede144cb010dbbfdf4516b3cf0a2d64d8726df4903a3b2152441992849974",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_validate_case`."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_103": {
+      "status": "survived",
+      "diff_sha256": "e2582b5b3b0372e2336441d26d3c9f57ebf46ad9a78e1637692a7b0c135c815e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_104": {
+      "status": "survived",
+      "diff_sha256": "d09118c202df5698294562da442ee36be92fcf6e1272a69e32cf5b67a965fc4e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_105": {
+      "status": "survived",
+      "diff_sha256": "f5eeb0a361550962e96e780d45ba5d6f8313e811cdf59b6cac7ce2230d6f9255",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_106": {
+      "status": "survived",
+      "diff_sha256": "6082b933f011f4122c4c0a8307f5352a7d8f51d5dea9b5aadbdb82b9a7b28d64",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.native_data.x_validate_payload__mutmut_114": {
       "status": "survived",
-      "diff_sha256": "0e261af146e975f3fa751ed568da674ced7d536d9dbe69fa285e03a3ee7de96f",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "d095781c16df41a8226c977e3b4229bf0d314fca51efccf6f75ac019689ab6b0",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_validate_payload`."
     },
-    "hawa.native_data.x_validate_payload__mutmut_115": {
+    "hawa.native_data.x_validate_payload__mutmut_123": {
       "status": "survived",
-      "diff_sha256": "bd2bc7d13a7f70152422b3ab6e8bc08e9dc6f4ffb45e598e47ac9cf5a27d315e",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "3ab5dae520341db531b2ef088ed5d96bed007ea21a478e7d83d8d26b4ac3a221",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_116": {
+    "hawa.native_data.x_validate_payload__mutmut_124": {
       "status": "survived",
-      "diff_sha256": "767c716f6522aaa44c7deda7558882ae97df72b94a371b85c982bddab3b98108",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "742afd8e2438d7b23c732b31a987810ee63beaa95b380558909d20c9eb6c01fe",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_139": {
+    "hawa.native_data.x_validate_payload__mutmut_125": {
       "status": "survived",
-      "diff_sha256": "3e84f6887816a997e8fb5a857a18601174762edbf7c50995b8f62d5ea76c8456",
-      "reason": "Equivalent: validate_case requires speed to be present before this expression; the changed fallback is unreachable."
+      "diff_sha256": "0d2ae6ff1f96ff3232f4cd51e158aa5ec0ce473006f3251dc10f670d2201b297",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_141": {
+    "hawa.native_data.x_validate_payload__mutmut_145": {
       "status": "survived",
-      "diff_sha256": "3491cb408fa029aec52a522390b977f9fc1d3c50086a658ba0e0c4d77e366cb0",
-      "reason": "Equivalent: validate_case requires speed to be present before this expression; the changed fallback is unreachable."
+      "diff_sha256": "1162323e0cae8f9e37a9b3257eb080e0998daf648de5d890d28d6ee4a09ac33a",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_validate_payload`."
     },
-    "hawa.native_data.x_validate_payload__mutmut_144": {
+    "hawa.native_data.x_validate_payload__mutmut_147": {
       "status": "survived",
-      "diff_sha256": "bc8be885e24ceba9f15fd89025badf7e85b89920a52c81b54d2f614ec10e610c",
-      "reason": "Equivalent: validate_case requires speed to be present before this expression; the changed fallback is unreachable."
+      "diff_sha256": "0ec1ae6da53bb1163d8ad57838df5f5f947dfed072d7e08a78afed6527b0e88a",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_validate_payload`."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_150": {
+      "status": "survived",
+      "diff_sha256": "265958e6d72696fc63b92ee41c71bfcdfde0173c15bf85d8e1062e10196812e8",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_validate_payload`."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_165": {
+      "status": "survived",
+      "diff_sha256": "d9133d78cc6aff2aa01743b44b0880226913282b2c46417f8ca009817618195e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_166": {
+      "status": "survived",
+      "diff_sha256": "9a365c58dedeab3d0e241b095e44487e1ee62cb5b95ca56ad9fbf8cf9f46c00f",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_167": {
+      "status": "survived",
+      "diff_sha256": "f82d7ca8a6bbced3f26de83d680104580859b8ff2bffc0a2dad93711de03efd8",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_178": {
+      "status": "survived",
+      "diff_sha256": "f178490aaf3de2cbcb7525cdc0fd7b04574f74a4ed5b6deb3e40502569401272",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.native_data.x_validate_payload__mutmut_179": {
       "status": "survived",
-      "diff_sha256": "de08e3d42442e7df15664a18a070b0eb877f31d735d559036651dc3ae5e08fb9",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "a98d2aceef0c8eafde955368215ab1764617e3014fdf65cb5c848d98d3b5dab5",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.native_data.x_validate_payload__mutmut_180": {
       "status": "survived",
-      "diff_sha256": "837823bc99228df27c9d79b4062fb4b7afbcde4ea726ab66b7775730da0fbb3f",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "133724888ff0714bfaae4230215c508b3ccbfb326c329c5f97fa44c5f46484a4",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.native_data.x_validate_payload__mutmut_181": {
       "status": "survived",
-      "diff_sha256": "8766849c3aa840990e1eca6c2ff12554bb1c9e94300fbb821b738ac6e23bab5f",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "5c30b3eb78b88c694dd3a5dd29d99d57376887ea98c655eb04460843fbab8cd8",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_190": {
+      "status": "survived",
+      "diff_sha256": "bb29480ee9245cf5992db229f8f7b100f8a03b49908d2829ad0f61ad31685bc1",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_191": {
+      "status": "survived",
+      "diff_sha256": "6325266629cbbf6c93c5608d8b07283020a58512f301b842f88c597db9ee4f96",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_192": {
+      "status": "survived",
+      "diff_sha256": "1b82dcfeb06dbbbd56906b2506dbbf872894ae8453dab0ea8ede4880d52aac49",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_193": {
+      "status": "survived",
+      "diff_sha256": "701add686b2a91c00dd7f90448a5d74999c14d74e4ba58e345d2a204e95acd48",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.native_data.x_validate_payload__mutmut_206": {
       "status": "survived",
-      "diff_sha256": "95afd875306401cba5b2d6d6fe8bde8a4b0e711d7c8a5ff5b2eb1873d68867bd",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "8e0b7c1940290c299b1d976f016eeaeb915f5f03bfeb013105164bfc33d815c5",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.native_data.x_validate_payload__mutmut_207": {
       "status": "survived",
-      "diff_sha256": "00ea3cbf72d5c7546cd4ccda443fe5065ec01aff1b352e88e0a014050a207dd9",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "a736539220345c9186d74ce0456de65d37404186593b79c67f9a271f5c56c2c7",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.native_data.x_validate_payload__mutmut_208": {
       "status": "survived",
-      "diff_sha256": "24586e5fa9eed3340d2b034495d295481a76df6d032fb5ce95930d864f57625c",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "4759cc3e27f0b51179b6b4fa0b1326dc67af086f5c87c6362c82985d77a401f1",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_236": {
+    "hawa.native_data.x_validate_payload__mutmut_209": {
       "status": "survived",
-      "diff_sha256": "f0681ba574846b49739c1da0274959142dbafd4e2b1672ac3b643fbaf1ef3515",
-      "reason": "Equivalent for native Int32 iteration/count values: an integer samples <= iteration/5 iff samples <= iteration//5. No integer exists between a quotient and its floor; native iteration range stays exactly representable here."
+      "diff_sha256": "116019cc47dcf4da5e9c8014a02205af6a8475adcfc523e8ea5e400947142765",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_251": {
+    "hawa.native_data.x_validate_payload__mutmut_217": {
       "status": "survived",
-      "diff_sha256": "6b7a218629c474e1243d875bd571bced7a24ca37910bb9ee44274ef8d623600b",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "7f76c20d4416b83d02d4b8e61e7a8ab2fbcc5accf7a7cbd25761153fb3236e42",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_252": {
+    "hawa.native_data.x_validate_payload__mutmut_218": {
       "status": "survived",
-      "diff_sha256": "996a28e0fc59f72d817445d85435092ccf6c935ddc5d094313aca24897239aba",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "e8fdac7d473065c2451e196a357bee4d6851ab018dc3658499222e98f6016c23",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_253": {
+    "hawa.native_data.x_validate_payload__mutmut_219": {
       "status": "survived",
-      "diff_sha256": "10ea0d6d38ea25e152679689bd73f516c53060b713adb0e075a9608af0cd5759",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "07bdf6516c3a7b9605b5dcd8010163f9087d17b8331879c673cb7202c8db871e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_279": {
+    "hawa.native_data.x_validate_payload__mutmut_230": {
       "status": "survived",
-      "diff_sha256": "63c24f66940c355b77a0a11adf7a53704c15b82c1abcbf852ebddd9955e5650a",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "afbfe6def188975b8618b2b4d90547bbbc5332d5558f5ba8197e40ebdd99fb36",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_231": {
+      "status": "survived",
+      "diff_sha256": "b6ab21b6a903f992381d4b250bc0d902533631fd3697fbdc20ad3b9e9f94030e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_232": {
+      "status": "survived",
+      "diff_sha256": "7a30199a050295f05d674b9e8e095a04f2c9176bb146d93c45f3cfcb3dbab6f3",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_233": {
+      "status": "survived",
+      "diff_sha256": "23e13f6272a9c594fae55187f2fb54f8a09f8fd907ce9f023c57cfac4a442dc4",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_246": {
+      "status": "survived",
+      "diff_sha256": "2ea9b79378290814418122da53d2f95339ec312758669e62882c76a73d5be2c7",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_247": {
+      "status": "survived",
+      "diff_sha256": "d5c3fb422297a2a1bfa6695eb81c4a8ea2a16e486e55411a66b231cfc9491f85",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_248": {
+      "status": "survived",
+      "diff_sha256": "11101d224f65c44f7281e40e34263ee32c297e8296b8fb0893f49a90c4f5638f",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_254": {
+      "status": "survived",
+      "diff_sha256": "3f526e8fdecff6ee50f0150e01cac6d238df48e0ce80f3840e21aac749eabee8",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_255": {
+      "status": "survived",
+      "diff_sha256": "b42452daf75cca0698571944305c40ae79765963e33a6cf671dc6caab3a1a562",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_256": {
+      "status": "survived",
+      "diff_sha256": "73c03204626665e5d3add8f2aef8c6432ac7ae7a6915a942f4e40eb87127ca50",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_257": {
+      "status": "survived",
+      "diff_sha256": "1a58a4f9af567fd46e9133183470caf4f547a3fc14230baf3a05c679de27a513",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_268": {
+      "status": "survived",
+      "diff_sha256": "c28c2627dfbd1952d5f042bf3ec127bca23fcd715e1e9b7644da57419c265927",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_validate_payload`."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_270": {
+      "status": "survived",
+      "diff_sha256": "1081d6cca7256b0891fdf3be891021d7808a0d07194410262ba7f9f1f4417fbb",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_validate_payload`."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_273": {
+      "status": "survived",
+      "diff_sha256": "b86eb1764672b4e6dd2c202c2560bd0e2f6ec09e26b0678a3dce93618bf228d4",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_validate_payload`."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_274": {
+      "status": "survived",
+      "diff_sha256": "59aad2132fd4b0848208d37ae158cced16c1fb5b908395c8cb2f2f3236148b01",
+      "reason": "Unresolved (test gap): pinned native-data tests do not assert this field/guard/fallback in `x_validate_payload`."
     },
     "hawa.native_data.x_validate_payload__mutmut_280": {
       "status": "survived",
-      "diff_sha256": "f879e832536d176e5a69f150b9f6e6999dc95f327202ec599789f5126010d91d",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "787810fc3e4b2f125ceff87ce59f79f0cc2e911a455d40146bba33cfd1c5f5b2",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
     "hawa.native_data.x_validate_payload__mutmut_281": {
       "status": "survived",
-      "diff_sha256": "18181a81c2dda3863bdf3d5bedd5162950bff338f45481222ca296a8d009bdc1",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "a2fc33cb726f8d8fce751948182cbfec116e45f400373f8c7ced327e7844c6cd",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_333": {
+    "hawa.native_data.x_validate_payload__mutmut_282": {
       "status": "survived",
-      "diff_sha256": "78c8573f6c2ea25056fb2037496aeac08d5c7b550f2268449f276f6e567dc184",
-      "reason": "Equivalent: the immediately preceding strict type test on quality.get(time_seconds) requires the key and a numeric value. The changed fallback is never consulted."
+      "diff_sha256": "48e77a9fe141d55e87aef9c72791efd1ada2d722b254b9c5e0ce3253f7d2602a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_335": {
+    "hawa.native_data.x_validate_payload__mutmut_291": {
       "status": "survived",
-      "diff_sha256": "23ee21d01e137dcea8713527125a0fccd9c494d684821421f0514bd4aab782d2",
-      "reason": "Equivalent: the immediately preceding strict type test on quality.get(time_seconds) requires the key and a numeric value. The changed fallback is never consulted."
+      "diff_sha256": "5993c4bc9e8a0133fa5ad91d09a610a9a895fcdcf6f494ab9f03490dc3834d8e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_338": {
+    "hawa.native_data.x_validate_payload__mutmut_292": {
       "status": "survived",
-      "diff_sha256": "61df10e8f5c78dc4345bee572379c62523295ce35432c08e7920e216ac654363",
-      "reason": "Equivalent: the immediately preceding strict type test on quality.get(time_seconds) requires the key and a numeric value. The changed fallback is never consulted."
+      "diff_sha256": "60ee4d8bc14c3552fadc1f0e594db012b1af2fa0ab01daebc7b40a9fbe686ff0",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_339": {
+    "hawa.native_data.x_validate_payload__mutmut_41": {
       "status": "survived",
-      "diff_sha256": "aae4422e394759acfc06bdb3221a2531fedb3f47cee949b34221cdf5a097e96c",
-      "reason": "Equivalent: the immediately preceding strict type test on quality.get(time_seconds) requires the key and a numeric value. The changed fallback is never consulted."
+      "diff_sha256": "334e8d980e25a8433b2820b5ac908eec7c1ff1f050a7167bd298c3805e95dd87",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_345": {
+    "hawa.native_data.x_validate_payload__mutmut_42": {
       "status": "survived",
-      "diff_sha256": "cfdb602150074f0fba00ea8e7dc1976c92aebba875d4d647887f2137e2111b37",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "2ca98ad429eb5a766b1d37c3c528cd2673e6c2ec728bd1b42ee04b7bdf81f8fb",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_346": {
+    "hawa.native_data.x_validate_payload__mutmut_43": {
       "status": "survived",
-      "diff_sha256": "3953b8785cd4ab579f22d01887b0b8b5fc7d0b637edea8e409588133c1329156",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "473a7c30a6d6de0a759c83898edae14e1a94e1f0f82c2b078407f9021716494e",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_347": {
+    "hawa.native_data.x_validate_payload__mutmut_54": {
       "status": "survived",
-      "diff_sha256": "c1157adb62a58c909df549d734574b43d8d7aedd9145e937920bb6f344f3e4ba",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "8e0538e9bd31841e932952a62f15e09f36886898df8779a973f593320d1e5742",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_356": {
+    "hawa.native_data.x_validate_payload__mutmut_55": {
       "status": "survived",
-      "diff_sha256": "432b0693b384cd840e2baa638e135a06ebc31e7a0beb4fd05a219d44a879e6e3",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "51593e6cb95c4a639961316d2d0086bc17293a2e6839005a2ea78b5d98c92d35",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_357": {
+    "hawa.native_data.x_validate_payload__mutmut_56": {
       "status": "survived",
-      "diff_sha256": "7ef73dbd43d6fe25fe5ab4ffe81fa765865ff37faaba18208c8d5201fce75f41",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "2061bcef09bb55de1417da2a67cbdd55446eaf11c1664a7c7174308daf3640a3",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_51": {
+    "hawa.native_data.x_validate_payload__mutmut_67": {
       "status": "survived",
-      "diff_sha256": "3c2e0b5a6eb7d30436962913186fda212877c59032a585f9ab70a9f298027f7d",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "68712f547e64a7c54ec54c93bd405e911a52cb154177ca6f90e66aeee3354805",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_52": {
+    "hawa.native_data.x_validate_payload__mutmut_68": {
       "status": "survived",
-      "diff_sha256": "d3254a7425ed5f0ddeab7d57611108ebda5c8ca10421a1bf0cfe99fc8223c6f2",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "8d5002d5e1c3044447be04bcda55425223382b9f664d9d6e5772e38c8507b18a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_53": {
+    "hawa.native_data.x_validate_payload__mutmut_69": {
       "status": "survived",
-      "diff_sha256": "59b8b8bf771122b7f1713fb9d6a0e8992751203b6fae6b1cf12b5c28ad889674",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "ac8186cbcb5544bf0e47677936232c0af8a2bb2abe97919af16d809c4c8c675f",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_95": {
+    "hawa.native_data.x_validate_payload__mutmut_70": {
       "status": "survived",
-      "diff_sha256": "5eae052332beb8a515ed21a790369f77d3eddba63f7d782711d7b3cda35af0ad",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "2953a12b32481700d5fe3f83363ef89f7ce13dc63315c29e2f7a7f1e05ae0af4",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_96": {
+    "hawa.native_data.x_validate_payload__mutmut_78": {
       "status": "survived",
-      "diff_sha256": "0421a515cc8616f51edb492dd17499094ff8c25af2d5f24d8cb84a8bd273b77a",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "13484aa4f4501ead0991dee48f3d1387c42958d60131099529122c4218034f05",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_97": {
+    "hawa.native_data.x_validate_payload__mutmut_79": {
       "status": "survived",
-      "diff_sha256": "e6413b9517309ecaa89357c70a168a1c4dbf912766633d49e1d3ab4fdfb506b6",
-      "reason": "Bounded diagnostic equivalent: only letter case or XX decoration changes. The actionable error category, rejection timing, old-state preservation and cleanup remain. Missing/None diagnostics are killed; exact message spelling is not the archive contract."
+      "diff_sha256": "2283612943229fe671e737d96d3ce0b55d55752b936c544ca4e31ea04b7dde0a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     },
-    "hawa.native_data.x_validate_payload__mutmut_99": {
+    "hawa.native_data.x_validate_payload__mutmut_80": {
       "status": "survived",
-      "diff_sha256": "6b66eafcc854b2c058a025eb01ffcd388655333061ab3978753bd4b002cfe3af",
-      "reason": "Equivalent rejection for nonfinite metadata: case/time consistency and the final frozen(meta) serialization with allow_nan=False still reject all NaN/Infinity before a new session or file is published. Nonnegative checks for finite values remain unchanged."
+      "diff_sha256": "1ad01c43d10bab1812a9b64ce8dab85752b89b587d7e5aa316a960a0db88d082",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_91": {
+      "status": "survived",
+      "diff_sha256": "1c6012c938ad9ce11a2c2acc8eef0b21e8fe23115abe7141c3368ca71997f993",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_92": {
+      "status": "survived",
+      "diff_sha256": "66238160b6b8f8e3b0fb12b94a6db1068a44297652f86e2dccd300fd5516ff93",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.native_data.x_validate_payload__mutmut_93": {
+      "status": "survived",
+      "diff_sha256": "6e1247c94aa87534454f83894eb1a0d3fbff18fca1ac2031c1f179d1a4a51a79",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
     }
   },
   "control_test_files": [
@@ -575,6 +975,6 @@
   "scope": "Whole new native_data.py: bounded native stationary checkpoint validation, publication and paused restoration; dispatch/job routes are also covered by numerical-export and status-truth studies",
   "base_revision": "12dc774",
   "tool": "mutmut==3.7.0",
-  "mutants": 1056,
-  "inventory_sha256": "dd9843b86dfe710cf7442399e83dfc03ff3a0cf8164f9575040d4b13fb8b0917"
+  "mutants": 1150,
+  "inventory_sha256": "11923e6781b9cc22865f685af631523cd665af13febccd325cee5927a317c1df"
 }

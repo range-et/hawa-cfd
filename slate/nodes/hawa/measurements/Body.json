@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "Body",
+  "language": "python",
+  "kind": "class",
+  "intent": "Measured rigid body ID and SI world moment reference origin.",
+  "contract": "Exact Body model matching measurement-request.schema.json.",
+  "context": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/MeasurementPayload"
+  ],
+  "locked": true,
+  "imports": [],
+  "uses": [
+    "hawa/measurements/_prelude",
+    "hawa/measurements/MeasurementPayload"
+  ],
+  "code": [
+    "class Body(MeasurementPayload):",
+    "    body_id: Identifier",
+    "    moment_origin_world_m: Vector"
+  ],
+  "order": 7
+}

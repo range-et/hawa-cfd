@@ -1,0 +1,19 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "kind": "prelude",
+  "intent": "NEE boundary method identifier and boundary_contracts imports.",
+  "contract": "Defines METHOD = 'hawa-nee-v1' and imports FACES, conditions.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "from __future__ import annotations",
+    "from hawa.boundary_contracts import FACES, conditions"
+  ],
+  "uses": [],
+  "code": [
+    "METHOD = 'hawa-nee-v1'"
+  ],
+  "order": 0
+}

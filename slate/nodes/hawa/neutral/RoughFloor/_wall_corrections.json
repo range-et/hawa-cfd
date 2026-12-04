@@ -1,0 +1,78 @@
+{
+  "slate": 3,
+  "name": "_wall_corrections",
+  "language": "python",
+  "classOwner": "hawa/neutral/RoughFloor",
+  "intent": "Compute external diagonal wall impulse corrections with normal mass conservation when link_masks exist.",
+  "contract": "Initialize corrections: Dict[int, Any] = {}. If hasattr(self, 'link_masks'): masks = self.link_masks[0]; normal = int(np.flatnonzero(np.all(self.e == [0, 0, 1], axis=1))[0]); corrections[normal] = torch.zeros_like(self.impulse[0]); for axis in (0, 1): diagonal = [q for q, e in enumerate(self.e) if e[2] == 1 and abs(e[axis]) == 1]; available = sum(masks[q].to(f.context.dtype) for q in diagonal); for q in diagonal: value = self.e[q, axis] * self.impulse[axis] * masks[q] * masks[normal] / available.clamp_min(1); corrections[q] = value; corrections[normal] -= value; applied = torch.zeros_like(self.impulse); for q, v in corrections.items(): for a in (0, 1): applied[a] += int(self.e[q, a]) * v. Else: applied = self.impulse. Return corrections, applied. Keep <= 22 lines; import lettuce as lt inside test__wall_corrections() and call lt.D3Q19() directly.",
+  "cases": [
+    {
+      "code": "import types, lettuce as lt, numpy as np, torch\nst = lt.D3Q19(); rf = object.__new__(RoughFloor); rf.e = np.asarray(st.e, dtype=int); rf.impulse = torch.ones((3, 2, 2))\nf = types.SimpleNamespace(context=types.SimpleNamespace(dtype=torch.float32))\ncorr, app = rf._wall_corrections(f)\nassert corr == {} and torch.equal(app, rf.impulse)\nrf.link_masks = [torch.ones((19, 2, 2), dtype=torch.bool), torch.ones((19, 2, 2), dtype=torch.bool)]\ncorr2, app2 = rf._wall_corrections(f)\nassert len(corr2) == 5 and torch.allclose(sum(corr2.values()), torch.zeros((2, 2)))"
+    }
+  ],
+  "check": [
+    "def test__wall_corrections():",
+    "    import types",
+    "    import lettuce as lt",
+    "    import numpy as np",
+    "    import torch",
+    "",
+    "    # Case 1: no link_masks",
+    "    st = lt.D3Q19()",
+    "    rf = object.__new__(RoughFloor)",
+    "    rf.e = np.asarray(st.e, dtype=int)",
+    "    rf.impulse = torch.ones((3, 2, 2))",
+    "    f = types.SimpleNamespace(context=types.SimpleNamespace(dtype=torch.float32))",
+    "    corr, app = rf._wall_corrections(f)",
+    "    assert corr == {} and torch.equal(app, rf.impulse)",
+    "",
+    "    # Case 2: with link_masks",
+    "    rf.link_masks = [torch.ones((19, 2, 2), dtype=torch.bool), torch.ones((19, 2, 2), dtype=torch.bool)]",
+    "    corr2, app2 = rf._wall_corrections(f)",
+    "    assert len(corr2) == 5",
+    "    assert torch.allclose(sum(corr2.values()), torch.zeros((2, 2)))"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/RoughFloor/_wall_corrections",
+    "state": "passed",
+    "timestamp": 1795821843369,
+    "sourceHash": "sha256:2279c72793bc66d9ea06bfb4406c9f5b0db162241316f6fc8cdbc08f8604e5f9",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple",
+    "import numpy as np",
+    "import torch"
+  ],
+  "code": [
+    "def _wall_corrections(self, f: Any) -> Tuple[Dict[int, Any], torch.Tensor]:",
+    "    corrections: Dict[int, Any] = {}",
+    "    if hasattr(self, 'link_masks'):",
+    "        masks = self.link_masks[0]",
+    "        normal = int(np.flatnonzero(np.all(self.e == [0, 0, 1], axis=1))[0])",
+    "        corrections[normal] = torch.zeros_like(self.impulse[0])",
+    "        for axis in (0, 1):",
+    "            diagonal = [q for q, e in enumerate(self.e) if e[2] == 1 and abs(e[axis]) == 1]",
+    "            available = sum(masks[q].to(f.context.dtype) for q in diagonal)",
+    "            for q in diagonal:",
+    "                value = self.e[q, axis] * self.impulse[axis] * masks[q] * masks[normal] / available.clamp_min(1)",
+    "                corrections[q] = value",
+    "                corrections[normal] -= value",
+    "        applied = torch.zeros_like(self.impulse)",
+    "        for q, v in corrections.items():",
+    "            for a in (0, 1):",
+    "                applied[a] += int(self.e[q, a]) * v",
+    "    else:",
+    "        applied = self.impulse",
+    "    return corrections, applied"
+  ]
+}

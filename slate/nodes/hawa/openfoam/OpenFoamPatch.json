@@ -1,0 +1,29 @@
+{
+  "slate": 3,
+  "name": "OpenFoamPatch",
+  "language": "python",
+  "kind": "class",
+  "intent": "Oriented six-face patch descriptor matching openfoam-case-bundle.schema.json.",
+  "contract": "class OpenFoamPatch(OpenFoamPayload):",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/OpenFoamPayload",
+    "hawa/openfoam/OpenFoamBoundaryCondition"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Literal"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/OpenFoamPayload",
+    "hawa/openfoam/OpenFoamBoundaryCondition"
+  ],
+  "code": [
+    "class OpenFoamPatch(OpenFoamPayload):",
+    "    id: Identifier",
+    "    face: Literal[\"x-\", \"x+\", \"y-\", \"y+\", \"z-\", \"z+\"]",
+    "    condition: OpenFoamBoundaryCondition"
+  ],
+  "order": 3
+}

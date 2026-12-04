@@ -1,0 +1,54 @@
+{
+  "slate": 3,
+  "name": "grid",
+  "language": "python",
+  "classOwner": "hawa/plugin/WindFlow",
+  "intent": "Property returning physical ij meshgrid coordinates scaled by spec['dx'].",
+  "contract": "MUST decorate `@property`. Return `torch.meshgrid(*(torch.arange(n, device=self.context.device, dtype=self.context.dtype) * self.spec['dx'] for n in self.resolution), indexing='ij')`. In test_grid() construct `f = object.__new__(WindFlow)` setting `f.context = lt.Context(); f.resolution = [4, 4, 4]; f.spec = {'dx': 0.5}`. Keep <= 8 lines.",
+  "context": [
+    "hawa/plugin/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import lettuce as lt\nf = object.__new__(WindFlow); f.context = lt.Context(); f.resolution = [4, 4, 4]; f.spec = {'dx': 0.5}\nassert float(f.grid[0][2, 0, 0]) == 1.0"
+    }
+  ],
+  "check": [
+    "def test_grid():",
+    "    import lettuce as lt",
+    "    f = object.__new__(WindFlow)",
+    "    f.context = lt.Context()",
+    "    f.resolution = [4, 4, 4]",
+    "    f.spec = {'dx': 0.5}",
+    "    grid = f.grid",
+    "    assert float(grid[0][2, 0, 0]) == pytest.approx(1.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/WindFlow/grid",
+    "state": "passed",
+    "timestamp": 1796161707974,
+    "sourceHash": "sha256:1cb39581320bb37f39f68f18324a5b76a7f61fc8b34a873cdf1f8b7f79c43876",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude"
+  ],
+  "code": [
+    "@property",
+    "def grid(self) -> Any:",
+    "    return torch.meshgrid(*(torch.arange(n, device=self.context.device, dtype=self.context.dtype) * self.spec['dx'] for n in self.resolution), indexing='ij')"
+  ]
+}

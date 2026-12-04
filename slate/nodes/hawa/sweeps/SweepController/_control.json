@@ -1,0 +1,55 @@
+{
+  "slate": 3,
+  "name": "_control",
+  "language": "python",
+  "classOwner": "hawa/sweeps/SweepController",
+  "intent": "Forward pause/resume control action to active executor handle, escalating failures to terminal cancel.",
+  "contract": "Try getattr(self._executor, action)(self._handle); except Exception as exc: self._terminal('failed', action + ' failed: ' + str(exc), cancel=True). Keep <= 7 lines; test__control <= 12 lines using object.__new__(SweepController).",
+  "cases": [
+    {
+      "code": "sc = object.__new__(SweepController); sc._candidates = [{'id': 'c'}]; sc._active = 0; sc.generation = 0; sc._handle = 'h'\ndef fail(h): raise RuntimeError('bad')\nsc._executor = type('E', (), {'pause': staticmethod(fail)})()\nsc._control('pause')\nassert sc._pending['state'] == 'failed' and sc._needs_cancel is True"
+    }
+  ],
+  "check": [
+    "def test__control():",
+    "    sc = object.__new__(SweepController)",
+    "    sc._candidates = [{'id': 'c'}]",
+    "    sc._active = 0",
+    "    sc.generation = 0",
+    "    sc._handle = 'h'",
+    "    ",
+    "    def fail(h):",
+    "        raise RuntimeError('bad')",
+    "    ",
+    "    sc._executor = type('E', (), {'pause': staticmethod(fail)})()",
+    "    sc._control('pause')",
+    "    ",
+    "    assert sc._pending['state'] == 'failed'",
+    "    assert sc._needs_cancel is True"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/SweepController/_control",
+    "state": "passed",
+    "timestamp": 1795801948137,
+    "sourceHash": "sha256:83a56782612201d004b10d1bcee64b02f6387b7caddd31d31d5cf189914063a2",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def _control(self, action: str) -> None:",
+    "    try:",
+    "        getattr(self._executor, action)(self._handle)",
+    "    except Exception as exc:",
+    "        self._terminal('failed', action + ' failed: ' + str(exc), cancel=True)"
+  ]
+}

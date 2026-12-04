@@ -1,0 +1,80 @@
+{
+  "slate": 3,
+  "name": "trace_result",
+  "language": "python",
+  "intent": "Trace all streamline seeds, enforce 100000 point limit, and sample per-vertex colours.",
+  "contract": "Initialize paths = [], values = [], valid = [], reasons = [], total = 0. Loop seed in seeds: path, reason = follow(seed); total += len(path); if total > 100000: raise ValueError('Flow display exceeds 100000 points. Reduce seeds or steps.'); samples = colour(path) if path else []; paths.append(path); reasons.append(reason); values.append([float(v) for v, ok in samples]); valid.append([bool(ok) for v, ok in samples]). Return {'paths': paths, 'values': values, 'valid': valid, 'reasons': reasons}. Keep <= 12 lines.",
+  "cases": [
+    {
+      "code": "out = trace_result([[0.0, 0.0, 0.0]], lambda _s: ([[0.0, 0.0, 0.0], [1.0, 0.0, 0.0]], 'completed'), lambda p: [(1.5, True)] * len(p))\nassert out['reasons'] == ['completed'] and out['values'] == [[1.5, 1.5]]"
+    }
+  ],
+  "check": [
+    "def test_trace_result():",
+    "    # Case \"case_1\"",
+    "    out = trace_result(",
+    "        [[0.0, 0.0, 0.0]],",
+    "        lambda _s: ([[0.0, 0.0, 0.0], [1.0, 0.0, 0.0]], 'completed'),",
+    "        lambda p: [(1.5, True)] * len(p)",
+    "    )",
+    "    assert out['reasons'] == ['completed']",
+    "    assert out['values'] == [[1.5, 1.5]]",
+    "    assert out['valid'] == [[True, True]]",
+    "    assert len(out['paths']) == 1",
+    "    assert len(out['paths'][0]) == 2",
+    "",
+    "    # Additional edge case: empty seeds",
+    "    out_empty = trace_result([], lambda s: ([], 'skipped'), lambda p: [])",
+    "    assert out_empty == {'paths': [], 'values': [], 'valid': [], 'reasons': []}",
+    "",
+    "    # Test point limit enforcement",
+    "    def big_follow(_s):",
+    "        return [[0.0, 0.0, 0.0]] * 50001, 'completed'",
+    "    def big_colour(_p):",
+    "        return [(1.0, True)] * 50001",
+    "",
+    "    try:",
+    "        trace_result([[0.0, 0.0, 0.0], [1.0, 1.0, 1.0]], big_follow, big_colour)",
+    "        assert False, \"Should have raised ValueError\"",
+    "    except ValueError as e:",
+    "        assert str(e) == 'Flow display exceeds 100000 points. Reduce seeds or steps.'"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/trace_result",
+    "state": "passed",
+    "timestamp": 1795806148536,
+    "sourceHash": "sha256:7bb768ed008356aac17d79f3c74e321ee4bb4937c66b26a40f3c4c1639fb8bde",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 26,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "code": [
+    "def trace_result(seeds: Any, follow: Any, colour: Any) -> Dict[str, Any]:",
+    "    paths = []",
+    "    values = []",
+    "    valid = []",
+    "    reasons = []",
+    "    total = 0",
+    "    for seed in seeds:",
+    "        path, reason = follow(seed)",
+    "        total += len(path)",
+    "        if total > 100000:",
+    "            raise ValueError('Flow display exceeds 100000 points. Reduce seeds or steps.')",
+    "        samples = colour(path) if path else []",
+    "        paths.append(path)",
+    "        reasons.append(reason)",
+    "        values.append([float(v) for v, ok in samples])",
+    "        valid.append([bool(ok) for v, ok in samples])",
+    "    return {'paths': paths, 'values': values, 'valid': valid, 'reasons': reasons}"
+  ]
+}

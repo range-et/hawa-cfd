@@ -1,0 +1,51 @@
+{
+  "slate": 3,
+  "name": "take_device",
+  "language": "python",
+  "classOwner": "hawa/jobs/Job",
+  "intent": "Acquire shared MPS_LOCK cooperatively when SHARE_DEVICE_LOCK is active.",
+  "contract": "SHARE_DEVICE_LOCK and MPS_LOCK are ALREADY in scope (do NOT import). If `not SHARE_DEVICE_LOCK`: return. Loop `while not MPS_LOCK.acquire(stop=lambda: self.paused or self.cancelled): self.checkpoint(self.steps, state)`. Set `self.holds_device = True`. Keep <= 7 lines.",
+  "context": [
+    "hawa/jobs/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "j = Job({'case': {'example': 'tgv2d-bgk', 'size': 8}})\nj.take_device()\nassert isinstance(j.holds_device, bool)"
+    }
+  ],
+  "check": [
+    "def test_take_device():",
+    "    j = Job({'case': {'example': 'tgv2d-bgk', 'size': 8}})",
+    "    j.take_device()",
+    "    assert isinstance(j.holds_device, bool)"
+  ],
+  "verification": {
+    "nodeId": "hawa/jobs/Job/take_device",
+    "state": "passed",
+    "timestamp": 1796163905738,
+    "sourceHash": "sha256:55a1f0bb49853ca75b3aab17b7768f4ff9e60909b3e60e0a5d5a2e32bf342910",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/jobs/_prelude"
+  ],
+  "code": [
+    "def take_device(self, state: str = 'running') -> None:",
+    "    if not SHARE_DEVICE_LOCK:",
+    "        return",
+    "    while not MPS_LOCK.acquire(stop=lambda: self.paused or self.cancelled):",
+    "        self.checkpoint(self.steps, state)",
+    "    self.holds_device = True"
+  ]
+}

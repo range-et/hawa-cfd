@@ -1,0 +1,106 @@
+{
+  "slate": 3,
+  "name": "speed_bound",
+  "language": "python",
+  "intent": "Upper bound on physical wall velocity for a rigid moving body.",
+  "contract": "body_radius is ALREADY in scope (do NOT import). Read m = body.get('motion', {}), kind = m.get('type', 'fixed'), radius = body_radius(body). Return abs(float(m.get('speed', 0.0))) for 'translation'; abs(float(m.get('rpm', 0.0))) * 2.0 * math.pi / 60.0 * radius for 'rotation'; v = abs(float(m.get('amplitude', 0.0))) * (2.0 * math.pi * float(m.get('frequency', 0.0)) + (math.pi / float(m['ramp']) if m.get('ramp', 0.0) > 0.0 else 0.0)), returning v * (radius if m.get('mode', 'translation') == 'rotation' else 1.0) for 'oscillation'; else 0.0.",
+  "context": [
+    "hawa/motion/body_radius"
+  ],
+  "cases": [
+    {
+      "code": "import math, pytest\nassert speed_bound({'pivot': [0.0, 0.0, 0.0], 'motion': {'type': 'rotation', 'rpm': 30.0}, 'geometry': {'type': 'sphere', 'center': [0.0, 0.0, 0.0], 'radius': 2.0}}) == pytest.approx(2.0 * math.pi)"
+    }
+  ],
+  "check": [
+    "def test_speed_bound():",
+    "    import math",
+    "    import pytest",
+    "    ",
+    "    # Case 1: rotation with rpm=30.0 and radius=2.0",
+    "    body1 = {",
+    "        'pivot': [0.0, 0.0, 0.0],",
+    "        'motion': {'type': 'rotation', 'rpm': 30.0},",
+    "        'geometry': {'type': 'sphere', 'center': [0.0, 0.0, 0.0], 'radius': 2.0}",
+    "    }",
+    "    assert speed_bound(body1) == pytest.approx(2.0 * math.pi)",
+    "    ",
+    "    # Additional test cases",
+    "    # Translation case",
+    "    body2 = {",
+    "        'pivot': [0.0, 0.0, 0.0],",
+    "        'motion': {'type': 'translation', 'speed': 5.0},",
+    "        'geometry': {'type': 'sphere', 'center': [0.0, 0.0, 0.0], 'radius': 1.0}",
+    "    }",
+    "    assert speed_bound(body2) == pytest.approx(5.0)",
+    "    ",
+    "    # Oscillation case (translation mode)",
+    "    body3 = {",
+    "        'pivot': [0.0, 0.0, 0.0],",
+    "        'motion': {'type': 'oscillation', 'amplitude': 1.0, 'frequency': 1.0, 'ramp': 1.0},",
+    "        'geometry': {'type': 'sphere', 'center': [0.0, 0.0, 0.0], 'radius': 1.0}",
+    "    }",
+    "    expected_v = abs(1.0) * (2.0 * math.pi * 1.0 + math.pi / 1.0)",
+    "    assert speed_bound(body3) == pytest.approx(expected_v)",
+    "    ",
+    "    # Oscillation case (rotation mode)",
+    "    body4 = {",
+    "        'pivot': [0.0, 0.0, 0.0],",
+    "        'motion': {'type': 'oscillation', 'amplitude': 1.0, 'frequency': 1.0, 'ramp': 1.0, 'mode': 'rotation'},",
+    "        'geometry': {'type': 'sphere', 'center': [0.0, 0.0, 0.0], 'radius': 2.0}",
+    "    }",
+    "    expected_v = abs(1.0) * (2.0 * math.pi * 1.0 + math.pi / 1.0)",
+    "    assert speed_bound(body4) == pytest.approx(expected_v * 2.0)",
+    "    ",
+    "    # Fixed case (no motion type specified)",
+    "    body5 = {",
+    "        'pivot': [0.0, 0.0, 0.0],",
+    "        'geometry': {'type': 'sphere', 'center': [0.0, 0.0, 0.0], 'radius': 1.0}",
+    "    }",
+    "    assert speed_bound(body5) == pytest.approx(0.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/motion/speed_bound",
+    "state": "passed",
+    "timestamp": 1795799236456,
+    "sourceHash": "sha256:48c326220d9d25731e418b3877aaf9939480983634848a28f915db40de006cbe",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 13,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/motion/body_radius"
+  ],
+  "code": [
+    "def speed_bound(body: Dict[str, Any]) -> float:",
+    "    m = body.get('motion', {})",
+    "    kind = m.get('type', 'fixed')",
+    "    radius = body_radius(body)",
+    "    ",
+    "    if kind == 'translation':",
+    "        return abs(float(m.get('speed', 0.0)))",
+    "    elif kind == 'rotation':",
+    "        return abs(float(m.get('rpm', 0.0))) * 2.0 * math.pi / 60.0 * radius",
+    "    elif kind == 'oscillation':",
+    "        freq = float(m.get('frequency', 0.0))",
+    "        amp = float(m.get('amplitude', 0.0))",
+    "        ramp = m.get('ramp', 0.0)",
+    "        ramp_term = (math.pi / float(ramp)) if ramp > 0.0 else 0.0",
+    "        v = abs(amp) * (2.0 * math.pi * freq + ramp_term)",
+    "        mode = m.get('mode', 'translation')",
+    "        return v * (radius if mode == 'rotation' else 1.0)",
+    "    else:",
+    "        return 0.0"
+  ]
+}

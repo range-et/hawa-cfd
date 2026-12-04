@@ -1,0 +1,92 @@
+{
+  "slate": 3,
+  "name": "_compare_probes",
+  "language": "python",
+  "intent": "Compare Hawa and OpenFOAM velocities and pressures at every bundle probe.",
+  "contract": "Initialize `probe_entries = []`, `u_errs = []`. Loop `probe` in `bundle['probes']`: `pid = probe['id']`; require `pid in hawa_result['probes'] and pid in openfoam_result['probes']` else ValueError('Missing required probe in solver results: ' + pid). Parse `uh, uo` finite shape `(3,)` float ndarrays else ValueError('Probe velocities must be finite three-component vectors: ' + pid); check finite pressures else ValueError('Probe pressures must be finite: ' + pid); `diff = float(np.linalg.norm(uh - uo))`; if not math.isfinite(diff): raise ValueError('Non-finite velocity comparison: ' + pid); `norm_err = diff / u_ref`; `u_errs.append(norm_err)`. Build row with `'id'`, `'location_m': list(probe['location_m'])`, `'hawa_velocity_m_s': uh.tolist()`, `'openfoam_velocity_m_s': uo.tolist()` (MUST use `.tolist()`, NEVER `list(uh)` which produces `np.float64`!), `'abs_velocity_err_m_s': diff`, `'norm_velocity_err': norm_err`, `'hawa_pressure_pa'`, `'openfoam_pressure_pa'`. If `analytic is not None and pid in analytic.get('probes', {})`: `ua = np.asarray(analytic['probes'][pid]['velocity_m_s'], float)`; if `ua.shape != (3,) or not np.isfinite(ua).all()`: raise ValueError('Analytic velocities must be finite three-component vectors'); set `row['analytic_velocity_m_s'] = ua.tolist()`, `hawa_vs_analytic_norm_u`, `openfoam_vs_analytic_norm_u`. Append to `probe_entries`, return `probe_entries, u_errs`. Keep <= 32 lines; test <= 14 lines.",
+  "cases": [
+    {
+      "code": "b = {'probes': [{'id': 'p0', 'location_m': [0.5, 0.5, 0.05]}]}\nh = {'probes': {'p0': {'velocity_m_s': [2.0, 0.0, 0.0], 'pressure_pa': 1.0}}}\no = {'probes': {'p0': {'velocity_m_s': [1.0, 0.0, 0.0], 'pressure_pa': 1.0}}}\nrows, errs = _compare_probes(b, h, o, None, 2.0)\nassert len(rows) == 1 and abs(errs[0] - 0.5) < 1e-12"
+    }
+  ],
+  "check": [
+    "def test__compare_probes():",
+    "    # Case \"case_1\"",
+    "    b = {'probes': [{'id': 'p0', 'location_m': [0.5, 0.5, 0.05]}]}",
+    "    h = {'probes': {'p0': {'velocity_m_s': [2.0, 0.0, 0.0], 'pressure_pa': 1.0}}}",
+    "    o = {'probes': {'p0': {'velocity_m_s': [1.0, 0.0, 0.0], 'pressure_pa': 1.0}}}",
+    "    rows, errs = _compare_probes(b, h, o, None, 2.0)",
+    "    assert len(rows) == 1",
+    "    assert abs(errs[0] - 0.5) < 1e-12",
+    "    assert rows[0]['hawa_velocity_m_s'] == [2.0, 0.0, 0.0]",
+    "    assert rows[0]['openfoam_velocity_m_s'] == [1.0, 0.0, 0.0]",
+    "    assert isinstance(rows[0]['hawa_velocity_m_s'][0], float)",
+    "    assert isinstance(rows[0]['openfoam_velocity_m_s'][0], float)"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_compare_probes",
+    "state": "passed",
+    "timestamp": 1795831189002,
+    "sourceHash": "sha256:bda43917f8d7fd1440211ed2fe32b31751f57124e7126e67dfcb0d96adc0fdba",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 36,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List, Tuple",
+    "import math",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _compare_probes(bundle: Dict[str, Any], hawa_result: Dict[str, Any], openfoam_result: Dict[str, Any], analytic: Any, u_ref: float) -> Tuple[List[Dict[str, Any]], List[float]]:",
+    "    probe_entries = []",
+    "    u_errs = []",
+    "    for probe in bundle['probes']:",
+    "        pid = probe['id']",
+    "        if pid not in hawa_result['probes'] or pid not in openfoam_result['probes']:",
+    "            raise ValueError('Missing required probe in solver results: ' + pid)",
+    "        uh = np.asarray(hawa_result['probes'][pid]['velocity_m_s'], float)",
+    "        uo = np.asarray(openfoam_result['probes'][pid]['velocity_m_s'], float)",
+    "        if uh.shape != (3,) or not np.isfinite(uh).all():",
+    "            raise ValueError('Probe velocities must be finite three-component vectors: ' + pid)",
+    "        if uo.shape != (3,) or not np.isfinite(uo).all():",
+    "            raise ValueError('Probe velocities must be finite three-component vectors: ' + pid)",
+    "        hp = hawa_result['probes'][pid]['pressure_pa']",
+    "        op = openfoam_result['probes'][pid]['pressure_pa']",
+    "        if not np.isfinite(hp) or not np.isfinite(op):",
+    "            raise ValueError('Probe pressures must be finite: ' + pid)",
+    "        diff = float(np.linalg.norm(uh - uo))",
+    "        if not math.isfinite(diff):",
+    "            raise ValueError('Non-finite velocity comparison: ' + pid)",
+    "        norm_err = diff / u_ref",
+    "        u_errs.append(norm_err)",
+    "        row = {",
+    "            'id': pid,",
+    "            'location_m': list(probe['location_m']),",
+    "            'hawa_velocity_m_s': uh.tolist(),",
+    "            'openfoam_velocity_m_s': uo.tolist(),",
+    "            'abs_velocity_err_m_s': diff,",
+    "            'norm_velocity_err': norm_err,",
+    "            'hawa_pressure_pa': float(hp),",
+    "            'openfoam_pressure_pa': float(op)",
+    "        }",
+    "        if analytic is not None and pid in analytic.get('probes', {}):",
+    "            ua = np.asarray(analytic['probes'][pid]['velocity_m_s'], float)",
+    "            if ua.shape != (3,) or not np.isfinite(ua).all():",
+    "                raise ValueError('Analytic velocities must be finite three-component vectors')",
+    "            row['analytic_velocity_m_s'] = ua.tolist()",
+    "            hawa_vs_analytic_norm_u = float(np.linalg.norm(uh - ua)) / u_ref",
+    "            openfoam_vs_analytic_norm_u = float(np.linalg.norm(uo - ua)) / u_ref",
+    "            row['hawa_vs_analytic_norm_u'] = hawa_vs_analytic_norm_u",
+    "            row['openfoam_vs_analytic_norm_u'] = openfoam_vs_analytic_norm_u",
+    "        probe_entries.append(row)",
+    "    return probe_entries, u_errs"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "slate": 3,
+  "name": "_iso_half",
+  "language": "python",
+  "intent": "Resample a lattice cell on half-cell lines with fluid-normalized weights and matched neighbour faces.",
+  "contract": "CUBE, grid_lines, lattice_weights, match_faces, and leaf are ALREADY in scope (do NOT import). Check b = tuple(slice(axes[a][cell[a]], axes[a][cell[a] + 1] + 1) for a in range(3)); fluid = np.r_[values[b][~mask[b]], extra or []]; if not len(fluid) or not fluid.min() <= level < fluid.max(): return None. Compute subgrid = [grid_lines(s.start, s.stop - 1, 0.5) for s in b]; corners, weights, valid = lattice_weights(mask, np.stack(np.meshgrid(*subgrid, indexing='ij'), -1).reshape(-1, 3)); sampled = sum(weights[:, c] * values[tuple(corners[c].T)] for c in range(len(corners))); shape = tuple(len(g) for g in subgrid); ids = tuple((CUBE + cell).T); sampled = match_faces(subgrid, sampled.reshape(shape), nodes[ids], ~mask[tuple(np.asarray(axes[a])[ids[a]] for a in range(3))]); return leaf(subgrid, sampled, valid.reshape(shape)). Keep <= 16 lines. NEVER name any local variable 'grid'.",
+  "context": [
+    "hawa/fields/_prelude",
+    "hawa/fields/grid_lines",
+    "hawa/fields/lattice_weights",
+    "hawa/fields/match_faces",
+    "hawa/fields/leaf"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\naxes = [np.array([0, 1, 2])] * 3\nx = np.indices((3, 3, 3))[0].astype(float)\nm = np.zeros((3, 3, 3), bool); m[1, 1, 1] = True\nres = _iso_half(axes, x, x, m, 0.5, (0, 0, 0), None)\nassert res is not None and res[1].shape == (3, 3, 3)"
+    }
+  ],
+  "check": [
+    "def test__iso_half():",
+    "    import numpy as np",
+    "    axes = [np.array([0, 1, 2])] * 3",
+    "    x = np.indices((3, 3, 3))[0].astype(float)",
+    "    m = np.zeros((3, 3, 3), bool)",
+    "    m[1, 1, 1] = True",
+    "    res = _iso_half(axes, x, x, m, 0.5, (0, 0, 0), None)",
+    "    assert res is not None and res[1].shape == (3, 3, 3)"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/_iso_half",
+    "state": "passed",
+    "timestamp": 1795809457130,
+    "sourceHash": "sha256:2a7d246b9748e2d085552348e79013bebc9482ee83bc63136bd5d20c5dea2133",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 3
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 22,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/fields/_prelude",
+    "hawa/fields/grid_lines",
+    "hawa/fields/lattice_weights",
+    "hawa/fields/match_faces",
+    "hawa/fields/leaf"
+  ],
+  "code": [
+    "def _iso_half(axes: Any, nodes: np.ndarray, values: np.ndarray, mask: np.ndarray, level: Any, cell: Any, extra: Any) -> Any:",
+    "    b = tuple(slice(int(axes[a][cell[a]]), int(axes[a][cell[a] + 1]) + 1) for a in range(3))",
+    "    fluid = np.r_[values[b][~mask[b]], extra or []] if extra is not None else values[b][~mask[b]]",
+    "    if not len(fluid) or not fluid.min() <= level < fluid.max():",
+    "        return None",
+    "    subgrid = [grid_lines(s.start, s.stop - 1, 0.5) for s in b]",
+    "    corners, weights, valid = lattice_weights(mask, np.stack(np.meshgrid(*subgrid, indexing='ij'), -1).reshape(-1, 3))",
+    "    sampled = sum(weights[:, c] * values[tuple(corners[c].T)] for c in range(len(corners)))",
+    "    shape = tuple(len(g) for g in subgrid)",
+    "    ids = tuple((CUBE + cell).T)",
+    "    sampled = match_faces(subgrid, sampled.reshape(shape), nodes[ids], ~mask[tuple(np.asarray(axes[a])[ids[a]] for a in range(3))])",
+    "    return leaf(subgrid, sampled, valid.reshape(shape))"
+  ]
+}

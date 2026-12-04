@@ -1,0 +1,39 @@
+{
+  "slate": 3,
+  "name": "MovingBoundaries",
+  "language": "python",
+  "kind": "class",
+  "intent": "Experimental prescribed rigid bodies on a uniform D3Q19 BGK lattice.",
+  "contract": "Holds grid geometry, SDF volumes, transition mass, load history deque, and stepping hooks.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "from __future__ import annotations",
+    "from collections import deque",
+    "import itertools",
+    "from typing import Any, Dict, List, Tuple",
+    "import numpy as np",
+    "import torch"
+  ],
+  "uses": [],
+  "code": [
+    "class MovingBoundaries:",
+    "    sim: Any",
+    "    flow: Any",
+    "    spec: Dict[str, Any]",
+    "    bodies: List[Dict[str, Any]]",
+    "    dx: float",
+    "    dt: float",
+    "    tensor: Any",
+    "    points: torch.Tensor",
+    "    border: torch.Tensor",
+    "    static: torch.Tensor",
+    "    base_mask: torch.Tensor",
+    "    boundary_index: int",
+    "    sdfs: Dict[str, torch.Tensor]",
+    "    history: deque",
+    "    transition_mass: float",
+    "    poses: List[Dict[str, Any]]"
+  ],
+  "order": 4
+}

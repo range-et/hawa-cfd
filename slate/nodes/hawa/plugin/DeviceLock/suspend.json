@@ -1,0 +1,51 @@
+{
+  "slate": 3,
+  "name": "suspend",
+  "language": "python",
+  "classOwner": "hawa/plugin/DeviceLock",
+  "intent": "Temporarily release all re-entrant holds by the calling thread and return saved depth.",
+  "contract": "Under `with self.condition:`: if `self.owner != threading.get_ident()`: return `0`. Set `depth, self.depth, self.owner = self.depth, 0, None`; `self.condition.notify_all()`; return `depth`. In test_suspend() set `lk.owner = threading.get_ident(); lk.depth = 2` directly (never call acquire()). Keep <= 9 lines.",
+  "cases": [
+    {
+      "code": "import threading\nlk = DeviceLock(); assert lk.suspend() == 0\nlk.owner = threading.get_ident(); lk.depth = 2; d = lk.suspend()\nassert d == 2 and lk.owner is None and lk.depth == 0"
+    }
+  ],
+  "check": [
+    "def test_suspend():",
+    "    import threading",
+    "    lk = DeviceLock()",
+    "    assert lk.suspend() == 0",
+    "    lk.owner = threading.get_ident()",
+    "    lk.depth = 2",
+    "    d = lk.suspend()",
+    "    assert d == 2 and lk.owner is None and lk.depth == 0"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/DeviceLock/suspend",
+    "state": "passed",
+    "timestamp": 1796160641347,
+    "sourceHash": "sha256:d266673c46592c91ed23668b00142c7b2cdf59392db44dc1394ecff42b87483d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "import threading"
+  ],
+  "code": [
+    "def suspend(self) -> int:",
+    "    with self.condition:",
+    "        if self.owner != threading.get_ident():",
+    "            return 0",
+    "        depth, self.depth, self.owner = self.depth, 0, None",
+    "        self.condition.notify_all()",
+    "        return depth"
+  ]
+}

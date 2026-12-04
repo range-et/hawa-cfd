@@ -1,0 +1,68 @@
+{
+  "slate": 3,
+  "name": "__call__",
+  "language": "python",
+  "classOwner": "hawa/boundary_data/FieldInlet",
+  "intent": "Linearly interpolate X- boundary velocity in physical time and apply equilibrium boundary.",
+  "contract": "Read t = float(flow.units.convert_time_to_pu(flow.i + 1)). If t > self.times[-1] + 1e-10: raise ValueError('Boundary time coverage exhausted; capture a longer parent recording'). Compute i = max(0, min(int(np.searchsorted(self.times, t, side='right')) - 1, len(self.times) - 2)). If self.cached != i: self.a = flow.context.convert_to_tensor(self.values[i][:, None]); self.b = flow.context.convert_to_tensor(self.values[i + 1][:, None]); self.cached = i. Compute w = (t - self.times[i]) / (self.times[i + 1] - self.times[i]), self.velocity = self.a * (1.0 - w) + self.b * w, return super().__call__(flow). Keep <= 12 lines; test___call__ <= 16 lines (test time-coverage ValueError cleanly using object.__new__(FieldInlet)).",
+  "cases": [
+    {
+      "code": "import numpy as np, pytest\nfi = object.__new__(FieldInlet); fi.times = np.array([0.0, 1.0])\nflow = type('F', (), {'i': 5, 'units': type('U', (), {'convert_time_to_pu': lambda s, i: float(i)})()})()\nwith pytest.raises(ValueError, match='coverage exhausted'):\n    fi(flow)"
+    }
+  ],
+  "check": [
+    "def test___call__():",
+    "    import numpy as np",
+    "    fi = object.__new__(FieldInlet)",
+    "    fi.times = np.array([0.0, 1.0])",
+    "    fi.cached = -1",
+    "    fi.values = [np.array([1.0, 2.0]), np.array([3.0, 4.0])]",
+    "    fi.a = fi.b = None",
+    "    fi.velocity = None",
+    "    ",
+    "    flow = type('F', (), {",
+    "        'i': 5,",
+    "        'units': type('U', (), {'convert_time_to_pu': lambda s, i: float(i)})(),",
+    "        'context': type('C', (), {",
+    "            'convert_to_tensor': lambda s, x: x",
+    "        })()",
+    "    })()",
+    "    ",
+    "    with pytest.raises(ValueError, match='coverage exhausted'):",
+    "        fi(flow)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_data/FieldInlet/__call__",
+    "state": "passed",
+    "timestamp": 1795803872750,
+    "sourceHash": "sha256:16c7d8154f4e3e41a001434cc98bc07dbf2c568e3159f82f2fcd24a5ab9a08ae",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "code": [
+    "def __call__(self, flow: Any) -> Any:",
+    "    t = flow.units.convert_time_to_pu(flow.i + 1)",
+    "    if t > self.times[-1] + 1e-10:",
+    "        raise ValueError('Boundary time coverage exhausted; capture a longer parent recording')",
+    "    i = max(0, min(int(np.searchsorted(self.times, t, side='right')) - 1, len(self.times) - 2))",
+    "    if self.cached != i:",
+    "        self.a = flow.context.convert_to_tensor(self.values[i][:, None])",
+    "        self.b = flow.context.convert_to_tensor(self.values[i + 1][:, None])",
+    "        self.cached = i",
+    "    w = (t - self.times[i]) / (self.times[i + 1] - self.times[i])",
+    "    self.velocity = self.a * (1.0 - w) + self.b * w",
+    "    return super().__call__(flow)"
+  ]
+}

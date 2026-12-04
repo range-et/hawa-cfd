@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "RoughFloor",
+  "language": "python",
+  "kind": "class",
+  "intent": "Halfway specular rough-floor momentum-deficit stress boundary and free-slip lid.",
+  "contract": "class RoughFloor:",
+  "context": [
+    "hawa/neutral/_prelude"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Any, Dict, Tuple",
+    "import math",
+    "import numpy as np",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/neutral/_prelude"
+  ],
+  "code": [
+    "class RoughFloor:",
+    "    \"\"\"Halfway specular reflection with prescribed tangential momentum deficit.\"\"\""
+  ],
+  "order": 6
+}

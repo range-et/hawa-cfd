@@ -1,0 +1,55 @@
+{
+  "slate": 3,
+  "name": "active_faces",
+  "language": "python",
+  "intent": "Return ordered FACES with velocity or open boundary patches for a neutral external child case.",
+  "contract": "FACES is ALREADY in scope. Check patches = spec.get('boundary_set', {}).get('patches', []); faces = [f for f in FACES if any(p.get('face') == f and p.get('condition', {}).get('type') in ('velocity', 'open') for p in patches)]. Require spec.get('neutral_precursor', {}).get('mode') == 'external' and faces else ValueError('BoundarySeries v2 requires a neutral external child with velocity/open patches'). Return faces. Keep <= 8 lines; import pytest INSIDE test_active_faces.",
+  "context": [
+    "hawa/boundary_series/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\ns = {'neutral_precursor': {'mode': 'external'}, 'boundary_set': {'patches': [{'face': 'x-', 'condition': {'type': 'open'}}]}}\nassert active_faces(s) == ['x-']\nwith pytest.raises(ValueError, match='BoundarySeries v2'):\n    active_faces({})"
+    }
+  ],
+  "check": [
+    "def test_active_faces():",
+    "    import pytest",
+    "    s = {'neutral_precursor': {'mode': 'external'}, 'boundary_set': {'patches': [{'face': 'x-', 'condition': {'type': 'open'}}]}}",
+    "    assert active_faces(s) == ['x-']",
+    "    with pytest.raises(ValueError, match='BoundarySeries v2'):",
+    "        active_faces({})"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/active_faces",
+    "state": "passed",
+    "timestamp": 1795807155569,
+    "sourceHash": "sha256:2650800a0be86c8e6d6b5a529a1db6241c7ecd8fd80ba6bf457877efa56f48cd",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List"
+  ],
+  "uses": [
+    "hawa/boundary_series/_prelude"
+  ],
+  "code": [
+    "def active_faces(spec: Dict[str, Any]) -> List[str]:",
+    "    if spec.get('neutral_precursor', {}).get('mode') != 'external':",
+    "        raise ValueError('BoundarySeries v2 requires a neutral external child with velocity/open patches')",
+    "    patches = spec.get('boundary_set', {}).get('patches', [])",
+    "    faces = [f for f in FACES if any(p.get('face') == f and p.get('condition', {}).get('type') in ('velocity', 'open') for p in patches)]",
+    "    if not faces:",
+    "        raise ValueError('BoundarySeries v2 requires a neutral external child with velocity/open patches')",
+    "    return faces"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/plugin/ExtrapolationOutlet",
+  "intent": "Build boolean outlet plane mask at x = -1 on the flow context.",
+  "contract": "Set `self.mask = flow.context.zero_tensor(flow.resolution, dtype=torch.bool)`; `self.mask[-1] = True`. Keep <= 5 lines.",
+  "context": [
+    "hawa/plugin/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import lettuce as lt\nf = lt.TaylorGreenVortex(lt.Context(), [4, 4, 4], 10, 0.05)\nb = ExtrapolationOutlet(f)\nassert bool(b.mask[-1].all()) and not bool(b.mask[0].any())"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import lettuce as lt",
+    "    f = lt.TaylorGreenVortex(lt.Context(), [4, 4, 4], 10, 0.05)",
+    "    b = ExtrapolationOutlet(f)",
+    "    assert bool(b.mask[-1].all()) and not bool(b.mask[0].any())"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/ExtrapolationOutlet/__init__",
+    "state": "passed",
+    "timestamp": 1796160589123,
+    "sourceHash": "sha256:f1bf4fa1d61a8ae48ceabe38765ff1427d11ecdaa750e0cc62f4e78ab9e37784",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude"
+  ],
+  "code": [
+    "def __init__(self, flow: Any) -> None:",
+    "    self.mask = flow.context.zero_tensor(flow.resolution, dtype=torch.bool)",
+    "    self.mask[-1] = True"
+  ]
+}

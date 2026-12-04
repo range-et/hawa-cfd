@@ -1,0 +1,65 @@
+{
+  "slate": 3,
+  "name": "_freeze_json",
+  "language": "python",
+  "intent": "Reject non-JSON/non-finite caller values and deeply detach via JSON round-trip.",
+  "contract": "Return json.loads(json.dumps(value, allow_nan=False)). Keep <= 3 lines; empty {} and plain dicts/lists are valid JSON and NaN/Inf must raise ValueError.",
+  "cases": [
+    {
+      "code": "import pytest\na = {'x': [1]}\nb = _freeze_json(a); b['x'].append(2)\nassert a == {'x': [1]} and _freeze_json({}) == {}\nwith pytest.raises(ValueError):\n    _freeze_json({'bad': float('nan')})"
+    }
+  ],
+  "check": [
+    "def test__freeze_json():",
+    "    # Basic cases",
+    "    assert _freeze_json({}) == {}",
+    "    assert _freeze_json([]) == []",
+    "    assert _freeze_json([1, 2, 3]) == [1, 2, 3]",
+    "    assert _freeze_json({\"a\": 1.5}) == {\"a\": 1.5}",
+    "    ",
+    "    # Deep detachment via round-trip",
+    "    a = {'x': [1]}",
+    "    b = _freeze_json(a)",
+    "    b['x'].append(2)",
+    "    assert a == {'x': [1]}",
+    "    ",
+    "    # NaN/Inf rejection",
+    "    with pytest.raises(ValueError):",
+    "        _freeze_json({'bad': float('nan')})",
+    "    with pytest.raises(ValueError):",
+    "        _freeze_json({'inf': float('inf')})",
+    "    with pytest.raises(ValueError):",
+    "        _freeze_json({'ninf': float('-inf')})",
+    "    ",
+    "    # Float approximation check",
+    "    assert _freeze_json({\"pi\": 3.14159})[\"pi\"] == pytest.approx(3.14159)"
+  ],
+  "verification": {
+    "nodeId": "hawa/native_data/_freeze_json",
+    "state": "passed",
+    "timestamp": 1795822198999,
+    "sourceHash": "sha256:b2bb39d115a1168cea1271f1336e900ebb136e463f032df92fcc5f7332374746",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import json"
+  ],
+  "code": [
+    "def _freeze_json(value: Any) -> Any:",
+    "    try:",
+    "        return json.loads(json.dumps(value, allow_nan=False))",
+    "    except (ValueError, TypeError) as e:",
+    "        raise ValueError(\"Non-JSON or non-finite value\") from e"
+  ]
+}

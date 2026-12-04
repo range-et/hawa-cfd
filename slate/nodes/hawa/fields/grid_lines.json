@@ -1,0 +1,50 @@
+{
+  "slate": 3,
+  "name": "grid_lines",
+  "language": "python",
+  "intent": "Generate grid-line positions every stride from start and always ending at end.",
+  "contract": "Return np.r_[np.arange(start, end - 1e-9, stride), end]. Keep <= 4 lines.",
+  "cases": [
+    {
+      "code": "import numpy as np\ng = grid_lines(0, 5, 2)\nassert np.allclose(g, [0.0, 2.0, 4.0, 5.0])"
+    }
+  ],
+  "check": [
+    "def test_grid_lines():",
+    "    import numpy as np",
+    "    ",
+    "    # Case 1",
+    "    g = grid_lines(0, 5, 2)",
+    "    assert np.allclose(g, [0.0, 2.0, 4.0, 5.0])",
+    "    ",
+    "    # Additional edge cases",
+    "    assert np.allclose(grid_lines(0, 1, 0.5), [0.0, 0.5, 1.0])",
+    "    assert np.allclose(grid_lines(1, 1, 0.3), [1.0])",
+    "    assert np.allclose(grid_lines(0, 3, 1), [0.0, 1.0, 2.0, 3.0])"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/grid_lines",
+    "state": "passed",
+    "timestamp": 1795806095322,
+    "sourceHash": "sha256:daa98d988dddb38256f4a9a99183cb21ec3d67d42e2f49c568290ef0b0d167fa",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 20,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "code": [
+    "def grid_lines(start: Any, end: Any, stride: Any) -> np.ndarray:",
+    "    return np.r_[np.arange(start, end - 1e-9, stride), end]"
+  ]
+}

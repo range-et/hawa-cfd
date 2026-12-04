@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "PressurePair",
+  "language": "python",
+  "kind": "class",
+  "intent": "Distinct probe-pair pressure difference descriptor matching openfoam-case-bundle.schema.json.",
+  "contract": "class PressurePair(OpenFoamPayload):",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/OpenFoamPayload"
+  ],
+  "locked": true,
+  "imports": [],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/OpenFoamPayload"
+  ],
+  "code": [
+    "class PressurePair(OpenFoamPayload):",
+    "    id: Identifier",
+    "    a_probe_id: Identifier",
+    "    b_probe_id: Identifier"
+  ],
+  "order": 5
+}

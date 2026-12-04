@@ -1,0 +1,46 @@
+{
+  "slate": 3,
+  "name": "dispose",
+  "language": "python",
+  "classOwner": "hawa/sweeps/SweepController",
+  "intent": "Transition sweep to disposed mode via _stop.",
+  "contract": "Call self._stop('disposed'). Keep <= 3 lines; test_dispose <= 10 lines using object.__new__(SweepController).",
+  "cases": [
+    {
+      "code": "sc = object.__new__(SweepController); sc._mode = 'idle'; sc._active = None; sc._handle = None; sc._pending = None; sc._records = [{'state': 'queued', 'reason': ''}]\nsc.dispose()\nassert sc._mode == 'disposed' and sc._records[0]['state'] == 'cancelled'"
+    }
+  ],
+  "check": [
+    "def test_dispose():",
+    "    sc = object.__new__(SweepController)",
+    "    sc._mode = 'idle'",
+    "    sc._active = None",
+    "    sc._handle = None",
+    "    sc._pending = None",
+    "    sc._records = [{'state': 'queued', 'reason': ''}]",
+    "    sc.dispose()",
+    "    assert sc._mode == 'disposed' and sc._records[0]['state'] == 'cancelled'"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/SweepController/dispose",
+    "state": "passed",
+    "timestamp": 1795802605898,
+    "sourceHash": "sha256:0ed56a4b2a9f68d61162702d61563e12d37287337108a68ed6aa5c66c83cf840",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 13,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def dispose(self) -> None:",
+    "    self._stop('disposed')"
+  ]
+}

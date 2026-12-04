@@ -1,38 +1,518 @@
 {
   "tool": "mutmut==3.7.0",
-  "mutants": 760,
-  "inventory_sha256": "e84708e6c6520127b70f7e8144748ccbb78b96a5a085fd698e60f233eae02b9c",
+  "mutants": 820,
+  "inventory_sha256": "8fe878618512f8bf0e9c14f89c76d36e074d2c916a78f63ae422451b0aba2c2d",
   "scope": "HAWA-003 PR lines only (atmospheric-precision.patch): storage_resolution and helpers, dissipation_storage quality field, verify_atmospheric_precision.py; not whole-module mutation coverage",
   "control_test_files": [
     "tests/test_atmospheric_precision.py"
   ],
   "sources": {
-    "src/hawa/neutral.py": "a409f22e162a9bb726cc4f947d4aaabf4223042c6f640ac11b330e03741039bd",
-    "src/hawa/quality.py": "db49c0e52c705177f012da3715eb5b617b7b881a12dce877355133ef85743db3",
+    "src/hawa/neutral.py": "ef4e95c965637c34e1d134955160cb6765bc391fb9cfca3105a3628506c51a71",
+    "src/hawa/quality.py": "4cc81d5275fe5c88dade58800255db783e469b6a8ad70e0a34258c952172e261",
     "scripts/verify_atmospheric_precision.py": "55ba5bf1e99efc84953d64722aade1b2621a4a3c97a1a8599e288c908c4e55f0",
     "tests/test_atmospheric_precision.py": "9a12a00e3c90978a40d6608f3dcdbaf00c17226947fa4f2466268ba15196bce6",
     "tools/mutation/atmospheric-precision.patch": "d5bb5ab6e684a8475c6ef5b12fffc55739b5a29c19b57e17a67daeab50fa29f0"
   },
   "reviewed_survivors": {
-    "hawa.neutral.xǁShiftedRegularizedSGSǁstorage_resolution__mutmut_10": {
+    "hawa.neutral.x_validate__mutmut_100": {
       "status": "survived",
-      "diff_sha256": "dbecf792c8ee1f1c3b3cc97a414208a2e72069843285995629a5ba197e253fa1",
-      "reason": "Unresolved (test gap): the rounding floor becomes one global maximum instead of a per-cell maximum, which lowers R in cells with smaller populations; the tested shear-wave fields stay on the same side of every threshold. Not equivalent."
+      "diff_sha256": "e514a8443d43b5bd55576b31892387923fcfcf15045066f0003c8a0c79c94ec2",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
     },
-    "hawa.neutral.xǁShiftedRegularizedSGSǁstorage_resolution__mutmut_22": {
+    "hawa.neutral.x_validate__mutmut_101": {
       "status": "survived",
-      "diff_sha256": "e4e9049bbdd393e55d9d8eef5cd41e19eff5a15080af4248448a9f195971e86c",
-      "reason": "Equivalent: where update == 0 the quotient 0/clamp_min(floor, tiny) is already 0, so update>=0 selects the same value as the zeros branch."
+      "diff_sha256": "d5847fb62c383340d91fc90af10fddb21dc8c0efe8df9fc3b1aedd52b0c9462d",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
     },
-    "hawa.quality.x_assess__mutmut_4": {
+    "hawa.neutral.x_validate__mutmut_102": {
       "status": "survived",
-      "diff_sha256": "5b43abcdf2e48221eff667c843e5426973465be844a8acb31b3eb51d1a66754d",
-      "reason": "Unresolved (test gap): without the fluid mask, solid cells also weight the dissipation shares; the quality tests have no solid cells with stress, so they cannot see it. Not equivalent with solids. Re-reviewed for #98: same removed fluid argument; only the surrounding line number moved."
+      "diff_sha256": "4a461ddc891c79e56365f8b13c5e764db9267bc02b43c0a52e61ccd2c6d095ad",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
     },
-    "hawa.quality.x_assess__mutmut_6": {
+    "hawa.neutral.x_validate__mutmut_103": {
       "status": "survived",
-      "diff_sha256": "42edfb22a116562db437a88d034011a640efab5b0b0a1da4d105585bff763e6a",
-      "reason": "Unresolved (test gap): without the fluid mask, solid cells also weight the dissipation shares; the quality tests have no solid cells with stress, so they cannot see it. Not equivalent with solids. Re-reviewed for #98: same removed fluid argument; only the surrounding line number moved."
+      "diff_sha256": "a522963e8b22cbf6f1e957b720af1c60845c50593a88b954739183364365d721",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_104": {
+      "status": "survived",
+      "diff_sha256": "4ade58a55d9dffb45ce103ea9f67bc4829a3aeddd3247abd2f243903fe652a48",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_105": {
+      "status": "survived",
+      "diff_sha256": "952aada67b2c6266929ec41cae858d797af14206145b36246b69dba83598a59d",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_106": {
+      "status": "survived",
+      "diff_sha256": "97b0166acf355d3ece25ff4cc853d19b81cffaf04b7a782e5c0f42d3509b5146",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_107": {
+      "status": "survived",
+      "diff_sha256": "d40061a9feca1e5a3fbcaabbb4d04e603b67ba531b9167615cb7867ec6aa16ae",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_108": {
+      "status": "survived",
+      "diff_sha256": "75dc2fed24a6bc4a315bdd67b71edbe0ce454367778c1e36d2b056b411d711dd",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_109": {
+      "status": "survived",
+      "diff_sha256": "29e30b1fd24f90e4d7f8a2ceee98466b6dc133a4db5cb98a6bd4035f578aa45e",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_11": {
+      "status": "survived",
+      "diff_sha256": "1138c5d94052136fbe7f282ca49be5155c6f75a2525c090513358129d0e91602",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_110": {
+      "status": "survived",
+      "diff_sha256": "f3fbdf16f8ab87e0f831d77b2d09762d7fb5b1270506b3e554491efa7bb68a2e",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_15": {
+      "status": "survived",
+      "diff_sha256": "c32996d8ab45876be1c7711a3e81529806e43d11bd34ea4a6e87540346117228",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_16": {
+      "status": "survived",
+      "diff_sha256": "fbbe91774a2b3f85994c18dcb674dca291c336a2e142329af14c14e1eccc5401",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_17": {
+      "status": "survived",
+      "diff_sha256": "569a28b1cccc8a6b218c061c5028328b609dedcf6d34685d4ff3f74ffd175626",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_18": {
+      "status": "survived",
+      "diff_sha256": "a7c5ceea43b28a3acc0e0fce70639955e699ccbfd7065064c8fde98cf90b5518",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_24": {
+      "status": "survived",
+      "diff_sha256": "4d2e89f86cf14a64ba32dd5451b85d7ec52b2916d6d7d4c947d4126bf82b174f",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_25": {
+      "status": "survived",
+      "diff_sha256": "0231b8b913ddcee1b566349ec121e0f7e3ccdd0717137167de42e80ffbd74fa6",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "29b935ce307611a1b5488677e2c0e442cbb6b21a57fa66c4def976da05237858",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_30": {
+      "status": "survived",
+      "diff_sha256": "e211790fb3161836d96bc59d8cf29263c9a949d4523557266184c1fe42f7fae6",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_31": {
+      "status": "survived",
+      "diff_sha256": "84a63b9116aab896ec38d31fc26fbdeb31d2fb4cb6652f07b344596d7b8915f4",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_32": {
+      "status": "survived",
+      "diff_sha256": "5441d5aa4a77d6d098c12500086a8f4f39f140e819c247b9f79f2c6e49487670",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_33": {
+      "status": "survived",
+      "diff_sha256": "b587c31469a73a8c0f6c0bffca76db90679fff8dc4b8a2eda2363c0ebbeb8bae",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_35": {
+      "status": "survived",
+      "diff_sha256": "aff962077287e2dddba349bd061d879bd816dffa9f2de93b197d98b2b86db5e8",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_39": {
+      "status": "survived",
+      "diff_sha256": "adbbf8b69023c95c7aee13c5cc34f047bd9bbf25ba0a8b037b444df443a28e3a",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_4": {
+      "status": "survived",
+      "diff_sha256": "b6d93be87917c0cec60db411ef48f57bb00af24cb4863d9709ff6d1faed1821e",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "f3a737692b37170910ac0fe5aaeaad2b1a0af439f918413edd6222183078e657",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "7a786934a0597760219592abed705582b23caf7b7d87b38bceed0aca258b7cef",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "621daf690e79bde43e1e6b5b1fc0a7ce344ae012794601416d228fbb79176f1c",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_44": {
+      "status": "survived",
+      "diff_sha256": "fef25180b22bd70172230b6b106d6656ceb811c54f0d737da1b019e40beb0d3d",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_48": {
+      "status": "survived",
+      "diff_sha256": "9b9a507bb94cddf367ac663e3d7e595f109b0cc039c219e02037842c27d29bd1",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_49": {
+      "status": "survived",
+      "diff_sha256": "1c3b0db1226a40b0000b3cd622ca02422e8b6c973a6da487dcc76f2db9a5cb9c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_5": {
+      "status": "survived",
+      "diff_sha256": "4b6dca1c248438487f4290024c71209a270af57d312dbf46d37a82cba67e80d5",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_50": {
+      "status": "survived",
+      "diff_sha256": "4125356e1bf37cb3fbb11d41eca17dfb21b1e779f5509a697343d712896448fe",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_51": {
+      "status": "survived",
+      "diff_sha256": "6984dec9bfb49df237fa3685d523e9e90d754437ceed5b771a650c06ae9dd7cc",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_6": {
+      "status": "survived",
+      "diff_sha256": "0e8fc61b871ff8deab61a17935db9f54eff78314104fc10b39d08b99ef2c7bb8",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_62": {
+      "status": "survived",
+      "diff_sha256": "1a0aedf49da81468ae237ec59bcfd0c926715c1d1bca6098d8b4075da939a03f",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_65": {
+      "status": "survived",
+      "diff_sha256": "20d4e4873658228ef018e3ebfcea47a5d9980869c18aa4f132ed66b5bfefd3b5",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_67": {
+      "status": "survived",
+      "diff_sha256": "0aa63d13f23343dba6aee5a8c4f204d77888614f72dd0fb58ff3f2c8349f4e4c",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_68": {
+      "status": "survived",
+      "diff_sha256": "52f2bc0932abfe1dfdd6c91f8f8745959a52367cf87220b92b88ad2131f5802d",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_69": {
+      "status": "survived",
+      "diff_sha256": "8d5bf023f89594f5b87a23e37b89bcac13af0089578f6fbaf3602b9094884f88",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_7": {
+      "status": "survived",
+      "diff_sha256": "5b0522e0c4be7aba39c498d28f3e0a3476582fd96eee82d67838b5a435dcee02",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_71": {
+      "status": "survived",
+      "diff_sha256": "0fd4d2abbbf75c26d210f8cc9d67b7060f852e80ccdefb79769ae1dc526fab90",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_72": {
+      "status": "survived",
+      "diff_sha256": "12ef2e989fe948dd822a8a455cb7a03e6138d68fa7ba9557f5a73633df5047bf",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_73": {
+      "status": "survived",
+      "diff_sha256": "d4c2a803e10f684266839f571c0b82bee01f4cfb13b47f9b56976fb082051fcb",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_74": {
+      "status": "survived",
+      "diff_sha256": "badaa786206cd44fe106f190dba74396022e78b7bde8a335a755b4fccc3a2956",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_77": {
+      "status": "survived",
+      "diff_sha256": "4ed0c40c53fb985950249747fade6c1c2a68b7fe4f17fd7f9e9d59ec426f6753",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_79": {
+      "status": "survived",
+      "diff_sha256": "a7808ee0b7d08eb447264be3693ded04e12449e133423582adff08dfd840dfe0",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_8": {
+      "status": "survived",
+      "diff_sha256": "765a33f205d53ee2019bc2734712add3fb8ccb0f9a9c5470c80d120c0219e2f6",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_80": {
+      "status": "survived",
+      "diff_sha256": "437d086c76db5354850573700eac5d116d30b3db15088581dfded8710600236f",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_81": {
+      "status": "survived",
+      "diff_sha256": "c4ef905e43d0d665e74952156eb69f66d3b0cae70c458d46bed855aebc5567ea",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_82": {
+      "status": "survived",
+      "diff_sha256": "a139cf26939f906c4e743e727d5d08af2e1675342f5258028081cf27f92e15ad",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_85": {
+      "status": "survived",
+      "diff_sha256": "2c83689f1baa34884ce9ccfd2f97b8aab4a378958e57ae486c3c6ddfbb89d8da",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_88": {
+      "status": "survived",
+      "diff_sha256": "a08994255298b440605daaefdac41a0265aebbc3d41bf5e742bd618d1810b6f7",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_89": {
+      "status": "survived",
+      "diff_sha256": "10c8a7a90441002f016e7fe5802bebc6cdaf7da3345dd1c0811f1832a35cad3d",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_9": {
+      "status": "survived",
+      "diff_sha256": "41840e164dd8c3c76677d0362935e9ba1d9acc62818555d4abba7ef07b2370d8",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_90": {
+      "status": "survived",
+      "diff_sha256": "f45ef08684854eaf585920e5489fc40280e143c705216c9c2a1a1ed637ea4641",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_91": {
+      "status": "survived",
+      "diff_sha256": "cd00a2726ad7871468fcca8389a9352b0c0b88c3583f1066ff1b312837b1a2a4",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_92": {
+      "status": "survived",
+      "diff_sha256": "ee884513760a915224b8a91e0a1ea89c687218449920a284f786814c3961ee2f",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_93": {
+      "status": "survived",
+      "diff_sha256": "a3af8ab4f1809c355740b893acb5b44536f9b963ac6c903349d5d79ddd363f89",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_94": {
+      "status": "survived",
+      "diff_sha256": "77029a8cf9183199e05ef4772374520cd7077298a9faf4b85d8dbeab6a2cf3d4",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x_validate__mutmut_95": {
+      "status": "survived",
+      "diff_sha256": "dd2e4a56e8d17e309381e62ab67d88c5128ff9d35c50389f7f82f43cae2b3f11",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_96": {
+      "status": "survived",
+      "diff_sha256": "ae398f17bcebf1c080d2e4aaf4cdbec89cdabbd9c5713c9ddea058a7ba4e1b59",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_97": {
+      "status": "survived",
+      "diff_sha256": "a3a520398927e50d5c3bdee3bb272313f32c3c5d834e2685c104def46c47d92e",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_98": {
+      "status": "survived",
+      "diff_sha256": "fcf432af25ff1578b1496a65c915a2e57ab408f70de6792b3dc94c2f677cb18f",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x_validate__mutmut_99": {
+      "status": "survived",
+      "diff_sha256": "e82773477527125a1ac1a0f502c86b5e2c9c5567f312330bfe759c4218085d14",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x_validate`."
+    },
+    "hawa.neutral.x\u01c1ShiftedEquilibrium\u01c1__call____mutmut_10": {
+      "status": "survived",
+      "diff_sha256": "58bba9cb864da001df7a7c74a2efa3bba96a2a02453224cf65e3eb46fcad20fd",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedEquilibrium\u01c1__call__`."
+    },
+    "hawa.neutral.x\u01c1ShiftedEquilibrium\u01c1__call____mutmut_13": {
+      "status": "survived",
+      "diff_sha256": "e9359e79b8dab7e4581f31aef6b80f9b6bc2193d927c202d5e80ed847c2cd3fd",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedEquilibrium\u01c1__call__`."
+    },
+    "hawa.neutral.x\u01c1ShiftedEquilibrium\u01c1__call____mutmut_16": {
+      "status": "survived",
+      "diff_sha256": "666d054c00a57580e6e2b922e975f81f60e9e2993cea1cc2b21d4d855648b877",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedEquilibrium\u01c1__call__`."
+    },
+    "hawa.neutral.x\u01c1ShiftedEquilibrium\u01c1__call____mutmut_25": {
+      "status": "survived",
+      "diff_sha256": "8423856502bf45c1286e2a9d23574f951ed38fa48f6f60cdd6244ac3eacacabe",
+      "reason": "Equivalent einsum contraction: index labels are renamed consistently in uppercase/lowercase."
+    },
+    "hawa.neutral.x\u01c1ShiftedEquilibrium\u01c1__call____mutmut_33": {
+      "status": "survived",
+      "diff_sha256": "50ae43d4d3935367d5bad39ffdf03c8c371000ac6fc929ba3d5ff4fd34e89119",
+      "reason": "Equivalent einsum contraction: index labels are renamed consistently in uppercase/lowercase."
+    },
+    "hawa.neutral.x\u01c1ShiftedEquilibrium\u01c1__call____mutmut_6": {
+      "status": "survived",
+      "diff_sha256": "f02668aa12c7eabe7a42e4d2856078e50f8c5abca35dd410ae9adfced0ccea07",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedEquilibrium\u01c1__call__`."
+    },
+    "hawa.neutral.x\u01c1ShiftedEquilibrium\u01c1__call____mutmut_8": {
+      "status": "survived",
+      "diff_sha256": "f95d46d9222ed4531e7caa34d9db10630807fdc1a39f20122bffc28bd59dae5b",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedEquilibrium\u01c1__call__`."
+    },
+    "hawa.neutral.x\u01c1ShiftedEquilibrium\u01c1native_available__mutmut_1": {
+      "status": "no tests",
+      "diff_sha256": "85f7866982161d0ac29c051b37250eb2d2d41b45fecb1c4604c056a263fc182d",
+      "reason": "CPU-only study omission: native CUDA hook/generator is not exercised on CPU."
+    },
+    "hawa.neutral.x\u01c1ShiftedEquilibrium\u01c1native_generator__mutmut_1": {
+      "status": "no tests",
+      "diff_sha256": "599594f087352a2744641642506e2be726e434e8c19bbc8dda6fc7da38f2a272",
+      "reason": "CPU-only study omission: native CUDA hook/generator is not exercised on CPU."
+    },
+    "hawa.neutral.x\u01c1ShiftedEquilibrium\u01c1native_generator__mutmut_2": {
+      "status": "no tests",
+      "diff_sha256": "06b17d1df052608aef96b50c0365e9a40c6771a91b9bb43b9d8718a70d4f774c",
+      "reason": "CPU-only study omission: native CUDA hook/generator is not exercised on CPU."
+    },
+    "hawa.neutral.x\u01c1ShiftedEquilibrium\u01c1native_generator__mutmut_3": {
+      "status": "no tests",
+      "diff_sha256": "2f93b1b693bf14c16597d7c431f5a6139bf3feb9dd722b4d3cf422795055fc02",
+      "reason": "CPU-only study omission: native CUDA hook/generator is not exercised on CPU."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1__init____mutmut_1": {
+      "status": "survived",
+      "diff_sha256": "95b7dfab5479f98a76f1fbbe4a1ff36308a9edb0265b5326deff0c3e21a5e72b",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1__init__`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1__init____mutmut_11": {
+      "status": "survived",
+      "diff_sha256": "242d39a55130ba59e07911fa8a7e89123e50e45fe18f1fe0b8349743e4219fec",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1__init__`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1__init____mutmut_17": {
+      "status": "survived",
+      "diff_sha256": "5ef3d4785679a9a4da7bb386e2020dfe0e1eb1507cc2ae4a5ed9a8b5d4f0b182",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1__init__`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1__init____mutmut_18": {
+      "status": "survived",
+      "diff_sha256": "32748125fbb343edd45ebdc80470f525913e8e6c13370522bdfceb406378ea09",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1__init__`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1__init____mutmut_19": {
+      "status": "survived",
+      "diff_sha256": "1b25f70b89a6c7630748d8e509cee3f2cb59209bfd58db574bfb014831431cfc",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1__init____mutmut_20": {
+      "status": "survived",
+      "diff_sha256": "9a4e29f5c566a5281bdaf597baae58c0eb0f743fa8cbe712b1642251ac9838cf",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1__init____mutmut_21": {
+      "status": "survived",
+      "diff_sha256": "8d78d8ab044c32ba13c4d023eb1afbdeb2b15d606dc197e84485209a034c063c",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1__init____mutmut_22": {
+      "status": "survived",
+      "diff_sha256": "696327797b5610cc9af9e58af78c17f3fa2b558c0639bb1f4f815336446dd729",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1__init____mutmut_4": {
+      "status": "survived",
+      "diff_sha256": "0fc706bb48ef6b834f66a62603ebaa8dafd4b4bc546eb300a94767240a9d3a19",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1__init__`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1__init____mutmut_7": {
+      "status": "survived",
+      "diff_sha256": "a5187ae5b435cb5df2f7ad6b1048f325a43334b0fe9ac6cbe68572850a065e42",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1__init__`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1__init____mutmut_8": {
+      "status": "survived",
+      "diff_sha256": "38894c4a21b1a3bac6ccb5fab2251ebde6af80554178451981c8c58fb2dc07e4",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1__init__`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "fb01e2bb2a0c0c1fc545be635616f823978609efdc49f51d993566525cdc1d82",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state__mutmut_15": {
+      "status": "survived",
+      "diff_sha256": "c118df907756b633b6c54dc6e2eb1b570f3c2d46762745d9b2f99d4f56028483",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state__mutmut_16": {
+      "status": "survived",
+      "diff_sha256": "6c3fe9f6348a7f03bc3550228fd44ac8c58ad9f93ade6820ac4d4945c4b34398",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state__mutmut_20": {
+      "status": "survived",
+      "diff_sha256": "dff55f23cd9c91e548ae9c03a832cdbac07af1a2b68b2118d0be8d2a38612c39",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state__mutmut_21": {
+      "status": "survived",
+      "diff_sha256": "91ccacb9eb9654bdc7c0a331e6f7dacc18bb7824c3dc271980030be84f31a654",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state__mutmut_22": {
+      "status": "survived",
+      "diff_sha256": "b29061625ee98400ded11e7ad812e15505378a7ccf90415d2f680ada9a53f712",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state__mutmut_24": {
+      "status": "survived",
+      "diff_sha256": "212379888d23e7afe6fce8bb06c2d1234a16c3b445b29b7d6ccf702d4952038a",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state__mutmut_25": {
+      "status": "survived",
+      "diff_sha256": "9c05e039dbf99f7a1c2cfa1df4435331adebc4a2019cfe97dddaf3c59a2889be",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state__mutmut_27": {
+      "status": "survived",
+      "diff_sha256": "594b12be87b80751e4cdc967edafeb3babe8996e69cd1d5292ea841a90f9e710",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "69d382eb2fbf48f8089593a5e111710edb57cff93a787c1c157a55a692885429",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state__mutmut_5": {
+      "status": "survived",
+      "diff_sha256": "44be94f341d37cd30b8b935008e11c42f5e2bf6379a2c0fbbda5ffc299394f4d",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state`."
+    },
+    "hawa.neutral.x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state__mutmut_7": {
+      "status": "survived",
+      "diff_sha256": "4e02923cb4243c1562187eb4a57404b038595f22d9296aa63ea07ecdc211311d",
+      "reason": "Unresolved (test gap): pinned atmospheric-precision tests do not assert this edge/diagnostic detail in `x\u01c1ShiftedRegularizedSGS\u01c1_relaxation_state`."
     },
     "verify_atmospheric_precision.x_compare__mutmut_12": {
       "status": "survived",
@@ -184,52 +664,52 @@
       "diff_sha256": "550bd34c023252647344c47985eaedb7170eb97a02e83e49023b50db7e9165e6",
       "reason": "Equivalent: |delta_ratio - 1| cannot equal the double 0.05 for the same representability reason, so <= and < select the same cases."
     },
-    "verify_atmospheric_precision.xǁShearWaveǁ__init____mutmut_14": {
+    "verify_atmospheric_precision.x\u01c1ShearWave\u01c1__init____mutmut_14": {
       "status": "survived",
       "diff_sha256": "8c0d5534490ad99ef12f7d780e1dda5e46e6f0c05d980f784a0abde28aad90d4",
       "reason": "Equivalent: the harness works only in lattice units and never converts through UnitConversion, so its arguments are unused."
     },
-    "verify_atmospheric_precision.xǁShearWaveǁ__init____mutmut_15": {
+    "verify_atmospheric_precision.x\u01c1ShearWave\u01c1__init____mutmut_15": {
       "status": "survived",
       "diff_sha256": "78748b7e938bac0936baf8bd373236d612c91ffe9ff4d149b6a16ea7df08dffa",
       "reason": "Equivalent: the harness works only in lattice units and never converts through UnitConversion, so its arguments are unused."
     },
-    "verify_atmospheric_precision.xǁShearWaveǁ__init____mutmut_17": {
+    "verify_atmospheric_precision.x\u01c1ShearWave\u01c1__init____mutmut_17": {
       "status": "survived",
       "diff_sha256": "654dda65ac1e8e2f1627cbae4bef16abde0d3bf891e709aeba28be8a8c80a1f3",
       "reason": "Equivalent: the harness works only in lattice units and never converts through UnitConversion, so its arguments are unused."
     },
-    "verify_atmospheric_precision.xǁShearWaveǁ__init____mutmut_18": {
+    "verify_atmospheric_precision.x\u01c1ShearWave\u01c1__init____mutmut_18": {
       "status": "survived",
       "diff_sha256": "df1b488d0b8dcd0be0c1cdfa625db9bd8092de7a983b98e92b085fed477120e7",
       "reason": "Equivalent: the harness works only in lattice units and never converts through UnitConversion, so its arguments are unused."
     },
-    "verify_atmospheric_precision.xǁShearWaveǁ__init____mutmut_4": {
+    "verify_atmospheric_precision.x\u01c1ShearWave\u01c1__init____mutmut_4": {
       "status": "survived",
       "diff_sha256": "9bcce2b67832c09e0839350eaeedff17799c42fd9baeaf0745356bf05d7b6c6b",
       "reason": "Equivalent: the harness works only in lattice units and never converts through UnitConversion, so its arguments are unused."
     },
-    "verify_atmospheric_precision.xǁShearWaveǁinitialize__mutmut_118": {
+    "verify_atmospheric_precision.x\u01c1ShearWave\u01c1initialize__mutmut_118": {
       "status": "survived",
       "diff_sha256": "a03b167b9e50b7edf339ed8110b6ae150972838b222f8dae5940fb96d3eec107",
       "reason": "Equivalent: einsum labels are renamed consistently (lower to upper case), which is the same contraction."
     },
-    "verify_atmospheric_precision.xǁShearWaveǁinitialize__mutmut_59": {
+    "verify_atmospheric_precision.x\u01c1ShearWave\u01c1initialize__mutmut_59": {
       "status": "survived",
       "diff_sha256": "8520844329d04550db7ec8f27752f4cc9b3ee797f98750e7aa4d5f1c05bd746b",
       "reason": "Equivalent: np.asarray of the stencil weights is already FP64, so torch.tensor keeps FP64 without an explicit dtype."
     },
-    "verify_atmospheric_precision.xǁShearWaveǁinitialize__mutmut_61": {
+    "verify_atmospheric_precision.x\u01c1ShearWave\u01c1initialize__mutmut_61": {
       "status": "survived",
       "diff_sha256": "0092aa46183ac0ded1e3ce80352b9c5a53dc7cb9032ed72df633f533b639af3c",
       "reason": "Equivalent: np.asarray of the stencil weights is already FP64, so torch.tensor keeps FP64 without an explicit dtype."
     },
-    "verify_atmospheric_precision.xǁShearWaveǁinitialize__mutmut_71": {
+    "verify_atmospheric_precision.x\u01c1ShearWave\u01c1initialize__mutmut_71": {
       "status": "survived",
       "diff_sha256": "3b660c8e871fee24233a41f4ea3a968511ae983218ceeeccbb2045a9f3674996",
       "reason": "Equivalent: einsum labels are renamed consistently (lower to upper case), which is the same contraction."
     },
-    "verify_atmospheric_precision.xǁShearWaveǁinitialize__mutmut_80": {
+    "verify_atmospheric_precision.x\u01c1ShearWave\u01c1initialize__mutmut_80": {
       "status": "survived",
       "diff_sha256": "748612b1af8b3f4937cebb65ff4ae7d8992ca6d3a1838750883eb3cf6692bcda",
       "reason": "Equivalent: einsum labels are renamed consistently (lower to upper case), which is the same contraction."

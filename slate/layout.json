@@ -1,0 +1,1497 @@
+{
+  "positions": {
+    "hawa/_prelude": {
+      "x": 80,
+      "y": 80
+    },
+    "hawa/atmosphere/_positive": {
+      "x": 80,
+      "y": 240
+    },
+    "hawa/atmosphere/_log_height_ratio": {
+      "x": 80,
+      "y": 420
+    },
+    "hawa/atmosphere/_normal": {
+      "x": 80,
+      "y": 600
+    },
+    "hawa/atmosphere/neutral_profile": {
+      "x": 460,
+      "y": 240
+    },
+    "hawa/atmosphere/neutral_wall_traction": {
+      "x": 460,
+      "y": 420
+    },
+    "hawa/atmosphere/scaling_report": {
+      "x": 460,
+      "y": 600
+    },
+    "hawa/collision/SmagorinskyV1": {
+      "x": 860,
+      "y": 240
+    },
+    "hawa/backends/Backend": {
+      "x": 1260,
+      "y": 80
+    },
+    "hawa/backends/_probe": {
+      "x": 1260,
+      "y": 260
+    },
+    "hawa/backends/select_backend": {
+      "x": 1260,
+      "y": 440
+    },
+    "hawa/cases/_prelude": {
+      "x": 1640,
+      "y": 80
+    },
+    "hawa/cases/example_size": {
+      "x": 1640,
+      "y": 260
+    },
+    "hawa/cases/make_case": {
+      "x": 1640,
+      "y": 440
+    },
+    "hawa/step/StepCoordinator": {
+      "x": 2020,
+      "y": 80
+    },
+    "hawa/step/coordinator": {
+      "x": 2020,
+      "y": 260
+    },
+    "hawa/walls/_validate_wall_links": {
+      "x": 2400,
+      "y": 80
+    },
+    "hawa/walls/install_interpolated_walls": {
+      "x": 2400,
+      "y": 260
+    },
+    "hawa/boundary_contracts/_prelude": {
+      "x": 2780,
+      "y": 80
+    },
+    "hawa/boundary_contracts/_validate_patch": {
+      "x": 2780,
+      "y": 260
+    },
+    "hawa/boundary_contracts/conditions": {
+      "x": 2780,
+      "y": 440
+    },
+    "hawa/airfoils/naca": {
+      "x": 3160,
+      "y": 80
+    },
+    "hawa/airfoils/read_airfoil": {
+      "x": 3160,
+      "y": 260
+    },
+    "hawa/airfoils/read_polar": {
+      "x": 3160,
+      "y": 440
+    },
+    "hawa/airfoils/operating_point": {
+      "x": 3160,
+      "y": 620
+    },
+    "hawa/airfoils/wing_analysis": {
+      "x": 3160,
+      "y": 800
+    },
+    "hawa/airfoils/dispatch_airfoil": {
+      "x": 3160,
+      "y": 980
+    },
+    "hawa/optimization/MeasuredBounceBack": {
+      "x": 3540,
+      "y": 80
+    },
+    "hawa/optimization/_finalize_force_result": {
+      "x": 3540,
+      "y": 260
+    },
+    "hawa/optimization/evaluate": {
+      "x": 3540,
+      "y": 440
+    },
+    "hawa/lbm/_prelude": {
+      "x": 3920,
+      "y": 80
+    },
+    "hawa/lbm/VortexConfig": {
+      "x": 3920,
+      "y": 260
+    },
+    "hawa/lbm/VortexSimulation": {
+      "x": 3920,
+      "y": 440
+    },
+    "hawa/engine/LettuceSimulation": {
+      "x": 4300,
+      "y": 80
+    },
+    "hawa/cli/main": {
+      "x": 4680,
+      "y": 80
+    },
+    "hawa/cli/_epilogue": {
+      "x": 4680,
+      "y": 260
+    },
+    "hawa/admission/validate_new_output_file": {
+      "x": 5060,
+      "y": 80
+    },
+    "hawa/admission/validate_new_output_dir": {
+      "x": 5060,
+      "y": 260
+    },
+    "hawa/admission/check_example_budget": {
+      "x": 5060,
+      "y": 440
+    },
+    "hawa/admission/check_case_budget": {
+      "x": 5060,
+      "y": 620
+    },
+    "hawa/admission/check_refinement_budget": {
+      "x": 5060,
+      "y": 800
+    },
+    "hawa/admission/estimate_case_budget": {
+      "x": 5060,
+      "y": 980
+    },
+    "hawa/admission/check_capture_budget": {
+      "x": 5060,
+      "y": 1160
+    },
+    "hawa/admission/preflight_job": {
+      "x": 5060,
+      "y": 1340
+    },
+    "hawa/quality/_prelude": {
+      "x": 5440,
+      "y": 80
+    },
+    "hawa/quality/_envelope_status": {
+      "x": 5440,
+      "y": 260
+    },
+    "hawa/quality/_boundary_flux_and_backflow": {
+      "x": 5440,
+      "y": 440
+    },
+    "hawa/quality/assess": {
+      "x": 5440,
+      "y": 620
+    },
+    "hawa/quality/validate_provenance": {
+      "x": 5440,
+      "y": 800
+    },
+    "hawa/motion/_prelude": {
+      "x": 5820,
+      "y": 80
+    },
+    "hawa/motion/require_pinned_pydantic": {
+      "x": 5820,
+      "y": 260
+    },
+    "hawa/motion/Payload": {
+      "x": 5820,
+      "y": 440
+    },
+    "hawa/motion/Motion": {
+      "x": 5820,
+      "y": 620
+    },
+    "hawa/motion/Sphere": {
+      "x": 5820,
+      "y": 800
+    },
+    "hawa/motion/Cylinder": {
+      "x": 5820,
+      "y": 980
+    },
+    "hawa/motion/Sdf": {
+      "x": 5820,
+      "y": 1160
+    },
+    "hawa/motion/geometry_type": {
+      "x": 6200,
+      "y": 80
+    },
+    "hawa/motion/Body": {
+      "x": 6200,
+      "y": 260
+    },
+    "hawa/motion/MotionEvaluation": {
+      "x": 6200,
+      "y": 440
+    },
+    "hawa/motion/check": {
+      "x": 6200,
+      "y": 620
+    },
+    "hawa/motion/pose": {
+      "x": 6200,
+      "y": 800
+    },
+    "hawa/motion/body_radius": {
+      "x": 6200,
+      "y": 980
+    },
+    "hawa/motion/speed_bound": {
+      "x": 6200,
+      "y": 1160
+    },
+    "hawa/motion/validate_bodies": {
+      "x": 6200,
+      "y": 1340
+    },
+    "hawa/motion/evaluate_motion": {
+      "x": 6200,
+      "y": 1520
+    },
+    "hawa/motion/_epilogue": {
+      "x": 5820,
+      "y": 1340
+    },
+    "hawa/moving_boundaries/_rotate": {
+      "x": 6580,
+      "y": 80
+    },
+    "hawa/moving_boundaries/_radial_distance": {
+      "x": 6580,
+      "y": 260
+    },
+    "hawa/moving_boundaries/moving_reflection": {
+      "x": 6580,
+      "y": 440
+    },
+    "hawa/moving_boundaries/MovingBoundaries": {
+      "x": 6580,
+      "y": 620
+    },
+    "hawa/fields/_prelude": {
+      "x": 8100,
+      "y": 80
+    },
+    "hawa/fields/validate": {
+      "x": 8100,
+      "y": 260
+    },
+    "hawa/fields/read_frame": {
+      "x": 8100,
+      "y": 440
+    },
+    "hawa/fields/store": {
+      "x": 8100,
+      "y": 620
+    },
+    "hawa/fields/get": {
+      "x": 8100,
+      "y": 800
+    },
+    "hawa/fields/capture": {
+      "x": 8100,
+      "y": 980
+    },
+    "hawa/fields/scalar": {
+      "x": 8100,
+      "y": 1160
+    },
+    "hawa/fields/display_solid": {
+      "x": 8100,
+      "y": 1340
+    },
+    "hawa/fields/lattice_weights": {
+      "x": 8100,
+      "y": 1520
+    },
+    "hawa/fields/validity_mask": {
+      "x": 8100,
+      "y": 1700
+    },
+    "hawa/fields/sample_scalar": {
+      "x": 8100,
+      "y": 1880
+    },
+    "hawa/fields/tetra_value": {
+      "x": 8280,
+      "y": 80
+    },
+    "hawa/fields/cell_corners": {
+      "x": 8280,
+      "y": 260
+    },
+    "hawa/fields/match_faces": {
+      "x": 8280,
+      "y": 440
+    },
+    "hawa/fields/_close_seams_inserts": {
+      "x": 8280,
+      "y": 620
+    },
+    "hawa/fields/close_seams": {
+      "x": 8280,
+      "y": 800
+    },
+    "hawa/fields/leaf": {
+      "x": 8280,
+      "y": 980
+    },
+    "hawa/fields/_march_cell_tets": {
+      "x": 8280,
+      "y": 1160
+    },
+    "hawa/fields/march": {
+      "x": 8280,
+      "y": 1340
+    },
+    "hawa/fields/uniform_cells": {
+      "x": 8280,
+      "y": 1520
+    },
+    "hawa/fields/grid_lines": {
+      "x": 8280,
+      "y": 1700
+    },
+    "hawa/fields/_iso_classify": {
+      "x": 8280,
+      "y": 1880
+    },
+    "hawa/fields/_iso_half": {
+      "x": 8460,
+      "y": 80
+    },
+    "hawa/fields/isosurface": {
+      "x": 8460,
+      "y": 260
+    },
+    "hawa/fields/contours": {
+      "x": 8460,
+      "y": 440
+    },
+    "hawa/fields/trace_seed": {
+      "x": 8460,
+      "y": 620
+    },
+    "hawa/fields/trace_result": {
+      "x": 8460,
+      "y": 800
+    },
+    "hawa/fields/trace": {
+      "x": 8460,
+      "y": 980
+    },
+    "hawa/fields/_save_frame_file": {
+      "x": 8460,
+      "y": 1160
+    },
+    "hawa/fields/dispatch_field": {
+      "x": 8460,
+      "y": 1340
+    },
+    "hawa/boundary_series/_prelude": {
+      "x": 8700,
+      "y": 80
+    },
+    "hawa/boundary_series/solid_mask": {
+      "x": 8700,
+      "y": 260
+    },
+    "hawa/boundary_series/geometry_key": {
+      "x": 8700,
+      "y": 440
+    },
+    "hawa/boundary_series/active_faces": {
+      "x": 8700,
+      "y": 620
+    },
+    "hawa/boundary_series/layout": {
+      "x": 8700,
+      "y": 800
+    },
+    "hawa/boundary_series/numerical_quality": {
+      "x": 8700,
+      "y": 980
+    },
+    "hawa/boundary_series/_validate_read_arrays": {
+      "x": 8700,
+      "y": 1160
+    },
+    "hawa/boundary_series/read": {
+      "x": 8700,
+      "y": 1340
+    },
+    "hawa/boundary_series/validate_attachment": {
+      "x": 8700,
+      "y": 1520
+    },
+    "hawa/boundary_series/attach": {
+      "x": 8700,
+      "y": 1700
+    },
+    "hawa/boundary_series/_ground_factors": {
+      "x": 8880,
+      "y": 80
+    },
+    "hawa/boundary_series/sample_parent": {
+      "x": 8880,
+      "y": 260
+    },
+    "hawa/boundary_series/sample_wall_history": {
+      "x": 8880,
+      "y": 440
+    },
+    "hawa/boundary_series/_capture_metadata": {
+      "x": 8880,
+      "y": 620
+    },
+    "hawa/boundary_series/capture": {
+      "x": 8880,
+      "y": 800
+    },
+    "hawa/boundary_series/BoundarySeries": {
+      "x": 8880,
+      "y": 980
+    },
+    "hawa/boundary_series/BoundarySeries/__init__": {
+      "x": 8880,
+      "y": 1160
+    },
+    "hawa/boundary_series/BoundarySeries/at": {
+      "x": 8880,
+      "y": 1340
+    },
+    "hawa/boundary_series/BoundarySeries/strain_at": {
+      "x": 8880,
+      "y": 1520
+    },
+    "hawa/field_collection/_prelude": {
+      "x": 9120,
+      "y": 80
+    },
+    "hawa/field_collection/frame_geometry": {
+      "x": 9120,
+      "y": 260
+    },
+    "hawa/field_collection/_plane_partition": {
+      "x": 9120,
+      "y": 440
+    },
+    "hawa/field_collection/_plane_clip_row": {
+      "x": 9120,
+      "y": 620
+    },
+    "hawa/field_collection/_plane_finish": {
+      "x": 9120,
+      "y": 800
+    },
+    "hawa/field_collection/_iso_classify_grid": {
+      "x": 9120,
+      "y": 980
+    },
+    "hawa/field_collection/FieldCollection": {
+      "x": 9120,
+      "y": 1160
+    },
+    "hawa/field_collection/FieldCollection/__init__": {
+      "x": 9300,
+      "y": 80
+    },
+    "hawa/field_collection/FieldCollection/lattice": {
+      "x": 9300,
+      "y": 260
+    },
+    "hawa/field_collection/FieldCollection/sample": {
+      "x": 9300,
+      "y": 440
+    },
+    "hawa/field_collection/FieldCollection/trace": {
+      "x": 9300,
+      "y": 620
+    },
+    "hawa/field_collection/FieldCollection/plane": {
+      "x": 9300,
+      "y": 800
+    },
+    "hawa/field_collection/FieldCollection/isosurface": {
+      "x": 9300,
+      "y": 980
+    },
+    "hawa/field_collection/dispatch_collection": {
+      "x": 9120,
+      "y": 1340
+    },
+    "hawa/flow_statistics/_autocorrelation_integral": {
+      "x": 9560,
+      "y": 80
+    },
+    "hawa/flow_statistics/summarize": {
+      "x": 9560,
+      "y": 440
+    },
+    "hawa/flow_statistics/analyze": {
+      "x": 9560,
+      "y": 620
+    },
+    "hawa/flow_statistics/_block_ci": {
+      "x": 9560,
+      "y": 260
+    },
+    "hawa/boundary_series/_collect_capture_frames": {
+      "x": 8880,
+      "y": 740
+    },
+    "hawa/neutral_external/_prelude": {
+      "x": 9800,
+      "y": 80
+    },
+    "hawa/neutral_external/_validate_external_spec": {
+      "x": 9800,
+      "y": 320
+    },
+    "hawa/neutral_external/compile_links": {
+      "x": 9800,
+      "y": 440
+    },
+    "hawa/neutral_external/ExternalLinks": {
+      "x": 9800,
+      "y": 620
+    },
+    "hawa/neutral_external/ExternalLinks/_init_link_geometry": {
+      "x": 10000,
+      "y": 80
+    },
+    "hawa/neutral_external/ExternalLinks/_init_moment_projections": {
+      "x": 10000,
+      "y": 260
+    },
+    "hawa/neutral_external/ExternalLinks/__init__": {
+      "x": 10000,
+      "y": 440
+    },
+    "hawa/neutral_external/ExternalLinks/capture": {
+      "x": 10000,
+      "y": 620
+    },
+    "hawa/neutral_external/ExternalLinks/_reconstruct_links": {
+      "x": 10000,
+      "y": 800
+    },
+    "hawa/neutral_external/ExternalLinks/_regularize_exterior": {
+      "x": 10000,
+      "y": 980
+    },
+    "hawa/neutral_external/ExternalLinks/apply": {
+      "x": 10000,
+      "y": 1160
+    },
+    "hawa/neutral_external/ExternalLinks/reset": {
+      "x": 10000,
+      "y": 1340
+    },
+    "hawa/neutral/_prelude": {
+      "x": 10200,
+      "y": 80
+    },
+    "hawa/neutral/validate": {
+      "x": 10200,
+      "y": 260
+    },
+    "hawa/neutral/_relaxed_fraction": {
+      "x": 10200,
+      "y": 440
+    },
+    "hawa/neutral/_storage_status": {
+      "x": 10200,
+      "y": 620
+    },
+    "hawa/neutral/ShiftedEquilibrium": {
+      "x": 10200,
+      "y": 800
+    },
+    "hawa/neutral/ShiftedEquilibrium/__call__": {
+      "x": 10400,
+      "y": 80
+    },
+    "hawa/neutral/ShiftedEquilibrium/native_available": {
+      "x": 10400,
+      "y": 220
+    },
+    "hawa/neutral/ShiftedEquilibrium/native_generator": {
+      "x": 10400,
+      "y": 360
+    },
+    "hawa/neutral/ShiftedRegularizedSGS": {
+      "x": 10200,
+      "y": 980
+    },
+    "hawa/neutral/ShiftedRegularizedSGS/__init__": {
+      "x": 10400,
+      "y": 520
+    },
+    "hawa/neutral/ShiftedRegularizedSGS/_relaxation_state": {
+      "x": 10400,
+      "y": 680
+    },
+    "hawa/neutral/ShiftedRegularizedSGS/__call__": {
+      "x": 10400,
+      "y": 840
+    },
+    "hawa/neutral/ShiftedRegularizedSGS/storage_resolution": {
+      "x": 10400,
+      "y": 1000
+    },
+    "hawa/neutral/ShiftedRegularizedSGS/native_available": {
+      "x": 10400,
+      "y": 1160
+    },
+    "hawa/neutral/ShiftedRegularizedSGS/native_generator": {
+      "x": 10400,
+      "y": 1300
+    },
+    "hawa/neutral/RoughFloor": {
+      "x": 10200,
+      "y": 1160
+    },
+    "hawa/neutral/RoughFloor/__init__": {
+      "x": 10600,
+      "y": 80
+    },
+    "hawa/neutral/RoughFloor/capture": {
+      "x": 10600,
+      "y": 260
+    },
+    "hawa/neutral/RoughFloor/_wall_corrections": {
+      "x": 10600,
+      "y": 440
+    },
+    "hawa/neutral/RoughFloor/apply": {
+      "x": 10600,
+      "y": 620
+    },
+    "hawa/neutral/RoughFloor/reset": {
+      "x": 10600,
+      "y": 800
+    },
+    "hawa/neutral/_build_neutral_flow": {
+      "x": 10200,
+      "y": 1340
+    },
+    "hawa/neutral/_reconstruct_initial_stress": {
+      "x": 10400,
+      "y": 1460
+    },
+    "hawa/neutral/make": {
+      "x": 10200,
+      "y": 1520
+    },
+    "hawa/exports/_prelude": {
+      "x": 10840,
+      "y": 80
+    },
+    "hawa/exports/validate_request": {
+      "x": 10840,
+      "y": 260
+    },
+    "hawa/exports/_build_capture_meta": {
+      "x": 10840,
+      "y": 440
+    },
+    "hawa/exports/_capture_load_history": {
+      "x": 10840,
+      "y": 620
+    },
+    "hawa/exports/capture": {
+      "x": 10840,
+      "y": 800
+    },
+    "hawa/exports/field_rows": {
+      "x": 10840,
+      "y": 980
+    },
+    "hawa/exports/probe_rows": {
+      "x": 10840,
+      "y": 1160
+    },
+    "hawa/exports/load_rows": {
+      "x": 10840,
+      "y": 1340
+    },
+    "hawa/exports/export_csv": {
+      "x": 10840,
+      "y": 1520
+    },
+    "hawa/native_data/_prelude": {
+      "x": 11080,
+      "y": 80
+    },
+    "hawa/native_data/_validate_context": {
+      "x": 11080,
+      "y": 440
+    },
+    "hawa/native_data/validate_case": {
+      "x": 11080,
+      "y": 620
+    },
+    "hawa/native_data/_validate_payload_arrays": {
+      "x": 11080,
+      "y": 800
+    },
+    "hawa/native_data/validate_payload": {
+      "x": 11080,
+      "y": 980
+    },
+    "hawa/native_data/read_archive": {
+      "x": 11080,
+      "y": 1160
+    },
+    "hawa/native_data/_validate_save_request": {
+      "x": 11080,
+      "y": 1340
+    },
+    "hawa/native_data/restore": {
+      "x": 11080,
+      "y": 1700
+    },
+    "hawa/native_data/_epilogue": {
+      "x": 11080,
+      "y": 1880
+    },
+    "hawa/neutral_external/_validate_external_halo": {
+      "x": 9800,
+      "y": 200
+    },
+    "hawa/native_data/_freeze_json": {
+      "x": 11080,
+      "y": 260
+    },
+    "hawa/native_data/_save_archive": {
+      "x": 11080,
+      "y": 1520
+    },
+    "hawa/native_data/_write_archive_file": {
+      "x": 11080,
+      "y": 1440
+    },
+    "hawa/refinement/_prelude": {
+      "x": 11400,
+      "y": 80
+    },
+    "hawa/refinement/_validate_patch_bounds": {
+      "x": 11400,
+      "y": 260
+    },
+    "hawa/refinement/RefinedStepper": {
+      "x": 11400,
+      "y": 440
+    },
+    "hawa/refinement/RefinedStepper/__init__": {
+      "x": 11620,
+      "y": 80
+    },
+    "hawa/refinement/RefinedStepper/interpolate": {
+      "x": 11620,
+      "y": 240
+    },
+    "hawa/refinement/RefinedStepper/equilibrium": {
+      "x": 11620,
+      "y": 400
+    },
+    "hawa/refinement/RefinedStepper/inject": {
+      "x": 11620,
+      "y": 560
+    },
+    "hawa/refinement/RefinedStepper/restrict": {
+      "x": 11620,
+      "y": 720
+    },
+    "hawa/refinement/RefinedStepper/__call__": {
+      "x": 11620,
+      "y": 880
+    },
+    "hawa/refinement/RefinedStepper/composite_mass": {
+      "x": 11620,
+      "y": 1040
+    },
+    "hawa/refinement/check_refinement": {
+      "x": 11400,
+      "y": 620
+    },
+    "hawa/refinement/_make_refined_frame": {
+      "x": 11400,
+      "y": 800
+    },
+    "hawa/refinement/run_refined": {
+      "x": 11400,
+      "y": 980
+    },
+    "hawa/openfoam/_prelude": {
+      "x": 12000,
+      "y": 80
+    },
+    "hawa/openfoam/OpenFoamPayload": {
+      "x": 12000,
+      "y": 220
+    },
+    "hawa/openfoam/OpenFoamBoundaryCondition": {
+      "x": 12000,
+      "y": 360
+    },
+    "hawa/openfoam/OpenFoamPatch": {
+      "x": 12000,
+      "y": 500
+    },
+    "hawa/openfoam/OpenFoamProbe": {
+      "x": 12000,
+      "y": 640
+    },
+    "hawa/openfoam/PressurePair": {
+      "x": 12000,
+      "y": 780
+    },
+    "hawa/openfoam/OpenFoamMeshSpec": {
+      "x": 12000,
+      "y": 920
+    },
+    "hawa/openfoam/_validate_bundle_boundaries": {
+      "x": 12000,
+      "y": 1080
+    },
+    "hawa/openfoam/_validate_bundle_probes": {
+      "x": 12000,
+      "y": 1240
+    },
+    "hawa/openfoam/OpenFoamCaseBundle": {
+      "x": 12000,
+      "y": 1400
+    },
+    "hawa/openfoam/OpenFoamCaseBundle/validate_physical_contract": {
+      "x": 12240,
+      "y": 1400
+    },
+    "hawa/openfoam/validate_bundle": {
+      "x": 12200,
+      "y": 80
+    },
+    "hawa/openfoam/bundle_from_hawa_spec": {
+      "x": 12200,
+      "y": 220
+    },
+    "hawa/openfoam/_channel_analytic": {
+      "x": 12200,
+      "y": 360
+    },
+    "hawa/openfoam/channel_poiseuille_case": {
+      "x": 12200,
+      "y": 500
+    },
+    "hawa/openfoam/cavity_control_case": {
+      "x": 12200,
+      "y": 640
+    },
+    "hawa/openfoam/_blockmesh_patch_face_centers": {
+      "x": 12200,
+      "y": 780
+    },
+    "hawa/openfoam/_render_parabolic_u_field": {
+      "x": 12200,
+      "y": 920
+    },
+    "hawa/openfoam/_foam_patch_type": {
+      "x": 12200,
+      "y": 1060
+    },
+    "hawa/openfoam/_render_boundary_blocks": {
+      "x": 12200,
+      "y": 1200
+    },
+    "hawa/openfoam/_render_mesh_and_fields": {
+      "x": 12400,
+      "y": 80
+    },
+    "hawa/openfoam/_render_solver_dicts": {
+      "x": 12400,
+      "y": 220
+    },
+    "hawa/openfoam/_render_openfoam_files": {
+      "x": 12400,
+      "y": 360
+    },
+    "hawa/openfoam/write_openfoam_case": {
+      "x": 12400,
+      "y": 500
+    },
+    "hawa/openfoam/_default_runner": {
+      "x": 12400,
+      "y": 640
+    },
+    "hawa/openfoam/detect_openfoam": {
+      "x": 12400,
+      "y": 780
+    },
+    "hawa/openfoam/parse_check_mesh": {
+      "x": 12400,
+      "y": 920
+    },
+    "hawa/openfoam/parse_probes_scalar": {
+      "x": 12400,
+      "y": 1060
+    },
+    "hawa/openfoam/parse_probes_vector": {
+      "x": 12400,
+      "y": 1200
+    },
+    "hawa/openfoam/_pressure_pairs_from_probes": {
+      "x": 12400,
+      "y": 1340
+    },
+    "hawa/openfoam/_execute_openfoam_steps": {
+      "x": 12600,
+      "y": 80
+    },
+    "hawa/openfoam/run_openfoam_case": {
+      "x": 12600,
+      "y": 220
+    },
+    "hawa/openfoam/sample_regular_grid": {
+      "x": 12600,
+      "y": 360
+    },
+    "hawa/openfoam/_sample_hawa_bundle": {
+      "x": 12600,
+      "y": 500
+    },
+    "hawa/openfoam/_max_observable_drift": {
+      "x": 12600,
+      "y": 640
+    },
+    "hawa/openfoam/run_hawa_channel": {
+      "x": 12600,
+      "y": 780
+    },
+    "hawa/openfoam/run_hawa_cavity": {
+      "x": 12600,
+      "y": 920
+    },
+    "hawa/openfoam/_compare_probes": {
+      "x": 12600,
+      "y": 1060
+    },
+    "hawa/openfoam/_compare_pressure_pairs": {
+      "x": 12600,
+      "y": 1200
+    },
+    "hawa/openfoam/compare_probe_results": {
+      "x": 12600,
+      "y": 1340
+    },
+    "hawa/sweep_executor/_prelude": {
+      "x": 12900,
+      "y": 80
+    },
+    "hawa/sweep_executor/_geometry_hash": {
+      "x": 12900,
+      "y": 220
+    },
+    "hawa/sweep_executor/_prepare_window": {
+      "x": 12900,
+      "y": 360
+    },
+    "hawa/sweep_executor/_prepare": {
+      "x": 12900,
+      "y": 500
+    },
+    "hawa/sweep_executor/_budget": {
+      "x": 12900,
+      "y": 640
+    },
+    "hawa/sweep_executor/_Run": {
+      "x": 12900,
+      "y": 780
+    },
+    "hawa/sweep_executor/_Run/__init__": {
+      "x": 13120,
+      "y": 720
+    },
+    "hawa/sweep_executor/_Run/checkpoint": {
+      "x": 13120,
+      "y": 860
+    },
+    "hawa/sweep_executor/_Capture": {
+      "x": 12900,
+      "y": 960
+    },
+    "hawa/sweep_executor/_Capture/__init__": {
+      "x": 13120,
+      "y": 1000
+    },
+    "hawa/sweep_executor/_Capture/__call__": {
+      "x": 13120,
+      "y": 1140
+    },
+    "hawa/sweep_executor/CpuSweepExecutor": {
+      "x": 12900,
+      "y": 1140
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/__init__": {
+      "x": 13360,
+      "y": 80
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/_run": {
+      "x": 13360,
+      "y": 220
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/start": {
+      "x": 13360,
+      "y": 360
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/_execute_run": {
+      "x": 13360,
+      "y": 500
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/_work": {
+      "x": 13360,
+      "y": 640
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/poll": {
+      "x": 13360,
+      "y": 780
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/pause": {
+      "x": 13360,
+      "y": 920
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/resume": {
+      "x": 13360,
+      "y": 1060
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/cancel": {
+      "x": 13360,
+      "y": 1200
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/close": {
+      "x": 13360,
+      "y": 1340
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/results": {
+      "x": 13360,
+      "y": 1480
+    },
+    "hawa/sweep_executor/CpuSweepExecutor/audit": {
+      "x": 13360,
+      "y": 1620
+    },
+    "hawa/openfoam/_render_blockmesh": {
+      "x": 12350,
+      "y": 40
+    },
+    "hawa/openfoam/_render_fv_solution": {
+      "x": 12350,
+      "y": 180
+    },
+    "hawa/openfoam/_interp_grid_point": {
+      "x": 12550,
+      "y": 320
+    },
+    "hawa/openfoam/_hawa_spec_patches": {
+      "x": 12050,
+      "y": 180
+    },
+    "hawa/openfoam/_channel_spec": {
+      "x": 12050,
+      "y": 440
+    },
+    "hawa/openfoam/_cavity_bundle": {
+      "x": 12050,
+      "y": 580
+    },
+    "hawa/openfoam/_render_control_and_schemes": {
+      "x": 12350,
+      "y": 260
+    },
+    "hawa/openfoam/_render_boundary_patch": {
+      "x": 12050,
+      "y": 1200
+    },
+    "hawa/openfoam/_collect_openfoam_probes": {
+      "x": 12550,
+      "y": 180
+    },
+    "hawa/plugin/_prelude": {
+      "x": 13800,
+      "y": 80
+    },
+    "hawa/plugin/canonical": {
+      "x": 13800,
+      "y": 260
+    },
+    "hawa/plugin/_case_key": {
+      "x": 13800,
+      "y": 420
+    },
+    "hawa/plugin/_epilogue_key": {
+      "x": 15800,
+      "y": 260
+    },
+    "hawa/plugin/_check_example_case": {
+      "x": 13800,
+      "y": 580
+    },
+    "hawa/plugin/_check_case_boundaries": {
+      "x": 13800,
+      "y": 820
+    },
+    "hawa/plugin/_check_case": {
+      "x": 13800,
+      "y": 920
+    },
+    "hawa/plugin/_epilogue_check": {
+      "x": 15800,
+      "y": 380
+    },
+    "hawa/plugin/SlipBoundary": {
+      "x": 14200,
+      "y": 80
+    },
+    "hawa/plugin/SlipBoundary/__init__": {
+      "x": 14200,
+      "y": 240
+    },
+    "hawa/plugin/SlipBoundary/__call__": {
+      "x": 14200,
+      "y": 380
+    },
+    "hawa/plugin/SlipBoundary/make_no_collision_mask": {
+      "x": 14200,
+      "y": 520
+    },
+    "hawa/plugin/SlipBoundary/make_no_streaming_mask": {
+      "x": 14200,
+      "y": 660
+    },
+    "hawa/plugin/SlipBoundary/native_available": {
+      "x": 14200,
+      "y": 800
+    },
+    "hawa/plugin/SlipBoundary/native_generator": {
+      "x": 14200,
+      "y": 940
+    },
+    "hawa/plugin/ExtrapolationOutlet": {
+      "x": 14560,
+      "y": 80
+    },
+    "hawa/plugin/ExtrapolationOutlet/__init__": {
+      "x": 14560,
+      "y": 240
+    },
+    "hawa/plugin/ExtrapolationOutlet/__call__": {
+      "x": 14560,
+      "y": 380
+    },
+    "hawa/plugin/ExtrapolationOutlet/make_no_collision_mask": {
+      "x": 14560,
+      "y": 520
+    },
+    "hawa/plugin/ExtrapolationOutlet/make_no_streaming_mask": {
+      "x": 14560,
+      "y": 660
+    },
+    "hawa/plugin/ExtrapolationOutlet/native_available": {
+      "x": 14560,
+      "y": 800
+    },
+    "hawa/plugin/ExtrapolationOutlet/native_generator": {
+      "x": 14560,
+      "y": 940
+    },
+    "hawa/plugin/WindFlow": {
+      "x": 14920,
+      "y": 80
+    },
+    "hawa/plugin/WindFlow/__init__": {
+      "x": 14920,
+      "y": 240
+    },
+    "hawa/plugin/WindFlow/initial_pu": {
+      "x": 14920,
+      "y": 380
+    },
+    "hawa/plugin/WindFlow/grid": {
+      "x": 14920,
+      "y": 520
+    },
+    "hawa/plugin/WindFlow/post_boundaries": {
+      "x": 14920,
+      "y": 660
+    },
+    "hawa/plugin/make_solver": {
+      "x": 14920,
+      "y": 840
+    },
+    "hawa/plugin/DeviceLock": {
+      "x": 15280,
+      "y": 80
+    },
+    "hawa/plugin/DeviceLock/__init__": {
+      "x": 15280,
+      "y": 220
+    },
+    "hawa/plugin/DeviceLock/acquire": {
+      "x": 15280,
+      "y": 360
+    },
+    "hawa/plugin/DeviceLock/release": {
+      "x": 15280,
+      "y": 500
+    },
+    "hawa/plugin/DeviceLock/suspend": {
+      "x": 15280,
+      "y": 640
+    },
+    "hawa/plugin/DeviceLock/restore": {
+      "x": 15280,
+      "y": 780
+    },
+    "hawa/plugin/DeviceLock/__enter__": {
+      "x": 15280,
+      "y": 920
+    },
+    "hawa/plugin/DeviceLock/__exit__": {
+      "x": 15280,
+      "y": 1060
+    },
+    "hawa/plugin/_epilogue_lock": {
+      "x": 15800,
+      "y": 500
+    },
+    "hawa/plugin/_boundary_nodes": {
+      "x": 15280,
+      "y": 1200
+    },
+    "hawa/plugin/_sample_arrays": {
+      "x": 15280,
+      "y": 1360
+    },
+    "hawa/plugin/_epilogue_sample": {
+      "x": 15800,
+      "y": 620
+    },
+    "hawa/plugin/Session": {
+      "x": 15640,
+      "y": 80
+    },
+    "hawa/plugin/Session/__init__": {
+      "x": 15640,
+      "y": 220
+    },
+    "hawa/plugin/Session/build": {
+      "x": 15640,
+      "y": 380
+    },
+    "hawa/plugin/Session/advance": {
+      "x": 15640,
+      "y": 540
+    },
+    "hawa/plugin/Session/start": {
+      "x": 15640,
+      "y": 700
+    },
+    "hawa/plugin/Session/pause": {
+      "x": 15640,
+      "y": 860
+    },
+    "hawa/plugin/Session/release": {
+      "x": 15640,
+      "y": 1020
+    },
+    "hawa/plugin/Session/status": {
+      "x": 15640,
+      "y": 1180
+    },
+    "hawa/plugin/Session/fields": {
+      "x": 15640,
+      "y": 1340
+    },
+    "hawa/plugin/_dispatch_async_control": {
+      "x": 16080,
+      "y": 220
+    },
+    "hawa/plugin/_dispatch_reset": {
+      "x": 16080,
+      "y": 380
+    },
+    "hawa/plugin/_dispatch_close": {
+      "x": 16080,
+      "y": 540
+    },
+    "hawa/plugin/_dispatch_slice": {
+      "x": 16080,
+      "y": 700
+    },
+    "hawa/plugin/_dispatch_streamlines": {
+      "x": 16080,
+      "y": 860
+    },
+    "hawa/plugin/_dispatch_save": {
+      "x": 16080,
+      "y": 1020
+    },
+    "hawa/plugin/_validate_load_checkpoint": {
+      "x": 16080,
+      "y": 1180
+    },
+    "hawa/plugin/_dispatch_load": {
+      "x": 16080,
+      "y": 1340
+    },
+    "hawa/plugin/_dispatch_export": {
+      "x": 16460,
+      "y": 220
+    },
+    "hawa/plugin/_dispatch_stateless": {
+      "x": 16460,
+      "y": 480
+    },
+    "hawa/plugin/dispatch": {
+      "x": 16460,
+      "y": 620
+    },
+    "hawa/plugin/dispatch_json": {
+      "x": 16460,
+      "y": 800
+    },
+    "hawa/plugin/_check_boundary_faces": {
+      "x": 13800,
+      "y": 720
+    },
+    "hawa/plugin/_dispatch_query_op": {
+      "x": 16460,
+      "y": 340
+    },
+    "hawa/boundary_contracts/_validate_profile": {
+      "x": 3800,
+      "y": 140
+    },
+    "hawa/jobs/_prelude": {
+      "x": 16900,
+      "y": 80
+    },
+    "hawa/jobs/Cancelled": {
+      "x": 16900,
+      "y": 260
+    },
+    "hawa/jobs/Job": {
+      "x": 16900,
+      "y": 420
+    },
+    "hawa/jobs/Job/__init__": {
+      "x": 16900,
+      "y": 580
+    },
+    "hawa/jobs/Job/checkpoint": {
+      "x": 16900,
+      "y": 740
+    },
+    "hawa/jobs/Job/take_device": {
+      "x": 16900,
+      "y": 900
+    },
+    "hawa/jobs/Job/drop_device": {
+      "x": 16900,
+      "y": 1060
+    },
+    "hawa/jobs/Job/_work_query": {
+      "x": 16900,
+      "y": 1220
+    },
+    "hawa/jobs/Job/_work_session_job": {
+      "x": 16900,
+      "y": 1400
+    },
+    "hawa/jobs/Job/work": {
+      "x": 16900,
+      "y": 1580
+    },
+    "hawa/jobs/Job/release_owned_session": {
+      "x": 17260,
+      "y": 580
+    },
+    "hawa/jobs/Job/snapshot": {
+      "x": 17260,
+      "y": 740
+    },
+    "hawa/jobs/Job/control": {
+      "x": 17260,
+      "y": 900
+    },
+    "hawa/jobs/dispatch_job": {
+      "x": 17260,
+      "y": 1080
+    },
+    "hawa/stationary_study/_prelude": {
+      "x": 17800,
+      "y": 80
+    },
+    "hawa/stationary_study/_validate_study_params": {
+      "x": 17800,
+      "y": 260
+    },
+    "hawa/stationary_study/validate_submission": {
+      "x": 17800,
+      "y": 440
+    },
+    "hawa/stationary_study/prepare": {
+      "x": 17800,
+      "y": 680
+    },
+    "hawa/stationary_study/retain_frame": {
+      "x": 17800,
+      "y": 800
+    },
+    "hawa/stationary_study/StationaryStudyJob": {
+      "x": 18200,
+      "y": 80
+    },
+    "hawa/stationary_study/StationaryStudyJob/__init__": {
+      "x": 18200,
+      "y": 240
+    },
+    "hawa/stationary_study/StationaryStudyJob/_release_frames": {
+      "x": 18200,
+      "y": 400
+    },
+    "hawa/stationary_study/StationaryStudyJob/_collect_results": {
+      "x": 18200,
+      "y": 560
+    },
+    "hawa/stationary_study/StationaryStudyJob/work": {
+      "x": 18200,
+      "y": 740
+    },
+    "hawa/stationary_study/StationaryStudyJob/snapshot": {
+      "x": 18200,
+      "y": 920
+    },
+    "hawa/stationary_study/StationaryStudyJob/control": {
+      "x": 18200,
+      "y": 1080
+    },
+    "hawa/stationary_study/_prepare_candidate": {
+      "x": 17800,
+      "y": 560
+    }
+  },
+  "notes": []
+}

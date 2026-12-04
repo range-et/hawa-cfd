@@ -1,0 +1,62 @@
+{
+  "slate": 3,
+  "name": "checkpoint",
+  "language": "python",
+  "classOwner": "hawa/jobs/Job",
+  "intent": "Release device lock, update progress steps, block while paused, raise Cancelled if cancelled, and reacquire lock.",
+  "contract": "Cancelled is ALREADY in scope. Call `held = self.drop_device()`. Under `with self.condition:`: `self.steps = steps`; `while self.paused and not self.cancelled: self.state = 'paused'; self.condition.wait()`; `if self.cancelled: raise Cancelled('Evaluation cancelled')`; `self.state = state`. Outside lock: `if held: self.take_device(state)`. Note: in test_checkpoint() import pytest inside test_checkpoint() and pass `assert j.steps == 3` and `j.cancelled = True` expecting pytest.raises(RuntimeError). Keep <= 14 lines.",
+  "context": [
+    "hawa/jobs/Cancelled"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nj = Job({'case': {'example': 'tgv2d-bgk', 'size': 8}})\nj.checkpoint(3); assert j.steps == 3 and j.state == 'running'\nj.cancelled = True\nwith pytest.raises(Cancelled):\n    j.checkpoint(4)"
+    }
+  ],
+  "check": [
+    "def test_checkpoint():",
+    "    import pytest",
+    "    j = Job({'case': {'example': 'tgv2d-bgk', 'size': 8}})",
+    "    j.checkpoint(3)",
+    "    assert j.steps == 3 and j.state == 'running'",
+    "    j.cancelled = True",
+    "    with pytest.raises(Cancelled):",
+    "        j.checkpoint(4)"
+  ],
+  "verification": {
+    "nodeId": "hawa/jobs/Job/checkpoint",
+    "state": "passed",
+    "timestamp": 1796163899933,
+    "sourceHash": "sha256:66c868cf82a7bba465c93c049f6d3ebd7b2a42aef6c80e37bc19913f612fd590",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "uses": [
+    "hawa/jobs/Cancelled"
+  ],
+  "code": [
+    "def checkpoint(self, steps: Any, state: str = 'running') -> None:",
+    "    held = self.drop_device()",
+    "    with self.condition:",
+    "        self.steps = steps",
+    "        while self.paused and not self.cancelled:",
+    "            self.state = 'paused'",
+    "            self.condition.wait()",
+    "        if self.cancelled:",
+    "            raise Cancelled('Evaluation cancelled')",
+    "        self.state = state",
+    "    if held:",
+    "        self.take_device(state)"
+  ]
+}

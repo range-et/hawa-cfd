@@ -1,0 +1,59 @@
+{
+  "slate": 3,
+  "name": "__call__",
+  "language": "python",
+  "classOwner": "hawa/optimization/MeasuredBounceBack",
+  "intent": "Accumulate pre-stream bounce-back momentum transfer force vector before delegating to lt.BounceBackBoundary.",
+  "contract": "Allocate force = flow.context.zero_tensor([3]). Loop for i, e, mask in self.links: incoming = 2 * flow.f[i][mask].sum(); for axis, value in enumerate(e): if value: force[axis] += int(value) * incoming. Append force.detach().clone() to self.history and return super().__call__(flow). In test___call__, import torch, lettuce as lt inside test and test on a 6x6x6 TaylorGreenVortex with single solid cell.",
+  "cases": [
+    {
+      "code": "import torch, lettuce as lt\nctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)\nflow = lt.TaylorGreenVortex(resolution=[6, 6, 6], context=ctx, reynolds_number=10, mach_number=0.05)\nmask = torch.zeros((6, 6, 6), dtype=torch.bool); mask[3, 3, 3] = True\nmbb = MeasuredBounceBack(flow, mask, 5)\nmbb(flow)\nassert len(mbb.history) == 1 and tuple(mbb.history[0].shape) == (3,)"
+    }
+  ],
+  "check": [
+    "def test___call__():",
+    "    import torch",
+    "    import lettuce as lt",
+    "    ",
+    "    ctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)",
+    "    flow = lt.TaylorGreenVortex(resolution=[6, 6, 6], context=ctx, reynolds_number=10, mach_number=0.05)",
+    "    mask = torch.zeros((6, 6, 6), dtype=torch.bool)",
+    "    mask[3, 3, 3] = True",
+    "    mbb = MeasuredBounceBack(flow, mask, 5)",
+    "    mbb(flow)",
+    "    ",
+    "    assert len(mbb.history) == 1",
+    "    assert tuple(mbb.history[0].shape) == (3,)",
+    "    assert torch.allclose(mbb.history[0], torch.zeros(3, dtype=torch.float32), atol=1e-6)"
+  ],
+  "verification": {
+    "nodeId": "hawa/optimization/MeasuredBounceBack/__call__",
+    "state": "passed",
+    "timestamp": 1795779055851,
+    "sourceHash": "sha256:29394205a913aefecbd5681af38e8bd522a7c7ad29ceee2b531ffe56ed162c39",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def __call__(self, flow: Any) -> Any:",
+    "    force = flow.context.zero_tensor([3])",
+    "    for i, e, mask in self.links:",
+    "        incoming = 2 * flow.f[i][mask].sum()",
+    "        for axis, value in enumerate(e):",
+    "            if value:",
+    "                force[axis] += int(value) * incoming",
+    "    self.history.append(force.detach().clone())",
+    "    return super().__call__(flow)"
+  ]
+}

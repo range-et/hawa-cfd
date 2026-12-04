@@ -1,0 +1,48 @@
+{
+  "slate": 3,
+  "name": "digest",
+  "language": "python",
+  "intent": "Compute streaming SHA-256 hex digest of a file in 1 MiB chunks.",
+  "contract": "Open Path(path) in 'rb' mode, hash in 1024**2-byte blocks with hashlib.sha256(), return h.hexdigest(). Keep <= 8 lines; test_digest <= 10 lines (use tmp_path inside test).",
+  "cases": [
+    {
+      "code": "import tempfile, pathlib\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'x.bin'; p.write_bytes(b'abc')\n    assert len(digest(p)) == 64"
+    }
+  ],
+  "check": [
+    "def test_digest(tmp_path):",
+    "    p = tmp_path / 'x.bin'",
+    "    p.write_bytes(b'abc')",
+    "    assert len(digest(p)) == 64",
+    "    assert digest(p) == 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_data/digest",
+    "state": "passed",
+    "timestamp": 1795803132012,
+    "sourceHash": "sha256:1e9b60ff3d178709bab8d8952ad5b065418361cea303a9d3727d214a2285dd38",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import hashlib",
+    "from pathlib import Path",
+    "from typing import Any"
+  ],
+  "code": [
+    "def digest(path: Any) -> str:",
+    "    h = hashlib.sha256()",
+    "    with open(path, 'rb') as f:",
+    "        while chunk := f.read(1024**2):",
+    "            h.update(chunk)",
+    "    return h.hexdigest()"
+  ]
+}

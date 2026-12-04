@@ -1,0 +1,34 @@
+{
+  "slate": 3,
+  "name": "FieldCollection",
+  "language": "python",
+  "kind": "class",
+  "intent": "Finest-domain-wins world-coordinate view over up to 16 synchronized immutable field frames.",
+  "contract": "class FieldCollection:",
+  "context": [
+    "hawa/field_collection/_prelude",
+    "hawa/field_collection/frame_geometry",
+    "hawa/field_collection/_plane_partition",
+    "hawa/field_collection/_plane_clip_row",
+    "hawa/field_collection/_plane_finish",
+    "hawa/field_collection/_iso_classify_grid"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Any, Dict, Tuple",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/field_collection/_prelude",
+    "hawa/field_collection/frame_geometry",
+    "hawa/field_collection/_plane_partition",
+    "hawa/field_collection/_plane_clip_row",
+    "hawa/field_collection/_plane_finish",
+    "hawa/field_collection/_iso_classify_grid"
+  ],
+  "code": [
+    "class FieldCollection:",
+    "    \"\"\"Finest-domain-wins world-coordinate view over immutable field frames.\"\"\""
+  ],
+  "order": 6
+}

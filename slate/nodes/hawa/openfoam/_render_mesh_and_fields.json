@@ -1,0 +1,83 @@
+{
+  "slate": 3,
+  "name": "_render_mesh_and_fields",
+  "language": "python",
+  "intent": "Render system/blockMeshDict, transport/turbulenceProperties, 0/U, and 0/p OpenFOAM files.",
+  "contract": "_FOAM_HEADER and _render_blockmesh are ALREADY in scope. Read origin = bundle['domain_origin_m'], size = bundle['domain_size_m'], cells = bundle['mesh']['cells'], rho = bundle['density_kg_m3'], nu = bundle['kinematic_viscosity_m2_s'], init_u = bundle['initial_velocity_m_s'], init_p_kin = float(bundle.get('pressure_reference_pa', 0.0)) / float(rho). Build EXACT 5 keys: 'system/blockMeshDict': _render_blockmesh(...), 'constant/transportProperties': _FOAM_HEADER.format(cls='dictionary', obj='transportProperties') + f'transportModel  Newtonian;\\nnu              {nu:.12g};\\n', 'constant/turbulenceProperties': _FOAM_HEADER.format(cls='dictionary', obj='turbulenceProperties') + 'simulationType  laminar;\\n', '0/U': _FOAM_HEADER.format(cls='volVectorField', obj='U') + f'dimensions      [0 1 -1 0 0 0 0];\\ninternalField   uniform ({init_u[0]:.12g} {init_u[1]:.12g} {init_u[2]:.12g});\\n' + 'boundaryField\\n{\\n' + '\\n'.join(u_bounds) + '\\n}\\n', '0/p': _FOAM_HEADER.format(cls='volScalarField', obj='p') + f'dimensions      [0 2 -2 0 0 0 0];\\ninternalField   uniform {init_p_kin:.12g};\\n' + 'boundaryField\\n{\\n' + '\\n'.join(p_bounds) + '\\n}\\n'. CRITICAL: key is 'constant/transportProperties' and write single '{' and '}' in plain concatenated strings (NEVER double braces)! Assert `not any(ch in out['0/U'] for ch in ('{'+'{', '}'+'}'))` or `'boundaryField\n{\n' in out['0/U']`. Keep <= 34 lines; test <= 14 lines.",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_render_blockmesh"
+  ],
+  "cases": [
+    {
+      "code": "b = {'domain_origin_m': [0.0,0.0,0.0], 'domain_size_m': [1.0,1.0,0.1], 'mesh': {'cells': [2,2,1]}, 'density_kg_m3': 1.0, 'kinematic_viscosity_m2_s': 0.1, 'initial_velocity_m_s': [0.0,0.0,0.0], 'pressure_reference_pa': 0.0}\nout = _render_mesh_and_fields(b, ['b'], ['u'], ['p'])\nassert 'system/blockMeshDict' in out and '0/U' in out and '0/p' in out"
+    }
+  ],
+  "check": [
+    "def test__render_mesh_and_fields():",
+    "    b = {",
+    "        'domain_origin_m': [0.0, 0.0, 0.0],",
+    "        'domain_size_m': [1.0, 1.0, 0.1],",
+    "        'mesh': {'cells': [2, 2, 1]},",
+    "        'density_kg_m3': 1.0,",
+    "        'kinematic_viscosity_m2_s': 0.1,",
+    "        'initial_velocity_m_s': [0.0, 0.0, 0.0],",
+    "        'pressure_reference_pa': 0.0",
+    "    }",
+    "    out = _render_mesh_and_fields(b, ['b'], ['u'], ['p'])",
+    "    assert 'system/blockMeshDict' in out",
+    "    assert 'constant/transportProperties' in out",
+    "    assert 'constant/turbulenceProperties' in out",
+    "    assert '0/U' in out",
+    "    assert '0/p' in out",
+    "    assert 'transportModel  Newtonian;' in out['constant/transportProperties']",
+    "    assert 'nu              0.1' in out['constant/transportProperties']",
+    "    assert 'simulationType  laminar;' in out['constant/turbulenceProperties']",
+    "    assert 'uniform (0 0 0)' in out['0/U']",
+    "    assert 'uniform 0' in out['0/p']",
+    "    assert not any(ch in out['0/U'] for ch in ('{{', '}}'))",
+    "    assert 'boundaryField\\n{\\n' in out['0/U']",
+    "    assert len(out['0/U'].splitlines()) <= 34"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_render_mesh_and_fields",
+    "state": "passed",
+    "timestamp": 1795831718880,
+    "sourceHash": "sha256:b34728147b6ebe50f46bc2cbd8c8ee8426476d9c01b6a64e0b8a459e4cf18846",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 19,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_render_blockmesh"
+  ],
+  "code": [
+    "def _render_mesh_and_fields(bundle: Dict[str, Any], bm_bounds: List[str], u_bounds: List[str], p_bounds: List[str]) -> Dict[str, str]:",
+    "    origin = bundle['domain_origin_m']",
+    "    size = bundle['domain_size_m']",
+    "    cells = bundle['mesh']['cells']",
+    "    rho = bundle['density_kg_m3']",
+    "    nu = bundle['kinematic_viscosity_m2_s']",
+    "    init_u = bundle['initial_velocity_m_s']",
+    "    init_p_kin = float(bundle.get('pressure_reference_pa', 0.0)) / float(rho)",
+    "",
+    "    out = {}",
+    "    out['system/blockMeshDict'] = _render_blockmesh(origin, size, cells, bm_bounds)",
+    "    out['constant/transportProperties'] = _FOAM_HEADER.format(cls='dictionary', obj='transportProperties') + f'transportModel  Newtonian;\\nnu              {nu:.12g};\\n'",
+    "    out['constant/turbulenceProperties'] = _FOAM_HEADER.format(cls='dictionary', obj='turbulenceProperties') + 'simulationType  laminar;\\n'",
+    "    out['0/U'] = _FOAM_HEADER.format(cls='volVectorField', obj='U') + f'dimensions      [0 1 -1 0 0 0 0];\\ninternalField   uniform ({init_u[0]:.12g} {init_u[1]:.12g} {init_u[2]:.12g});\\n' + 'boundaryField\\n{\\n' + '\\n'.join(u_bounds) + '\\n}\\n'",
+    "    out['0/p'] = _FOAM_HEADER.format(cls='volScalarField', obj='p') + f'dimensions      [0 2 -2 0 0 0 0];\\ninternalField   uniform {init_p_kin:.12g};\\n' + 'boundaryField\\n{\\n' + '\\n'.join(p_bounds) + '\\n}\\n'",
+    "    return out"
+  ]
+}

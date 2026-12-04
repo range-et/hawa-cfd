@@ -1,0 +1,70 @@
+{
+  "slate": 3,
+  "name": "strain_at",
+  "language": "python",
+  "classOwner": "hawa/boundary_series/BoundarySeries",
+  "intent": "Linearly interpolate optional strain-rate tensor at physical offset time.",
+  "contract": "Call self.at(time); if self.strain is None: return None. Compute w = (time - self.times[self.cached]) / (self.times[self.cached + 1] - self.times[self.cached]); return self.strain[0] * (1.0 - w) + self.strain[1] * w. Keep <= 7 lines. CRITICAL: line 1 of strain_at(self, time) MUST call self.at(time) (which populates self.strain and self.cached)!",
+  "context": [
+    "hawa/boundary_series/BoundarySeries/at"
+  ],
+  "cases": [
+    {
+      "code": "import types, numpy as np\nbs = object.__new__(BoundarySeries); bs.times = np.array([0.0, 2.0]); bs.cached = None; bs.columns = slice(None)\nbs.arrays = {'velocity': np.zeros((2, 3, 2)), 'pressure': np.zeros((2, 2)), 'strain_rate': np.array([np.zeros((3, 3, 2)), np.ones((3, 3, 2)) * 4.0])}\nbs.flow = types.SimpleNamespace(context=types.SimpleNamespace(convert_to_tensor=lambda x: x))\nassert np.allclose(bs.strain_at(0.5), 1.0)"
+    }
+  ],
+  "check": [
+    "import types",
+    "import numpy as np",
+    "import pytest",
+    "",
+    "def test_strain_at():",
+    "    bs = object.__new__(BoundarySeries)",
+    "    bs.times = np.array([0.0, 2.0])",
+    "    bs.cached = None",
+    "    bs.columns = slice(None)",
+    "    bs.arrays = {",
+    "        'velocity': np.zeros((2, 3, 2)),",
+    "        'pressure': np.zeros((2, 2)),",
+    "        'strain_rate': np.array([np.zeros((3, 3, 2)), np.ones((3, 3, 2)) * 4.0])",
+    "    }",
+    "    bs.flow = types.SimpleNamespace(",
+    "        context=types.SimpleNamespace(",
+    "            convert_to_tensor=lambda x: x",
+    "        )",
+    "    )",
+    "    result = bs.strain_at(0.5)",
+    "    expected = 1.0",
+    "    assert np.allclose(result, expected), f\"Expected {expected}, got {result}\""
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/BoundarySeries/strain_at",
+    "state": "passed",
+    "timestamp": 1795810196051,
+    "sourceHash": "sha256:2f3d3263082dcda82e26d7945d96664fb76961fa50f53e5df05d201afaf3d11a",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "uses": [
+    "hawa/boundary_series/BoundarySeries/at"
+  ],
+  "code": [
+    "def strain_at(self, time: Any) -> Any:",
+    "    self.at(time)",
+    "    if self.strain is None:",
+    "        return None",
+    "    w = (time - self.times[self.cached]) / (self.times[self.cached + 1] - self.times[self.cached])",
+    "    return self.strain[0] * (1.0 - w) + self.strain[1] * w"
+  ]
+}

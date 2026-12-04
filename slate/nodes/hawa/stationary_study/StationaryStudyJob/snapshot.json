@@ -1,0 +1,66 @@
+{
+  "slate": 3,
+  "name": "snapshot",
+  "language": "python",
+  "classOwner": "hawa/stationary_study/StationaryStudyJob",
+  "intent": "Return job snapshot augmented with progress, cleanup audit, and optional selected candidate detail.",
+  "contract": "Under `with self.condition:`: `value = super().snapshot()`; `value['progress'] = deepcopy(self.progress)`; `value['cleanup'] = deepcopy(self.cleanup)`. If `selected_candidate is not None`: check `if type(selected_candidate) is not int or not (0 <= selected_candidate < self.target): raise ValueError('Selected candidate index outside study')`; if `self.state == 'completed' and self.result is not None`: `value['result']['selected'] = deepcopy(self.details.get('study-{:03d}'.format(selected_candidate)))`. Return `value`. Keep <= 12 lines; verify bool `True` raises ValueError.",
+  "context": [
+    "hawa/stationary_study/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nj = StationaryStudyJob({'operating_points': [{'angle_deg': 0.0, 'speed_m_s': 1.0}]})\nassert j.snapshot()['progress'] is None\nwith pytest.raises(ValueError, match='outside study'):\n    j.snapshot(1)"
+    }
+  ],
+  "check": [
+    "def test_snapshot():",
+    "    import pytest",
+    "    j = StationaryStudyJob({'operating_points': [{'angle_deg': 0.0, 'speed_m_s': 1.0}]})",
+    "    assert j.snapshot()['progress'] is None",
+    "    with pytest.raises(ValueError, match='outside study'):",
+    "        j.snapshot(1)",
+    "    with pytest.raises(ValueError, match='outside study'):",
+    "        j.snapshot(-1)",
+    "    with pytest.raises(ValueError, match='outside study'):",
+    "        j.snapshot(0.5)",
+    "    with pytest.raises(ValueError, match='outside study'):",
+    "        j.snapshot(True)"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_study/StationaryStudyJob/snapshot",
+    "state": "passed",
+    "timestamp": 1796164657833,
+    "sourceHash": "sha256:a94bd0a8742c6aa5d750499cb4ce2028d502a03c5759697506f5dd335a496cf5",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "from copy import deepcopy"
+  ],
+  "uses": [
+    "hawa/stationary_study/_prelude"
+  ],
+  "code": [
+    "def snapshot(self, selected_candidate: Any = None) -> Dict[str, Any]:",
+    "    with self.condition:",
+    "        value = super().snapshot()",
+    "        value['progress'] = deepcopy(self.progress)",
+    "        value['cleanup'] = deepcopy(self.cleanup)",
+    "        if selected_candidate is not None:",
+    "            if type(selected_candidate) is not int or not (0 <= selected_candidate < self.target):",
+    "                raise ValueError('Selected candidate index outside study')",
+    "            if self.state == 'completed' and self.result is not None:",
+    "                value['result']['selected'] = deepcopy(self.details.get('study-{:03d}'.format(selected_candidate)))",
+    "        return value"
+  ]
+}

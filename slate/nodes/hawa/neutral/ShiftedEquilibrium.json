@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "ShiftedEquilibrium",
+  "language": "python",
+  "kind": "class",
+  "intent": "Shifted D3Q19 equilibrium distribution storing g = f - w.",
+  "contract": "class ShiftedEquilibrium(lt.Equilibrium):",
+  "context": [
+    "hawa/neutral/_prelude"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Any",
+    "import torch",
+    "import lettuce as lt"
+  ],
+  "uses": [
+    "hawa/neutral/_prelude"
+  ],
+  "code": [
+    "class ShiftedEquilibrium(lt.Equilibrium):",
+    "    \"\"\"Shifted D3Q19 equilibrium distribution g = f - w.\"\"\""
+  ],
+  "order": 4
+}

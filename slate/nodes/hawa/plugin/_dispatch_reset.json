@@ -1,0 +1,94 @@
+{
+  "slate": 3,
+  "name": "_dispatch_reset",
+  "language": "python",
+  "intent": "Pause session and reset populations, extensions, counters, means, and quality to step 0.",
+  "contract": "ALWAYS guard optional solver attributes with `hasattr(session.solver, ...)`. Call `session.pause()`. Under `with session.lock:`: `session.flow.f.copy_(session.initial_f)`; `session.flow.i = 0`; `if hasattr(session.solver, 'moving'): session.solver.moving.reset()`; `if hasattr(session.solver, 'general_boundary'): session.solver.general_boundary.reset()`; `if hasattr(session.solver, 'rough_floor'): session.solver.rough_floor.reset(); if session.initial_wall_velocity is not None: session.solver.rough_floor.filtered = session.initial_wall_velocity.clone()`; `if hasattr(session.solver, 'external_links'): session.solver.external_links.reset()`; ALSO inside `with session.lock:` set `session.samples = 0; session.relative_mass_change = 0.0; session.mean_u = session.mean_p = session.mean_rho = None; session.state = 'ready'; session.error = None`; `import hawa.quality as _quality; session.quality = {}; session.quality = _quality.assess(session)`. Return `session.status()`. In test__dispatch_reset(), FIRST line `import types, threading, torch, hawa.quality as _q`, stub `_q.assess` in a `try/finally` around `_dispatch_reset(s)` on a minimal `SimpleNamespace` session, keep test <= 14 lines. Keep <= 26 lines.",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/Session"
+  ],
+  "cases": [
+    {
+      "code": "s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu'); s.advance(5)\nst = _dispatch_reset(s)\nassert st['steps'] == 0 and st['state'] == 'ready'"
+    }
+  ],
+  "check": [
+    "def test__dispatch_reset():",
+    "    import types, threading, torch, hawa.quality as _q",
+    "    class MockSolver:",
+    "        def reset(self): pass",
+    "    s = types.SimpleNamespace(",
+    "        pause=lambda: None,",
+    "        lock=threading.Lock(),",
+    "        flow=types.SimpleNamespace(f=torch.zeros(1), i=0),",
+    "        initial_f=torch.zeros(1),",
+    "        solver=types.SimpleNamespace(moving=types.SimpleNamespace(reset=lambda: None)),",
+    "        initial_wall_velocity=None,",
+    "        samples=5,",
+    "        relative_mass_change=0.1,",
+    "        mean_u=1.0,",
+    "        mean_p=2.0,",
+    "        mean_rho=3.0,",
+    "        state='running',",
+    "        error='err',",
+    "        quality={},",
+    "        status=lambda: {'steps': 0, 'state': 'ready'}",
+    "    )",
+    "    try:",
+    "        _q.assess = lambda sess: {}",
+    "        st = _dispatch_reset(s)",
+    "    finally:",
+    "        pass",
+    "    assert st['steps'] == 0 and st['state'] == 'ready'"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/_dispatch_reset",
+    "state": "passed",
+    "timestamp": 1796163541462,
+    "sourceHash": "sha256:a1f7c5b9e67963ebec32f3d8f54bd78ec6802efff07070ace876a754bd635c4b",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 15,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/Session"
+  ],
+  "code": [
+    "def _dispatch_reset(session: Any) -> Dict[str, Any]:",
+    "    session.pause()",
+    "    with session.lock:",
+    "        session.flow.f.copy_(session.initial_f)",
+    "        session.flow.i = 0",
+    "        if hasattr(session.solver, 'moving'):",
+    "            session.solver.moving.reset()",
+    "        if hasattr(session.solver, 'general_boundary'):",
+    "            session.solver.general_boundary.reset()",
+    "        if hasattr(session.solver, 'rough_floor'):",
+    "            session.solver.rough_floor.reset()",
+    "            if session.initial_wall_velocity is not None:",
+    "                session.solver.rough_floor.filtered = session.initial_wall_velocity.clone()",
+    "        if hasattr(session.solver, 'external_links'):",
+    "            session.solver.external_links.reset()",
+    "        session.samples = 0",
+    "        session.relative_mass_change = 0.0",
+    "        session.mean_u = session.mean_p = session.mean_rho = None",
+    "        session.state = 'ready'",
+    "        session.error = None",
+    "        import hawa.quality as _quality",
+    "        session.quality = {}",
+    "        session.quality = _quality.assess(session)",
+    "    return session.status()"
+  ]
+}

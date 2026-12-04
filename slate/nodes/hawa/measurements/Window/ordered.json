@@ -1,0 +1,46 @@
+{
+  "slate": 3,
+  "name": "ordered",
+  "language": "python",
+  "classOwner": "hawa/measurements/Window",
+  "intent": "Ensure measurement window end_s is strictly greater than start_s.",
+  "contract": "Use `@model_validator(mode='after')`. Check `if self.end_s <= self.start_s: raise ValueError('Window end must be after start')`. Return self. Keep <= 6 lines; test_ordered <= 10 lines.",
+  "cases": [
+    {
+      "code": "import pytest\nw = Window(start_s=1.0, end_s=2.0, minimum_samples=4, stationarity_absolute_coefficient_tolerance=0.01)\nassert w.end_s == 2.0\nwith pytest.raises(ValueError, match='Window end must be after start'):\n    Window(start_s=2.0, end_s=2.0, minimum_samples=4, stationarity_absolute_coefficient_tolerance=0.01)"
+    }
+  ],
+  "check": [
+    "def test_ordered():",
+    "    w = Window(start_s=1.0, end_s=2.0, minimum_samples=4, stationarity_absolute_coefficient_tolerance=0.01)",
+    "    assert w.end_s == pytest.approx(2.0)",
+    "    with pytest.raises(ValueError, match='Window end must be after start'):",
+    "        Window(start_s=2.0, end_s=2.0, minimum_samples=4, stationarity_absolute_coefficient_tolerance=0.01)"
+  ],
+  "verification": {
+    "nodeId": "hawa/measurements/Window/ordered",
+    "state": "passed",
+    "timestamp": 1795801798242,
+    "sourceHash": "sha256:f4c416d5840a5e8ec80b12a3fe3107a71b0c5d93a59814fba1f973d437b8afee",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from pydantic import model_validator"
+  ],
+  "code": [
+    "@model_validator(mode='after')",
+    "def ordered(self) -> Window:",
+    "    if self.end_s <= self.start_s:",
+    "        raise ValueError('Window end must be after start')",
+    "    return self"
+  ]
+}

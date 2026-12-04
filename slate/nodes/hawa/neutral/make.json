@@ -1,0 +1,110 @@
+{
+  "slate": 3,
+  "name": "make",
+  "language": "python",
+  "intent": "Assemble NeutralFlow, ShiftedRegularizedSGS, RoughFloor, optional BoundarySeries import, and external links.",
+  "contract": "validate, scaling_report, ShiftedRegularizedSGS, RoughFloor, _build_neutral_flow, and _reconstruct_initial_stress are ALREADY in scope (do NOT re-import). Lazily `import hawa.boundary_series as _bs`, `import hawa.step as _step`, `import hawa.neutral_external as _ne`. Steps:\n1. validate(spec); c = spec['neutral_precursor']; imported = None.\n2. If spec.get('boundary_field'): imported, metadata = _bs.read(spec['boundary_field']['path'], spec['boundary_field']['sha256']); _bs.validate_attachment(spec, imported, metadata).\n3. ustar = 0.41 * spec['speed'] / math.log1p(c['reference_height_m'] / c['roughness_length_m']); accel = np.asarray(c.get('direction', [1.0, 0.0, 0.0])) * ustar ** 2 / (spec['shape'][2] * spec['dx']); if c.get('mode') == 'external': accel *= 0. Also compute dt = spec.get('mach', 0.05) * spec['dx'] / (math.sqrt(3) * spec['speed']) unconditionally (for both modes).\n4. f = _build_neutral_flow(spec, context, imported, accel, dt); c = spec['neutral_precursor']; accel_lu = f.units.convert_acceleration_to_lu(accel); model = ShiftedRegularizedSGS(scaling_report(spec['dx'], spec['speed'], spec['viscosity'], spec.get('mach', 0.05))['tau_minus_half'], c.get('smagorinsky_constant', 0.17), accel_lu).\n5. If imported is not None: _reconstruct_initial_stress(f, model, imported).\n6. solver = lt.Simulation(f, model, []); wall = RoughFloor(solver, c['roughness_length_m']); if imported is not None and 'initial_wall_velocity' in imported: wall.filtered = f.units.convert_velocity_to_lu(f.context.convert_to_tensor(imported['initial_wall_velocity'])); _step.coordinator(solver).register('rough-floor', after_collision=wall.capture, after_stream=wall.apply); solver.rough_floor = wall.\n7. If c.get('mode') == 'external': plan = _ne.compile_links(spec); wall.link_masks = [torch.tensor(m, device=f.context.device) for m in plan['wall_masks']]; solver.external_links = _ne.ExternalLinks(solver, plan); _step.coordinator(solver).register('external-links', after_collision=solver.external_links.capture, after_stream=solver.external_links.apply).\n8. Return f, solver. Keep <= 26 lines; inside test_make(), write ONLY local imports (sys, types, torch, lettuce as lt), use FakeWF setting self.pre_boundaries = [] in __init__, use string literal `'shifted-regularized-sgs-v1'`, mock sys.modules['hawa.plugin'] first, then call make(s, lt.Context('cpu', torch.float32, use_native=False)), keep test <= 22 lines.",
+  "context": [
+    "hawa/neutral/_prelude",
+    "hawa/neutral/validate",
+    "hawa/neutral/ShiftedRegularizedSGS",
+    "hawa/neutral/RoughFloor",
+    "hawa/neutral/_build_neutral_flow",
+    "hawa/neutral/_reconstruct_initial_stress"
+  ],
+  "cases": [
+    {
+      "code": "import sys, types, torch, lettuce as lt\nst = lt.D3Q19()\nclass FakeUnits:\n    def __init__(self, spec): self.relaxation_parameter_lu = 0.6\n    def convert_acceleration_to_lu(self, a): return a\n    def convert_velocity_to_pu(self, u): return u\n    def convert_density_lu_to_pressure_pu(self, r): return r\n    def convert_time_to_pu(self, t): return float(t) * 0.1\nclass FakeWF:\n    def __init__(self, ctx, spec): self.context = ctx; self.spec = spec; self.stencil = st; self.torch_stencil = types.SimpleNamespace(e=torch.tensor(st.e, dtype=torch.float32), w=torch.tensor(st.w, dtype=torch.float32)); self.solid = torch.zeros(tuple(spec['shape']), dtype=torch.bool); self.units = FakeUnits(spec); self.resolution = tuple(spec['shape']); self.pre_boundaries = []\n    def initialize(self): self.p0, self.u0 = self.initial_pu(); self.f = torch.zeros((19, *self.spec['shape']))\n    def u(self): return self.u0\n    def no_collision_mask(self): return self.solid\nsys.modules['hawa.plugin'] = types.SimpleNamespace(WindFlow=FakeWF)\ntry:\n    s = {'shape': [6, 6, 6], 'dx': 1.0, 'speed': 5.0, 'viscosity': 1.5e-5, 'mach': 0.05, 'collision': 'shifted-regularized-sgs-v1', 'boundaries': ['periodic']*4 + ['wall', 'slip'], 'neutral_precursor': {'schema': 1, 'experimental': True, 'reference_height_m': 3.0, 'roughness_length_m': 0.01}}\n    f, sim = make(s, lt.Context('cpu', torch.float32, use_native=False))\n    assert hasattr(sim, 'rough_floor')\nfinally:\n    sys.modules.pop('hawa.plugin', None)"
+    }
+  ],
+  "check": [
+    "def test_make():",
+    "    import sys, types, torch, lettuce as lt",
+    "    st = lt.D3Q19()",
+    "    class FakeUnits:",
+    "        def __init__(self, spec): self.relaxation_parameter_lu = 0.6",
+    "        def convert_acceleration_to_lu(self, a): return a",
+    "        def convert_velocity_to_pu(self, u): return u",
+    "        def convert_density_lu_to_pressure_pu(self, r): return r",
+    "        def convert_time_to_pu(self, t): return float(t) * 0.1",
+    "    class FakeWF:",
+    "        def __init__(self, ctx, spec): self.context = ctx; self.spec = spec; self.stencil = st; self.torch_stencil = types.SimpleNamespace(e=torch.tensor(st.e, dtype=torch.float32), w=torch.tensor(st.w, dtype=torch.float32)); self.solid = torch.zeros(tuple(spec['shape']), dtype=torch.bool); self.units = FakeUnits(spec); self.resolution = tuple(spec['shape']); self.pre_boundaries = []",
+    "        def initialize(self): self.p0, self.u0 = self.initial_pu(); self.f = torch.zeros((19, *self.spec['shape']))",
+    "        def u(self): return self.u0",
+    "        def no_collision_mask(self): return self.solid",
+    "    sys.modules['hawa.plugin'] = types.SimpleNamespace(WindFlow=FakeWF)",
+    "    try:",
+    "        s = {'shape': [6, 6, 6], 'dx': 1.0, 'speed': 5.0, 'viscosity': 1.5e-5, 'mach': 0.05, 'collision': 'shifted-regularized-sgs-v1', 'boundaries': ['periodic']*4 + ['wall', 'slip'], 'neutral_precursor': {'schema': 1, 'experimental': True, 'reference_height_m': 3.0, 'roughness_length_m': 0.01}}",
+    "        f, sim = make(s, lt.Context('cpu', torch.float32, use_native=False))",
+    "        assert hasattr(sim, 'rough_floor')",
+    "    finally:",
+    "        sys.modules.pop('hawa.plugin', None)"
+  ],
+  "verification": {
+    "nodeId": "hawa/neutral/make",
+    "state": "passed",
+    "timestamp": 1795823854665,
+    "sourceHash": "sha256:65560068974e00fc2ad374755c5654213f6ebc04bb09f8372f0a98964513e80b",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 9,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple",
+    "import math",
+    "import numpy as np",
+    "import torch",
+    "import lettuce as lt"
+  ],
+  "uses": [
+    "hawa/neutral/_prelude",
+    "hawa/neutral/validate",
+    "hawa/neutral/ShiftedRegularizedSGS",
+    "hawa/neutral/RoughFloor",
+    "hawa/neutral/_build_neutral_flow",
+    "hawa/neutral/_reconstruct_initial_stress"
+  ],
+  "code": [
+    "def make(spec: Dict[str, Any], context: Any) -> Tuple[Any, Any]:",
+    "    validate(spec)",
+    "    c = spec['neutral_precursor']",
+    "    imported = None",
+    "    if spec.get('boundary_field'):",
+    "        import hawa.boundary_series as _bs",
+    "        imported, metadata = _bs.read(spec['boundary_field']['path'], spec['boundary_field']['sha256'])",
+    "        _bs.validate_attachment(spec, imported, metadata)",
+    "    ustar = 0.41 * spec['speed'] / math.log1p(c['reference_height_m'] / c['roughness_length_m'])",
+    "    accel = np.asarray(c.get('direction', [1.0, 0.0, 0.0])) * ustar ** 2 / (spec['shape'][2] * spec['dx'])",
+    "    if c.get('mode') == 'external':",
+    "        accel *= 0.0",
+    "    dt = spec.get('mach', 0.05) * spec['dx'] / (math.sqrt(3) * spec['speed'])",
+    "    f = _build_neutral_flow(spec, context, imported, accel, dt)",
+    "    accel_lu = f.units.convert_acceleration_to_lu(accel)",
+    "    model = ShiftedRegularizedSGS(scaling_report(spec['dx'], spec['speed'], spec['viscosity'], spec.get('mach', 0.05))['tau_minus_half'],",
+    "                                  c.get('smagorinsky_constant', 0.17), accel_lu)",
+    "    if imported is not None:",
+    "        _reconstruct_initial_stress(f, model, imported)",
+    "    solver = lt.Simulation(f, model, [])",
+    "    wall = RoughFloor(solver, c['roughness_length_m'])",
+    "    if imported is not None and 'initial_wall_velocity' in imported:",
+    "        wall.filtered = f.units.convert_velocity_to_lu(f.context.convert_to_tensor(imported['initial_wall_velocity']))",
+    "    import hawa.step as _step",
+    "    _step.coordinator(solver).register('rough-floor', after_collision=wall.capture, after_stream=wall.apply)",
+    "    solver.rough_floor = wall",
+    "    if c.get('mode') == 'external':",
+    "        import hawa.neutral_external as _ne",
+    "        plan = _ne.compile_links(spec)",
+    "        wall.link_masks = [torch.tensor(m, device=f.context.device) for m in plan['wall_masks']]",
+    "        solver.external_links = _ne.ExternalLinks(solver, plan)",
+    "        _step.coordinator(solver).register('external-links', after_collision=solver.external_links.capture, after_stream=solver.external_links.apply)",
+    "    return f, solver"
+  ]
+}

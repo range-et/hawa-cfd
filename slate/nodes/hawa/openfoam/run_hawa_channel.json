@@ -1,0 +1,105 @@
+{
+  "slate": 3,
+  "name": "run_hawa_channel",
+  "language": "python",
+  "intent": "Advance Hawa WindFlow channel case until probe and pressure-pair drift settles.",
+  "contract": "validate_bundle, _sample_hawa_bundle, and _max_observable_drift are ALREADY in scope (do NOT import). Lazily `import hawa.plugin as _plugin`. Call validate_bundle(bundle); session = _plugin.Session(spec, device=device). Build dx = float(spec['dx']), axes = [np.arange(n, dtype=float) * dx for n in spec['shape']], u_scale = float(bundle['reference_speed_m_s']), p_scale = max(0.5 * float(bundle['density_kg_m3']) * u_scale * u_scale, 1e-12). Initialize prev_probes = prev_pairs = None, settled = False, drift = float('inf'), cur_probes = {}, cur_pairs = {}. Loop `while session.flow.i < max_steps:`: chunk = min(check_interval, max_steps - session.flow.i); session.advance(chunk); fields = session.fields(); cur_probes, cur_pairs = _sample_hawa_bundle(bundle, fields['velocity'], fields['pressure'], axes, solid=fields.get('solid')); if prev_probes is not None: drift = _max_observable_drift(...); if drift <= settle_tol: settled = True; break; prev_probes, prev_pairs = cur_probes, cur_pairs. Return exact dict: device=session.backend.info()['selected'], dtype=str(session.flow.context.dtype), steps=int(session.flow.i), physical_time_s=float(session.flow.units.convert_time_to_pu(session.flow.i)), tau=float(session.flow.units.relaxation_parameter_lu), settled=settled, final_drift=drift, relative_mass_change=float(session.relative_mass_change), probes=cur_probes, pressure_pairs=cur_pairs. Keep <= 28 lines; mock sys.modules['hawa.plugin'] in test_run_hawa_channel(), keep <= 20 lines.",
+  "context": [
+    "hawa/openfoam/validate_bundle",
+    "hawa/openfoam/_sample_hawa_bundle",
+    "hawa/openfoam/_max_observable_drift"
+  ],
+  "cases": [
+    {
+      "code": "import sys, types, numpy as np\nclass FakeSes:\n    def __init__(self, spec, device='cpu'):\n        self.flow = types.SimpleNamespace(i=0, context=types.SimpleNamespace(dtype='torch.float32'), units=types.SimpleNamespace(convert_time_to_pu=lambda n: n * 0.1, relaxation_parameter_lu=0.6))\n        self.backend = types.SimpleNamespace(info=lambda: {'selected': 'cpu'}); self.relative_mass_change = 0.0\n    def advance(self, n): self.flow.i += n\n    def fields(self): return {'velocity': np.zeros((3, 4, 4, 4)), 'pressure': np.zeros((4, 4, 4))}\nsys.modules['hawa.plugin'] = types.SimpleNamespace(Session=FakeSes)\ntry:\n    p = lambda f, t: {'id': f, 'face': f, 'condition': {'type': t}}\n    b = {'schema': 'hawa-openfoam-case-1', 'case_id': 'c', 'description': 'd', 'dimensions': 2, 'domain_origin_m': [0.0,0.0,0.0], 'domain_size_m': [3.0,3.0,0.3], 'density_kg_m3': 1.0, 'kinematic_viscosity_m2_s': 0.1, 'reference_speed_m_s': 1.0, 'reference_length_m': 1.0, 'initial_velocity_m_s': [0.0,0.0,0.0], 'boundaries': [p('x-','wall'), p('x+','wall'), p('y-','wall'), p('y+','wall'), p('z-','periodic'), p('z+','periodic')], 'probes':[{'id':'p0','location_m':[0.5,0.5,0.05]}], 'mesh': {'cells': [2,2,1], 'p_ref_cell': 0}}\n    out = run_hawa_channel({'shape': [4, 4, 4], 'dx': 1.0}, b, max_steps=10, check_interval=5)\n    assert out['settled'] and out['steps'] == 10\nfinally:\n    sys.modules.pop('hawa.plugin', None)"
+    }
+  ],
+  "check": [
+    "def test_run_hawa_channel():",
+    "    import sys, types, numpy as np",
+    "    class FakeSes:",
+    "        def __init__(self, spec, device='cpu'):",
+    "            self.flow = types.SimpleNamespace(i=0, context=types.SimpleNamespace(dtype='torch.float32'), units=types.SimpleNamespace(convert_time_to_pu=lambda n: n * 0.1, relaxation_parameter_lu=0.6))",
+    "            self.backend = types.SimpleNamespace(info=lambda: {'selected': 'cpu'})",
+    "            self.relative_mass_change = 0.0",
+    "        def advance(self, n): self.flow.i += n",
+    "        def fields(self): return {'velocity': np.zeros((3, 4, 4, 4)), 'pressure': np.zeros((4, 4, 4))}",
+    "    sys.modules['hawa.plugin'] = types.SimpleNamespace(Session=FakeSes)",
+    "    try:",
+    "        p = lambda f, t: {'id': f, 'face': f, 'condition': {'type': t}}",
+    "        b = {'schema': 'hawa-openfoam-case-1', 'case_id': 'c', 'description': 'd', 'dimensions': 2, 'domain_origin_m': [0.0,0.0,0.0], 'domain_size_m': [3.0,3.0,0.3], 'density_kg_m3': 1.0, 'kinematic_viscosity_m2_s': 0.1, 'reference_speed_m_s': 1.0, 'reference_length_m': 1.0, 'initial_velocity_m_s': [0.0,0.0,0.0], 'boundaries': [p('x-','wall'), p('x+','wall'), p('y-','wall'), p('y+','wall'), p('z-','periodic'), p('z+','periodic')], 'probes':[{'id':'p0','location_m':[0.5,0.5,0.05]}], 'mesh': {'cells': [2,2,1], 'p_ref_cell': 0}}",
+    "        out = run_hawa_channel({'shape': [4, 4, 4], 'dx': 1.0}, b, max_steps=10, check_interval=5)",
+    "        assert out['settled'] is True",
+    "        assert out['steps'] == 10",
+    "        assert out['device'] == 'cpu'",
+    "        assert out['dtype'] == 'torch.float32'",
+    "        assert out['tau'] == 0.6",
+    "        assert out['physical_time_s'] == pytest.approx(1.0)",
+    "        assert out['relative_mass_change'] == pytest.approx(0.0)",
+    "    finally:",
+    "        sys.modules.pop('hawa.plugin', None)"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/run_hawa_channel",
+    "state": "passed",
+    "timestamp": 1795830455917,
+    "sourceHash": "sha256:12e672cd3b65e00b1a8e5256d408c203f223281228e1e5f6f88b8a783478b11f",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 34,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/openfoam/validate_bundle",
+    "hawa/openfoam/_sample_hawa_bundle",
+    "hawa/openfoam/_max_observable_drift"
+  ],
+  "code": [
+    "def run_hawa_channel(spec: Dict[str, Any], bundle: Dict[str, Any], device: str = 'cpu', max_steps: int = 16000, check_interval: int = 1000, settle_tol: float = 1e-3) -> Dict[str, Any]:",
+    "    validate_bundle(bundle)",
+    "    import hawa.plugin as _plugin",
+    "    session = _plugin.Session(spec, device=device)",
+    "    dx = float(spec['dx'])",
+    "    axes = [np.arange(n, dtype=float) * dx for n in spec['shape']]",
+    "    u_scale = float(bundle['reference_speed_m_s'])",
+    "    p_scale = max(0.5 * float(bundle['density_kg_m3']) * u_scale * u_scale, 1e-12)",
+    "    prev_probes = prev_pairs = None",
+    "    settled = False",
+    "    drift = float('inf')",
+    "    cur_probes = {}",
+    "    cur_pairs = {}",
+    "    while session.flow.i < max_steps:",
+    "        chunk = min(check_interval, max_steps - session.flow.i)",
+    "        session.advance(chunk)",
+    "        fields = session.fields()",
+    "        cur_probes, cur_pairs = _sample_hawa_bundle(bundle, fields['velocity'], fields['pressure'], axes, solid=fields.get('solid'))",
+    "        if prev_probes is not None:",
+    "            drift = _max_observable_drift(prev_probes, cur_probes, prev_pairs, cur_pairs, u_scale, p_scale)",
+    "            if drift <= settle_tol:",
+    "                settled = True",
+    "                break",
+    "        prev_probes, prev_pairs = cur_probes, cur_pairs",
+    "    return {",
+    "        'device': session.backend.info()['selected'],",
+    "        'dtype': str(session.flow.context.dtype),",
+    "        'steps': int(session.flow.i),",
+    "        'physical_time_s': float(session.flow.units.convert_time_to_pu(session.flow.i)),",
+    "        'tau': float(session.flow.units.relaxation_parameter_lu),",
+    "        'settled': settled,",
+    "        'final_drift': drift,",
+    "        'relative_mass_change': float(session.relative_mass_change),",
+    "        'probes': cur_probes,",
+    "        'pressure_pairs': cur_pairs",
+    "    }"
+  ]
+}

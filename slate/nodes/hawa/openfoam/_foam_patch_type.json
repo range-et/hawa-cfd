@@ -1,0 +1,49 @@
+{
+  "slate": 3,
+  "name": "_foam_patch_type",
+  "language": "python",
+  "intent": "Map bundle patch condition type and dimension to OpenFOAM blockMesh/field patch type.",
+  "contract": "ctype = cond['type']; if dimensions == 2 and face in ('z-', 'z+'): return 'empty'; if ctype == 'wall': return 'wall'; if ctype == 'periodic': return 'cyclic'; return 'patch'. Keep <= 9 lines.",
+  "cases": [
+    {
+      "code": "assert _foam_patch_type('z-', {'type': 'periodic'}, 2) == 'empty' and _foam_patch_type('x-', {'type': 'periodic'}, 3) == 'cyclic'\nassert _foam_patch_type('y-', {'type': 'wall'}, 2) == 'wall' and _foam_patch_type('x-', {'type': 'velocity'}, 2) == 'patch'"
+    }
+  ],
+  "check": [
+    "def test__foam_patch_type():",
+    "    assert _foam_patch_type('z-', {'type': 'periodic'}, 2) == 'empty'",
+    "    assert _foam_patch_type('x-', {'type': 'periodic'}, 3) == 'cyclic'",
+    "    assert _foam_patch_type('y-', {'type': 'wall'}, 2) == 'wall'",
+    "    assert _foam_patch_type('x-', {'type': 'velocity'}, 2) == 'patch'"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_foam_patch_type",
+    "state": "passed",
+    "timestamp": 1795825899716,
+    "sourceHash": "sha256:ebb52eea955f9a11a15f4e8f887f8a72beeb100692de28766f268f0f8f34526e",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 17,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "code": [
+    "def _foam_patch_type(face: str, cond: Dict[str, Any], dimensions: int) -> str:",
+    "    ctype = cond['type']",
+    "    if dimensions == 2 and face in ('z-', 'z+'):",
+    "        return 'empty'",
+    "    if ctype == 'wall':",
+    "        return 'wall'",
+    "    if ctype == 'periodic':",
+    "        return 'cyclic'",
+    "    return 'patch'"
+  ]
+}

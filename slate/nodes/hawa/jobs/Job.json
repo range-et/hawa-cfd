@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "Job",
+  "language": "python",
+  "kind": "class",
+  "intent": "Cancellable, pausable background worker job owning at most one Session.",
+  "contract": "class Job:",
+  "context": [
+    "hawa/jobs/_prelude",
+    "hawa/jobs/Cancelled"
+  ],
+  "locked": true,
+  "imports": [],
+  "uses": [
+    "hawa/jobs/_prelude",
+    "hawa/jobs/Cancelled"
+  ],
+  "code": [
+    "class Job:",
+    "    \"\"\"Cancellable in-process evaluation job.\"\"\""
+  ],
+  "order": 2
+}

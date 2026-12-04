@@ -1,0 +1,69 @@
+{
+  "slate": 3,
+  "name": "_drain",
+  "language": "python",
+  "classOwner": "hawa/sweeps/SweepController",
+  "intent": "Run non-blocking cancel/close cleanup on pending terminal candidate and clear handle only when released.",
+  "contract": "If self._needs_cancel: try self._executor.cancel(self._handle) except Exception as exc: set self.cleanup_error = 'cancel failed: ' + str(exc) and return; set self._needs_cancel = False. Inside try: closed = self._executor.close(self._handle); if closed is False: self.cleanup_error = 'cleanup pending'; return; if closed is not None and closed is not True: raise ValueError('close must return True, False or None'); except Exception as exc: self.cleanup_error = 'close failed: ' + str(exc); return. Commit self._records[self._active] = self._pending; self._handle = self._active = self._pending = None; self.cleanup_error = None. Keep <= 22 lines; test__drain <= 15 lines using object.__new__(SweepController).",
+  "cases": [
+    {
+      "code": "h = object(); sc = object.__new__(SweepController); sc._needs_cancel = False; sc._handle = h; sc._active = 0; sc._pending = {'state': 'completed'}; sc._records = [{}]\nsc._executor = type('E', (), {'close': lambda s, x: False})()\nsc._drain()\nassert sc._handle is h and sc.cleanup_error == 'cleanup pending'"
+    }
+  ],
+  "check": [
+    "def test__drain():",
+    "    h = object()",
+    "    sc = object.__new__(SweepController)",
+    "    sc._needs_cancel = False",
+    "    sc._handle = h",
+    "    sc._active = 0",
+    "    sc._pending = {'state': 'completed'}",
+    "    sc._records = [{}]",
+    "    sc._executor = type('E', (), {'close': lambda s, x: False})()",
+    "    sc._drain()",
+    "    assert sc._handle is h and sc.cleanup_error == 'cleanup pending'"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/SweepController/_drain",
+    "state": "passed",
+    "timestamp": 1795801869471,
+    "sourceHash": "sha256:ce65c5c55d792247840cfb8436f7009f883e390d7f09d6dce5200471744de6f5",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def _drain(self) -> None:",
+    "    if self._needs_cancel:",
+    "        try:",
+    "            self._executor.cancel(self._handle)",
+    "        except Exception as exc:",
+    "            self.cleanup_error = 'cancel failed: ' + str(exc)",
+    "            return",
+    "        self._needs_cancel = False",
+    "",
+    "    try:",
+    "        closed = self._executor.close(self._handle)",
+    "        if closed is False:",
+    "            self.cleanup_error = 'cleanup pending'",
+    "            return",
+    "        if closed is not None and closed is not True:",
+    "            raise ValueError('close must return True, False or None')",
+    "    except Exception as exc:",
+    "        self.cleanup_error = 'close failed: ' + str(exc)",
+    "        return",
+    "",
+    "    self._records[self._active] = self._pending",
+    "    self._handle = self._active = self._pending = None",
+    "    self.cleanup_error = None"
+  ]
+}

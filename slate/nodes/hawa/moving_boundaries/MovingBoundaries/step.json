@@ -1,0 +1,91 @@
+{
+  "slate": 3,
+  "name": "step",
+  "language": "python",
+  "classOwner": "hawa/moving_boundaries/MovingBoundaries",
+  "intent": "Advance moving bodies, collide, reconstruct Bouzidi links, stream, and record physical loads/power.",
+  "contract": "Call `f = self.flow; self.update((f.i + 1) * self.dt); self.sim._collide(); post = f.f; rho = f.rho()[0]`.\nAllocate `forces, torques, corrections = [], [], []` and `gap = torch.zeros((), dtype=torch.bool, device=f.context.device)`.\nLoop `k, (sdf, mask, state) in enumerate(zip(self.distances, self.masks, self.poses))`: accumulate `_step_body`, `gap |= g_k`; if `bool(gap.cpu())`: raise `ValueError('Moving wall has an unresolved narrow gap; refine the grid')`.\nCall `self.sim._stream()`; apply `for op, msk, value in corrections: f.f[op][msk] = value`.\nCompute `scale = self.spec.get('density', 1.225) * self.dx ** 4 / self.dt ** 2`, build `loads` with `force = force_k.cpu().numpy() * scale`, `torque = torque_k.cpu().numpy() * scale * self.dx`, `power = float(force @ np.asarray(pose['velocity']) + torque @ np.asarray(pose['omega']))`, and append JSON-serializable `{'id': body['id'], 'force': force.tolist(), 'torque': torque.tolist(), 'power': power}` to `loads`! Append `{'time': (f.i + 1) * self.dt, 'loads': loads}` to `self.history`.\nKeep signature `def step(self, *args: Any) -> None:`, keep <= 30 lines, keep test_step <= 22 lines.",
+  "cases": [
+    {
+      "code": "import torch, lettuce as lt\nctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)\nflow = lt.TaylorGreenVortex(resolution=[8, 8, 8], context=ctx, reynolds_number=10, mach_number=0.05)\nflow.solid = torch.zeros((8, 8, 8), dtype=torch.bool)\nsim = lt.Simulation(flow=flow, collision=lt.BGKCollision(flow.units.relaxation_parameter_lu), reporter=[])\nsim.no_collision_mask = torch.zeros((8, 8, 8), dtype=torch.long); sim.collision_index = 1; sim.post_boundaries = []\nspec = {'dx': 0.785, 'density': 1.225, 'moving_bodies': [{'id': 'b1', 'pivot': [3.14, 3.14, 3.14], 'motion': {'type': 'translation', 'speed': 0.1}, 'geometry': {'type': 'sphere', 'center': [3.14, 3.14, 3.14], 'radius': 0.5}}]}\nmb = MovingBoundaries(sim, spec)\nmb.step()\nassert len(mb.history) == 1 and mb.history[0]['loads'][0]['id'] == 'b1'"
+    }
+  ],
+  "check": [
+    "def test_step():",
+    "    import torch",
+    "    import lettuce as lt",
+    "    ctx = lt.Context(device=torch.device('cpu'), dtype=torch.float32, use_native=False)",
+    "    flow = lt.TaylorGreenVortex(resolution=[8, 8, 8], context=ctx, reynolds_number=10, mach_number=0.05)",
+    "    flow.solid = torch.zeros((8, 8, 8), dtype=torch.bool)",
+    "    sim = lt.Simulation(flow=flow, collision=lt.BGKCollision(flow.units.relaxation_parameter_lu), reporter=[])",
+    "    sim.no_collision_mask = torch.zeros((8, 8, 8), dtype=torch.long)",
+    "    sim.collision_index = 1",
+    "    sim.post_boundaries = []",
+    "    spec = {",
+    "        'dx': 0.785, 'density': 1.225,",
+    "        'moving_bodies': [{",
+    "            'id': 'b1', 'pivot': [3.14, 3.14, 3.14],",
+    "            'motion': {'type': 'translation', 'speed': 0.1},",
+    "            'geometry': {'type': 'sphere', 'center': [3.14, 3.14, 3.14], 'radius': 0.5}",
+    "        }]",
+    "    }",
+    "    mb = MovingBoundaries(sim, spec)",
+    "    mb.step()",
+    "    assert len(mb.history) == 1",
+    "    load = mb.history[0]['loads'][0]",
+    "    assert load['id'] == 'b1'",
+    "    assert len(load['force']) == 3",
+    "    assert len(load['torque']) == 3",
+    "    assert isinstance(load['power'], float)"
+  ],
+  "verification": {
+    "nodeId": "hawa/moving_boundaries/MovingBoundaries/step",
+    "state": "passed",
+    "timestamp": 1796166710521,
+    "sourceHash": "sha256:5c3aa6cde882a00e34c03bfb4c9643cacdb2daa8207daa6d71fdb81836a6b4c4",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import numpy as np",
+    "import torch"
+  ],
+  "code": [
+    "def step(self, *args: Any) -> None:",
+    "    f = self.flow",
+    "    self.update((f.i + 1) * self.dt)",
+    "    self.sim._collide()",
+    "    post = f.f",
+    "    rho = f.rho()[0]",
+    "    forces, torques, corrections = [], [], []",
+    "    gap = torch.zeros((), dtype=torch.bool, device=f.context.device)",
+    "    for k, (sdf, mask, state) in enumerate(zip(self.distances, self.masks, self.poses)):",
+    "        f_k, t_k, g_k, body_corrs = self._step_body(k, sdf, mask, state, post, rho)",
+    "        forces.append(f_k)",
+    "        torques.append(t_k)",
+    "        corrections.extend(body_corrs)",
+    "        gap |= g_k",
+    "    if bool(gap.cpu()):",
+    "        raise ValueError('Moving wall has an unresolved narrow gap; refine the grid')",
+    "    self.sim._stream()",
+    "    for op, msk, value in corrections:",
+    "        f.f[op][msk] = value",
+    "    scale = self.spec.get('density', 1.225) * self.dx ** 4 / self.dt ** 2",
+    "    loads = []",
+    "    for body, pose, force_k, torque_k in zip(self.bodies, self.poses, forces, torques):",
+    "        force = force_k.cpu().numpy() * scale",
+    "        torque = torque_k.cpu().numpy() * scale * self.dx",
+    "        power = float(force @ np.asarray(pose['velocity']) + torque @ np.asarray(pose['omega']))",
+    "        loads.append({'id': body['id'], 'force': force.tolist(), 'torque': torque.tolist(), 'power': power})",
+    "    self.history.append({'time': (f.i + 1) * self.dt, 'loads': loads})"
+  ]
+}

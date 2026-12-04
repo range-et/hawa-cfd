@@ -1,0 +1,60 @@
+{
+  "slate": 3,
+  "name": "store",
+  "language": "python",
+  "intent": "Freeze frame arrays read-only and cache in bounded FIFO OrderedDict FRAMES.",
+  "contract": "FRAMES, LOCK, MAX_BYTES, and validate are ALREADY in scope (do NOT import). Call size = validate(arrays, meta). For a in arrays.values(): a.setflags(write=False). Set key = str(uuid.uuid4()). Under `with LOCK:`: while FRAMES and (len(FRAMES) >= 16 or size + sum(v[2] for v in FRAMES.values()) > MAX_BYTES): FRAMES.popitem(last=False); FRAMES[key] = (arrays, meta, size). Return {'frame': key, **meta}. Keep <= 14 lines. CRITICAL: test_store() MUST NOT reference FRAMES or LOCK at all (FRAMES is isolated inside store_impl, so checking 'in FRAMES' in test_store() always fails!). Only assert isinstance(out['frame'], str) and len(out['frame']) == 36 and not a['pressure'].flags.writeable. Keep test_store <= 10 lines.",
+  "context": [
+    "hawa/fields/_prelude",
+    "hawa/fields/validate"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\na = {'velocity': np.zeros((3, 3, 3, 3)), 'pressure': np.zeros((3, 3, 3)), 'density': np.ones((3, 3, 3))}\nout = store(a, {'case': {}})\nassert isinstance(out['frame'], str) and len(out['frame']) == 36 and not a['pressure'].flags.writeable"
+    }
+  ],
+  "check": [
+    "def test_store():",
+    "    import numpy as np",
+    "    a = {'velocity': np.zeros((3, 3, 3, 3)), 'pressure': np.zeros((3, 3, 3)), 'density': np.ones((3, 3, 3))}",
+    "    out = store(a, {'case': {}})",
+    "    assert isinstance(out['frame'], str) and len(out['frame']) == 36",
+    "    assert not a['pressure'].flags.writeable"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/store",
+    "state": "passed",
+    "timestamp": 1795808498769,
+    "sourceHash": "sha256:98e6143e77e5fd9ea1b5624f3237541aff60a30333fa35fa794c37d1d861d9e7",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import uuid"
+  ],
+  "uses": [
+    "hawa/fields/_prelude",
+    "hawa/fields/validate"
+  ],
+  "code": [
+    "def store(arrays: Dict[str, Any], meta: Dict[str, Any]) -> Dict[str, Any]:",
+    "    size = validate(arrays, meta)",
+    "    for a in arrays.values():",
+    "        a.setflags(write=False)",
+    "    key = str(uuid.uuid4())",
+    "    with LOCK:",
+    "        while FRAMES and (len(FRAMES) >= 16 or size + sum(v[2] for v in FRAMES.values()) > MAX_BYTES):",
+    "            FRAMES.popitem(last=False)",
+    "        FRAMES[key] = (arrays, meta, size)",
+    "    return {'frame': key, **meta}"
+  ]
+}

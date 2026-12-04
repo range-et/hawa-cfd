@@ -1,0 +1,57 @@
+{
+  "slate": 3,
+  "name": "_stop",
+  "language": "python",
+  "classOwner": "hawa/sweeps/SweepController",
+  "intent": "Cancel queued candidates and stage active handle cancellation under cancelled or disposed mode.",
+  "contract": "If self._mode == 'disposed': return. Set self._mode = mode. For idx, rec in enumerate(self._records): if idx != self._active and rec['state'] == 'queued': rec.update(state='cancelled', reason='Sweep ' + mode). If self._handle is not None and self._pending is None: self._terminal('cancelled', 'Sweep ' + mode, cancel=True). Keep <= 11 lines; test__stop <= 12 lines using object.__new__(SweepController) (note: when sc._handle is not None and sc._pending is None, _stop sets sc._pending['state'] == 'cancelled' — sc._pending is NOT None!).",
+  "cases": [
+    {
+      "code": "sc = object.__new__(SweepController); sc._mode = 'running'; sc._active = 0; sc._handle = 'h'; sc._pending = None; sc._candidates = [{'id': '0'}, {'id': '1'}]; sc.generation = 0\nsc._records = [{'state': 'running', 'reason': ''}, {'state': 'queued', 'reason': ''}]\nsc._stop('cancelled')\nassert sc._records[1]['state'] == 'cancelled' and sc._pending['state'] == 'cancelled'"
+    }
+  ],
+  "check": [
+    "def test__stop():",
+    "    sc = object.__new__(SweepController)",
+    "    sc._mode = 'running'",
+    "    sc._active = 0",
+    "    sc._handle = 'h'",
+    "    sc._pending = None",
+    "    sc._candidates = [{'id': '0'}, {'id': '1'}]",
+    "    sc.generation = 0",
+    "    sc._records = [{'state': 'running', 'reason': ''}, {'state': 'queued', 'reason': ''}]",
+    "    sc._stop('cancelled')",
+    "    assert sc._records[1]['state'] == 'cancelled'",
+    "    assert sc._pending is not None",
+    "    assert sc._pending['state'] == 'cancelled'"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweeps/SweepController/_stop",
+    "state": "passed",
+    "timestamp": 1795802565641,
+    "sourceHash": "sha256:77a86899e855ca5b9f5df35669ef93ef8e822060248fa19917951ec9db68686b",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def _stop(self, mode: str) -> None:",
+    "    if self._mode == 'disposed':",
+    "        return",
+    "    self._mode = mode",
+    "    for idx, rec in enumerate(self._records):",
+    "        if idx != self._active and rec['state'] == 'queued':",
+    "            rec.update(state='cancelled', reason='Sweep ' + mode)",
+    "    if self._handle is not None and self._pending is None:",
+    "        self._terminal('cancelled', 'Sweep ' + mode, cancel=True)"
+  ]
+}

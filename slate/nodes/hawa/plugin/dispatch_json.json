@@ -1,0 +1,53 @@
+{
+  "slate": 3,
+  "name": "dispatch_json",
+  "language": "python",
+  "intent": "Parse JSON request, call dispatch, and serialize response or error envelope with finite JSON only.",
+  "contract": "dispatch is ALREADY in scope. Try `return json.dumps({'ok': True, 'result': dispatch(json.loads(text))}, allow_nan=False)`; except `Exception as exc`: return `json.dumps({'ok': False, 'error': str(exc), 'type': type(exc).__name__})`. Keep <= 6 lines; FIRST line of test_dispatch_json() MUST be `import json`.",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/dispatch"
+  ],
+  "cases": [
+    {
+      "code": "import json\nok = json.loads(dispatch_json(json.dumps({'op': 'info'})))\nerr = json.loads(dispatch_json('{bad'))\nassert ok['ok'] is True and err['ok'] is False"
+    }
+  ],
+  "check": [
+    "def test_dispatch_json():",
+    "    import json",
+    "    ok = json.loads(dispatch_json(json.dumps({'op': 'info'})))",
+    "    err = json.loads(dispatch_json('{bad'))",
+    "    assert ok['ok'] is True and err['ok'] is False"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/dispatch_json",
+    "state": "passed",
+    "timestamp": 1796163047082,
+    "sourceHash": "sha256:1f30e38f0b8f9c8d663bafa3ceef7c233326259d2d0d944d1655d4660a3ed878",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 25,
+  "imports": [
+    "from __future__ import annotations",
+    "import json"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/dispatch"
+  ],
+  "code": [
+    "def dispatch_json(text: str) -> str:",
+    "    try:",
+    "        return json.dumps({'ok': True, 'result': dispatch(json.loads(text))}, allow_nan=False)",
+    "    except Exception as exc:",
+    "        return json.dumps({'ok': False, 'error': str(exc), 'type': type(exc).__name__})"
+  ]
+}

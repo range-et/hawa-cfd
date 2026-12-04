@@ -1,0 +1,72 @@
+{
+  "slate": 3,
+  "name": "operating_point",
+  "language": "python",
+  "intent": "Linearly interpolate cl, cd, optional cm, and L/D inside a parsed polar without extrapolation.",
+  "contract": "Build a = np.array([r[:3] for r in polar['rows']]). Require np.isfinite(alpha) and a[0, 0] <= alpha <= a[-1, 0] else raise ValueError('Angle outside polar: extrapolation is disabled'). Interpolate cl, cd with np.interp(alpha, a[:, 0], ...); interpolate cm similarly if all rows have len > 3 and r[3] is not None else cm = None. Return {'alpha': alpha, 'cl': cl, 'cd': cd, 'cm': cm, 'lift_drag': cl / cd if cd > 0.0 else None}. In test_operating_point, import pytest inside test.",
+  "cases": [
+    {
+      "code": "import pytest\npol = {'rows': [[0.0, 0.0, 0.01, 0.0], [2.0, 0.2, 0.02, -0.02]]}\nop = operating_point(pol, 1.0)\nassert op['cl'] == pytest.approx(0.1) and op['cm'] == pytest.approx(-0.01)\nwith pytest.raises(ValueError, match='extrapolation is disabled'):\n    operating_point(pol, 3.0)"
+    }
+  ],
+  "check": [
+    "def test_operating_point():",
+    "    import pytest",
+    "    ",
+    "    # Case 1",
+    "    pol = {'rows': [[0.0, 0.0, 0.01, 0.0], [2.0, 0.2, 0.02, -0.02]]}",
+    "    op = operating_point(pol, 1.0)",
+    "    assert op['cl'] == pytest.approx(0.1) and op['cm'] == pytest.approx(-0.01)",
+    "    ",
+    "    with pytest.raises(ValueError, match='extrapolation is disabled'):",
+    "        operating_point(pol, 3.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/airfoils/operating_point",
+    "state": "passed",
+    "timestamp": 1795778940896,
+    "sourceHash": "sha256:4f1596db5b0cde42902db5c414706d2e1b11711cbe45796007581efccd98015d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def operating_point(polar: Dict[str, Any], alpha: float) -> Dict[str, Any]:",
+    "    a = np.array([r[:3] for r in polar['rows']])",
+    "    ",
+    "    if not np.isfinite(alpha) or alpha < a[0, 0] or alpha > a[-1, 0]:",
+    "        raise ValueError('Angle outside polar: extrapolation is disabled')",
+    "    ",
+    "    cl = np.interp(alpha, a[:, 0], a[:, 1])",
+    "    cd = np.interp(alpha, a[:, 0], a[:, 2])",
+    "    ",
+    "    # Check if cm is available in all rows",
+    "    has_cm = all(len(r) > 3 and r[3] is not None for r in polar['rows'])",
+    "    if has_cm:",
+    "        cm_values = np.array([r[3] for r in polar['rows']])",
+    "        cm = np.interp(alpha, a[:, 0], cm_values)",
+    "    else:",
+    "        cm = None",
+    "    ",
+    "    lift_drag = cl / cd if cd > 0.0 else None",
+    "    ",
+    "    return {",
+    "        'alpha': alpha,",
+    "        'cl': cl,",
+    "        'cd': cd,",
+    "        'cm': cm,",
+    "        'lift_drag': lift_drag",
+    "    }"
+  ]
+}

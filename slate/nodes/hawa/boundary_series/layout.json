@@ -1,0 +1,71 @@
+{
+  "slate": 3,
+  "name": "layout",
+  "language": "python",
+  "intent": "Compute ordered (N, 3) exterior face boundary coordinates and boolean solid flags.",
+  "contract": "FACES and solid_mask are ALREADY in scope. Build n = np.asarray(spec['shape']); mask = np.zeros(tuple(n), bool). For face in faces: i = FACES.index(face); index = [slice(None)] * 3; index[i // 2] = -1 if i % 2 else 0; mask[tuple(index)] = True. Set indices = np.column_stack(np.nonzero(mask)); return indices, solid_mask(spec)[tuple(indices.T)]. Keep <= 9 lines. NEVER put 'from __future__' inside test_layout(); import numpy as np inside test_layout().",
+  "context": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/solid_mask"
+  ],
+  "cases": [
+    {
+      "code": "idx, s = layout({'shape': [3, 3, 3], 'solid': [0]}, ['x-'])\nassert idx.shape == (9, 3) and bool(s[0])"
+    }
+  ],
+  "check": [
+    "def test_layout():",
+    "    import numpy as np",
+    "    FACES = ['x-', 'x+', 'y-', 'y+', 'z-', 'z+']",
+    "    ",
+    "    def solid_mask(spec):",
+    "        value = np.zeros(spec['shape'], bool)",
+    "        value.flat[spec.get('solid', [])] = True",
+    "        return value",
+    "    ",
+    "    idx, s = layout({'shape': [3, 3, 3], 'solid': [0]}, ['x-'])",
+    "    assert idx.shape == (9, 3) and bool(s[0])",
+    "    ",
+    "    idx, s = layout({'shape': [2, 2, 2], 'solid': [0, 1, 2, 3, 4, 5, 6, 7]}, ['x-', 'x+'])",
+    "    assert idx.shape == (8, 3) and np.all(s)",
+    "    ",
+    "    idx, s = layout({'shape': [2, 2, 2], 'solid': []}, ['y-'])",
+    "    assert idx.shape == (4, 3) and np.all(~s)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_series/layout",
+    "state": "passed",
+    "timestamp": 1795807972175,
+    "sourceHash": "sha256:97ba51e4f9e5d60238605064a2da7338d403f5a4275727e900d49d6312284468",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List, Tuple",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/solid_mask"
+  ],
+  "code": [
+    "def layout(spec: Dict[str, Any], faces: List[str]) -> Tuple[np.ndarray, np.ndarray]:",
+    "    n = np.asarray(spec['shape'])",
+    "    mask = np.zeros(tuple(n), bool)",
+    "    for face in faces:",
+    "        i = FACES.index(face)",
+    "        index = [slice(None)] * 3",
+    "        index[i // 2] = -1 if i % 2 else 0",
+    "        mask[tuple(index)] = True",
+    "    indices = np.column_stack(np.nonzero(mask))",
+    "    return indices, solid_mask(spec)[tuple(indices.T)]"
+  ]
+}

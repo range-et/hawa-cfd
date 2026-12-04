@@ -1,0 +1,81 @@
+{
+  "slate": 3,
+  "name": "_dispatch_streamlines",
+  "language": "python",
+  "intent": "Integrate up to 200 normalized RK2 streamlines across session velocity fields.",
+  "contract": "sample_arrays and Session are ALREADY module globals in scope (use bare `sample_arrays(...)` and bare `Session(...)` directly with ZERO imports inside the function or test!). Set `fields = session.fields(request.get('mean', False))`; `paths = []`. For `seed in request['seeds'][:200]`: `p = np.asarray(seed, dtype=float)`; `points = [p.tolist()]`; for `_ in range(min(1000, max(1, int(request.get('steps', 100)))))`: `value = sample_arrays(fields, [p])[0]`; if `value is None or value['speed'] < 1e-12`: break; `delta = np.asarray(value['velocity'])[:len(p)] / value['speed'] * 0.4`; `midpoint = sample_arrays(fields, [p + delta / 2])[0]`; if `midpoint is None or midpoint['speed'] < 1e-12`: break; `p += np.asarray(midpoint['velocity'])[:len(p)] / midpoint['speed'] * 0.4`; if `sample_arrays(fields, [p])[0] is None`: break; `points.append(p.tolist())`; `paths.append(points)`. Return `{'paths': paths}`. Keep <= 22 lines.",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/Session",
+    "hawa/plugin/_sample_arrays",
+    "hawa/plugin/_epilogue_sample"
+  ],
+  "cases": [
+    {
+      "code": "s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu'); s.advance(1)\nr = _dispatch_streamlines(s, {'seeds': [[3.5, 3.5]], 'steps': 3})\nassert len(r['paths']) == 1 and len(r['paths'][0]) >= 1"
+    }
+  ],
+  "check": [
+    "def test__dispatch_streamlines():",
+    "    s = Session({'example': 'tgv2d-bgk', 'size': 8}, 'cpu')",
+    "    s.advance(1)",
+    "    r = _dispatch_streamlines(s, {'seeds': [[3.5, 3.5]], 'steps': 3})",
+    "    assert len(r['paths']) == 1",
+    "    assert len(r['paths'][0]) >= 1",
+    "    # Additional sanity checks",
+    "    r2 = _dispatch_streamlines(s, {'seeds': [[3.5, 3.5], [4.5, 4.5]], 'steps': 5})",
+    "    assert len(r2['paths']) == 2",
+    "    assert all(len(p) > 0 for p in r2['paths'])",
+    "    # Test seed truncation at 200",
+    "    many_seeds = [[i*0.1, i*0.1] for i in range(250)]",
+    "    r3 = _dispatch_streamlines(s, {'seeds': many_seeds, 'steps': 2})",
+    "    assert len(r3['paths']) == 200"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/_dispatch_streamlines",
+    "state": "passed",
+    "timestamp": 1796162260537,
+    "sourceHash": "sha256:9ed3f5cdf99a8b47a059e02292707f6ac73224e443e83e1055f89f5e4f3bdb20",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 18,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/Session",
+    "hawa/plugin/_sample_arrays"
+  ],
+  "code": [
+    "def _dispatch_streamlines(session: Any, request: Any) -> Dict[str, Any]:",
+    "    fields = session.fields(request.get('mean', False))",
+    "    paths = []",
+    "    for seed in request['seeds'][:200]:",
+    "        p = np.asarray(seed, dtype=float)",
+    "        points = [p.tolist()]",
+    "        for _ in range(min(1000, max(1, int(request.get('steps', 100))))):",
+    "            value = sample_arrays(fields, [p])[0]",
+    "            if value is None or value['speed'] < 1e-12:",
+    "                break",
+    "            delta = np.asarray(value['velocity'])[:len(p)] / value['speed'] * 0.4",
+    "            midpoint = sample_arrays(fields, [p + delta / 2])[0]",
+    "            if midpoint is None or midpoint['speed'] < 1e-12:",
+    "                break",
+    "            p += np.asarray(midpoint['velocity'])[:len(p)] / midpoint['speed'] * 0.4",
+    "            if sample_arrays(fields, [p])[0] is None:",
+    "                break",
+    "            points.append(p.tolist())",
+    "        paths.append(points)",
+    "    return {'paths': paths}"
+  ]
+}

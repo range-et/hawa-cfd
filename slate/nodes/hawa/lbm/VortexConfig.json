@@ -1,0 +1,27 @@
+{
+  "slate": 3,
+  "name": "VortexConfig",
+  "language": "python",
+  "kind": "class",
+  "intent": "Validated configuration for standalone D2Q9 Taylor-Green vortex simulation.",
+  "contract": "Frozen dataclass with defaults size=64, tau=0.8, speed=0.04; __post_init__ validates bounds.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "from __future__ import annotations",
+    "from dataclasses import dataclass",
+    "import math",
+    "import time",
+    "from typing import Any, Dict, Optional, Tuple",
+    "import torch"
+  ],
+  "uses": [],
+  "code": [
+    "@dataclass(frozen=True)",
+    "class VortexConfig:",
+    "    size: int = 64",
+    "    tau: float = 0.8",
+    "    speed: float = 0.04"
+  ],
+  "order": 1
+}

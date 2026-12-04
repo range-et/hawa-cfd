@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "kind": "prelude",
+  "intent": "Measurement schema constants and type aliases matching measurement JSON schemas.",
+  "contract": "Defines SCHEMA, Identifier, and Count after motion Payload imports.",
+  "context": [],
+  "locked": true,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Annotated",
+    "from pydantic import Field, StrictInt, StrictStr",
+    "from hawa.motion import Payload, Vector, Positive, NonNegative, check"
+  ],
+  "uses": [],
+  "code": [
+    "SCHEMA = 'hawa-measurement-1'",
+    "Identifier = Annotated[StrictStr, Field(min_length=1)]",
+    "Count = Annotated[StrictInt, Field(ge=0)]"
+  ],
+  "order": 0
+}

@@ -1,0 +1,103 @@
+{
+  "slate": 3,
+  "name": "capture",
+  "language": "python",
+  "intent": "Capture detached session fields or moving-body load history under session lock.",
+  "contract": "geometry, MAX_ROWS, PROBE_HEADER, _build_capture_meta, and _capture_load_history are ALREADY in scope (do NOT import geometry/validate/capture; lazily `import hawa.fields as _fields` for _fields.validate). Under `with session.lock:`: if request['session'] != session.id: raise ValueError('Export session identity mismatch'); identity = dict(case_hash=session.key, iteration=session.flow.i, state=session.state); if request.get('expected') is not None and request['expected'] != identity: raise ValueError('Export source changed; refresh the completed result before exporting'). Read spec = session.spec; dx = float(session.flow.units.convert_length_to_pu(1)); origin, basis, dx = geometry({**spec, 'dx': dx, 'spacing': spec.get('spacing', spec.get('dx', 1.0))}); local_time = float(session.flow.units.convert_time_to_pu(session.flow.i)); time_origin = float(spec.get('time_origin_seconds', 0.0)); if not math.isfinite(local_time) or local_time < 0 or not math.isfinite(time_origin) or time_origin < 0: raise ValueError('Capture times must be finite and nonnegative'). Call meta = _build_capture_meta(session, request, spec, origin, basis, dx, local_time, time_origin); table = request['table']. If table == 'loads':\n    data = _capture_load_history(session, spec, meta, time_origin)\nElse (MUST keep ALL of shape/rows/probes indented INSIDE else: so table=='loads' NEVER indexes data['pressure']!):\n    data = session.fields(); _fields.validate(data, {'case': spec}); shape = data['pressure'].shape; rows = int(np.prod(shape)) if table == 'fields' else len(request['points']); if table == 'fields' and rows > MAX_ROWS: raise ValueError('CSV export exceeds 250000 cells; use NPZ or a smaller case'); meta.update(shape=list(shape), rows=rows); if table == 'probes': meta.update(schema='hawa-probe-csv-1', columns=PROBE_HEADER, sampling='fluid-only trilinear interpolation at requested lattice points', validity='existing halfway-fluid sampling rule; invalid quantities are empty', two_dimensional='third lattice coordinate is projected to zero for sampling, as in sample_arrays').\nThen freeze metadata/history via `detached = json.loads(json.dumps({'metadata': meta, 'history': data if table == 'loads' else None}, allow_nan=False))`; `return detached['history'] if table == 'loads' else data, detached['metadata']` (use local variable `detached`). Keep <= 32 lines; test <= 20 lines.",
+  "context": [
+    "hawa/exports/_prelude",
+    "hawa/exports/_build_capture_meta",
+    "hawa/exports/_capture_load_history"
+  ],
+  "cases": [
+    {
+      "code": "import threading, types, numpy as np\narr = {'velocity': np.zeros((3, 3, 3, 3)), 'pressure': np.zeros((3, 3, 3)), 'density': np.ones((3, 3, 3))}\nses = types.SimpleNamespace(id='s', key='k', state='paused', lock=threading.RLock(), fields=lambda: arr, solver=types.SimpleNamespace(), spec={'dx': 1.0, 'speed': 1.0}, flow=types.SimpleNamespace(i=1, units=types.SimpleNamespace(convert_length_to_pu=lambda x: float(x), convert_time_to_pu=lambda t: float(t)*0.1)), backend=types.SimpleNamespace(info=lambda: {'device': 'cpu'}), quality={})\nd, m = capture(ses, {'session': 's', 'table': 'fields', 'attribution': {}})\nassert m['rows'] == 27 and 'velocity' in d"
+    },
+    {
+      "code": "import threading, types\nses = types.SimpleNamespace(id='s', key='k', state='paused', lock=threading.RLock(), solver=types.SimpleNamespace(moving=types.SimpleNamespace(dt=0.5, history=[{'time': 0.5, 'loads': []}])), spec={'dx': 1.0, 'speed': 1.0, 'moving_bodies': [{'id': 'b'}]}, flow=types.SimpleNamespace(i=1, units=types.SimpleNamespace(convert_length_to_pu=lambda x: float(x), convert_time_to_pu=lambda t: float(t)*0.5)), backend=types.SimpleNamespace(info=lambda: {'device': 'cpu'}), quality={})\ndl, ml = capture(ses, {'session': 's', 'table': 'loads', 'attribution': {}})\nassert ml['schema'] == 'hawa-load-csv-1' and len(dl) == 1"
+    }
+  ],
+  "check": [
+    "def test_capture():",
+    "    import threading, types, numpy as np",
+    "    # Case 1: fields table",
+    "    arr = {'velocity': np.zeros((3, 3, 3, 3)), 'pressure': np.zeros((3, 3, 3)), 'density': np.ones((3, 3, 3))}",
+    "    ses = types.SimpleNamespace(id='s', key='k', state='paused', lock=threading.RLock(), fields=lambda: arr, solver=types.SimpleNamespace(), spec={'dx': 1.0, 'speed': 1.0}, flow=types.SimpleNamespace(i=1, units=types.SimpleNamespace(convert_length_to_pu=lambda x: float(x), convert_time_to_pu=lambda t: float(t)*0.1)), backend=types.SimpleNamespace(info=lambda: {'device': 'cpu'}), quality={})",
+    "    d, m = capture(ses, {'session': 's', 'table': 'fields', 'attribution': {}})",
+    "    assert m['rows'] == 27 and 'velocity' in d",
+    "",
+    "    # Case 2: loads table",
+    "    ses = types.SimpleNamespace(id='s', key='k', state='paused', lock=threading.RLock(), solver=types.SimpleNamespace(moving=types.SimpleNamespace(dt=0.5, history=[{'time': 0.5, 'loads': []}])), spec={'dx': 1.0, 'speed': 1.0, 'moving_bodies': [{'id': 'b'}]}, flow=types.SimpleNamespace(i=1, units=types.SimpleNamespace(convert_length_to_pu=lambda x: float(x), convert_time_to_pu=lambda t: float(t)*0.5)), backend=types.SimpleNamespace(info=lambda: {'device': 'cpu'}), quality={})",
+    "    dl, ml = capture(ses, {'session': 's', 'table': 'loads', 'attribution': {}})",
+    "    assert ml['schema'] == 'hawa-load-csv-1' and len(dl) == 1"
+  ],
+  "verification": {
+    "nodeId": "hawa/exports/capture",
+    "state": "passed",
+    "timestamp": 1795824860597,
+    "sourceHash": "sha256:a6797cf2db32e9470b3df47e6842e3b64c444befaed36b9618a60ee3bf2093d3",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple",
+    "import json",
+    "import math",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/exports/_prelude",
+    "hawa/exports/_build_capture_meta",
+    "hawa/exports/_capture_load_history"
+  ],
+  "code": [
+    "def capture(session: Any, request: Dict[str, Any]) -> Tuple[Any, Dict[str, Any]]:",
+    "    import hawa.fields as _fields",
+    "    import uuid",
+    "    import json",
+    "    import math",
+    "    import numpy as np",
+    "",
+    "    with session.lock:",
+    "        if request['session'] != session.id:",
+    "            raise ValueError('Export session identity mismatch')",
+    "        identity = dict(case_hash=session.key, iteration=session.flow.i, state=session.state)",
+    "        if request.get('expected') is not None and request['expected'] != identity:",
+    "            raise ValueError('Export source changed; refresh the completed result before exporting')",
+    "",
+    "        spec = session.spec",
+    "        dx = float(session.flow.units.convert_length_to_pu(1))",
+    "        origin, basis, dx = geometry({**spec, 'dx': dx, 'spacing': spec.get('spacing', spec.get('dx', 1.0))})",
+    "        local_time = float(session.flow.units.convert_time_to_pu(session.flow.i))",
+    "        time_origin = float(spec.get('time_origin_seconds', 0.0))",
+    "        if not math.isfinite(local_time) or local_time < 0 or not math.isfinite(time_origin) or time_origin < 0:",
+    "            raise ValueError('Capture times must be finite and nonnegative')",
+    "",
+    "        meta = _build_capture_meta(session, request, spec, origin, basis, dx, local_time, time_origin)",
+    "        table = request['table']",
+    "",
+    "        if table == 'loads':",
+    "            data = _capture_load_history(session, spec, meta, time_origin)",
+    "        else:",
+    "            data = session.fields()",
+    "            _fields.validate(data, {'case': spec})",
+    "            shape = data['pressure'].shape",
+    "            rows = int(np.prod(shape)) if table == 'fields' else len(request['points'])",
+    "            if table == 'fields' and rows > MAX_ROWS:",
+    "                raise ValueError('CSV export exceeds 250000 cells; use NPZ or a smaller case')",
+    "            meta.update(shape=list(shape), rows=rows)",
+    "            if table == 'probes':",
+    "                meta.update(schema='hawa-probe-csv-1', columns=PROBE_HEADER, sampling='fluid-only trilinear interpolation at requested lattice points', validity='existing halfway-fluid sampling rule; invalid quantities are empty', two_dimensional='third lattice coordinate is projected to zero for sampling, as in sample_arrays')",
+    "",
+    "        detached = json.loads(json.dumps({'metadata': meta, 'history': data if table == 'loads' else None}, allow_nan=False))",
+    "        return detached['history'] if table == 'loads' else data, detached['metadata']"
+  ]
+}

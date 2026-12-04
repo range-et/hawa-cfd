@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "BoundarySeries",
+  "language": "python",
+  "kind": "class",
+  "intent": "Lazy device-backed linear-in-time interpolator for attached BoundarySeries v2 archives.",
+  "contract": "class BoundarySeries:",
+  "context": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/read",
+    "hawa/boundary_series/validate_attachment"
+  ],
+  "locked": true,
+  "imports": [
+    "from typing import Any, Tuple",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundary_series/_prelude",
+    "hawa/boundary_series/read",
+    "hawa/boundary_series/validate_attachment"
+  ],
+  "code": [
+    "class BoundarySeries:",
+    "    \"\"\"Lazy device-backed BoundarySeries v2 interpolator.\"\"\""
+  ],
+  "order": 16
+}

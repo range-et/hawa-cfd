@@ -1,0 +1,58 @@
+{
+  "slate": 3,
+  "name": "_release_frames",
+  "language": "python",
+  "classOwner": "hawa/stationary_study/StationaryStudyJob",
+  "intent": "Remove retained frame handles owned by this study from hawa.fields.FRAMES.",
+  "contract": "Lazily `from hawa.fields import FRAMES, LOCK`; under `with LOCK:`: pop each key in `self.frames` from `FRAMES`; then `self.frames.clear(); self.details.clear()`. Keep <= 8 lines.",
+  "context": [
+    "hawa/stationary_study/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "j = StationaryStudyJob({'operating_points': [{'angle_deg': 0.0, 'speed_m_s': 1.0}]}); j.details['a'] = 1\nj._release_frames()\nassert j.details == {} and j.frames == set()"
+    }
+  ],
+  "check": [
+    "def test__release_frames():",
+    "    from hawa.fields import FRAMES, LOCK",
+    "    j = StationaryStudyJob({'operating_points': [{'angle_deg': 0.0, 'speed_m_s': 1.0}]})",
+    "    j.details['a'] = 1",
+    "    j.frames.add('frame_1')",
+    "    FRAMES['frame_1'] = 'dummy'",
+    "    j._release_frames()",
+    "    assert j.details == {}",
+    "    assert j.frames == set()",
+    "    assert 'frame_1' not in FRAMES"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_study/StationaryStudyJob/_release_frames",
+    "state": "passed",
+    "timestamp": 1796164286421,
+    "sourceHash": "sha256:65d7056f442f41b1c4aa3525e5391b29159e2d34b1a53ab757e1d6298eea1d7d",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/stationary_study/_prelude"
+  ],
+  "code": [
+    "def _release_frames(self) -> None:",
+    "    from hawa.fields import FRAMES, LOCK",
+    "    with LOCK:",
+    "        for key in self.frames:",
+    "            FRAMES.pop(key, None)",
+    "    self.frames.clear()",
+    "    self.details.clear()"
+  ]
+}

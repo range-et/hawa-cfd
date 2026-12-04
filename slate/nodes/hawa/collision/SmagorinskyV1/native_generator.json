@@ -1,0 +1,39 @@
+{
+  "slate": 3,
+  "name": "native_generator",
+  "classOwner": "hawa/collision/SmagorinskyV1",
+  "intent": "Reject native kernel code generation for SmagorinskyV1.",
+  "contract": "Always raise NotImplementedError('Use the portable tensor path').",
+  "check": [
+    "import pytest",
+    "import torch",
+    "",
+    "def test_native_generator():",
+    "    model = SmagorinskyV1(tau=0.6, smagorinsky_constant=0.17)",
+    "    with pytest.raises(NotImplementedError, match='Use the portable tensor path'):",
+    "        model.native_generator(index=0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/collision/SmagorinskyV1/native_generator",
+    "state": "passed",
+    "timestamp": 1795775639605,
+    "sourceHash": "sha256:023fdb45b46aea032bd0ddd1d24498533c21bbf63f1548d425a3aff2438dee08",
+    "pydanticValid": true,
+    "testsPassed": 1,
+    "testsTotal": 1,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 2
+  },
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def native_generator(self, index: Any) -> Any:",
+    "    raise NotImplementedError('Use the portable tensor path')"
+  ]
+}

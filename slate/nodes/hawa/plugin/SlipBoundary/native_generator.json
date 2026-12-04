@@ -1,0 +1,42 @@
+{
+  "slate": 3,
+  "name": "native_generator",
+  "language": "python",
+  "classOwner": "hawa/plugin/SlipBoundary",
+  "intent": "Raise NotImplementedError for native SlipBoundary code generation.",
+  "contract": "Raise `NotImplementedError('Use the portable tensor path')`. Keep <= 4 lines.",
+  "cases": [
+    {
+      "code": "import pytest\nb = object.__new__(SlipBoundary)\nwith pytest.raises(NotImplementedError, match='portable tensor'):\n    b.native_generator(0)"
+    }
+  ],
+  "check": [
+    "def test_native_generator():",
+    "    b = object.__new__(SlipBoundary)",
+    "    with pytest.raises(NotImplementedError, match='portable tensor'):",
+    "        b.native_generator(0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/SlipBoundary/native_generator",
+    "state": "passed",
+    "timestamp": 1796161013243,
+    "sourceHash": "sha256:023fdb45b46aea032bd0ddd1d24498533c21bbf63f1548d425a3aff2438dee08",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def native_generator(self, index: Any) -> Any:",
+    "    raise NotImplementedError('Use the portable tensor path')"
+  ]
+}

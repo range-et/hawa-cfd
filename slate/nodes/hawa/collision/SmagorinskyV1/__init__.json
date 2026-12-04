@@ -1,0 +1,73 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "classOwner": "hawa/collision/SmagorinskyV1",
+  "intent": "Initialize SmagorinskyV1 with molecular relaxation tau and Smagorinsky constant Cs.",
+  "contract": "Require math.isfinite(tau) and tau > 0.5 (else ValueError('Smagorinsky requires tau > 0.5')) and math.isfinite(smagorinsky_constant) and smagorinsky_constant >= 0 (else ValueError('Smagorinsky constant must be finite and nonnegative')). Store self.tau = tau, self.constant = smagorinsky_constant, self.tau_eff = tau.",
+  "check": [
+    "def test___init__():",
+    "    import pytest",
+    "    ",
+    "    # Valid cases",
+    "    s1 = SmagorinskyV1(1.0)",
+    "    assert s1.tau == 1.0",
+    "    assert s1.constant == pytest.approx(0.17)",
+    "    assert s1.tau_eff == 1.0",
+    "    ",
+    "    s2 = SmagorinskyV1(0.6, 0.0)",
+    "    assert s2.tau == 0.6",
+    "    assert s2.constant == 0.0",
+    "    assert s2.tau_eff == 0.6",
+    "    ",
+    "    s3 = SmagorinskyV1(2.5, 0.5)",
+    "    assert s3.tau == 2.5",
+    "    assert s3.constant == 0.5",
+    "    assert s3.tau_eff == 2.5",
+    "    ",
+    "    # Invalid tau cases",
+    "    with pytest.raises(ValueError, match='Smagorinsky requires tau > 0.5'):",
+    "        SmagorinskyV1(0.5)",
+    "    with pytest.raises(ValueError, match='Smagorinsky requires tau > 0.5'):",
+    "        SmagorinskyV1(0.4)",
+    "    with pytest.raises(ValueError, match='Smagorinsky requires tau > 0.5'):",
+    "        SmagorinskyV1(float('inf'))",
+    "    with pytest.raises(ValueError, match='Smagorinsky requires tau > 0.5'):",
+    "        SmagorinskyV1(float('nan'))",
+    "    ",
+    "    # Invalid smagorinsky_constant cases",
+    "    with pytest.raises(ValueError, match='Smagorinsky constant must be finite and nonnegative'):",
+    "        SmagorinskyV1(1.0, -0.1)",
+    "    with pytest.raises(ValueError, match='Smagorinsky constant must be finite and nonnegative'):",
+    "        SmagorinskyV1(1.0, float('inf'))",
+    "    with pytest.raises(ValueError, match='Smagorinsky constant must be finite and nonnegative'):",
+    "        SmagorinskyV1(1.0, float('nan'))"
+  ],
+  "verification": {
+    "nodeId": "hawa/collision/SmagorinskyV1/__init__",
+    "state": "passed",
+    "timestamp": 1795775532324,
+    "sourceHash": "sha256:0a71386fa7f9d20947aaaaf2aced476a2a4a777df96cc856040df459cf8fa745",
+    "pydanticValid": true,
+    "testsPassed": 1,
+    "testsTotal": 1,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "from __future__ import annotations",
+    "import math"
+  ],
+  "code": [
+    "def __init__(self, tau: float, smagorinsky_constant: float = 0.17) -> None:",
+    "    if not math.isfinite(tau) or tau <= 0.5:",
+    "        raise ValueError('Smagorinsky requires tau > 0.5')",
+    "    if not math.isfinite(smagorinsky_constant) or smagorinsky_constant < 0:",
+    "        raise ValueError('Smagorinsky constant must be finite and nonnegative')",
+    "    self.tau = tau",
+    "    self.constant = smagorinsky_constant",
+    "    self.tau_eff = tau"
+  ]
+}

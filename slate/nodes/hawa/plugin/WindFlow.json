@@ -1,0 +1,27 @@
+{
+  "slate": 3,
+  "name": "WindFlow",
+  "language": "python",
+  "kind": "class",
+  "intent": "3D D3Q19 Lettuce Flow initialized from a validated physical Hawa case specification.",
+  "contract": "class WindFlow(lt.Flow):",
+  "context": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/SlipBoundary",
+    "hawa/plugin/ExtrapolationOutlet"
+  ],
+  "locked": true,
+  "imports": [
+    "import lettuce as lt"
+  ],
+  "uses": [
+    "hawa/plugin/_prelude",
+    "hawa/plugin/SlipBoundary",
+    "hawa/plugin/ExtrapolationOutlet"
+  ],
+  "code": [
+    "class WindFlow(lt.Flow):",
+    "    \"\"\"3D D3Q19 Lettuce Flow initialized from a physical Hawa case spec.\"\"\""
+  ],
+  "order": 8
+}

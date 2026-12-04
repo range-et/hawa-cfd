@@ -1,0 +1,91 @@
+{
+  "slate": 3,
+  "name": "start",
+  "language": "python",
+  "classOwner": "hawa/sweep_executor/CpuSweepExecutor",
+  "intent": "Admit one prepared (candidate, generation) pair, enforce single live handle, and spawn daemon worker.",
+  "contract": "_Run is ALREADY in scope. Lazily `import hawa.sweeps as _sweeps`. Call `_sweeps.validate_candidates([candidate])`. Require `type(generation) is int and generation >= 0` else ValueError('Generation must be a nonnegative integer'). Under `with self._lock:`: `entry = self._prepared.get(candidate['candidate_id'])`; require `entry is not None and entry['candidate'] == candidate and entry['request']['identity']['generation'] == generation` else ValueError('Candidate/generation does not match prepared inputs'); key = (candidate['candidate_id'], generation); require `key not in self._seen and not self._handles` else ValueError('Close the current handle; each prepared generation runs only once'); handle = uuid.uuid4().hex; run = _Run(entry, generation); run.thread = threading.Thread(target=self._work, args=(run,), name='Hawa CPU sweep ' + handle[:8], daemon=True); self._handles[handle] = run; try `run.thread.start()` except Exception `del self._handles[handle]; raise`; self._seen.add(key); return handle. Keep <= 22 lines; test <= 18 lines.",
+  "context": [
+    "hawa/sweep_executor/_prelude",
+    "hawa/sweep_executor/_Run",
+    "hawa/sweep_executor/CpuSweepExecutor/__init__"
+  ],
+  "cases": [
+    {
+      "code": "import threading, pytest\nex = object.__new__(CpuSweepExecutor); ex._lock = threading.RLock(); ex._handles = {}; ex._seen = set()\ncand = {'candidate_id':'c1','angle_deg':0.0,'speed_m_s':1.0,'geometry_hash':'g','case_hash':'k'}\nex._prepared = {'c1': {'candidate': cand, 'request': {'identity': {'generation': 0}}}}; ex._work = lambda r: None\nh = ex.start(cand, 0); assert isinstance(h, str) and len(h) == 32\nwith pytest.raises(ValueError, match='Close the current handle'):\n    ex.start(cand, 0)"
+    }
+  ],
+  "check": [
+    "def test_start():",
+    "    import threading, pytest",
+    "    ex = object.__new__(CpuSweepExecutor)",
+    "    ex._lock = threading.RLock()",
+    "    ex._handles = {}",
+    "    ex._seen = set()",
+    "    cand = {'candidate_id': 'c1', 'angle_deg': 0.0, 'speed_m_s': 1.0, 'geometry_hash': 'g', 'case_hash': 'k'}",
+    "    ex._prepared = {'c1': {'candidate': cand, 'request': {'identity': {'generation': 0}}}}",
+    "    ex._work = lambda r: None",
+    "    h = ex.start(cand, 0)",
+    "    assert isinstance(h, str) and len(h) == 32",
+    "    with pytest.raises(ValueError, match='Close the current handle'):",
+    "        ex.start(cand, 0)",
+    "    with pytest.raises(ValueError, match='Generation must be a nonnegative integer'):",
+    "        ex.start(cand, -1)",
+    "    with pytest.raises(ValueError, match='Generation must be a nonnegative integer'):",
+    "        ex.start(cand, 0.5)"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/CpuSweepExecutor/start",
+    "state": "passed",
+    "timestamp": 1795830061737,
+    "sourceHash": "sha256:f9610f7fe7dff6555f27843e6fea71b4bf4a135a8f403e3ec2eb65334af83387",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import threading",
+    "import uuid"
+  ],
+  "uses": [
+    "hawa/sweep_executor/_prelude",
+    "hawa/sweep_executor/_Run",
+    "hawa/sweep_executor/CpuSweepExecutor/__init__"
+  ],
+  "code": [
+    "def start(self, candidate: Any, generation: Any) -> str:",
+    "    if type(generation) is not int or generation < 0:",
+    "        raise ValueError('Generation must be a nonnegative integer')",
+    "    import hawa.sweeps as _sweeps",
+    "    _sweeps.validate_candidates([candidate])",
+    "    with self._lock:",
+    "        entry = self._prepared.get(candidate['candidate_id'])",
+    "        if (entry is None or entry['candidate'] != candidate or",
+    "                entry['request']['identity']['generation'] != generation):",
+    "            raise ValueError('Candidate/generation does not match prepared inputs')",
+    "        key = (candidate['candidate_id'], generation)",
+    "        if key in self._seen or self._handles:",
+    "            raise ValueError('Close the current handle; each prepared generation runs only once')",
+    "        handle = uuid.uuid4().hex",
+    "        run = _Run(entry, generation)",
+    "        run.thread = threading.Thread(",
+    "            target=self._work, args=(run,), name='Hawa CPU sweep ' + handle[:8], daemon=True",
+    "        )",
+    "        self._handles[handle] = run",
+    "        try:",
+    "            run.thread.start()",
+    "        except Exception:",
+    "            del self._handles[handle]",
+    "            raise",
+    "        self._seen.add(key)",
+    "        return handle"
+  ]
+}

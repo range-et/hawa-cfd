@@ -1,0 +1,84 @@
+{
+  "slate": 3,
+  "name": "_interp_grid_point",
+  "language": "python",
+  "intent": "Interpolate velocity and pressure at a single world coordinate on a validated regular grid.",
+  "contract": "Slice `pt = np.asarray(loc[:ndim], float)` (NOTE: probe locations are 3D even on 2D grids!). Build `idx, frac = [], []`; for `d` in `range(ndim)`: `lo, hi = float(axis_arrays[d][0]), float(axis_arrays[d][-1])`; check finite and `lo - 1e-12 <= pt[d] <= hi + 1e-12` else raise ValueError(f'Probe coordinate {pt.tolist()} lies outside Hawa grid bounds'); `clamped = min(max(float(pt[d]), lo), hi)`; `i = max(0, min(int(np.searchsorted(axis_arrays[d], clamped, side='right')) - 1, p.shape[d] - 2))`; `idx.append(i)`; `frac.append((clamped - float(axis_arrays[d][i])) / (float(axis_arrays[d][i + 1]) - float(axis_arrays[d][i])))`. Initialize `u_val = np.zeros(ndim, float); p_val = 0.0`. Loop `corner` in `range(1 << ndim)`: `w = 1.0; c_idx = []`; for `d` in `range(ndim)`: `bit = (corner >> d) & 1`; `w *= frac[d] if bit else (1.0 - frac[d])`; `c_idx.append(idx[d] + bit)`; if `solid_mask is not None and w > 1e-12 and bool(solid_mask[tuple(c_idx)])`: raise ValueError(f'Probe coordinate {pt.tolist()} touches solid/invalid Hawa node'); `u_val += w * u[(slice(None),) + tuple(c_idx)]`; `p_val += w * float(p[tuple(c_idx)])`. Check finite via `if not np.isfinite(u_val).all() or not math.isfinite(p_val): raise ValueError(f'Non-finite interpolated field at probe {pt.tolist()}')` (NEVER `math.isfinite(u_val)` on numpy vector!). Return `([float(u_val[0]), float(u_val[1]), float(u_val[2]) if ndim == 3 else 0.0], float(p_val))`. Keep <= 32 lines; test <= 12 lines.",
+  "cases": [
+    {
+      "code": "import numpy as np\nax = [np.array([0.0, 2.0]), np.array([0.0, 2.0])]\nu = np.stack([np.array([[0.0, 0.0], [2.0, 2.0]]), np.zeros((2, 2))])\np = np.array([[0.0, 2.0], [0.0, 2.0]])\nu3, pval = _interp_grid_point(u, p, ax, None, 2, [1.0, 0.5, 0.0])\nassert abs(u3[0] - 1.0) < 1e-12 and abs(pval - 0.5) < 1e-12"
+    }
+  ],
+  "check": [
+    "def test__interp_grid_point():",
+    "    import numpy as np",
+    "    ax = [np.array([0.0, 2.0]), np.array([0.0, 2.0])]",
+    "    u = np.stack([np.array([[0.0, 0.0], [2.0, 2.0]]), np.zeros((2, 2))])",
+    "    p = np.array([[0.0, 2.0], [0.0, 2.0]])",
+    "    u3, pval = _interp_grid_point(u, p, ax, None, 2, [1.0, 0.5, 0.0])",
+    "    assert u3[0] == pytest.approx(1.0, abs=1e-12)",
+    "    assert pval == pytest.approx(0.5, abs=1e-12)",
+    "    assert u3[1] == pytest.approx(0.0, abs=1e-12)",
+    "    assert u3[2] == pytest.approx(0.0, abs=1e-12)"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/_interp_grid_point",
+    "state": "passed",
+    "timestamp": 1795830192061,
+    "sourceHash": "sha256:c22b4594700b225f4771378c3b3e4ae5ca98bfff989ca49d855497320af04364",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 31,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, List, Tuple",
+    "import math",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _interp_grid_point(u: np.ndarray, p: np.ndarray, axis_arrays: List[np.ndarray], solid_mask: Any, ndim: int, loc: Any) -> Tuple[List[float], float]:",
+    "    pt = np.asarray(loc[:ndim], float)",
+    "    idx, frac = [], []",
+    "    for d in range(ndim):",
+    "        lo, hi = float(axis_arrays[d][0]), float(axis_arrays[d][-1])",
+    "        if not (np.isfinite(lo) and np.isfinite(hi)):",
+    "            raise ValueError(f'Axis {d} contains non-finite bounds')",
+    "        if not (lo - 1e-12 <= pt[d] <= hi + 1e-12):",
+    "            raise ValueError(f'Probe coordinate {pt.tolist()} lies outside Hawa grid bounds')",
+    "        clamped = min(max(float(pt[d]), lo), hi)",
+    "        i = max(0, min(int(np.searchsorted(axis_arrays[d], clamped, side='right')) - 1, u.shape[d + 1] - 2))",
+    "        idx.append(i)",
+    "        frac.append((clamped - float(axis_arrays[d][i])) / (float(axis_arrays[d][i + 1]) - float(axis_arrays[d][i])))",
+    "    ",
+    "    u_val = np.zeros(ndim, float)",
+    "    p_val = 0.0",
+    "    ",
+    "    for corner in range(1 << ndim):",
+    "        w = 1.0",
+    "        c_idx = []",
+    "        for d in range(ndim):",
+    "            bit = (corner >> d) & 1",
+    "            w *= frac[d] if bit else (1.0 - frac[d])",
+    "            c_idx.append(idx[d] + bit)",
+    "        if solid_mask is not None and w > 1e-12 and bool(solid_mask[tuple(c_idx)]):",
+    "            raise ValueError(f'Probe coordinate {pt.tolist()} touches solid/invalid Hawa node')",
+    "        u_val += w * u[(slice(None),) + tuple(c_idx)]",
+    "        p_val += w * float(p[tuple(c_idx)])",
+    "    ",
+    "    if not np.isfinite(u_val).all() or not math.isfinite(p_val):",
+    "        raise ValueError(f'Non-finite interpolated field at probe {pt.tolist()}')",
+    "    ",
+    "    return (",
+    "        [float(u_val[0]), float(u_val[1]), float(u_val[2]) if ndim == 3 else 0.0],",
+    "        float(p_val)",
+    "    )"
+  ]
+}

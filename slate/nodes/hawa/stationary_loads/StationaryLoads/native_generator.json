@@ -1,0 +1,41 @@
+{
+  "slate": 3,
+  "name": "native_generator",
+  "language": "python",
+  "classOwner": "hawa/stationary_loads/StationaryLoads",
+  "intent": "Reject native kernel generation for StationaryLoads.",
+  "contract": "Raise NotImplementedError('Stationary load collection requires portable CPU tensors'). Keep <= 3 lines; test_native_generator <= 6 lines using object.__new__(StationaryLoads).",
+  "cases": [
+    {
+      "code": "import pytest\nwith pytest.raises(NotImplementedError, match='portable CPU tensors'):\n    object.__new__(StationaryLoads).native_generator(0)"
+    }
+  ],
+  "check": [
+    "def test_native_generator():",
+    "    with pytest.raises(NotImplementedError, match='portable CPU tensors'):",
+    "        object.__new__(StationaryLoads).native_generator(0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_loads/StationaryLoads/native_generator",
+    "state": "passed",
+    "timestamp": 1795801824538,
+    "sourceHash": "sha256:1218416cdd842055bbd4c5aa2bb3d27e44eb6562a914d1c40a3eda64667a0bcf",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def native_generator(self, index: Any) -> Any:",
+    "    raise NotImplementedError('Stationary load collection requires portable CPU tensors')"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "slate": 3,
+  "name": "conditions",
+  "language": "python",
+  "intent": "Validate schema-1 six-face boundary_set spec and return conditions ordered by FACES.",
+  "contract": "Read data = spec.get('boundary_set'); require isinstance(data, dict) and data.get('schema') == 1 else raise ValueError('Boundary set requires schema 1'). Read patches = data.get('patches'); require isinstance(patches, list) and len(patches) == 6 else raise ValueError('Boundary set must cover each of six faces exactly once'). Maintain by_face: Dict[str, Dict[str, Any]] = {} and names: set = set(); call face, pid, c = _validate_patch(p, spec, set(by_face), names) for each p in patches, setting by_face[face] = c and names.add(pid); return [by_face[f] for f in FACES]. In test_conditions, use explicit tuple ('x-', 'x+', 'y-', 'y+', 'z-', 'z+') instead of FACES (FACES is in scope inside conditions(), NOT auto-imported into test_conditions.py).",
+  "context": [
+    "hawa/boundary_contracts/_prelude",
+    "hawa/boundary_contracts/_validate_patch"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\nspec = {'boundary_set': {'schema': 1, 'patches': [{'id': f, 'face': f, 'condition': {'type': 'slip'}} for f in ('x-', 'x+', 'y-', 'y+', 'z-', 'z+')]}}\nout = conditions(spec)\nassert len(out) == 6 and all(c['type'] == 'slip' for c in out)\nwith pytest.raises(ValueError, match='schema 1'):\n    conditions({})"
+    }
+  ],
+  "check": [
+    "def test_conditions():",
+    "    spec = {'boundary_set': {'schema': 1, 'patches': [",
+    "        {'id': f, 'face': f, 'condition': {'type': 'slip'}} for f in ('x-', 'x+', 'y-', 'y+', 'z-', 'z+')",
+    "    ]}}",
+    "    out = conditions(spec)",
+    "    assert len(out) == 6 and all(c['type'] == 'slip' for c in out)",
+    "    with pytest.raises(ValueError, match='schema 1'):",
+    "        conditions({})",
+    "    with pytest.raises(ValueError, match='must cover each of six faces'):",
+    "        conditions({'boundary_set': {'schema': 1, 'patches': [{'id': 'x-', 'face': 'x-', 'condition': {'type': 'slip'}}]}})"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_contracts/conditions",
+    "state": "passed",
+    "timestamp": 1795779784074,
+    "sourceHash": "sha256:7b77ed1fb041d880c9ede81f1d648fe901469daf1cd79db5a207993259d9db8f",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, List",
+    "from typing import Dict",
+    "from typing import List",
+    "from typing import Set",
+    "from typing import Tuple",
+    "from typing import Any",
+    "import copy",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundary_contracts/_prelude",
+    "hawa/boundary_contracts/_validate_patch"
+  ],
+  "code": [
+    "FACES = ('x-', 'x+', 'y-', 'y+', 'z-', 'z+')",
+    "",
+    "def conditions(spec: Dict[str, Any]) -> List[Dict[str, Any]]:",
+    "    data = spec.get('boundary_set')",
+    "    if not isinstance(data, dict) or data.get('schema') != 1:",
+    "        raise ValueError('Boundary set requires schema 1')",
+    "    patches = data.get('patches')",
+    "    if not isinstance(patches, list) or len(patches) != 6:",
+    "        raise ValueError('Boundary set must cover each of six faces exactly once')",
+    "    by_face: Dict[str, Dict[str, Any]] = {}",
+    "    names: Set[str] = set()",
+    "    for p in patches:",
+    "        face, pid, c = _validate_patch(p, spec, set(by_face), names)",
+    "        by_face[face] = c",
+    "        names.add(pid)",
+    "    return [by_face[f] for f in FACES]"
+  ]
+}

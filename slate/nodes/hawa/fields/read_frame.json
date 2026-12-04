@@ -1,0 +1,63 @@
+{
+  "slate": 3,
+  "name": "read_frame",
+  "language": "python",
+  "intent": "Load and validate a compressed NPZ frame archive with pre-decompression size cap.",
+  "contract": "MAX_BYTES is ALREADY in scope; validate is ALREADY in scope (do NOT import either). With zipfile.ZipFile(path) as archive: if sum(entry.file_size for entry in archive.infolist()) > MAX_BYTES: raise ValueError('Frame exceeds 256 MiB budget'). With np.load(path, allow_pickle=False) as data: meta = json.loads(str(data['metadata'])); arrays = {k: data[k] for k in ('velocity', 'pressure', 'density', 'solid', 'boundary_nodes', 'strain_rate', 'wall_velocity') if k in data}. Call validate(arrays, meta); return arrays, meta. Keep <= 14 lines.",
+  "context": [
+    "hawa/fields/_prelude",
+    "hawa/fields/validate"
+  ],
+  "cases": [
+    {
+      "code": "import json, pathlib, tempfile, numpy as np\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'f.npz'\n    np.savez_compressed(p, velocity=np.zeros((3,3,3,3)), pressure=np.zeros((3,3,3)), density=np.ones((3,3,3)), metadata=np.array(json.dumps({'case': {'dx': 1.0}})))\n    arr, meta = read_frame(p)\n    assert arr['pressure'].shape == (3, 3, 3) and meta['case']['dx'] == 1.0"
+    }
+  ],
+  "check": [
+    "def test_read_frame():",
+    "    import json, pathlib, tempfile, numpy as np",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        p = pathlib.Path(td) / 'f.npz'",
+    "        np.savez_compressed(p, velocity=np.zeros((3,3,3,3)), pressure=np.zeros((3,3,3)), density=np.ones((3,3,3)), metadata=np.array(json.dumps({'case': {'dx': 1.0}})))",
+    "        arr, meta = read_frame(p)",
+    "        assert arr['pressure'].shape == (3, 3, 3)",
+    "        assert meta['case']['dx'] == pytest.approx(1.0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/read_frame",
+    "state": "passed",
+    "timestamp": 1795807129180,
+    "sourceHash": "sha256:825ce5a3addded79f66dfb78b6a731e6996ba4d0de6a3f90c6999ba074370ea4",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict, Tuple",
+    "import json",
+    "import zipfile",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/fields/_prelude",
+    "hawa/fields/validate"
+  ],
+  "code": [
+    "def read_frame(path: Any) -> Tuple[Dict[str, Any], Dict[str, Any]]:",
+    "    with zipfile.ZipFile(path) as archive:",
+    "        if sum(entry.file_size for entry in archive.infolist()) > MAX_BYTES:",
+    "            raise ValueError('Frame exceeds 256 MiB budget')",
+    "    with np.load(path, allow_pickle=False) as data:",
+    "        meta = json.loads(str(data['metadata']))",
+    "        arrays = {k: data[k] for k in ('velocity', 'pressure', 'density', 'solid', 'boundary_nodes', 'strain_rate', 'wall_velocity') if k in data}",
+    "        validate(arrays, meta)",
+    "        return arrays, meta"
+  ]
+}

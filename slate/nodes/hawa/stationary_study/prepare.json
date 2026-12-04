@@ -1,0 +1,78 @@
+{
+  "slate": 3,
+  "name": "prepare",
+  "language": "python",
+  "intent": "Prepare rotated, voxelized, and hashed candidates for all operating points.",
+  "contract": "_prepare_candidate is ALREADY in scope. Initialize `entries = {}`, `base = request['case']`, `domain = dict(shape=base['shape'], dx=base['dx'], origin_world_m=base.get('origin', [0.0, 0.0, 0.0]))`, `pivot = np.asarray(request['pivot_world_m'])`, `vertices = np.asarray(request['geometry']['vertices_m'])`. Loop `index, point in enumerate(request['operating_points'])`: `checkpoint(0)`; `cid, entry = _prepare_candidate(index, point, request, domain, pivot, vertices, checkpoint)`; `entries[cid] = entry`. Return `entries`. Keep <= 14 lines; test <= 18 lines.",
+  "context": [
+    "hawa/stationary_study/_prelude",
+    "hawa/stationary_study/_prepare_candidate"
+  ],
+  "cases": [
+    {
+      "code": "req = {'case': {'shape': [8, 8, 8], 'dx': 0.5, 'speed': 1.0, 'viscosity': 0.1, 'density': 1.225, 'mach': 0.05}, 'geometry': {'vertices_m': [[1.5,1.5,1.5],[2.5,1.5,1.5],[1.5,2.5,1.5],[1.5,1.5,2.5]], 'triangles': [[0,2,1],[0,1,3],[1,2,3],[2,0,3]]}, 'operating_points': [{'angle_deg': 0.0, 'speed_m_s': 2.0}], 'references': {'area_m2': 1.0, 'chord_m': 1.0, 'pressure_pa': 0.0}, 'pivot_world_m': [1.5,1.5,1.5], 'probes': [], 'settling_steps': 2, 'sample_steps': 4, 'stationarity_tolerance': 0.1, 'case_id': 'c1', 'generation': 0}\nout = prepare(req, lambda _s: None)\nassert 'study-000' in out and out['study-000']['steps'] == 6"
+    }
+  ],
+  "check": [
+    "def test_prepare():",
+    "    req = {",
+    "        'case': {'shape': [8, 8, 8], 'dx': 0.5, 'speed': 1.0, 'viscosity': 0.1, 'density': 1.225, 'mach': 0.05},",
+    "        'geometry': {'vertices_m': [[1.5,1.5,1.5],[2.5,1.5,1.5],[1.5,2.5,1.5],[1.5,1.5,2.5]], 'triangles': [[0,2,1],[0,1,3],[1,2,3],[2,0,3]]},",
+    "        'operating_points': [{'angle_deg': 0.0, 'speed_m_s': 2.0}],",
+    "        'references': {'area_m2': 1.0, 'chord_m': 1.0, 'pressure_pa': 0.0},",
+    "        'pivot_world_m': [1.5,1.5,1.5],",
+    "        'probes': [],",
+    "        'settling_steps': 2,",
+    "        'sample_steps': 4,",
+    "        'stationarity_tolerance': 0.1,",
+    "        'case_id': 'c1',",
+    "        'generation': 0",
+    "    }",
+    "    out = prepare(req, lambda _s: None)",
+    "    assert 'study-000' in out",
+    "    assert out['study-000']['steps'] == 6",
+    "    assert out['study-000']['spec']['speed'] == 2.0",
+    "    assert out['study-000']['spec']['density'] == 1.225",
+    "    assert out['study-000']['spec']['dx'] == 0.5",
+    "    assert out['study-000']['geometry']['vertices_m'] == [[1.5,1.5,1.5],[2.5,1.5,1.5],[1.5,2.5,1.5],[1.5,1.5,2.5]]"
+  ],
+  "verification": {
+    "nodeId": "hawa/stationary_study/prepare",
+    "state": "passed",
+    "timestamp": 1796164405046,
+    "sourceHash": "sha256:7eb098dcc5d4f0dc40b9d852046501ee940c137b46e068cc44f196dd6958ec81",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np",
+    "import math",
+    "from copy import deepcopy"
+  ],
+  "uses": [
+    "hawa/stationary_study/_prelude",
+    "hawa/stationary_study/_prepare_candidate"
+  ],
+  "code": [
+    "def prepare(request: Any, checkpoint: Any) -> Dict[str, Any]:",
+    "    entries = {}",
+    "    base = request['case']",
+    "    domain = dict(shape=base['shape'], dx=base['dx'], origin_world_m=base.get('origin', [0.0, 0.0, 0.0]))",
+    "    pivot = np.asarray(request['pivot_world_m'])",
+    "    vertices = np.asarray(request['geometry']['vertices_m'])",
+    "    for index, point in enumerate(request['operating_points']):",
+    "        checkpoint(0)",
+    "        cid, entry = _prepare_candidate(index, point, request, domain, pivot, vertices, checkpoint)",
+    "        entries[cid] = entry",
+    "    return entries"
+  ]
+}

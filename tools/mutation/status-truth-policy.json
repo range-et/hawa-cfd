@@ -1,7 +1,7 @@
 {
   "tool": "mutmut==3.7.0",
-  "mutants": 287,
-  "inventory_sha256": "08142650bc6d6002b6b66189d0917ae7bb875ca52b74a51e9a27b77197ff9898",
+  "mutants": 524,
+  "inventory_sha256": "251f6df99f3672480f6561563c79452090e189ad9f4b0d793a1f0ff917852a75",
   "scope": "Changed job lifecycle, CPU device locking and query/refinement/native-data save/import dispatch lines versus 6b0744a; deterministic CPU-only controls including paused restore, read cancellation and progress. Includes stationary-study submit/selected-poll routing with real CPU controls; not a whole-module mutation claim for the new study service. Pins plugin.py for the changed cleanup path; reviewed dependencies are bounded, not the whole import graph.",
   "control_test_files": [
     "tests/test_stationary_study.py",
@@ -13,16 +13,16 @@
     "tests/test_native_data_status.py"
   ],
   "sources": {
-    "src/hawa/jobs.py": "5b8f67183ab377eb2566c0b28acb393cd2a0aed4fbe2b69b67faf8bef2bb04d4",
-    "src/hawa/plugin.py": "a7c520369150ca44f2b1bab78de2150bc5f518deb7451a472f6d40174f9aa81c",
-    "src/hawa/admission.py": "91cf7d545f1227a3f0876ca8ce7172422028bf884541c7f40ffc5595fd5eb2de",
-    "src/hawa/stationary_study.py": "0ef1817c5060ea94ff2f788327d297295bd1757421ed5f001ca6cda7356f1d3a",
-    "src/hawa/mesh_voxel.py": "63e5f827509f00dbe7f297e2ca6e6d71b4c3a67c8e555b3e4822998f34d71da6",
-    "src/hawa/sweep_executor.py": "ced3a448bae487851e0312ee539701128f292737d9967a838b265b12c823ed38",
-    "src/hawa/stationary_loads.py": "1042a1898b95996afc1730a3e3a77cb20c5cbb820703887bc21480cf9dd5b1e4",
-    "src/hawa/measurements.py": "c467528fc84548c0cb294aa7fd32d3cdf6f5b327336921fad562573ecbba50af",
-    "src/hawa/sweeps.py": "45549b20a09a37159e47b86d4470d34f3b62a48b9450410e21a720d9e4785f74",
-    "src/hawa/native_data.py": "384d69dfedcfe9e6654cf2752f43d10d69abcb6c3349cbc20150319c22eb3090",
+    "src/hawa/jobs.py": "b0b0fee702c160e273172fab52513a57ad67c5ac4b0429c9f355cb9c27efd8f0",
+    "src/hawa/plugin.py": "3547b4d33e3efa3c8e320098cce72a2c0aa16051f211ff2ff7f8ea050f311b4c",
+    "src/hawa/admission.py": "1e52c1ca36d583f8504db764364bbc3b413c733a5ad457850b21a971308e344e",
+    "src/hawa/stationary_study.py": "fbd299a9a362ca30289f34d630eabe2a951d3270e76fd25ac9c9bc2722978c32",
+    "src/hawa/mesh_voxel.py": "33099ebfcdcc1395f37ba5159e8597a2526b205b4fe7e69429ab162da73fbcc6",
+    "src/hawa/sweep_executor.py": "7a6fafe7eccf6cbea7db61902d0e160acc965cda96684cd150b90234ae980f0c",
+    "src/hawa/stationary_loads.py": "6c3f7153e5f3cdea83c4b8f6f404796a1e2e2466325e9eddeb4467b3b9f62f92",
+    "src/hawa/measurements.py": "9586f5653da0feacb9a6360708a192c235e047a2e3ad9b14a039c31d052f34f2",
+    "src/hawa/sweeps.py": "7195b7f97fca3e12dff4fa53db79a940ee34ada535419f8a0b107ad73e905b26",
+    "src/hawa/native_data.py": "40e0d2c7ad3689e0f1f1ee1edbf8955225edb4b58460dffb2e697b4f8da68fb1",
     "tests/conftest.py": "b65fe00a71921533958965682f13c6fa142ed2a75c002d909e4fb4084782bd56",
     "tests/test_stationary_study.py": "3429d246b1f9accbcf6c0bfc48ac6a18298522d8d293a0d907989fbea6a261e1",
     "tests/test_runtime_job_contracts.py": "7460144793b3927f8ab4fd4bff379191fbebc81631d0c0a6a43c847c6ea9559e",
@@ -35,60 +35,395 @@
     "tools/mutation/lib.sh": "e76c1f689ed0cc3adc344479a32e859b8466c1b33e1d7709d8927104dc6c3871"
   },
   "reviewed_survivors": {
+    "hawa.jobs.x_dispatch_job__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "e11bbc56210f9d8ab60ecb7c2e9d3d2fa0237b21d84c7f96355acb1814dc1921",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x_dispatch_job`."
+    },
+    "hawa.jobs.x_dispatch_job__mutmut_44": {
+      "status": "survived",
+      "diff_sha256": "5343532eb183225d352ae7bc60cc5896a15bff498c1a944e1bf6e80a2fcde966",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x_dispatch_job`."
+    },
     "hawa.jobs.x\u01c1Job\u01c1__init____mutmut_1": {
       "status": "survived",
-      "diff_sha256": "c57c64f4caf57de5ab3ae1a5277f428af1df68fed86cb29f77f99bfa2c4f2f0a",
-      "reason": "Equivalent internal false sentinel: this flag is consumed by truth tests, never exposed as a public boolean identity; None and False take the same lifecycle branch."
+      "diff_sha256": "7cea42c94a2e581b3227ea9044b589f875f3597808c04d0278102b3005167518",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1__init__`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1__init____mutmut_10": {
+      "status": "survived",
+      "diff_sha256": "d396c30c52a585465fad3c3d43545d83aeebfb0d939cfbdf8624ccd8ba2725ba",
+      "reason": "Thread name/metadata decoration only: background execution and state semantics do not depend on the debug thread name."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1__init____mutmut_11": {
+      "status": "survived",
+      "diff_sha256": "ea2586edd0e961cda9351c709bf365d22fe8e521481303113f4f12f668e5a33b",
+      "reason": "Thread name/metadata decoration only: background execution and state semantics do not depend on the debug thread name."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1__init____mutmut_13": {
+      "status": "survived",
+      "diff_sha256": "cbc7693851e25d08a892e937a1c9707f2b69f0f489a8993f82b48c4fc1c3df5f",
+      "reason": "Thread name/metadata decoration only: background execution and state semantics do not depend on the debug thread name."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1__init____mutmut_14": {
+      "status": "survived",
+      "diff_sha256": "323b941885c11d8d6b916f269e72b9c23179b55e39f2a2b87482e378ee9bebc8",
+      "reason": "Thread name/metadata decoration only: background execution and state semantics do not depend on the debug thread name."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1__init____mutmut_15": {
+      "status": "survived",
+      "diff_sha256": "b0edf76eb440974d4ce65be77ba96a838c45d1a27c9b85b6f7a02147cf3ca24e",
+      "reason": "Thread name/metadata decoration only: background execution and state semantics do not depend on the debug thread name."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1__init____mutmut_16": {
+      "status": "survived",
+      "diff_sha256": "116c6522503ec8f77470c58a0c2ffb7624624d0285a3fa4b741183d38421dd41",
+      "reason": "Thread name/metadata decoration only: background execution and state semantics do not depend on the debug thread name."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1__init____mutmut_17": {
+      "status": "survived",
+      "diff_sha256": "d090a7060db476bd414056a5fe8925bf5c9cb2e7a4230f5435e07ebfc857de57",
+      "reason": "Thread name/metadata decoration only: background execution and state semantics do not depend on the debug thread name."
     },
     "hawa.jobs.x\u01c1Job\u01c1__init____mutmut_3": {
       "status": "survived",
-      "diff_sha256": "4de1d0d4a156e11bf3be457d68613e0cb24bc0aa68ef054c9ab787006099394c",
-      "reason": "Equivalent internal false sentinel: this flag is consumed by truth tests, never exposed as a public boolean identity; None and False take the same lifecycle branch."
+      "diff_sha256": "5f6ad40e4fdfb8af70bf13546e86c6117bc2281d8d2ab3622ee1f8d026f5fa3c",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1__init__`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1__init____mutmut_7": {
+      "status": "survived",
+      "diff_sha256": "ea8c4fa464f97419f88e77fa3d08134179bc7e41d68c6fc4349c8bc09c67376f",
+      "reason": "Thread name/metadata decoration only: background execution and state semantics do not depend on the debug thread name."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1__init____mutmut_8": {
+      "status": "survived",
+      "diff_sha256": "edb469422f23f3bae0f4ebae60e4fd1cf7339592dbdcb69b00440adb49867111",
+      "reason": "Thread name/metadata decoration only: background execution and state semantics do not depend on the debug thread name."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_1": {
+      "status": "survived",
+      "diff_sha256": "1584da45c0162c990303ec1bbabb3e347d383329aac217d33565aa672c35e63b",
+      "reason": "Checkpoint cadence/argument only: cooperative cancellation still polls checkpoint and ignores count value."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_111": {
+      "status": "survived",
+      "diff_sha256": "0fdc1c68c6a041bc2a42325ac31eb07fe106aea688f4e83f5b1d57b8acca92de",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_query`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_113": {
+      "status": "survived",
+      "diff_sha256": "1d48290eb33dfde0d957eaebdd4c7dd8e74212cffaf95a394e8a5e665756ed49",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_query`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_116": {
+      "status": "survived",
+      "diff_sha256": "54cabf82c4e025ebb828a33bf8ff3c62de0a2665005f5092b2b06f312d78a3bb",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_query`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_122": {
+      "status": "survived",
+      "diff_sha256": "2485a133e1161163a705e2fc409fb07565acd4dede587983045c8f8881f87ac3",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_123": {
+      "status": "survived",
+      "diff_sha256": "e837b9bfe194bc6700f72a93d9883e21a87129a82fb9e6136054eae526ddaab6",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_124": {
+      "status": "survived",
+      "diff_sha256": "6ba5572ef29ed2db739645513e47e791aeb32df3fc54dbc2042d148caa8a8caa",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_125": {
+      "status": "survived",
+      "diff_sha256": "6a235eb8ef8ef2802a0f7a51bb9e86bf88bfa384084e0971fc668930ce6a8baa",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_2": {
+      "status": "survived",
+      "diff_sha256": "48ff48093c01ef153bf9c4740f9f5adbf4e1400dbc3b5513557beb41077dc664",
+      "reason": "Checkpoint cadence/argument only: cooperative cancellation still polls checkpoint and ignores count value."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_26": {
+      "status": "survived",
+      "diff_sha256": "220c329d3a494ec005a767245f95db884d1701da34b0589c0a83c85e8da9aa60",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_query`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_31": {
+      "status": "survived",
+      "diff_sha256": "33f7e186f9674e2fcc72308d4b2217944e6e00e92c6e54e001a24af7908d0cd5",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_query`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_32": {
+      "status": "survived",
+      "diff_sha256": "a564156f02e2bbf12b0990245eb46af9a50c4f1dfe48c149a13eec6a25ea80b6",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_query`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_33": {
+      "status": "survived",
+      "diff_sha256": "cfd766507b5ece37928c97d1df284d2d43684c08444fa6c4655a2a71207b91ed",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_query`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_34": {
+      "status": "survived",
+      "diff_sha256": "67278c2e85dbf22158df9d0449193a02932d03ce10e08286625ca04ac39c5dbe",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_query`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_73": {
+      "status": "survived",
+      "diff_sha256": "415a70e3e3db14ac57c6a20eecc4729cbf450194abf14e015d9641cc6c02b63e",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_query`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_75": {
+      "status": "survived",
+      "diff_sha256": "d14bdecefc6a76aa3e945a6d6729a41d666d7fce4ebf108fe76915166901604c",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_query`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_query__mutmut_78": {
+      "status": "survived",
+      "diff_sha256": "76a07adb12af504acf395fe9bf0048627af14e95801d530202c81f67e0bc6623",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_query`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_1": {
+      "status": "survived",
+      "diff_sha256": "d1a88888cc64af48790c73a0ba2b54f9e03091b26cd0659ec0eebcd91fe803f3",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_10": {
+      "status": "survived",
+      "diff_sha256": "dd53bf4084ebdc0fa466c2e7b50052b7c0c25f5996289b3f53101e6475d29f14",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_11": {
+      "status": "survived",
+      "diff_sha256": "af869cdedf424dc05190ce81e04dda41d7472e8dd09f9b240f502bdcc9787340",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_112": {
+      "status": "survived",
+      "diff_sha256": "91b986f0af8c6b83240b12b0790cf463a7188b1559fe5b721e9db81db2e0528c",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "2b63593d9b20a4f1b1299522256eaad1aaffd77f897199cc50bb4766d9cfef2f",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_121": {
+      "status": "survived",
+      "diff_sha256": "673c9b814fee12dc441df7712c11aff1a97eb695010f93fd8e88a7662c4f58d7",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_122": {
+      "status": "survived",
+      "diff_sha256": "883afd8f9eba4b104d9a5880d2da48ec6c6466dc9a60a64b295282e8506f2717",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_123": {
+      "status": "survived",
+      "diff_sha256": "c62acce49d5668858eec71cc6d0478fa81b1fdf417c1128f5c03613c5fcb38ff",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_124": {
+      "status": "survived",
+      "diff_sha256": "728d28728102c2eadd1ea1db1154061851f1f0c880e6e1f40b41b91832647b00",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_13": {
+      "status": "survived",
+      "diff_sha256": "2615d58d168bb57e80c9e129ed2bf6b2652f89b4b1130e074675dfa932be84a1",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_132": {
+      "status": "survived",
+      "diff_sha256": "7d693887a041104152d4833baf9cf7f6d4947a7cc1e336a052321799e5335a0e",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_14": {
+      "status": "survived",
+      "diff_sha256": "eed49194b806d944808a032cd60c9da7caa51d5dc00f45dab4be3e3a4cd8c855",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_143": {
+      "status": "survived",
+      "diff_sha256": "545a424a758a9bf04676e6ed2a5b9b832b4e7f3aa78fb507cbb746e91687a87f",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_145": {
+      "status": "survived",
+      "diff_sha256": "214fe940007699b17a981bbda3cec23900410d7977b4035e9d5074894390c433",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_148": {
+      "status": "survived",
+      "diff_sha256": "522f81201d30d542030ca1748f8f1cf84d7b8ac2349b8b6d0458f89b08e50b52",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_15": {
+      "status": "survived",
+      "diff_sha256": "3141d5eeea3b38853ece990660fc531c5650bdb177674f07dab68228f5b8f2e6",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_152": {
+      "status": "survived",
+      "diff_sha256": "40012d6c919f65814f984b89415f18c645877f2e83ac7901bdc5b750e4954c6c",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_16": {
+      "status": "survived",
+      "diff_sha256": "ed1ad24c5e538a1bba01792f9adcb2da568caaba81fd7b3b7a29f8d33b73eeee",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_163": {
+      "status": "survived",
+      "diff_sha256": "679cf79dfb2bb553a3234d4613d9eb5b37932043d810e984f463fbabe6486840",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_165": {
+      "status": "survived",
+      "diff_sha256": "eb939a775fef50e0a788153a37a2b0d5e5f4f905bf328ec039fa7b83c8cfe942",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_168": {
+      "status": "survived",
+      "diff_sha256": "05bb22715cc9a405b0d1f08e290ae233d2ca94e83d4ad9e40e86a53b235b83af",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_17": {
+      "status": "survived",
+      "diff_sha256": "24a348c6cf002f5c6b7f6a6375628870c230f733536654830fe3fa0a1152a693",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_172": {
+      "status": "survived",
+      "diff_sha256": "9be47c7ee27da30872de1db3b8e47f3e2e55b84ceb2a20a57d5d00c1b89ef1bf",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_173": {
+      "status": "survived",
+      "diff_sha256": "cb605cb6b058db3b8a60bf94f6e34a6dda97996b1c170a841b2300634605016a",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_174": {
+      "status": "survived",
+      "diff_sha256": "bd4c910e5d5d812c7eb3ffcfd311f26473977971238437d4e78b82b7c32f6339",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_175": {
+      "status": "survived",
+      "diff_sha256": "71b866e83d3ce0fcd84578c78c57fbeb2b0cac9f928589d49e792b12d50e606b",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_18": {
+      "status": "survived",
+      "diff_sha256": "49d519c58432c7bb2f37cb0abd5cb77822ab157b0e4fc3237c2bf79db79dfd0e",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_19": {
+      "status": "survived",
+      "diff_sha256": "47552543215df1ebf21e8613f7cc4610611ca58f4650815580becaa9f0f51e1e",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_2": {
+      "status": "survived",
+      "diff_sha256": "e0b0b4d337ccd6446cc6e4b772228d4a5d5103ec549d60fc9663874bc726a6e9",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_20": {
+      "status": "survived",
+      "diff_sha256": "da8b243a3935d2b4a39afa966012cc3aec56f58670c9a843ce3d68f55da5db6c",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "4e69161f59c6a72e04ec252b6560295c21e990907a338b70e4148bdf30718221",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_5": {
+      "status": "survived",
+      "diff_sha256": "16edb07da96858dc687d40de59e297969cda8ca2f5a3ad3bf85e6b5c08952212",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_6": {
+      "status": "survived",
+      "diff_sha256": "2e4a3f1079a345ffee4814ff3775713b860c3ae941961afb5b3e1d4ce3a42987",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_7": {
+      "status": "survived",
+      "diff_sha256": "69c4515691ca4df544d8783baeb395edd4636f73eed220d8888d1ae8fa2406fd",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_77": {
+      "status": "survived",
+      "diff_sha256": "d870a64c1b8973b05b8aff1c737f11513696f0c6652252000a80d0a60e0e77c5",
+      "reason": "Checkpoint cadence/argument only: cooperative cancellation still polls checkpoint and ignores count value."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_78": {
+      "status": "survived",
+      "diff_sha256": "7e1cb75418a39e33d19e4a1ea0d9959c731baddf561dc4a42d51c2518be8e08c",
+      "reason": "Checkpoint cadence/argument only: cooperative cancellation still polls checkpoint and ignores count value."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_8": {
+      "status": "survived",
+      "diff_sha256": "dbcb4f338aa50738fe49c8d67d359f67ae5a2c558f62d2dba02161af5fb7daef",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1_work_session_job__mutmut_9": {
+      "status": "survived",
+      "diff_sha256": "03fcbd42a08edb5e31de070d4f200e690955617986d4bc6cc31a421204e591fd",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1_work_session_job`."
     },
     "hawa.jobs.x\u01c1Job\u01c1control__mutmut_29": {
       "status": "survived",
-      "diff_sha256": "f3e4febe04e8407454f3e3a199117deed44b3b8b81a7e35e8e85aec97c01990a",
-      "reason": "Equivalent lifecycle behavior: thread name is diagnostic only; daemon, target, ownership and completion remain unchanged."
+      "diff_sha256": "4d81317a549bfeabe246c98b352d3834db1bc774b0b3c72ef9e1fbeab7c99a60",
+      "reason": "Thread name/metadata decoration only: background execution and state semantics do not depend on the debug thread name."
     },
     "hawa.jobs.x\u01c1Job\u01c1control__mutmut_32": {
       "status": "survived",
-      "diff_sha256": "008c000ef401ac909fc17a4187e9d396d3faa20f3f4073f07740d34e2b5f4ce0",
-      "reason": "Equivalent lifecycle behavior: thread name is diagnostic only; daemon, target, ownership and completion remain unchanged."
+      "diff_sha256": "e8f356804c7893e255bf53051f70e72a4acbb7fd34a7e801551a21ba6f7cd149",
+      "reason": "Thread name/metadata decoration only: background execution and state semantics do not depend on the debug thread name."
     },
     "hawa.jobs.x\u01c1Job\u01c1control__mutmut_34": {
       "status": "survived",
-      "diff_sha256": "296ac91b7d7f5d89bb7f354d473bbc886db101e46715c3f0f6e27ff3dcb39e0f",
-      "reason": "Equivalent lifecycle behavior: thread name is diagnostic only; daemon, target, ownership and completion remain unchanged."
+      "diff_sha256": "185d85d473eb6d959d4a722e8e39d66ea1b811784ae06c655e74ed5d2e577e36",
+      "reason": "Thread name/metadata decoration only: background execution and state semantics do not depend on the debug thread name."
     },
     "hawa.jobs.x\u01c1Job\u01c1control__mutmut_35": {
       "status": "survived",
-      "diff_sha256": "036bee53e47f09162d40df121bddcba2e2494a70fe3ba17c06ccedae4c9754a2",
-      "reason": "Equivalent lifecycle behavior: thread name is diagnostic only; daemon, target, ownership and completion remain unchanged."
+      "diff_sha256": "7030c4c583c1cca8f22b836c990828a6803f01b612c8133ec6881761776e86c6",
+      "reason": "Thread name/metadata decoration only: background execution and state semantics do not depend on the debug thread name."
     },
     "hawa.jobs.x\u01c1Job\u01c1control__mutmut_36": {
       "status": "survived",
-      "diff_sha256": "29f38aa536a77648c85e05b7cfd99287724e619ac3fd9709d676b9b9ed21ad2b",
-      "reason": "Equivalent lifecycle behavior: thread name is diagnostic only; daemon, target, ownership and completion remain unchanged."
+      "diff_sha256": "d7202ac8787e25cf0214c830af45d0c3c967889cedf2dfddd4ede9fcfde3aefe",
+      "reason": "Thread name/metadata decoration only: background execution and state semantics do not depend on the debug thread name."
     },
     "hawa.jobs.x\u01c1Job\u01c1control__mutmut_38": {
       "status": "survived",
-      "diff_sha256": "1d5f0de059175c98ee34cdd7af977386339a0617d896f1ed772e038f57cfb244",
-      "reason": "Equivalent internal false sentinel: this flag is consumed by truth tests, never exposed as a public boolean identity; None and False take the same lifecycle branch."
+      "diff_sha256": "3242dd1a65ed1f3dd6c60f76dd797ce1d0729c580a85e3478c2bd65ec4d8a6bb",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1control`."
     },
-    "hawa.jobs.x\u01c1Job\u01c1release_owned_session__mutmut_36": {
+    "hawa.jobs.x\u01c1Job\u01c1release_owned_session__mutmut_37": {
       "status": "survived",
-      "diff_sha256": "a11f25dedf3ffed65c1fa03970775979cecc51545a2c6ad77151c06fb4d21ec2",
-      "reason": "Equivalent internal false sentinel: this flag is consumed by truth tests, never exposed as a public boolean identity; None and False take the same lifecycle branch."
+      "diff_sha256": "c0a0c1079372c867ba5d035584ec407f9a7aa030d9f7affdf53f31daac4ba221",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1release_owned_session`."
     },
-    "hawa.jobs.x\u01c1Job\u01c1release_owned_session__mutmut_39": {
+    "hawa.jobs.x\u01c1Job\u01c1release_owned_session__mutmut_40": {
       "status": "survived",
-      "diff_sha256": "f1b9df0f6412dfce8b31b0a4d27dd734bcb1fbd6c4d1c04fde06680cd9c8646d",
-      "reason": "Equivalent internal false sentinel: this flag is consumed by truth tests, never exposed as a public boolean identity; None and False take the same lifecycle branch."
+      "diff_sha256": "2e252c8e6c25d8a43ba132cc9dadea108d0399f2c8ede0017026abb2ceb3e1e0",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1release_owned_session`."
     },
-    "hawa.jobs.x\u01c1Job\u01c1work__mutmut_127": {
+    "hawa.jobs.x\u01c1Job\u01c1work__mutmut_10": {
       "status": "survived",
-      "diff_sha256": "e0219fbe70af8e36666462957df6e7acb00ca000b0a14cad4e672f72f8aea2a3",
-      "reason": "Equivalent internal false sentinel: this flag is consumed by truth tests, never exposed as a public boolean identity; None and False take the same lifecycle branch."
+      "diff_sha256": "f0b506c7f1f528ba8356a4cd66630d86f46cc032dee6bb7769f907e3465e0a66",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1work`."
+    },
+    "hawa.jobs.x\u01c1Job\u01c1work__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "d6eba462f631f9f5c2cce7eb0a7d5258bfd2e589b4c09828c469772280238438",
+      "reason": "Unresolved (test gap): pinned status-truth tests do not assert this field/guard/fallback in `x\u01c1Job\u01c1work`."
     }
   },
   "base_revision": "6b0744abb4ef132936dac310dff023852b0eade6"

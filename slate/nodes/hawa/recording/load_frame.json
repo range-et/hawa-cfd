@@ -1,0 +1,96 @@
+{
+  "slate": 3,
+  "name": "load_frame",
+  "language": "python",
+  "intent": "Load a single recorded frame into memory after validating manifest provenance and time.",
+  "contract": "read_manifest is ALREADY in scope (do NOT import). Lazily `from hawa.fields import read_frame, store`. Call path, data, _ = read_manifest(manifest). Check type(index) is int and 0 <= index < len(data['frames']) (NEVER isinstance!) else raise ValueError('Frame index outside recording'). Set entry = data['frames'][index]; arrays, meta = read_frame(path.parent / entry['file']). If meta['case'] != data['case'] or meta.get('time') != entry['time']: raise ValueError('Recording frame metadata does not match the manifest'). Return store(arrays, meta). Keep <= 12 lines, test_load_frame <= 18 lines using `types.SimpleNamespace` (NEVER `type(...)()`!) to mock `sys.modules['hawa.fields']` inside test; `load_frame` and `read_manifest` are ALREADY in scope — NEVER write `from slate import ...` anywhere!",
+  "context": [
+    "hawa/recording/read_manifest"
+  ],
+  "cases": [
+    {
+      "code": "import sys, json, tempfile, pathlib, numpy as np\nfrom types import SimpleNamespace\nsys.modules['hawa.fields'] = SimpleNamespace(read_frame=lambda p: ({'p': np.zeros(1)}, {'case': {'dx': 1.0}, 'time': 0.0}), store=lambda a, m: {'frame': 'k', **m})\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'manifest.json'\n    p.write_text(json.dumps({'case': {'dx': 1.0}, 'frames': [{'file': 'f.npz', 'time': 0.0}]}))\n    assert load_frame(p, 0)['frame'] == 'k'"
+    }
+  ],
+  "check": [
+    "def test_load_frame():",
+    "    import sys, json, tempfile, pathlib, numpy as np",
+    "    from types import SimpleNamespace",
+    "",
+    "    # Mock hawa.fields",
+    "    sys.modules['hawa.fields'] = SimpleNamespace(",
+    "        read_frame=lambda p: ({'p': np.zeros(1)}, {'case': {'dx': 1.0}, 'time': 0.0}),",
+    "        store=lambda a, m: {'frame': 'k', **m}",
+    "    )",
+    "",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        p = pathlib.Path(td) / 'manifest.json'",
+    "        p.write_text(json.dumps({",
+    "            'case': {'dx': 1.0},",
+    "            'frames': [{'file': 'f.npz', 'time': 0.0}]",
+    "        }))",
+    "        result = load_frame(p, 0)",
+    "        assert result['frame'] == 'k'",
+    "        assert result['case'] == {'dx': 1.0}",
+    "        assert result['time'] == 0.0",
+    "",
+    "    # Test index validation",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        p = pathlib.Path(td) / 'manifest.json'",
+    "        p.write_text(json.dumps({",
+    "            'case': {'dx': 1.0},",
+    "            'frames': [{'file': 'f.npz', 'time': 0.0}]",
+    "        }))",
+    "        try:",
+    "            load_frame(p, 1)",
+    "            assert False, \"Expected ValueError\"",
+    "        except ValueError as e:",
+    "            assert str(e) == 'Frame index outside recording'",
+    "",
+    "        try:",
+    "            load_frame(p, -1)",
+    "            assert False, \"Expected ValueError\"",
+    "        except ValueError as e:",
+    "            assert str(e) == 'Frame index outside recording'",
+    "",
+    "        try:",
+    "            load_frame(p, 0.0)",
+    "            assert False, \"Expected ValueError\"",
+    "        except ValueError as e:",
+    "            assert str(e) == 'Frame index outside recording'"
+  ],
+  "verification": {
+    "nodeId": "hawa/recording/load_frame",
+    "state": "passed",
+    "timestamp": 1795804127181,
+    "sourceHash": "sha256:9510bd8b7d21f3e0d6a5353564d673794da276ef621f39b40f0eba2ac7ac739e",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/recording/read_manifest"
+  ],
+  "code": [
+    "def load_frame(manifest: Any, index: Any) -> Dict[str, Any]:",
+    "    from hawa.fields import read_frame, store",
+    "    path, data, _ = read_manifest(manifest)",
+    "    if type(index) is not int or not (0 <= index < len(data['frames'])):",
+    "        raise ValueError('Frame index outside recording')",
+    "    entry = data['frames'][index]",
+    "    arrays, meta = read_frame(path.parent / entry['file'])",
+    "    if meta['case'] != data['case'] or meta.get('time') != entry['time']:",
+    "        raise ValueError('Recording frame metadata does not match the manifest')",
+    "    return store(arrays, meta)"
+  ]
+}

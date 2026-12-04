@@ -1,0 +1,105 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/field_collection/FieldCollection",
+  "intent": "Validate and sort 1..16 frame keys at matched physical time and pressure reference.",
+  "contract": "frame_geometry is ALREADY in scope. Lazily `from hawa.fields import display_solid, get, scalar, validity_mask`. If checkpoint is None: checkpoint = lambda _n: None. Check `not isinstance(keys, list) or not 1 <= len(keys) <= 16 or any(not isinstance(k, str) for k in keys)` -> ValueError('Use 1..16 immutable field frames'). Load self.frames = [get(k) for k in dict.fromkeys(keys)]. If any(len(a['pressure'].shape) != 3 for a, m in self.frames): raise ValueError('Multi-domain views require 3D frames'). Set first = self.frames[0][1]; self.origin, self.basis, self.dx = frame_geometry(first['case']). Check times = [float(m.get('time', 0)) + float(m['case'].get('time_origin_seconds', 0)) for a, m in self.frames]; if not np.isfinite(times).all() or not np.allclose(times, times[0], rtol=0, atol=1e-8): raise ValueError('Field times differ; select frames at the same absolute physical time'). If len({bool(m.get('mean', False)) for a, m in self.frames}) != 1: raise ValueError('Do not mix mean and instantaneous frames'). If name in ('pressure', 'cp') and len({m['case'].get('reference_pressure', 0.0) for a, m in self.frames}) != 1: raise ValueError('Pressure references differ between domains'). Initialize self.rows = []; self.checkpoint = checkpoint; self.name = name. Loop order, (arrays, meta) in enumerate(self.frames): checkpoint(order); o, b, dx = frame_geometry(meta['case']); values = np.einsum('a,a...->...', b @ self.basis[('ux', 'uy', 'uz').index(name)], arrays['velocity']) if name in ('ux', 'uy', 'uz') else scalar(arrays, name, first['case'] if name == 'cp' else meta['case']); self.rows.append(dict(order=order, fields=arrays, meta=meta, origin=o, basis=b, dx=dx, values=values, invalid=validity_mask(arrays, name), shape=np.array(arrays['pressure'].shape), display=display_solid(arrays), blocked=np.argwhere(validity_mask(arrays, name)))). Sort self.rows.sort(key=lambda row: (row['dx'], row['order'])); set self.meta = dict(first, collection=dict(domains=len(self.rows), absolute_time_seconds=times[0], selection='finest containing domain; equal spacing uses input order; no fallback through finer solids', frame_ids=list(dict.fromkeys(keys))), case=dict(first['case'])). Keep <= 32 lines. FieldCollection is ALREADY in scope inside test___init__() — NEVER write 'from hawa.field_collection import FieldCollection'. CRITICAL: in test___init__(), pass np.zeros((3, 4, 4, 4)) if expecting speed==0.0 (np.ones((3, ...)) has speed sqrt(3) == 1.7320508!). Keep test___init__ <= 16 lines.",
+  "context": [
+    "hawa/field_collection/_prelude",
+    "hawa/field_collection/frame_geometry"
+  ],
+  "cases": [
+    {
+      "code": "import numpy as np\nfrom hawa.fields import FRAMES, store\nFRAMES.clear()\ntry:\n    spec = {'shape': [4, 4, 4], 'dx': 1.0, 'physical_dx': 1.0}\n    k = store({'velocity': np.ones((3,4,4,4)), 'pressure': np.zeros((4,4,4)), 'density': np.ones((4,4,4))}, {'case': spec, 'time': 1.0})['frame']\n    vc = FieldCollection([k], 'speed')\n    assert len(vc.rows) == 1 and vc.meta['collection']['domains'] == 1\nfinally:\n    FRAMES.clear()"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import numpy as np",
+    "    from hawa.fields import FRAMES, store",
+    "    FRAMES.clear()",
+    "    try:",
+    "        spec = {'shape': [4, 4, 4], 'dx': 1.0, 'physical_dx': 1.0}",
+    "        k = store({'velocity': np.zeros((3, 4, 4, 4)), 'pressure': np.zeros((4, 4, 4)), 'density': np.ones((4, 4, 4))}, {'case': spec, 'time': 1.0})['frame']",
+    "        vc = FieldCollection([k], 'speed')",
+    "        assert len(vc.rows) == 1",
+    "        assert vc.meta['collection']['domains'] == 1",
+    "        assert np.allclose(vc.rows[0]['values'], 0.0)",
+    "    finally:",
+    "        FRAMES.clear()"
+  ],
+  "verification": {
+    "nodeId": "hawa/field_collection/FieldCollection/__init__",
+    "state": "passed",
+    "timestamp": 1795809013105,
+    "sourceHash": "sha256:6446d69679d9fb4619a0fffe48a7ea2b4f9e11e76d6f67d47fbf1761fac0f9e1",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/field_collection/_prelude",
+    "hawa/field_collection/frame_geometry"
+  ],
+  "code": [
+    "def __init__(self, keys: Any, name: str, checkpoint: Any = None) -> None:",
+    "    from hawa.fields import display_solid, get, scalar, validity_mask",
+    "    if checkpoint is None:",
+    "        checkpoint = lambda _n: None",
+    "    if not isinstance(keys, list) or not 1 <= len(keys) <= 16 or any(not isinstance(k, str) for k in keys):",
+    "        raise ValueError('Use 1..16 immutable field frames')",
+    "    self.frames = [get(k) for k in dict.fromkeys(keys)]",
+    "    if any(len(a['pressure'].shape) != 3 for a, m in self.frames):",
+    "        raise ValueError('Multi-domain views require 3D frames')",
+    "    first = self.frames[0][1]",
+    "    self.origin, self.basis, self.dx = frame_geometry(first['case'])",
+    "    times = [float(m.get('time', 0)) + float(m['case'].get('time_origin_seconds', 0)) for a, m in self.frames]",
+    "    if not np.isfinite(times).all() or not np.allclose(times, times[0], rtol=0, atol=1e-8):",
+    "        raise ValueError('Field times differ; select frames at the same absolute physical time')",
+    "    if len({bool(m.get('mean', False)) for a, m in self.frames}) != 1:",
+    "        raise ValueError('Do not mix mean and instantaneous frames')",
+    "    if name in ('pressure', 'cp') and len({m['case'].get('reference_pressure', 0.0) for a, m in self.frames}) != 1:",
+    "        raise ValueError('Pressure references differ between domains')",
+    "    self.rows = []",
+    "    self.checkpoint = checkpoint",
+    "    self.name = name",
+    "    for order, (arrays, meta) in enumerate(self.frames):",
+    "        checkpoint(order)",
+    "        o, b, dx = frame_geometry(meta['case'])",
+    "        if name in ('ux', 'uy', 'uz'):",
+    "            idx = ('ux', 'uy', 'uz').index(name)",
+    "            values = np.einsum('a,a...->...', b @ self.basis[idx], arrays['velocity'])",
+    "        else:",
+    "            values = scalar(arrays, name, first['case'] if name == 'cp' else meta['case'])",
+    "        self.rows.append(dict(",
+    "            order=order, fields=arrays, meta=meta, origin=o, basis=b, dx=dx,",
+    "            values=values, invalid=validity_mask(arrays, name),",
+    "            shape=np.array(arrays['pressure'].shape),",
+    "            display=display_solid(arrays),",
+    "            blocked=np.argwhere(validity_mask(arrays, name))",
+    "        ))",
+    "    self.rows.sort(key=lambda row: (row['dx'], row['order']))",
+    "    self.meta = dict(",
+    "        first,",
+    "        collection=dict(",
+    "            domains=len(self.rows),",
+    "            absolute_time_seconds=times[0],",
+    "            selection='finest containing domain; equal spacing uses input order; no fallback through finer solids',",
+    "            frame_ids=list(dict.fromkeys(keys))",
+    "        ),",
+    "        case=dict(first['case'])",
+    "    )"
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "language": "python",
+  "classOwner": "hawa/refinement/RefinedStepper",
+  "intent": "Validate coupled BGK grids, store Lagrange cubic interpolation maps, fine boundary mask, and slices.",
+  "contract": "_validate_patch_bounds is ALREADY in scope (do NOT import). Set self.coarse = coarse; self.fine = fine; self.lower = tuple(lower); self.upper = tuple(upper); c = coarse.flow; f = fine.flow; self.d = c.stencil.d. Call _validate_patch_bounds(c.resolution, f.resolution, lower, upper). Check c.stencil.q != f.stencil.q -> ValueError('Matching stencils required'); check type(coarse.collision).__name__ != 'BGKCollision' or type(fine.collision).__name__ != 'BGKCollision' -> ValueError('Refinement currently supports BGK only'). tc = float(coarse.collision.tau); tf = float(fine.collision.tau); if abs(tf - (2 * tc - 0.5)) > 1e-6: raise ValueError('Fine relaxation must equal 2*tau_coarse - 0.5'). self.scale = tf / (2 * tc); self.maps = []. Loop a, b in zip(lower, upper): x = np.arange(2 * (b - a) + 1) / 2 + a; k = np.floor(x).astype(int); t = x - k; weights = np.stack((-t * (t - 1) * (t - 2) / 6, (t + 1) * (t - 1) * (t - 2) / 2, -(t + 1) * t * (t - 2) / 2, (t + 1) * t * (t - 1) / 6)); self.maps.append((torch.tensor(k[None, :] + np.arange(-1, 3)[:, None], device=c.context.device, dtype=torch.long), c.context.convert_to_tensor(weights))). Build mask = np.zeros(f.resolution, bool); mark side in (0, -1) along each axis; self.boundary = torch.tensor(mask, device=f.context.device). If hasattr(f, 'solid') and bool(f.solid[self.boundary].any().cpu()): raise ValueError('Refinement interface must stay in fluid'). Set self.c_slice = (slice(None),) + tuple(slice(a + 1, b) for a, b in zip(lower, upper)); self.f_slice = (slice(None),) + tuple(slice(2, -2, 2) for _ in lower). Keep <= 28 lines; test <= 18 lines.",
+  "context": [
+    "hawa/refinement/_prelude",
+    "hawa/refinement/_validate_patch_bounds"
+  ],
+  "cases": [
+    {
+      "code": "import types, lettuce as lt, torch\nst = lt.D2Q9(); ctx = lt.Context('cpu', torch.float32, use_native=False)\ncf = types.SimpleNamespace(resolution=(12, 12), stencil=st, context=ctx)\nff = types.SimpleNamespace(resolution=(9, 9), stencil=st, context=ctx, solid=torch.zeros((9, 9), dtype=torch.bool))\ncoarse = types.SimpleNamespace(flow=cf, collision=lt.BGKCollision(0.8))\nfine = types.SimpleNamespace(flow=ff, collision=lt.BGKCollision(1.1))\nrs = RefinedStepper(coarse, fine, (3, 3), (7, 7))\nassert abs(rs.scale - 1.1 / 1.6) < 1e-6 and len(rs.maps) == 2"
+    }
+  ],
+  "check": [
+    "def test___init__():",
+    "    import types, lettuce as lt, torch",
+    "    st = lt.D2Q9()",
+    "    ctx = lt.Context('cpu', torch.float32, use_native=False)",
+    "    cf = types.SimpleNamespace(resolution=(12, 12), stencil=st, context=ctx)",
+    "    ff = types.SimpleNamespace(resolution=(9, 9), stencil=st, context=ctx, solid=torch.zeros((9, 9), dtype=torch.bool))",
+    "    coarse = types.SimpleNamespace(flow=cf, collision=lt.BGKCollision(0.8))",
+    "    fine = types.SimpleNamespace(flow=ff, collision=lt.BGKCollision(1.1))",
+    "    rs = RefinedStepper(coarse, fine, (3, 3), (7, 7))",
+    "    assert abs(rs.scale - 1.1 / 1.6) < 1e-6",
+    "    assert len(rs.maps) == 2",
+    "    assert rs.coarse is coarse and rs.fine is fine",
+    "    assert rs.lower == (3, 3) and rs.upper == (7, 7)",
+    "    assert rs.d == 2"
+  ],
+  "verification": {
+    "nodeId": "hawa/refinement/RefinedStepper/__init__",
+    "state": "passed",
+    "timestamp": 1795826800352,
+    "sourceHash": "sha256:203ffcb8344deaad39bcbb04abb73405ea3431c1818265e5cd4df18e2f793bce",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import numpy as np",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/refinement/_prelude",
+    "hawa/refinement/_validate_patch_bounds"
+  ],
+  "code": [
+    "def __init__(self, coarse: Any, fine: Any, lower: Any, upper: Any) -> None:",
+    "    _validate_patch_bounds(coarse.flow.resolution, fine.flow.resolution, lower, upper)",
+    "    self.coarse = coarse",
+    "    self.fine = fine",
+    "    self.lower = tuple(lower)",
+    "    self.upper = tuple(upper)",
+    "    c = coarse.flow",
+    "    f = fine.flow",
+    "    self.d = c.stencil.d",
+    "    if c.stencil.q != f.stencil.q:",
+    "        raise ValueError('Matching stencils required')",
+    "    if type(coarse.collision).__name__ != 'BGKCollision' or type(fine.collision).__name__ != 'BGKCollision':",
+    "        raise ValueError('Refinement currently supports BGK only')",
+    "    tc = float(coarse.collision.tau)",
+    "    tf = float(fine.collision.tau)",
+    "    if abs(tf - (2 * tc - 0.5)) > 1e-6:",
+    "        raise ValueError('Fine relaxation must equal 2*tau_coarse - 0.5')",
+    "    self.scale = tf / (2 * tc)",
+    "    self.maps = []",
+    "    for a, b in zip(lower, upper):",
+    "        x = np.arange(2 * (b - a) + 1) / 2 + a",
+    "        k = np.floor(x).astype(int)",
+    "        t = x - k",
+    "        weights = np.stack((",
+    "            -t * (t - 1) * (t - 2) / 6,",
+    "            (t + 1) * (t - 1) * (t - 2) / 2,",
+    "            -(t + 1) * t * (t - 2) / 2,",
+    "            (t + 1) * t * (t - 1) / 6",
+    "        ))",
+    "        self.maps.append((",
+    "            torch.tensor(k[None, :] + np.arange(-1, 3)[:, None], device=c.context.device, dtype=torch.long),",
+    "            c.context.convert_to_tensor(weights)",
+    "        ))",
+    "    mask = np.zeros(f.resolution, dtype=bool)",
+    "    for axis in range(self.d):",
+    "        mask[(slice(None),) * axis + (0,)] = True",
+    "        mask[(slice(None),) * axis + (-1,)] = True",
+    "    self.boundary = torch.tensor(mask, device=f.context.device)",
+    "    if hasattr(f, 'solid') and bool(f.solid[self.boundary].any().cpu()):",
+    "        raise ValueError('Refinement interface must stay in fluid')",
+    "    self.c_slice = (slice(None),) + tuple(slice(a + 1, b) for a, b in zip(lower, upper))",
+    "    self.f_slice = (slice(None),) + tuple(slice(2, -2, 2) for _ in lower)"
+  ]
+}

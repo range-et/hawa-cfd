@@ -1,0 +1,45 @@
+{
+  "slate": 3,
+  "name": "Body",
+  "language": "python",
+  "kind": "class",
+  "intent": "Prescribed-motion body descriptor combining id, pivot, motion, and discriminated geometry.",
+  "contract": "Subclasses Payload matching moving-body.schema.json.",
+  "context": [
+    "hawa/motion/_prelude",
+    "hawa/motion/Payload",
+    "hawa/motion/Motion",
+    "hawa/motion/Sphere",
+    "hawa/motion/Cylinder",
+    "hawa/motion/Sdf",
+    "hawa/motion/geometry_type"
+  ],
+  "locked": true,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Annotated, Literal, Union",
+    "from pydantic import Discriminator, Field, StrictStr, Tag"
+  ],
+  "uses": [
+    "hawa/motion/_prelude",
+    "hawa/motion/Payload",
+    "hawa/motion/Motion",
+    "hawa/motion/Sphere",
+    "hawa/motion/Cylinder",
+    "hawa/motion/Sdf",
+    "hawa/motion/geometry_type"
+  ],
+  "code": [
+    "class Body(Payload):",
+    "    \"\"\"One prescribed-motion body; Motion Case removes Grasshopper's domain_key.\"\"\"",
+    "    kind: Literal['Body'] = Field('Body', description='Grasshopper object tag')",
+    "    id: Annotated[StrictStr, Field(min_length=1)]",
+    "    pivot: Vector = Field(description='Rotation pivot at time zero, m')",
+    "    motion: Motion = Field(default_factory=Motion)",
+    "    geometry: Annotated[",
+    "        Union[Annotated[Sphere, Tag('sphere')], Annotated[Cylinder, Tag('cylinder')], Annotated[Sdf, Tag('sdf')]],",
+    "        Discriminator(geometry_type, custom_error_type='geometry_type', custom_error_message='use type sphere, cylinder or sdf'),",
+    "    ]"
+  ],
+  "order": 8
+}

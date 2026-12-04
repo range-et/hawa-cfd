@@ -1,0 +1,85 @@
+{
+  "slate": 3,
+  "name": "_work_query",
+  "language": "python",
+  "classOwner": "hawa/jobs/Job",
+  "intent": "Execute a query job on CPU/session lock when safe or under take_device() for solver ops.",
+  "contract": "Cancelled, SESSIONS, and _plugin.dispatch must be used via module-level SESSIONS and lazy `import hawa.plugin as _plugin` (never touch sys.modules in body!). Call `self.checkpoint(0)`; set `request = self.request['request']`. Branch `op = request['op']`: `'data'` -> `import hawa.native_data as _nd; value = _nd.save(SESSIONS[request['session']], request, self.checkpoint)`; `'field'` -> `import hawa.fields as _fields; value = _fields.dispatch_field(request, SESSIONS.get(request.get('session')), self.checkpoint)`; `op == 'export' and request.get('format') == 'csv'` -> `import hawa.exports as _exports; value = _exports.export_csv(SESSIONS[request['session']], request, self.checkpoint)`; `'statistics'` -> `import hawa.flow_statistics as _fs; value = _fs.analyze(request['manifest'], request['points'], request.get('start_time', 0.0), request.get('end_time'), self.checkpoint)`; `op == 'boundary' and request['action'] == 'capture'` -> `import hawa.boundary_data as _bd; value = _bd.capture(request['manifest'], request['case'], request['path'], self.checkpoint, request.get('start_time', 0.0), request.get('end_time'))`; else `self.take_device(); value = _plugin.dispatch(request)`. Under `with self.condition:`: if `self.cancelled`: raise `Cancelled('Query cancelled')`; `self.result = value; self.state = 'completed'`. Keep <= 28 lines; in test__work_query(), Job IS ALREADY imported — use `Job({'kind': 'query', 'request': {'op': 'info'}})` directly WITHOUT importing from hawa.jobs.",
+  "context": [
+    "hawa/jobs/_prelude",
+    "hawa/jobs/Cancelled"
+  ],
+  "cases": [
+    {
+      "code": "j = Job({'kind': 'query', 'request': {'op': 'info'}})\nj._work_query()\nassert j.state == 'completed' and 'python' in j.result"
+    }
+  ],
+  "check": [
+    "def test__work_query():",
+    "    import hawa.plugin as _plugin",
+    "    original_dispatch = _plugin.dispatch",
+    "    def mock_dispatch(req):",
+    "        return {'python': '3.11'}",
+    "    _plugin.dispatch = mock_dispatch",
+    "    try:",
+    "        j = Job({'kind': 'query', 'request': {'op': 'info'}})",
+    "        j._work_query()",
+    "        assert j.state == 'completed'",
+    "        assert 'python' in j.result",
+    "    finally:",
+    "        _plugin.dispatch = original_dispatch"
+  ],
+  "verification": {
+    "nodeId": "hawa/jobs/Job/_work_query",
+    "state": "passed",
+    "timestamp": 1796163924815,
+    "sourceHash": "sha256:38b21bc3b2a80fd8a5c7127c0feb81af19b05a5b6a57e1d6056733523615fb9b",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [
+    "hawa/jobs/_prelude",
+    "hawa/jobs/Cancelled"
+  ],
+  "code": [
+    "def _work_query(self) -> None:",
+    "    import hawa.plugin as _plugin",
+    "    self.checkpoint(0)",
+    "    request = self.request['request']",
+    "    op = request['op']",
+    "    if op == 'data':",
+    "        import hawa.native_data as _nd",
+    "        value = _nd.save(SESSIONS[request['session']], request, self.checkpoint)",
+    "    elif op == 'field':",
+    "        import hawa.fields as _fields",
+    "        value = _fields.dispatch_field(request, SESSIONS.get(request.get('session')), self.checkpoint)",
+    "    elif op == 'export' and request.get('format') == 'csv':",
+    "        import hawa.exports as _exports",
+    "        value = _exports.export_csv(SESSIONS[request['session']], request, self.checkpoint)",
+    "    elif op == 'statistics':",
+    "        import hawa.flow_statistics as _fs",
+    "        value = _fs.analyze(request['manifest'], request['points'], request.get('start_time', 0.0), request.get('end_time'), self.checkpoint)",
+    "    elif op == 'boundary' and request['action'] == 'capture':",
+    "        import hawa.boundary_data as _bd",
+    "        value = _bd.capture(request['manifest'], request['case'], request['path'], self.checkpoint, request.get('start_time', 0.0), request.get('end_time'))",
+    "    else:",
+    "        self.take_device()",
+    "        value = _plugin.dispatch(request)",
+    "    with self.condition:",
+    "        if self.cancelled:",
+    "            raise Cancelled('Query cancelled')",
+    "        self.result = value",
+    "        self.state = 'completed'"
+  ]
+}

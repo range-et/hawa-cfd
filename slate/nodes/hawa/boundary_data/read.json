@@ -1,0 +1,102 @@
+{
+  "slate": 3,
+  "name": "read",
+  "language": "python",
+  "intent": "Read and validate a BoundarySeries v1 .npz archive (size, hash, times, velocity, quality).",
+  "contract": "MAX_BYTES, SCHEMA, digest are ALREADY in scope (do NOT import). Convert path = Path(path). Check path.stat().st_size <= MAX_BYTES else ValueError('Boundary file exceeds 64 MiB budget'). If expected_hash and digest(path) != expected_hash: raise ValueError('Boundary file changed; import again'). Inspect ZipFile(path) ONLY to check sum(v.file_size for v in z.infolist()) <= MAX_BYTES else ValueError('Expanded boundary file exceeds 64 MiB'). Load archive arrays with `with np.load(path, allow_pickle=False) as z: meta = json.loads(str(z['metadata'])); times, velocity = z['times'], z['velocity']` (NEVER call z.open('metadata') inside ZipFile!). Check meta.get('schema') == SCHEMA else ValueError('Unsupported boundary schema'). Check times.ndim == 1 and 2 <= len(times) <= 1000 and np.isfinite(times).all() and times[0] == 0 and not np.any(np.diff(times) <= 0) else ValueError('Boundary times must start at zero and strictly increase; 2..1000 frames'). Check velocity.shape == (len(times), 3, shape[1], shape[2]) and np.isfinite(velocity).all() else ValueError('Invalid boundary velocity shape or values'). Check allow_wall_zero or not np.any(velocity[:, 0] <= 0) else ValueError('Mapped inlet requires positive normal velocity; backflow is unsupported'). Check quality.get('transfer_scope') != 'experimental-neutral-nesting' else ValueError('Neutral parent data requires v2 and an explicitly enabled neutral child'). Check quality.get('policy') == 'hawa-low-mach-v1' and quality.get('transfer_eligible') and quality.get('status') == 'within-tested-envelope' else ValueError('Source quality is unchecked or outside the transfer envelope'). Return times.astype(float), velocity.astype(np.float32), meta. Keep <= 28 lines, test_read <= 22 lines.",
+  "context": [
+    "hawa/boundary_data/_prelude",
+    "hawa/boundary_data/digest"
+  ],
+  "cases": [
+    {
+      "code": "import json, tempfile, pathlib, numpy as np\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'b.npz'\n    meta = {'schema': 'hawa-boundary-series-1', 'grid': {'shape': [4, 3, 3]}, 'quality': {'policy': 'hawa-low-mach-v1', 'transfer_eligible': True, 'status': 'within-tested-envelope'}}\n    np.savez_compressed(p, times=np.array([0.0, 1.0]), velocity=np.ones((2, 3, 3, 3), np.float32), metadata=np.array(json.dumps(meta)))\n    t, v, m = read(p, digest(p))\n    assert t.tolist() == [0.0, 1.0] and v.shape == (2, 3, 3, 3)"
+    }
+  ],
+  "check": [
+    "def test_read(tmp_path):",
+    "    import json, tempfile, pathlib, numpy as np",
+    "    p = tmp_path / 'b.npz'",
+    "    meta = {'schema': 'hawa-boundary-series-1', 'grid': {'shape': [4, 3, 3]}, 'quality': {'policy': 'hawa-low-mach-v1', 'transfer_eligible': True, 'status': 'within-tested-envelope'}}",
+    "    np.savez_compressed(p, times=np.array([0.0, 1.0]), velocity=np.ones((2, 3, 3, 3), np.float32), metadata=np.array(json.dumps(meta)))",
+    "    t, v, m = read(p, digest(p))",
+    "    assert t.tolist() == [0.0, 1.0]",
+    "    assert v.shape == (2, 3, 3, 3)",
+    "    assert m == meta",
+    "    # Test validation: invalid times",
+    "    p2 = tmp_path / 'c.npz'",
+    "    np.savez_compressed(p2, times=np.array([0.0, 0.0]), velocity=np.ones((2, 3, 3, 3), np.float32), metadata=np.array(json.dumps(meta)))",
+    "    try:",
+    "        read(p2, digest(p2))",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as e:",
+    "        assert 'Boundary times must start at zero and strictly increase' in str(e)",
+    "    # Test validation: invalid quality",
+    "    bad_meta = meta.copy()",
+    "    bad_meta['quality'] = {'policy': 'hawa-low-mach-v1', 'transfer_eligible': True, 'status': 'outside-envelope'}",
+    "    p3 = tmp_path / 'd.npz'",
+    "    np.savez_compressed(p3, times=np.array([0.0, 1.0]), velocity=np.ones((2, 3, 3, 3), np.float32), metadata=np.array(json.dumps(bad_meta)))",
+    "    try:",
+    "        read(p3, digest(p3))",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as e:",
+    "        assert 'Source quality is unchecked or outside the transfer envelope' in str(e)"
+  ],
+  "verification": {
+    "nodeId": "hawa/boundary_data/read",
+    "state": "passed",
+    "timestamp": 1795803745543,
+    "sourceHash": "sha256:f09a807e308f90f41b04ee401f2b940d23e26283c631f96b4945a863bacd53b9",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 2
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "import json",
+    "import zipfile",
+    "from pathlib import Path",
+    "from typing import Any, Dict, Optional, Tuple",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/boundary_data/_prelude",
+    "hawa/boundary_data/digest"
+  ],
+  "code": [
+    "def read(path: Any, expected_hash: Optional[str] = None, allow_wall_zero: bool = False) -> Tuple[np.ndarray, np.ndarray, Dict[str, Any]]:",
+    "    path = Path(path)",
+    "    if path.stat().st_size > MAX_BYTES:",
+    "        raise ValueError('Boundary file exceeds 64 MiB budget')",
+    "    if expected_hash is not None and digest(path) != expected_hash:",
+    "        raise ValueError('Boundary file changed; import again')",
+    "    with zipfile.ZipFile(path) as z:",
+    "        if sum(v.file_size for v in z.infolist()) > MAX_BYTES:",
+    "            raise ValueError('Expanded boundary file exceeds 64 MiB')",
+    "    with np.load(path, allow_pickle=False) as z:",
+    "        meta = json.loads(str(z['metadata']))",
+    "        times, velocity = z['times'], z['velocity']",
+    "    if meta.get('schema') != SCHEMA:",
+    "        raise ValueError('Unsupported boundary schema')",
+    "    if not (times.ndim == 1 and 2 <= len(times) <= 1000 and np.isfinite(times).all() and times[0] == 0 and not np.any(np.diff(times) <= 0)):",
+    "        raise ValueError('Boundary times must start at zero and strictly increase; 2..1000 frames')",
+    "    shape = meta.get('grid', {}).get('shape', [0, 0, 0])",
+    "    if not (velocity.shape == (len(times), 3, shape[1], shape[2]) and np.isfinite(velocity).all()):",
+    "        raise ValueError('Invalid boundary velocity shape or values')",
+    "    quality = meta.get('quality', {})",
+    "    if quality.get('transfer_scope') == 'experimental-neutral-nesting':",
+    "        raise ValueError('Neutral parent data requires v2 and an explicitly enabled neutral child')",
+    "    if not (quality.get('policy') == 'hawa-low-mach-v1' and quality.get('transfer_eligible') and quality.get('status') == 'within-tested-envelope'):",
+    "        raise ValueError('Source quality is unchecked or outside the transfer envelope')",
+    "    if not allow_wall_zero and np.any(velocity[:, 0] <= 0):",
+    "        raise ValueError('Mapped inlet requires positive normal velocity; backflow is unsupported')",
+    "    return times.astype(float), velocity.astype(np.float32), meta"
+  ]
+}

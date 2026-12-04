@@ -1,0 +1,113 @@
+{
+  "slate": 3,
+  "name": "validate",
+  "language": "python",
+  "intent": "Validate frame field arrays, metadata, finiteness, positive density, optional masks/tensors, and 256 MiB budget.",
+  "contract": "MAX_BYTES is ALREADY in scope. Check required = {'velocity', 'pressure', 'density'}; require required.issubset(arrays) and isinstance(meta, dict) and isinstance(meta.get('case'), dict) else ValueError('Frame requires velocity, pressure, density and case metadata'). Let shape = arrays['pressure'].shape; require len(shape) in (2, 3) and min(shape) >= 3 and arrays['velocity'].shape == (len(shape),) + shape and arrays['density'].shape == shape else ValueError('Frame field shapes do not match a 2D or 3D lattice'). If any(not np.isfinite(arrays[k]).all() for k in required): raise ValueError('Frame fields must be finite'). If np.any(arrays['density'] <= 0): raise ValueError('Frame density must be positive'). For key in ('solid', 'boundary_nodes'): if key in arrays and (arrays[key].shape != shape or arrays[key].dtype != bool): raise ValueError('Frame ' + key.replace('_', ' ') + ' mask must be a matching boolean array'). If 'strain_rate' in arrays and (arrays['strain_rate'].shape != (3, 3) + shape or not np.isfinite(arrays['strain_rate']).all()): raise ValueError('Frame strain rate must be a finite 3x3 tensor on the lattice'). If 'wall_velocity' in arrays and (arrays['wall_velocity'].shape != (3,) + shape[:2] or not np.isfinite(arrays['wall_velocity']).all()): raise ValueError('Frame wall velocity must be finite on the ground plane'). Compute size = sum(a.nbytes for a in arrays.values()); if size > MAX_BYTES: raise ValueError('Frame exceeds 256 MiB budget'). Return int(size). Keep <= 22 lines.",
+  "context": [
+    "hawa/fields/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import pytest, numpy as np\na = {'velocity': np.zeros((3, 3, 3, 3)), 'pressure': np.zeros((3, 3, 3)), 'density': np.ones((3, 3, 3))}\nassert validate(a, {'case': {}}) > 0\nwith pytest.raises(ValueError, match='density must be positive'):\n    validate({**a, 'density': np.zeros((3, 3, 3))}, {'case': {}})"
+    }
+  ],
+  "check": [
+    "def test_validate():",
+    "    import pytest",
+    "    import numpy as np",
+    "    ",
+    "    # Valid case",
+    "    a = {'velocity': np.zeros((3, 3, 3, 3)), 'pressure': np.zeros((3, 3, 3)), 'density': np.ones((3, 3, 3))}",
+    "    assert validate(a, {'case': {}}) > 0",
+    "    ",
+    "    # Invalid density",
+    "    with pytest.raises(ValueError, match='density must be positive'):",
+    "        validate({**a, 'density': np.zeros((3, 3, 3))}, {'case': {}})",
+    "    ",
+    "    # Invalid metadata",
+    "    with pytest.raises(ValueError, match='Frame requires velocity, pressure, density and case metadata'):",
+    "        validate(a, {})",
+    "    ",
+    "    # Invalid shape",
+    "    with pytest.raises(ValueError, match='Frame field shapes do not match a 2D or 3D lattice'):",
+    "        validate({'velocity': np.zeros((3, 2, 2)), 'pressure': np.zeros((2, 2)), 'density': np.ones((2, 2))}, {'case': {}})",
+    "    ",
+    "    # Invalid finite",
+    "    with pytest.raises(ValueError, match='Frame fields must be finite'):",
+    "        validate({**a, 'pressure': np.array([[[np.nan, 0, 0], [0, 0, 0], [0, 0, 0]], [[0, 0, 0], [0, 0, 0], [0, 0, 0]], [[0, 0, 0], [0, 0, 0], [0, 0, 0]]])}, {'case': {}})",
+    "    ",
+    "    # Valid with optional fields",
+    "    b = {**a, 'solid': np.zeros((3, 3, 3), dtype=bool), 'strain_rate': np.zeros((3, 3, 3, 3, 3)), 'wall_velocity': np.zeros((3, 3, 3))}",
+    "    assert validate(b, {'case': {}}) > 0",
+    "    ",
+    "    # Invalid optional fields",
+    "    with pytest.raises(ValueError, match='solid mask must be a matching boolean array'):",
+    "        validate({**a, 'solid': np.zeros((3, 3, 4), dtype=bool)}, {'case': {}})",
+    "    ",
+    "    with pytest.raises(ValueError, match='strain rate must be a finite 3x3 tensor on the lattice'):",
+    "        validate({**a, 'strain_rate': np.zeros((2, 3, 3, 3, 3))}, {'case': {}})",
+    "    ",
+    "    with pytest.raises(ValueError, match='wall velocity must be finite on the ground plane'):",
+    "        validate({**a, 'wall_velocity': np.array([[[np.inf, 0, 0], [0, 0, 0], [0, 0, 0]], [[0, 0, 0], [0, 0, 0], [0, 0, 0]], [[0, 0, 0], [0, 0, 0], [0, 0, 0]]])}, {'case': {}})"
+  ],
+  "verification": {
+    "nodeId": "hawa/fields/validate",
+    "state": "passed",
+    "timestamp": 1795807123564,
+    "sourceHash": "sha256:d13589a84809d652078ca3accfc0d64ff52bc1e1f84778bb036a1a82a21da427",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 2
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/fields/_prelude"
+  ],
+  "code": [
+    "def validate(arrays: Dict[str, Any], meta: Any) -> int:",
+    "    required = {'velocity', 'pressure', 'density'}",
+    "    if not required.issubset(arrays) or not isinstance(meta, dict) or not isinstance(meta.get('case'), dict):",
+    "        raise ValueError('Frame requires velocity, pressure, density and case metadata')",
+    "    ",
+    "    shape = arrays['pressure'].shape",
+    "    if len(shape) not in (2, 3) or min(shape) < 3:",
+    "        raise ValueError('Frame field shapes do not match a 2D or 3D lattice')",
+    "    if arrays['velocity'].shape != (len(shape),) + shape or arrays['density'].shape != shape:",
+    "        raise ValueError('Frame field shapes do not match a 2D or 3D lattice')",
+    "    ",
+    "    if any(not np.isfinite(arrays[k]).all() for k in required):",
+    "        raise ValueError('Frame fields must be finite')",
+    "    if np.any(arrays['density'] <= 0):",
+    "        raise ValueError('Frame density must be positive')",
+    "    ",
+    "    for key in ('solid', 'boundary_nodes'):",
+    "        if key in arrays:",
+    "            if arrays[key].shape != shape or arrays[key].dtype != bool:",
+    "                raise ValueError('Frame ' + key.replace('_', ' ') + ' mask must be a matching boolean array')",
+    "    ",
+    "    if 'strain_rate' in arrays:",
+    "        if arrays['strain_rate'].shape != (3, 3) + shape or not np.isfinite(arrays['strain_rate']).all():",
+    "            raise ValueError('Frame strain rate must be a finite 3x3 tensor on the lattice')",
+    "    ",
+    "    if 'wall_velocity' in arrays:",
+    "        if arrays['wall_velocity'].shape != (3,) + shape[:2] or not np.isfinite(arrays['wall_velocity']).all():",
+    "            raise ValueError('Frame wall velocity must be finite on the ground plane')",
+    "    ",
+    "    size = sum(a.nbytes for a in arrays.values())",
+    "    if size > MAX_BYTES:",
+    "        raise ValueError('Frame exceeds 256 MiB budget')",
+    "    return int(size)"
+  ]
+}

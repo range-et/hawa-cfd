@@ -1,0 +1,41 @@
+{
+  "slate": 3,
+  "name": "make_no_streaming_mask",
+  "language": "python",
+  "classOwner": "hawa/plugin/ExtrapolationOutlet",
+  "intent": "Return None because ExtrapolationOutlet does not mask streaming.",
+  "contract": "Return `None`. Keep <= 4 lines.",
+  "cases": [
+    {
+      "code": "b = object.__new__(ExtrapolationOutlet)\nassert b.make_no_streaming_mask((4, 4, 4), None) is None"
+    }
+  ],
+  "check": [
+    "def test_make_no_streaming_mask():",
+    "    b = object.__new__(ExtrapolationOutlet)",
+    "    assert b.make_no_streaming_mask((4, 4, 4), None) is None"
+  ],
+  "verification": {
+    "nodeId": "hawa/plugin/ExtrapolationOutlet/make_no_streaming_mask",
+    "state": "passed",
+    "timestamp": 1796160653044,
+    "sourceHash": "sha256:cc34c6172494a01a1594d83d5f22f5c05bf8b4ea890294c09801bbaf1c1ecea4",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def make_no_streaming_mask(self, shape: Any, context: Any) -> Any:",
+    "    return None"
+  ]
+}

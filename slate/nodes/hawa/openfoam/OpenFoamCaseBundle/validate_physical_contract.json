@@ -1,0 +1,76 @@
+{
+  "slate": 3,
+  "name": "validate_physical_contract",
+  "language": "python",
+  "classOwner": "hawa/openfoam/OpenFoamCaseBundle",
+  "intent": "Model validator delegating boundary and probe checks for OpenFoamCaseBundle.",
+  "contract": "MUST decorate `@model_validator(mode='after')`. _validate_bundle_boundaries and _validate_bundle_probes are ALREADY in scope (do NOT import). Call `_validate_bundle_boundaries(self); _validate_bundle_probes(self); return self`. Keep <= 6 lines; in test_validate_physical_contract() build one minimal valid OpenFoamCaseBundle directly and check invalid p_ref_cell raises ValueError, keep <= 16 lines.",
+  "context": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_validate_bundle_boundaries",
+    "hawa/openfoam/_validate_bundle_probes"
+  ],
+  "cases": [
+    {
+      "code": "import pytest\np = lambda f, t: {'id': f, 'face': f, 'condition': {'type': t}}\nkw = dict(schema='hawa-openfoam-case-1', case_id='c', description='d', dimensions=2, domain_origin_m=[0.0,0.0,0.0], domain_size_m=[1.0,1.0,0.1], density_kg_m3=1.0, kinematic_viscosity_m2_s=0.1, reference_speed_m_s=1.0, reference_length_m=1.0, initial_velocity_m_s=[0.0,0.0,0.0], boundaries=[p('x-','wall'), p('x+','wall'), p('y-','wall'), p('y+','wall'), p('z-','periodic'), p('z+','periodic')], probes=[{'id':'p0','location_m':[0.5,0.5,0.05]}], mesh={'cells':[4,4,1],'p_ref_cell':0})\nassert OpenFoamCaseBundle(**kw).case_id == 'c'\nwith pytest.raises(ValueError, match='p_ref_cell'):\n    OpenFoamCaseBundle(**{**kw, 'mesh': {'cells': [4, 4, 1], 'p_ref_cell': 16}})"
+    }
+  ],
+  "check": [
+    "def test_validate_physical_contract():",
+    "    p = lambda f, t: {'id': f, 'face': f, 'condition': {'type': t}}",
+    "    kw = dict(",
+    "        schema='hawa-openfoam-case-1',",
+    "        case_id='c',",
+    "        description='d',",
+    "        dimensions=2,",
+    "        domain_origin_m=[0.0, 0.0, 0.0],",
+    "        domain_size_m=[1.0, 1.0, 0.1],",
+    "        density_kg_m3=1.0,",
+    "        kinematic_viscosity_m2_s=0.1,",
+    "        reference_speed_m_s=1.0,",
+    "        reference_length_m=1.0,",
+    "        initial_velocity_m_s=[0.0, 0.0, 0.0],",
+    "        boundaries=[",
+    "            p('x-', 'wall'), p('x+', 'wall'),",
+    "            p('y-', 'wall'), p('y+', 'wall'),",
+    "            p('z-', 'periodic'), p('z+', 'periodic')",
+    "        ],",
+    "        probes=[{'id': 'p0', 'location_m': [0.5, 0.5, 0.05]}],",
+    "        mesh={'cells': [4, 4, 1], 'p_ref_cell': 0}",
+    "    )",
+    "    assert OpenFoamCaseBundle(**kw).case_id == 'c'",
+    "    with pytest.raises(ValueError, match='p_ref_cell'):",
+    "        OpenFoamCaseBundle(**{**kw, 'mesh': {'cells': [4, 4, 1], 'p_ref_cell': 16}})"
+  ],
+  "verification": {
+    "nodeId": "hawa/openfoam/OpenFoamCaseBundle/validate_physical_contract",
+    "state": "passed",
+    "timestamp": 1795826142530,
+    "sourceHash": "sha256:e756ec1c9b3e899f21874f5d51fdefdb0ed17efbc66ec2760e826ec8f2a6ff73",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "from pydantic import model_validator"
+  ],
+  "uses": [
+    "hawa/openfoam/_prelude",
+    "hawa/openfoam/_validate_bundle_boundaries",
+    "hawa/openfoam/_validate_bundle_probes"
+  ],
+  "code": [
+    "@model_validator(mode='after')",
+    "def validate_physical_contract(self) -> OpenFoamCaseBundle:",
+    "    _validate_bundle_boundaries(self)",
+    "    _validate_bundle_probes(self)",
+    "    return self"
+  ]
+}

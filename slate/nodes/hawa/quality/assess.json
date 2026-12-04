@@ -1,0 +1,87 @@
+{
+  "slate": 3,
+  "name": "assess",
+  "language": "python",
+  "intent": "Evaluate solver low-Mach envelope, provenance, peaks, and boundary diagnostics for current step.",
+  "contract": "POLICY, _envelope_status, and _boundary_flux_and_backflow are ALREADY in scope (do NOT import them). Read flow = session.flow; inside `with torch.no_grad():` compute rho = flow.rho()[0], u = flow.u(), solid = getattr(flow, 'solid', torch.zeros_like(rho, dtype=torch.bool)), fluid = ~solid, finite = bool(torch.isfinite(flow.f).all().cpu()), positive = bool((rho[fluid] > 0).all().cpu()), mach = torch.sqrt((u * u).sum(0)) * math.sqrt(3), valid = finite and positive and bool(fluid.any().cpu()), maximum = float(mach[fluid].max().cpu()) if valid else None, deviation = float((rho[fluid] - 1).abs().max().cpu()) if valid else None, count = int(((mach > 0.15) & fluid).sum().cpu()) if valid else 0, iteration = int(flow.i), time_seconds = float(flow.units.convert_time_to_pu(flow.i)), old = getattr(session, 'quality', {}). Call worst, state, reasons, trigger, peaks = _envelope_status(valid, maximum, deviation, iteration, time_seconds, old) and flux, backflow = _boundary_flux_and_backflow(session, flow, fluid, valid). Return exact 23-key dict matching: policy=POLICY, status=worst (MUST be worst, NEVER state!), current_status=state, reasons=reasons, trigger=trigger, iteration=iteration, time_seconds=time_seconds, max_lattice_mach=maximum, **peaks, mach_exceedance_cells=count, max_density_deviation=deviation, boundary_method=('shifted-links-v1' if hasattr(session.solver,'external_links') else 'halfway-specular-stress-v1' if session.spec.get('neutral_precursor') else session.spec.get('boundary_method', 'legacy-equilibrium-v1')), boundary_diagnostics=(dict(session.solver.external_links.report) if hasattr(session.solver,'external_links') else dict(session.solver.general_boundary.report) if hasattr(session.solver,'general_boundary') else None), collision_method=session.spec.get('collision', 'regularized'), finite=finite, positive_density=positive, boundary_flux=flux (dict or None, NOT flux['outward_mass_kg_s']!), backflow=backflow, physical_model_status=(('unvalidated-neutral-external' if session.spec['neutral_precursor'].get('mode')=='external' else 'unvalidated-neutral-precursor') if session.spec.get('neutral_precursor') else 'not-assessed'), wall_diagnostics=(dict(session.solver.rough_floor.report) if hasattr(session.solver,'rough_floor') else None), dissipation_storage=(session.solver.collision.storage_resolution(flow, fluid) if valid and hasattr(session.solver.collision,'storage_resolution') else None), cadence_steps=5, transfer_eligible=bool(worst == 'within-tested-envelope'), transfer_scope=('experimental-neutral-nesting' if session.spec.get('neutral_precursor') else 'numerical-envelope'), absolute_time_seconds=(float(session.spec.get('time_origin_seconds', 0.0)) + float(flow.units.convert_time_to_pu(flow.i))), scope='Sampled low-Mach envelope only; not convergence, atmospheric validation or conservation certification'. Keep assess function STRICTLY <= 45 lines (pack 3-4 dict keys per line inside `return dict(...)` and write single-line ternary expressions — NEVER put every dict key or ternary branch on separate lines!) and keep test_assess STRICTLY <= 12 lines using types.SimpleNamespace (do NOT duplicate structured cases).",
+  "context": [
+    "hawa/quality/_prelude",
+    "hawa/quality/_envelope_status",
+    "hawa/quality/_boundary_flux_and_backflow"
+  ],
+  "cases": [
+    {
+      "code": "import torch\nfrom types import SimpleNamespace\nu = SimpleNamespace(convert_time_to_pu=lambda i: float(i), convert_length_to_pu=lambda l: 1.0)\nf = SimpleNamespace(i=2, units=u, f=torch.ones((3,4,4,4)), u_pu=torch.zeros((3,4,4,4)), rho_pu=torch.ones((1,4,4,4)), solid=torch.zeros((4,4,4), dtype=torch.bool), rho=lambda: torch.ones((1,4,4,4)), u=lambda: torch.zeros((3,4,4,4)))\nsol = SimpleNamespace(collision=SimpleNamespace())\nr = assess(SimpleNamespace(flow=f, solver=sol, spec={'neutral_precursor': {'mode': 'external'}}))\nassert r['status'] == 'within-tested-envelope' and r['transfer_eligible'] is True and r['physical_model_status'] == 'unvalidated-neutral-external' and r['transfer_scope'] == 'experimental-neutral-nesting'\nr2 = assess(SimpleNamespace(flow=f, solver=sol, spec={}, quality={'status': 'warning', 'reasons': ['w'], 'trigger': {'status': 'warning', 'iteration': 1, 'time_seconds': 1.0, 'violations': [{'quantity': 'max_density_deviation', 'value': 0.08, 'limit': 0.05}]}}))\nassert r2['status'] == 'warning' and r2['current_status'] == 'within-tested-envelope' and r2['physical_model_status'] == 'not-assessed' and r2['transfer_scope'] == 'numerical-envelope' and r2['boundary_diagnostics'] is None"
+    }
+  ],
+  "check": [
+    "def test_assess():",
+    "    import torch",
+    "    from types import SimpleNamespace",
+    "    def make_session(spec, flow_i=2, quality=None):",
+    "        u = SimpleNamespace(convert_time_to_pu=lambda i: float(i), convert_length_to_pu=lambda l: 1.0)",
+    "        f = SimpleNamespace(i=flow_i, units=u, f=torch.ones((3,4,4,4)), u_pu=torch.zeros((3,4,4,4)), rho_pu=torch.ones((1,4,4,4)), solid=torch.zeros((4,4,4), dtype=torch.bool), rho=lambda: torch.ones((1,4,4,4)), u=lambda: torch.zeros((3,4,4,4)))",
+    "        sol = SimpleNamespace(collision=SimpleNamespace())",
+    "        sess = SimpleNamespace(flow=f, solver=sol, spec=spec, quality=quality or {})",
+    "        return sess",
+    "    r = assess(make_session({'neutral_precursor': {'mode': 'external'}}))",
+    "    assert r['status'] == 'within-tested-envelope' and r['transfer_eligible'] is True and r['physical_model_status'] == 'unvalidated-neutral-external' and r['transfer_scope'] == 'experimental-neutral-nesting'",
+    "    r2 = assess(make_session({}, quality={'status': 'warning', 'reasons': ['w'], 'trigger': {'status': 'warning', 'iteration': 1, 'time_seconds': 1.0, 'violations': [{'quantity': 'max_density_deviation', 'value': 0.08, 'limit': 0.05}]}}))",
+    "    assert r2['status'] == 'warning' and r2['current_status'] == 'within-tested-envelope' and r2['physical_model_status'] == 'not-assessed' and r2['transfer_scope'] == 'numerical-envelope' and r2['boundary_diagnostics'] is None"
+  ],
+  "verification": {
+    "nodeId": "hawa/quality/assess",
+    "state": "passed",
+    "timestamp": 1795801529907,
+    "sourceHash": "sha256:8f701f76ed68dd6584220c0e3b7e982296daf98b73a647740a1f0cb196376c11",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any, Dict",
+    "import torch"
+  ],
+  "uses": [
+    "hawa/quality/_prelude",
+    "hawa/quality/_envelope_status",
+    "hawa/quality/_boundary_flux_and_backflow"
+  ],
+  "code": [
+    "def assess(session: Any) -> Dict[str, Any]:",
+    "    flow = session.flow",
+    "    with torch.no_grad():",
+    "        rho = flow.rho()[0]",
+    "        u = flow.u()",
+    "        solid = getattr(flow, 'solid', torch.zeros_like(rho, dtype=torch.bool))",
+    "        fluid = ~solid",
+    "        finite = bool(torch.isfinite(flow.f).all().cpu())",
+    "        positive = bool((rho[fluid] > 0).all().cpu())",
+    "        mach = torch.sqrt((u * u).sum(0)) * math.sqrt(3)",
+    "        valid = finite and positive and bool(fluid.any().cpu())",
+    "        maximum = float(mach[fluid].max().cpu()) if valid else None",
+    "        deviation = float((rho[fluid] - 1).abs().max().cpu()) if valid else None",
+    "        count = int(((mach > 0.15) & fluid).sum().cpu()) if valid else 0",
+    "        iteration = int(flow.i)",
+    "        time_seconds = float(flow.units.convert_time_to_pu(flow.i))",
+    "        old = getattr(session, 'quality', {})",
+    "        worst, state, reasons, trigger, peaks = _envelope_status(valid, maximum, deviation, iteration, time_seconds, old)",
+    "        flux, backflow = _boundary_flux_and_backflow(session, flow, fluid, valid)",
+    "",
+    "    boundary_method = 'shifted-links-v1' if hasattr(session.solver, 'external_links') else 'halfway-specular-stress-v1' if session.spec.get('neutral_precursor') else session.spec.get('boundary_method', 'legacy-equilibrium-v1')",
+    "    physical_model_status = ('unvalidated-neutral-external' if session.spec['neutral_precursor'].get('mode') == 'external' else 'unvalidated-neutral-precursor') if session.spec.get('neutral_precursor') else 'not-assessed'",
+    "    boundary_diagnostics = (dict(session.solver.external_links.report) if hasattr(session.solver, 'external_links') else dict(session.solver.general_boundary.report) if hasattr(session.solver, 'general_boundary') else None)",
+    "    wall_diagnostics = dict(session.solver.rough_floor.report) if hasattr(session.solver, 'rough_floor') else None",
+    "    dissipation_storage = session.solver.collision.storage_resolution(flow, fluid) if valid and hasattr(session.solver.collision, 'storage_resolution') else None",
+    "    absolute_time_seconds = float(session.spec.get('time_origin_seconds', 0.0)) + float(flow.units.convert_time_to_pu(flow.i))",
+    "    return dict(policy=POLICY, status=worst, current_status=state, reasons=reasons, trigger=trigger, iteration=iteration, time_seconds=time_seconds, max_lattice_mach=maximum, **peaks, mach_exceedance_cells=count, max_density_deviation=deviation, boundary_method=boundary_method, boundary_diagnostics=boundary_diagnostics, collision_method=session.spec.get('collision', 'regularized'), finite=finite, positive_density=positive, boundary_flux=flux, backflow=backflow, physical_model_status=physical_model_status, wall_diagnostics=wall_diagnostics, dissipation_storage=dissipation_storage, cadence_steps=5, transfer_eligible=bool(worst == 'within-tested-envelope'), transfer_scope=('experimental-neutral-nesting' if session.spec.get('neutral_precursor') else 'numerical-envelope'), absolute_time_seconds=absolute_time_seconds, scope='Sampled low-Mach envelope only; not convergence, atmospheric validation or conservation certification')"
+  ]
+}

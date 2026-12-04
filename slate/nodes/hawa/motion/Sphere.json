@@ -1,0 +1,29 @@
+{
+  "slate": 3,
+  "name": "Sphere",
+  "language": "python",
+  "kind": "class",
+  "intent": "Sphere moving-body geometry payload.",
+  "contract": "Subclasses Payload with type='sphere', center, radius.",
+  "context": [
+    "hawa/motion/_prelude",
+    "hawa/motion/Payload"
+  ],
+  "locked": true,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Literal",
+    "from pydantic import Field"
+  ],
+  "uses": [
+    "hawa/motion/_prelude",
+    "hawa/motion/Payload"
+  ],
+  "code": [
+    "class Sphere(Payload):",
+    "    type: Literal['sphere']",
+    "    center: Vector = Field(description='Centre, m')",
+    "    radius: Positive = Field(description='Radius, m')"
+  ],
+  "order": 4
+}

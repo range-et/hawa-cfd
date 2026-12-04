@@ -1,0 +1,98 @@
+{
+  "slate": 3,
+  "name": "_execute_run",
+  "language": "python",
+  "classOwner": "hawa/sweep_executor/CpuSweepExecutor",
+  "intent": "Run private CPU Session, replace full-way obstacle bounce-back with _Capture, step, and summarize.",
+  "contract": "_Capture, Session, and summarize are ALREADY module globals in scope (ALWAYS call bare `Session(...)` and bare `summarize(...)` so monkeypatches on `hawa.sweep_executor` work! Do NOT import `hawa.plugin` or `hawa.measurements` inside _execute_run; use `cap` as local variable name). First line MUST be `entry = run.entry` followed immediately by `if not run.checkpoint(): return`. Then set `session = Session(entry['spec'], 'cpu')`; under `with run.condition: run.session = session`; `detail['session'] = session.id`; `cap = _Capture(session, entry); run._cap = cap`. Find `matches = [i for i, boundary in enumerate(session.solver.post_boundaries) if isinstance(boundary, lt.BounceBackBoundary) and np.array_equal(boundary.make_no_collision_mask(session.flow.resolution, session.flow.context).cpu().numpy(), session.flow.solid.cpu().numpy())]`; require `len(matches) == 1` else ValueError('Expected exactly one matching full-way obstacle boundary'); set `session.solver.post_boundaries[matches[0]] = cap`. Loop `_ in range(entry['steps']): if not run.checkpoint(): break; session.advance(1)`. Under `with run.condition: cancelled = run.cancelled`. If not cancelled: call `summary = summarize(entry['request'], cap.load_samples)` inside try/except ValueError (on ValueError set `run.state, run.reason = 'rejected', str(exc)` under `with run.condition:` else set `detail['summary'] = summary`, `selected = next(body for body in summary['bodies'] if body['body_id'] == entry['selected_body_id'])`, `quality = session.quality['status'] if session.quality['status'] in ('warning', 'rejected') else selected['quality']`, and under `with run.condition: run.result = dict(identity=deepcopy(entry['request']['identity']), quality=quality, window_valid=True, stationarity_passed=selected['stationarity']['passed'], coefficients={key: selected['mean'][key] for key in ('CL', 'CD')}); run.state = 'completed'`). Keep <= 32 lines. In test__execute_run(), test `cancelled=True` early return cleanly, keep test <= 8 lines.",
+  "context": [
+    "hawa/sweep_executor/_prelude",
+    "hawa/sweep_executor/_Capture",
+    "hawa/sweep_executor/_Run"
+  ],
+  "cases": [
+    {
+      "code": "import types, threading, pytest\nex = object.__new__(CpuSweepExecutor); r = _Run({'steps': 0}, 0); r.cancelled = True; d = {}\nex._execute_run(r, d)\nassert d == {} and r.session is None"
+    }
+  ],
+  "check": [
+    "def test__execute_run():",
+    "    import types, threading, pytest",
+    "    ex = object.__new__(CpuSweepExecutor)",
+    "    r = _Run({'steps': 0}, 0)",
+    "    r.cancelled = True",
+    "    d = {}",
+    "    ex._execute_run(r, d)",
+    "    assert d == {} and r.session is None"
+  ],
+  "verification": {
+    "nodeId": "hawa/sweep_executor/CpuSweepExecutor/_execute_run",
+    "state": "passed",
+    "timestamp": 1796164742192,
+    "sourceHash": "sha256:90974103c094b8e6ac561c5b2f8b36f358e71a4ace021c8b58d2e7f84b57c520",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "from copy import deepcopy",
+    "import numpy as np",
+    "import lettuce as lt"
+  ],
+  "uses": [
+    "hawa/sweep_executor/_prelude",
+    "hawa/sweep_executor/_Capture",
+    "hawa/sweep_executor/_Run",
+    "hawa/measurements/summarize"
+  ],
+  "code": [
+    "def _execute_run(self, run: Any, detail: Any) -> None:",
+    "    entry = run.entry",
+    "    if not run.checkpoint():",
+    "        return",
+    "    session = Session(entry['spec'], 'cpu')",
+    "    with run.condition:",
+    "        run.session = session",
+    "    detail['session'] = session.id",
+    "    cap = _Capture(session, entry)",
+    "    run._cap = cap",
+    "    matches = [i for i, boundary in enumerate(session.solver.post_boundaries)",
+    "               if isinstance(boundary, lt.BounceBackBoundary) and",
+    "               np.array_equal(boundary.make_no_collision_mask(session.flow.resolution, session.flow.context).cpu().numpy(),",
+    "                              session.flow.solid.cpu().numpy())]",
+    "    if len(matches) != 1:",
+    "        raise ValueError('Expected exactly one matching full-way obstacle boundary')",
+    "    session.solver.post_boundaries[matches[0]] = cap",
+    "    for _ in range(entry['steps']):",
+    "        if not run.checkpoint():",
+    "            break",
+    "        session.advance(1)",
+    "    with run.condition:",
+    "        cancelled = run.cancelled",
+    "    if not cancelled:",
+    "        try:",
+    "            summary = summarize(entry['request'], cap.load_samples)",
+    "        except ValueError as exc:",
+    "            with run.condition:",
+    "                run.state, run.reason = 'rejected', str(exc)",
+    "        else:",
+    "            detail['summary'] = summary",
+    "            selected = next(body for body in summary['bodies'] if body['body_id'] == entry['selected_body_id'])",
+    "            quality = session.quality['status'] if session.quality['status'] in ('warning', 'rejected') else selected['quality']",
+    "            with run.condition:",
+    "                run.result = dict(identity=deepcopy(entry['request']['identity']),",
+    "                                  quality=quality,",
+    "                                  window_valid=True,",
+    "                                  stationarity_passed=selected['stationarity']['passed'],",
+    "                                  coefficients={key: selected['mean'][key] for key in ('CL', 'CD')})",
+    "                run.state = 'completed'"
+  ]
+}

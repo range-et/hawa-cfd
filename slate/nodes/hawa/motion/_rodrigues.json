@@ -1,0 +1,53 @@
+{
+  "slate": 3,
+  "name": "_rodrigues",
+  "language": "python",
+  "intent": "Compute 3x3 Rodrigues rotation matrix from a unit axis and rotation angle.",
+  "contract": "If `angle == 0.0`: return `np.eye(3)`. Set `x, y, z = axis`; `K = np.array([[0.0, -z, y], [z, 0.0, -x], [-y, x, 0.0]])`; return `np.eye(3) + math.sin(angle) * K + (1.0 - math.cos(angle)) * (K @ K)`. Keep `_rodrigues` <= 10 lines and `test__rodrigues()` <= 8 lines (import `math, numpy as np` inside test).",
+  "cases": [
+    {
+      "code": "import math, numpy as np\nR = _rodrigues(np.array([0.0, 0.0, 1.0]), math.pi / 2.0)\nnp.testing.assert_allclose(R @ np.array([1.0, 0.0, 0.0]), [0.0, 1.0, 0.0], atol=1e-12)"
+    }
+  ],
+  "check": [
+    "def test__rodrigues():",
+    "    import math",
+    "    import numpy as np",
+    "    ",
+    "    # Case 1: rotation by π/2 around z-axis",
+    "    R = _rodrigues(np.array([0.0, 0.0, 1.0]), math.pi / 2.0)",
+    "    np.testing.assert_allclose(R @ np.array([1.0, 0.0, 0.0]), [0.0, 1.0, 0.0], atol=1e-12)",
+    "    ",
+    "    # Edge case: zero angle",
+    "    R0 = _rodrigues(np.array([1.0, 0.0, 0.0]), 0.0)",
+    "    np.testing.assert_allclose(R0, np.eye(3), atol=1e-12)"
+  ],
+  "verification": {
+    "nodeId": "hawa/motion/_rodrigues",
+    "state": "passed",
+    "timestamp": 1796166855368,
+    "sourceHash": "sha256:81c11af2453633965312d7aa94441e5028d411d7cfbc062d90c8ee4295d141b5",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 10,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _rodrigues(axis: np.ndarray, angle: float) -> np.ndarray:",
+    "    if angle == 0.0:",
+    "        return np.eye(3)",
+    "    x, y, z = axis",
+    "    K = np.array([[0.0, -z, y], [z, 0.0, -x], [-y, x, 0.0]])",
+    "    return np.eye(3) + math.sin(angle) * K + (1.0 - math.cos(angle)) * (K @ K)"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "slate": 3,
+  "name": "nonzero_axis",
+  "language": "python",
+  "classOwner": "hawa/motion/Motion",
+  "intent": "Reject zero-norm motion axis vector via Pydantic model_validator.",
+  "contract": "Use @model_validator(mode='after'). If np.linalg.norm(self.axis) < 1e-12: raise ValueError('Motion axis cannot be zero'). Return self. Keep <= 6 lines; in test_nonzero_axis construct Motion directly and test Motion(axis=[0.0, 0.0, 0.0]) raises ValueError.",
+  "cases": [
+    {
+      "code": "import pytest\nm = Motion()\nassert m.axis == [1.0, 0.0, 0.0]\nwith pytest.raises(ValueError, match='Motion axis cannot be zero'):\n    Motion(axis=[0.0, 0.0, 0.0])"
+    }
+  ],
+  "check": [
+    "def test_nonzero_axis():",
+    "    import pytest",
+    "    # Valid motion should work",
+    "    m = Motion()",
+    "    assert m.axis == [1.0, 0.0, 0.0]",
+    "    ",
+    "    # Zero axis should raise ValueError",
+    "    with pytest.raises(ValueError, match='Motion axis cannot be zero'):",
+    "        Motion(axis=[0.0, 0.0, 0.0])"
+  ],
+  "verification": {
+    "nodeId": "hawa/motion/Motion/nonzero_axis",
+    "state": "passed",
+    "timestamp": 1795781263520,
+    "sourceHash": "sha256:a65483f66e08d0de21d1933216e0f5ce9c926c319c2a58881225095f1ce3b3c0",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import numpy as np",
+    "from pydantic import model_validator"
+  ],
+  "code": [
+    "@model_validator(mode='after')",
+    "def nonzero_axis(self) -> Motion:",
+    "    if np.linalg.norm(self.axis) < 1e-12:",
+    "        raise ValueError('Motion axis cannot be zero')",
+    "    return self"
+  ]
+}

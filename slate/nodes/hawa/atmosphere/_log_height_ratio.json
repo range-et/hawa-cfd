@@ -1,0 +1,67 @@
+{
+  "slate": 3,
+  "name": "_log_height_ratio",
+  "intent": "Compute log(1 + height / roughness) accurately without overflowing height / roughness.",
+  "contract": "Return np.logaddexp(0.0, np.log(height) - math.log(roughness)) inside with np.errstate(divide='ignore'):. Never branch on 'if height == 0:' because height may be a numpy array. In unit check, import numpy as np.",
+  "cases": [
+    {
+      "name": "zero",
+      "inputs": {
+        "height": 0,
+        "roughness": 0.1
+      },
+      "expected": 0,
+      "approx": 1e-12
+    },
+    {
+      "name": "array_and_huge",
+      "code": "import math, numpy as np\nnp.testing.assert_allclose(_log_height_ratio(np.array([0.0, 10.0]), 0.1), [0.0, math.log(101.0)])\nassert math.isfinite(_log_height_ratio(1e200, 1e-200))"
+    }
+  ],
+  "check": [
+    "import math",
+    "import numpy as np",
+    "import pytest",
+    "",
+    "def test__log_height_ratio():",
+    "    # Case \"zero\"",
+    "    result = _log_height_ratio(0, 0.1)",
+    "    assert result == pytest.approx(0.0, abs=1e-12)",
+    "    ",
+    "    # Case \"array_and_huge\"",
+    "    result_array = _log_height_ratio(np.array([0.0, 10.0]), 0.1)",
+    "    expected_array = [0.0, math.log(101.0)]",
+    "    np.testing.assert_allclose(result_array, expected_array)",
+    "    ",
+    "    result_huge = _log_height_ratio(1e200, 1e-200)",
+    "    assert math.isfinite(result_huge)"
+  ],
+  "verification": {
+    "nodeId": "hawa/atmosphere/_log_height_ratio",
+    "state": "passed",
+    "timestamp": 1795775998467,
+    "sourceHash": "sha256:a6e6e6e5b5718217feff36b41e8268678e9266793f930136195e06f866066e13",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "code": [
+    "def _log_height_ratio(height: Any, roughness: float) -> Any:",
+    "    import math",
+    "    import numpy as np",
+    "    ",
+    "    with np.errstate(divide='ignore'):",
+    "        return np.logaddexp(0.0, np.log(height) - math.log(roughness))"
+  ]
+}

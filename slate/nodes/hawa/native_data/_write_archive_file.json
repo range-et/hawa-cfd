@@ -1,0 +1,74 @@
+{
+  "slate": 3,
+  "name": "_write_archive_file",
+  "language": "python",
+  "intent": "Check native ZIP archive byte budgets and atomically write compressed NPZ populations, metadata, and optional means.",
+  "contract": "MAX_BYTES and MAX_METADATA are ALREADY in scope (do NOT import). Serialize metadata = np.array(json.dumps(meta, allow_nan=False)). Check if metadata.nbytes > MAX_METADATA or metadata.nbytes + populations.nbytes + sum(a.nbytes for a in means.values()) + 4096 > MAX_BYTES: raise ValueError('Native data exceeds the archive budget'). Call path.parent.mkdir(parents=True, exist_ok=True); temporary = None. Inside try / finally (unlink temporary if temporary is not None and temporary.exists()): open `with tempfile.NamedTemporaryFile(mode='wb', dir=path.parent, prefix='.hawa-data.', suffix='.tmp', delete=False) as out:`: temporary = Path(out.name); np.savez_compressed(out, populations=populations, metadata=metadata, **means); out.flush(); os.fsync(out.fileno()). After exiting `with`: checkpoint(1); os.replace(temporary, path); temporary = None. Keep <= 22 lines; in test__write_archive_file(), import ONLY pathlib, tempfile, pytest, numpy as np, open 'with tempfile.TemporaryDirectory() as td:', test happy path on p1 = pathlib.Path(td) / 'a.npz' (assert p1.exists()) and budget ValueError on a SEPARATE file p2 = pathlib.Path(td) / 'b.npz' using numeric literal {'x': 'y' * (5 * 1024 * 1024)} (zero bare _prelude names), keep test <= 14 lines.",
+  "context": [
+    "hawa/native_data/_prelude"
+  ],
+  "cases": [
+    {
+      "code": "import pathlib, tempfile, numpy as np\nwith tempfile.TemporaryDirectory() as td:\n    p = pathlib.Path(td) / 'a.npz'\n    _write_archive_file(p, np.zeros((19, 2, 2, 2), dtype=np.float32), {'a': 1}, {}, lambda _n: None)\n    assert p.exists()"
+    }
+  ],
+  "check": [
+    "def test__write_archive_file():",
+    "    import pathlib, tempfile, pytest, numpy as np",
+    "    with tempfile.TemporaryDirectory() as td:",
+    "        p1 = pathlib.Path(td) / 'a.npz'",
+    "        _write_archive_file(p1, np.zeros((19, 2, 2, 2), dtype=np.float32), {'a': 1}, {}, lambda _n: None)",
+    "        assert p1.exists()",
+    "        p2 = pathlib.Path(td) / 'b.npz'",
+    "        big_meta = {'x': 'y' * (5 * 1024 * 1024)}",
+    "        with pytest.raises(ValueError, match='Native data exceeds the archive budget'):",
+    "            _write_archive_file(p2, np.zeros((1, 1), dtype=np.float32), big_meta, {}, lambda _n: None)"
+  ],
+  "verification": {
+    "nodeId": "hawa/native_data/_write_archive_file",
+    "state": "passed",
+    "timestamp": 1795824609970,
+    "sourceHash": "sha256:c661a41e59520dd75c4440c69a1f5d5be1df1049a33f18814d871bb0c8a5899a",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict",
+    "import json",
+    "import os",
+    "from pathlib import Path",
+    "import tempfile",
+    "import numpy as np"
+  ],
+  "uses": [
+    "hawa/native_data/_prelude"
+  ],
+  "code": [
+    "def _write_archive_file(path: Path, populations: np.ndarray, meta: Dict[str, Any], means: Dict[str, Any], checkpoint: Any) -> None:",
+    "    metadata = np.array(json.dumps(meta, allow_nan=False))",
+    "    if metadata.nbytes > MAX_METADATA or metadata.nbytes + populations.nbytes + sum(a.nbytes for a in means.values()) + 4096 > MAX_BYTES:",
+    "        raise ValueError('Native data exceeds the archive budget')",
+    "    path.parent.mkdir(parents=True, exist_ok=True)",
+    "    temporary = None",
+    "    try:",
+    "        with tempfile.NamedTemporaryFile(mode='wb', dir=path.parent, prefix='.hawa-data.', suffix='.tmp', delete=False) as out:",
+    "            temporary = Path(out.name)",
+    "            np.savez_compressed(out, populations=populations, metadata=metadata, **means)",
+    "            out.flush()",
+    "            os.fsync(out.fileno())",
+    "        checkpoint(1)",
+    "        os.replace(temporary, path)",
+    "        temporary = None",
+    "    finally:",
+    "        if temporary is not None and temporary.exists():",
+    "            temporary.unlink()"
+  ]
+}

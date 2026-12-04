@@ -1,0 +1,29 @@
+{
+  "slate": 3,
+  "name": "Candidate",
+  "language": "python",
+  "kind": "class",
+  "intent": "Sweep candidate descriptor matching sweep-candidate.schema.json.",
+  "contract": "Exact Candidate fields matching docs/schemas/sweep-candidate.schema.json.",
+  "context": [
+    "hawa/sweeps/_prelude",
+    "hawa/sweeps/Payload"
+  ],
+  "locked": true,
+  "imports": [
+    "from pydantic import Field, StrictFloat, StrictStr"
+  ],
+  "uses": [
+    "hawa/sweeps/_prelude",
+    "hawa/sweeps/Payload"
+  ],
+  "code": [
+    "class Candidate(Payload):",
+    "    candidate_id: StrictStr = Field(min_length=1)",
+    "    angle_deg: StrictFloat = Field(allow_inf_nan=False)",
+    "    speed_m_s: StrictFloat = Field(gt=0, allow_inf_nan=False)",
+    "    geometry_hash: StrictStr = Field(min_length=1)",
+    "    case_hash: StrictStr = Field(min_length=1)"
+  ],
+  "order": 2
+}
