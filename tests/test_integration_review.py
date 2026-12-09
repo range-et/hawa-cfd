@@ -94,7 +94,7 @@ def test_source_bundle_contains_verification_inputs(tmp_path, monkeypatch):
     report_module = runpy.run_path(str(extracted/'Hawa/source/scripts/wing_sweep_report.py'))
     css = report_module['theme_css']()
     assert 'Helvetica' in css and 'JetBrains Mono' in css
-    assert '#0F1113' in css and '#F2F4F7' in css
+    assert '#0D0D0C' in css and '#F4F2EC' in css
     assert '@import' not in css and 'https://' not in css
 
 
