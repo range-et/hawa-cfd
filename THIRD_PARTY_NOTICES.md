@@ -96,7 +96,7 @@ must preserve the applicable license and attribution rather than assuming MIT.
 The website uses the generated Monad CSS. The website assets and video renderer use its palette.
 
 - Source: https://github.com/range-et/monad_system
-- Commit: `358d0559da407897957a5817b24f9ebd8774b791`
+- Commit: `dd6dd263c9cc2c8afc8d2575fcd61f0b3545c747`
 - License: MIT
 - Copyright (c) 2025 Indrajeet Haldar
 

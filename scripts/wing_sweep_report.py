@@ -35,9 +35,8 @@ def theme_css():
         declarations = ';'.join('--wing-' + key.lower().replace('_', '-') + ':' + item['hex']
                                 for key, item in tokens.items())
         rules.append(selector + '{' + declarations + '}')
-    signals = palette['Default_Colors']
-    colors = [signals['Information_Indicators'][key]['hex'] for key in ('Information_1', 'Information_2', 'Information_3')]
-    colors.append(signals['Warnings_and_Alerts']['Warning_1']['hex'])
+    signals = palette['Default_Colors']['Signal_Colors']
+    colors = [signals[key]['hex'] for key in ('Information', 'Start', 'End', 'Warning')]
     return '\n'.join(rules) + ':root{' + fonts + ';' + ';'.join('--wing-signal-' + str(i) + ':' + color for i, color in enumerate(colors)) + '}'+ '''
 body{font:16px var(--font-sans);color:var(--wing-primary-text);background:var(--wing-background);max-width:1200px;margin:32px auto;padding:0 20px;color-scheme:dark}
 body:has(#light-theme:checked){color-scheme:light}
@@ -45,8 +44,8 @@ section{background:var(--wing-layer-01);padding:20px;margin:24px 0;border:1px so
 svg{width:100%;height:auto}svg text{font-family:var(--font-sans)!important}
 table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--wing-border)}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px var(--font-mono)}a{color:var(--wing-signal-0)}
-a:focus-visible,input:focus-visible{outline:2px solid var(--wing-signal-3);outline-offset:4px}
-.limit{background:var(--wing-layer-02);border-left:4px solid var(--wing-signal-3);padding:16px}h1{margin-bottom:8px}
+a:focus-visible,input:focus-visible{outline:2px solid var(--wing-primary-text);outline-offset:4px}
+.limit{background:var(--wing-layer-02);border:1px solid var(--wing-border);padding:16px}h1{margin-bottom:8px}
 .theme-control{display:block;padding:12px 0}#light-theme{accent-color:var(--wing-signal-0)}
 '''
 
