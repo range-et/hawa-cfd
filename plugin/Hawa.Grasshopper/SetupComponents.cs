@@ -63,16 +63,14 @@ public sealed class PhysicsComponent : HawaComponent
 {
     public PhysicsComponent() : base("Hawa Physics", "Physics", "Physical inlet speed, kinematic viscosity, density and collision model. Flow follows +X.", "03 Physics") { }
     public override Guid ComponentGuid => new("a7bb3b0a-ae4f-42ae-9301-a3c55f077103");
-    protected override void RegisterInputParams(GH_InputParamManager p) { p.AddNumberParameter("Speed", "U", "Inlet speed in m/s along +X", GH_ParamAccess.item, 1); p.AddNumberParameter("Viscosity", "nu", "Physical kinematic viscosity in m²/s (air default: 1.5e-5; water: 1e-6)", GH_ParamAccess.item, 1.5e-5); p.AddNumberParameter("Density", "rho", "Reference density in kg/m³ (air default: 1.225; water: 998)", GH_ParamAccess.item, 1.225); p.AddTextParameter("Collision", "C", "auto (recommended), regularized, smagorinsky-v1, bgk, trt or smagorinsky", GH_ParamAccess.item, "auto"); p.AddNumberParameter("Lattice Mach", "Ma", "Low-Mach lattice scaling", GH_ParamAccess.item, .05); }
+    protected override void RegisterInputParams(GH_InputParamManager p) { p.AddNumberParameter("Speed", "U", "Inlet speed in m/s along +X", GH_ParamAccess.item, 1); p.AddNumberParameter("Viscosity", "nu", "Physical kinematic viscosity in m²/s", GH_ParamAccess.item, 1.5e-5); p.AddNumberParameter("Density", "rho", "Reference density in kg/m³", GH_ParamAccess.item, 1.225); p.AddTextParameter("Collision", "C", "bgk, trt, regularized, smagorinsky (legacy) or smagorinsky-v1 (corrected)", GH_ParamAccess.item, "regularized"); p.AddNumberParameter("Lattice Mach", "Ma", "Low-Mach lattice scaling", GH_ParamAccess.item, .05); }
     protected override void RegisterOutputParams(GH_OutputParamManager p) { p.AddGenericParameter("Physics", "P", "Hawa physical settings", GH_ParamAccess.item); }
     protected override void SolveHawa(IGH_DataAccess da)
     {
-        double u = 1, nu = 1.5e-5, rho = 1.225, ma = .05; string model = "auto";
+        double u = 1, nu = 1.5e-5, rho = 1.225, ma = .05; string model = "regularized";
         da.GetData(0, ref u); da.GetData(1, ref nu); da.GetData(2, ref rho); da.GetData(3, ref model); da.GetData(4, ref ma);
         if (new[] { u, nu, rho, ma }.Any(v => !double.IsFinite(v) || v <= 0)) throw new ArgumentException("Physical parameters must be finite and positive");
-        if (!Hawa.Shared.SolverPolicy.IsSupportedCollision(model)) throw new ArgumentException("Unsupported collision model");
-        var normalized = model.Trim().ToLowerInvariant();
-        da.SetData(0, new HawaGoo(new JsonObject { ["kind"] = "Physics", ["label"] = $"{normalized}, U={u:g3} m/s", ["speed"] = u, ["viscosity"] = nu, ["density"] = rho, ["mach"] = ma, ["collision"] = normalized }));
+        da.SetData(0, new HawaGoo(new JsonObject { ["kind"] = "Physics", ["label"] = $"{model}, U={u:g3} m/s", ["speed"] = u, ["viscosity"] = nu, ["density"] = rho, ["mach"] = ma, ["collision"] = model.ToLowerInvariant() }));
     }
 }
 

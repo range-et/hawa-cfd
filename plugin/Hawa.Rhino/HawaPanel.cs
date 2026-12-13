@@ -283,12 +283,24 @@ public sealed partial class HawaPanel : Panel
         view.AddSeparateRow(showDomain);
         view.AddSeparateRow(showBody);
         view.AddSeparateRow(showField);
-        showVectors.CheckedChanged += (_, _) => { if (!refreshing && CaseHub.Find(document) != null) Safe(ApplyView); };
-        vectorProjection.SelectedIndexChanged += (_, _) => { if (!refreshing && vectorProjection.SelectedIndex >= 0 && CaseHub.Find(document) != null) Safe(ApplyView); };
+        showVectors.CheckedChanged += (_, _) =>
+        {
+            if (!refreshing && CaseHub.Find(document) != null)
+                Safe(ApplyView);
+        };
+        vectorProjection.SelectedIndexChanged += (_, _) =>
+        {
+            if (!refreshing && vectorProjection.SelectedIndex >= 0 && CaseHub.Find(document) != null)
+                Safe(ApplyView);
+        };
         view.AddSeparateRow(showVectors);
         view.AddSeparateRow(new Label { Text = "Vector projection" }, vectorProjection);
         themeMode.SelectedValue = "dark";
-        themeMode.SelectedIndexChanged += (_, _) => { if (themeMode.SelectedIndex >= 0) ApplyTheme(themeMode.SelectedValue.ToString() != "light"); };
+        themeMode.SelectedIndexChanged += (_, _) =>
+        {
+            if (themeMode.SelectedIndex >= 0)
+                ApplyTheme(themeMode.SelectedValue.ToString() != "light");
+        };
         view.AddSeparateRow(new Label { Text = "Panel theme" }, themeMode);
         view.AddSeparateRow(showAnnotations);
 

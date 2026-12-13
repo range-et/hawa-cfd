@@ -135,7 +135,13 @@ public static class CaseGeometry
             return Array.Empty<Line>();
 
         double scale = Rhino.RhinoMath.UnitScale(Rhino.UnitSystem.Meters, Rhino.RhinoDoc.FromRuntimeSerialNumber(c.Document)!.ModelUnitSystem);
-        var origin = (c.ResultSpecData["origin_m"] ?? c.ImportedSourceData?["geometry"]?["origin_m"])?.AsArray().Select(v => Num(v) * scale).ToArray() ?? new double[3];
+        var origin = new double[3];
+        var originArr = (c.ResultSpecData["origin_m"] ?? c.ImportedSourceData?["geometry"]?["origin_m"])?.AsArray();
+        if (originArr != null)
+        {
+            for (int i = 0; i < Math.Min(3, originArr.Count); i++)
+                origin[i] = Num(originArr[i]) * scale;
+        }
         double dx = Num(c.ResultSpecData["dx"]) * scale;
         double maxMag = 1e-12;
         for (int i = 0; i < Math.Min(vecs.Count, valid.Count); i++)

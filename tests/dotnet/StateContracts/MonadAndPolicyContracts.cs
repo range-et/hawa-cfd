@@ -14,6 +14,7 @@ static class MonadAndPolicyContracts
             var dark = MonadTheme.ForMode(true);
             assert(!light.IsDark && dark.IsDark, "Palette dark flag wrong");
             assert(light.Background == new MonadRgb(244, 242, 236), "Light background mismatch");
+            assert(light.Layer01.R > 0 && light.Layer02.R > 0 && light.Layer03.R > 0 && light.DisabledText.R > 0 && light.Border.R > 0 && light.BorderSubtle.R > 0, "Light surface tokens missing");
             assert(dark.Background == new MonadRgb(13, 13, 12), "Dark background mismatch");
             assert(MonadTheme.SignalColor(light, MonadSignal.Information) == light.SignalInfo, "Info signal mismatch");
             assert(MonadTheme.SignalColor(light, MonadSignal.Warning) == light.SignalWarning, "Warning signal mismatch");
@@ -40,7 +41,7 @@ static class MonadAndPolicyContracts
             assert(!SolverPolicy.IsSupportedCollision("bogus") && !SolverPolicy.IsSupportedCollision(null), "Invalid collision accepted");
 
             var low = SolverPolicy.Resolve(0.1, 0.5, 0.01, hasSolid: false, requestedCollision: "auto");
-            assert(low.Collision == "regularized" && low.AutoSelected && !low.CurvedWallsRecommended, "Low-Re auto wrong");
+            assert(low.Collision == "regularized" && low.AutoSelected && !low.CurvedWallsRecommended && low.TauEst > 0.5, "Low-Re auto wrong");
 
             var high = SolverPolicy.Resolve(0.1, 10.0, 1.5e-5, hasSolid: true, requestedCollision: "auto", mach: 0.04);
             assert(high.Collision == "smagorinsky-v1" && high.AutoSelected && high.CurvedWallsRecommended && Math.Abs(high.Mach - 0.04) < 1e-12, "High-Re auto wrong");
@@ -177,6 +178,8 @@ static class MonadAndPolicyContracts
                 c.SliceData.Remove("vectors");
                 var noVectors = CaseGeometry.ResultVectors(c);
                 assert(noVectors.Length == 0, "Should not invent arrows when vectors are absent");
+                c.SliceData = new JsonObject();
+                assert(CaseGeometry.ResultVectors(c).Length == 0, "Malformed empty slice should return empty vectors");
 
                 // Security validation: crafted .3dm JSON with wrong vector view key types must fail closed
                 foreach (var badPatch in new[]
