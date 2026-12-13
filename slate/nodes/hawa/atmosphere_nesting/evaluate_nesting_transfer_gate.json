@@ -1,0 +1,133 @@
+{
+  "slate": 3,
+  "name": "evaluate_nesting_transfer_gate",
+  "intent": "Evaluate parent-to-child nested atmospheric transfer against unchanged RMS, TKE L2, and AIJ hit-rate qualification gates.",
+  "contract": "Use evaluate_aij_hit_rate (already in scope). Validate max_mean_rms > 0, max_tke_l2 > 0, and 0 < min_hit_rate <= 1 are finite int/float (not bool) else ValueError('Invalid nesting gate thresholds'). Compute mean_metrics = evaluate_aij_hit_rate(child_mean, parent_mean) and tke_metrics = evaluate_aij_hit_rate(child_tke, parent_tke). Check mean_ok = mean_metrics['rms_error'] <= float(max_mean_rms), hit_ok = mean_metrics['hit_rate'] >= float(min_hit_rate), tke_ok = tke_metrics['relative_l2'] <= float(max_tke_l2). Return {'passed': bool(mean_ok and hit_ok and tke_ok), 'mean_rms_error': mean_metrics['rms_error'], 'mean_hit_rate': mean_metrics['hit_rate'], 'tke_relative_l2': tke_metrics['relative_l2'], 'failures': [name for name, ok in [('mean_rms', mean_ok), ('hit_rate', hit_ok), ('tke_l2', tke_ok)] if not ok]}.",
+  "context": [
+    "hawa/atmosphere_nesting/evaluate_aij_hit_rate"
+  ],
+  "cases": [
+    {
+      "id": "bad_hit_min",
+      "inputs": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        [
+          0.1
+        ],
+        [
+          0.1
+        ],
+        0.1,
+        0.25,
+        1.5
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "exact_pass",
+      "code": "g = evaluate_nesting_transfer_gate([1.0, 2.0], [1.0, 2.0], [0.2, 0.3], [0.2, 0.3])\nassert g['passed'] is True and g['failures'] == [] and g['mean_hit_rate'] == 1.0"
+    }
+  ],
+  "check": [
+    "def test_evaluate_nesting_transfer_gate():",
+    "    import numpy as np",
+    "    ",
+    "    # Case \"bad_hit_min\": min_hit_rate = 1.5 (>1)",
+    "    try:",
+    "        evaluate_nesting_transfer_gate([1], [1], [0.1], [0.1], 0.1, 0.25, 1.5)",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as e:",
+    "        assert str(e) == 'Invalid nesting gate thresholds'",
+    "    ",
+    "    # Case \"exact_pass\"",
+    "    g = evaluate_nesting_transfer_gate([1.0, 2.0], [1.0, 2.0], [0.2, 0.3], [0.2, 0.3])",
+    "    assert g['passed'] is True",
+    "    assert g['failures'] == []",
+    "    assert g['mean_hit_rate'] == pytest.approx(1.0)",
+    "    ",
+    "    # Additional sanity checks",
+    "    # Test with non-finite thresholds",
+    "    try:",
+    "        evaluate_nesting_transfer_gate([1], [1], [1], [1], float('inf'), 0.25, 0.66)",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError:",
+    "        pass",
+    "    ",
+    "    try:",
+    "        evaluate_nesting_transfer_gate([1], [1], [1], [1], 0.1, 0.0, 0.66)",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as e:",
+    "        assert str(e) == 'Invalid nesting gate thresholds'",
+    "    ",
+    "    # Test with boolean threshold (should fail)",
+    "    try:",
+    "        evaluate_nesting_transfer_gate([1], [1], [1], [1], True, 0.25, 0.66)",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as e:",
+    "        assert str(e) == 'Invalid nesting gate thresholds'",
+    "    ",
+    "    # Test partial failures",
+    "    g = evaluate_nesting_transfer_gate([1.0, 2.0], [1.5, 2.5], [0.2, 0.3], [0.2, 0.3], 0.1, 0.25, 0.99)",
+    "    assert g['passed'] is False",
+    "    assert 'mean_rms' in g['failures']",
+    "    assert 'hit_rate' in g['failures']",
+    "    assert 'tke_l2' not in g['failures']"
+  ],
+  "verification": {
+    "nodeId": "hawa/atmosphere_nesting/evaluate_nesting_transfer_gate",
+    "state": "passed",
+    "timestamp": 1797166080446,
+    "sourceHash": "sha256:39bd8dbe9872d5b0eebf63d14b45c0b42a5db26778eb2e42c1e3b13c373b3ff3",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "from typing import Dict"
+  ],
+  "code": [
+    "def evaluate_nesting_transfer_gate(parent_mean: Any, child_mean: Any, parent_tke: Any, child_tke: Any, max_mean_rms: Any = 0.10, max_tke_l2: Any = 0.25, min_hit_rate: Any = 0.66) -> Dict[str, Any]:",
+    "    # Validate thresholds",
+    "    for name, val in [('max_mean_rms', max_mean_rms), ('max_tke_l2', max_tke_l2), ('min_hit_rate', min_hit_rate)]:",
+    "        if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):",
+    "            raise ValueError('Invalid nesting gate thresholds')",
+    "        if name in ['max_mean_rms', 'max_tke_l2'] and val <= 0:",
+    "            raise ValueError('Invalid nesting gate thresholds')",
+    "        if name == 'min_hit_rate' and (val <= 0 or val > 1):",
+    "            raise ValueError('Invalid nesting gate thresholds')",
+    "    ",
+    "    # Compute metrics using evaluate_aij_hit_rate",
+    "    mean_metrics = evaluate_aij_hit_rate(child_mean, parent_mean)",
+    "    tke_metrics = evaluate_aij_hit_rate(child_tke, parent_tke)",
+    "    ",
+    "    # Evaluate gates",
+    "    mean_ok = mean_metrics['rms_error'] <= float(max_mean_rms)",
+    "    hit_ok = mean_metrics['hit_rate'] >= float(min_hit_rate)",
+    "    tke_ok = tke_metrics['relative_l2'] <= float(max_tke_l2)",
+    "    ",
+    "    # Build result",
+    "    passed = bool(mean_ok and hit_ok and tke_ok)",
+    "    failures = [name for name, ok in [('mean_rms', mean_ok), ('hit_rate', hit_ok), ('tke_l2', tke_ok)] if not ok]",
+    "    ",
+    "    return {",
+    "        'passed': passed,",
+    "        'mean_rms_error': mean_metrics['rms_error'],",
+    "        'mean_hit_rate': mean_metrics['hit_rate'],",
+    "        'tke_relative_l2': tke_metrics['relative_l2'],",
+    "        'failures': failures",
+    "    }"
+  ]
+}
