@@ -1,0 +1,178 @@
+{
+  "slate": 3,
+  "name": "strouhal_and_drag",
+  "intent": "Compute time-averaged C_D, RMS C_L, shedding frequency, and Strouhal number St from cylinder force histories.",
+  "contract": "Validate rho, u_inf, diameter, span are finite positive int/float (not bool, else ValueError('rho, u_inf, diameter, and span must be positive finite numbers')). Convert t, fd, fl to 1D float64 arrays of equal length >= 8, all finite (else ValueError('times, drag_force, and lift_force must be finite 1D arrays of equal length >= 8')). Compute dt = np.diff(t); require np.all(dt > 0) and np.allclose(dt, dt[0], rtol=1e-3, atol=1e-12) else ValueError('times must be strictly increasing and uniformly sampled'). Compute q_dyn = 0.5 * float(rho) * (float(u_inf) ** 2) * float(diameter) * float(span). Compute cd_mean = float(np.mean(fd) / q_dyn) and cl_rms = float(np.sqrt(np.mean((fl - np.mean(fl)) ** 2)) / q_dyn). Compute Hann-windowed rfft of (fl - np.mean(fl)): freqs = np.fft.rfftfreq(len(t), d=float(np.mean(dt))), amp = np.abs(np.fft.rfft((fl - np.mean(fl)) * np.hanning(len(t)))). If len(amp) > 1 and float(amp[1:].max()) > 0.0: peak_idx = int(np.argmax(amp[1:])) + 1; freq_hz = float(freqs[peak_idx]) else freq_hz = 0.0. Compute strouhal = freq_hz * float(diameter) / float(u_inf). Return {'cd_mean': cd_mean, 'cl_rms': cl_rms, 'frequency_hz': freq_hz, 'strouhal': strouhal}.",
+  "cases": [
+    {
+      "id": "short_series",
+      "inputs": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        1,
+        1,
+        1
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "bad_rho",
+      "inputs": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        0,
+        1,
+        1
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "constant_drag_zero_lift",
+      "code": "r = strouhal_and_drag([0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7], [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], 1.0, 2.0, 1.0, 1.0)\nassert abs(r['cd_mean'] - 1.0) < 1e-12 and r['cl_rms'] == 0.0 and r['strouhal'] == 0.0"
+    }
+  ],
+  "check": [
+    "import pytest",
+    "",
+    "def test_strouhal_and_drag():",
+    "    # Case \"short_series\"",
+    "    with pytest.raises(ValueError, match=\"times, drag_force, and lift_force must be finite 1D arrays of equal length >= 8\"):",
+    "        strouhal_and_drag([0, 1], [1, 1], [0, 0], 1, 1, 1)",
+    "    ",
+    "    # Case \"bad_rho\"",
+    "    with pytest.raises(ValueError, match=\"rho, u_inf, diameter, and span must be positive finite numbers\"):",
+    "        strouhal_and_drag([0, 1, 2, 3, 4, 5, 6, 7], [1, 1, 1, 1, 1, 1, 1, 1], [0, 0, 0, 0, 0, 0, 0, 0], 0, 1, 1)",
+    "    ",
+    "    # Case \"constant_drag_zero_lift\"",
+    "    r = strouhal_and_drag(",
+    "        [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7],",
+    "        [2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0],",
+    "        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],",
+    "        1.0, 2.0, 1.0, 1.0",
+    "    )",
+    "    assert abs(r['cd_mean'] - 1.0) < 1e-12",
+    "    assert r['cl_rms'] == 0.0",
+    "    assert r['strouhal'] == 0.0",
+    "    ",
+    "    # Additional sanity check with periodic lift signal",
+    "    t = np.linspace(0, 10, 1000)",
+    "    fl = np.sin(2 * np.pi * 1.0 * t)  # 1 Hz frequency",
+    "    fd = np.ones_like(t) * 1.0",
+    "    r = strouhal_and_drag(t, fd, fl, 1.0, 1.0, 1.0, 1.0)",
+    "    assert abs(r['frequency_hz'] - 1.0) < 0.1",
+    "    assert abs(r['strouhal'] - 1.0) < 0.1"
+  ],
+  "verification": {
+    "nodeId": "hawa/validation/strouhal_and_drag",
+    "state": "passed",
+    "timestamp": 1797164781572,
+    "sourceHash": "sha256:05107daed45364ad8aa865c30a84580d765f12a9ea3717cc5538a395407789d6",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "from typing import Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def strouhal_and_drag(times: Any, drag_force: Any, lift_force: Any, rho: Any, u_inf: Any, diameter: Any, span: Any = 1.0) -> Dict[str, float]:",
+    "    # Validate rho, u_inf, diameter, span",
+    "    for param in [rho, u_inf, diameter, span]:",
+    "        if isinstance(param, bool) or not (isinstance(param, (int, float)) and math.isfinite(param) and param > 0):",
+    "            raise ValueError('rho, u_inf, diameter, and span must be positive finite numbers')",
+    "    ",
+    "    # Convert to numpy arrays",
+    "    t = np.asarray(times, dtype=np.float64)",
+    "    fd = np.asarray(drag_force, dtype=np.float64)",
+    "    fl = np.asarray(lift_force, dtype=np.float64)",
+    "    ",
+    "    # Validate arrays",
+    "    if t.ndim != 1 or fd.ndim != 1 or fl.ndim != 1 or not (len(t) == len(fd) == len(fl) >= 8):",
+    "        raise ValueError('times, drag_force, and lift_force must be finite 1D arrays of equal length >= 8')",
+    "    if not (np.all(np.isfinite(t)) and np.all(np.isfinite(fd)) and np.all(np.isfinite(fl))):",
+    "        raise ValueError('times, drag_force, and lift_force must be finite 1D arrays of equal length >= 8')",
+    "    ",
+    "    # Check uniform sampling",
+    "    dt = np.diff(t)",
+    "    if not (np.all(dt > 0) and np.allclose(dt, dt[0], rtol=1e-3, atol=1e-12)):",
+    "        raise ValueError('times must be strictly increasing and uniformly sampled')",
+    "    ",
+    "    # Compute dynamic pressure",
+    "    q_dyn = 0.5 * float(rho) * (float(u_inf) ** 2) * float(diameter) * float(span)",
+    "    ",
+    "    # Compute cd_mean and cl_rms",
+    "    cd_mean = float(np.mean(fd) / q_dyn)",
+    "    cl_mean = np.mean(fl)",
+    "    cl_rms = float(np.sqrt(np.mean((fl - cl_mean) ** 2)) / q_dyn)",
+    "    ",
+    "    # Compute shedding frequency using Hann-windowed rfft",
+    "    dt_mean = float(np.mean(dt))",
+    "    freqs = np.fft.rfftfreq(len(t), d=dt_mean)",
+    "    fl_centered = fl - cl_mean",
+    "    window = np.hanning(len(t))",
+    "    amp = np.abs(np.fft.rfft(fl_centered * window))",
+    "    ",
+    "    if len(amp) > 1 and float(amp[1:].max()) > 0.0:",
+    "        peak_idx = int(np.argmax(amp[1:])) + 1",
+    "        freq_hz = float(freqs[peak_idx])",
+    "    else:",
+    "        freq_hz = 0.0",
+    "    ",
+    "    # Compute Strouhal number",
+    "    strouhal = freq_hz * float(diameter) / float(u_inf)",
+    "    ",
+    "    return {",
+    "        'cd_mean': cd_mean,",
+    "        'cl_rms': cl_rms,",
+    "        'frequency_hz': freq_hz,",
+    "        'strouhal': strouhal",
+    "    }"
+  ]
+}

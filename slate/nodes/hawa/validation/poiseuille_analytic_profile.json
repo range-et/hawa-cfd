@@ -1,0 +1,111 @@
+{
+  "slate": 3,
+  "name": "poiseuille_analytic_profile",
+  "intent": "Evaluate exact 2D laminar Poiseuille parabolic velocity profile u(y) = (force_x / (2 * viscosity)) * y * (height - y).",
+  "contract": "Validate height > 0, viscosity > 0, and force_x are finite int/float (not bool, else ValueError('height and viscosity must be positive finite numbers; force_x must be finite')). Convert y_arr = np.asarray(y, dtype=np.float64); require np.isfinite(y_arr).all() and np.all((y_arr >= 0.0) & (y_arr <= float(height))) else ValueError('y coordinates must lie in [0, height]'). Return (float(force_x) / (2.0 * float(viscosity))) * y_arr * (float(height) - y_arr).",
+  "cases": [
+    {
+      "id": "bad_height",
+      "inputs": [
+        [
+          0.5
+        ],
+        0,
+        1,
+        0.1
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "bad_y",
+      "inputs": [
+        [
+          -0.1
+        ],
+        1,
+        1,
+        0.1
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "parabola_peak",
+      "code": "u = poiseuille_analytic_profile([0.0, 0.5, 1.0], 1.0, 0.8, 0.2)\nassert u[0] == 0.0 and abs(u[1] - 0.5) < 1e-12 and u[2] == 0.0"
+    }
+  ],
+  "check": [
+    "import pytest",
+    "",
+    "def test_poiseuille_analytic_profile():",
+    "    # Case \"bad_height\": height=0",
+    "    with pytest.raises(ValueError, match=\"height and viscosity must be positive finite numbers; force_x must be finite\"):",
+    "        poiseuille_analytic_profile([0.5], 0, 1, 0.1)",
+    "    ",
+    "    # Case \"bad_y\": y=-0.1 outside [0, height]",
+    "    with pytest.raises(ValueError, match=\"y coordinates must lie in \\\\[0, height\\\\]\"):",
+    "        poiseuille_analytic_profile([-0.1], 1, 1, 0.1)",
+    "    ",
+    "    # Case \"parabola_peak\": test parabolic profile",
+    "    u = poiseuille_analytic_profile([0.0, 0.5, 1.0], 1.0, 0.8, 0.2)",
+    "    assert u[0] == 0.0",
+    "    assert abs(u[1] - 0.5) < 1e-12",
+    "    assert u[2] == 0.0",
+    "    ",
+    "    # Additional sanity checks",
+    "    # Verify finite values",
+    "    u_finite = poiseuille_analytic_profile([0.0, 0.25, 0.5, 0.75, 1.0], 1.0, 2.0, 1.0)",
+    "    assert np.all(np.isfinite(u_finite))",
+    "    ",
+    "    # Verify symmetry",
+    "    u_sym = poiseuille_analytic_profile([0.2, 0.8], 1.0, 1.0, 1.0)",
+    "    assert np.allclose(u_sym[0], u_sym[1])"
+  ],
+  "verification": {
+    "nodeId": "hawa/validation/poiseuille_analytic_profile",
+    "state": "passed",
+    "timestamp": 1797164781696,
+    "sourceHash": "sha256:8618835f15a58be1859be5a98ed372b2214b463c96db5eab9dc81b45284ded86",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "code": [
+    "def poiseuille_analytic_profile(y: Any, height: Any, force_x: Any, viscosity: Any) -> np.ndarray:",
+    "    # Validate height",
+    "    if not isinstance(height, (int, float)) or isinstance(height, bool) or not math.isfinite(height) or height <= 0:",
+    "        raise ValueError('height and viscosity must be positive finite numbers; force_x must be finite')",
+    "    ",
+    "    # Validate viscosity",
+    "    if not isinstance(viscosity, (int, float)) or isinstance(viscosity, bool) or not math.isfinite(viscosity) or viscosity <= 0:",
+    "        raise ValueError('height and viscosity must be positive finite numbers; force_x must be finite')",
+    "    ",
+    "    # Validate force_x",
+    "    if not isinstance(force_x, (int, float)) or isinstance(force_x, bool) or not math.isfinite(force_x):",
+    "        raise ValueError('height and viscosity must be positive finite numbers; force_x must be finite')",
+    "    ",
+    "    # Convert y to numpy array",
+    "    y_arr = np.asarray(y, dtype=np.float64)",
+    "    ",
+    "    # Validate y array",
+    "    if not np.isfinite(y_arr).all():",
+    "        raise ValueError('y coordinates must lie in [0, height]')",
+    "    ",
+    "    if not np.all((y_arr >= 0.0) & (y_arr <= float(height))):",
+    "        raise ValueError('y coordinates must lie in [0, height]')",
+    "    ",
+    "    # Compute parabolic profile",
+    "    return (float(force_x) / (2.0 * float(viscosity))) * y_arr * (float(height) - y_arr)"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "slate": 3,
+  "name": "evaluate_validation_gate",
+  "intent": "Evaluate individual quantitative validation metrics against declared min/max tolerances with fail-closed finite checks.",
+  "contract": "Require isinstance(metrics, dict) and isinstance(limits, dict) and len(limits) > 0 else ValueError('metrics and nonempty limits dicts are required'). For each sorted key, bound in limits.items(): require isinstance(bound, dict) and set(bound).issubset({'min', 'max'}) and len(bound) > 0 else ValueError('Each limit requires min and/or max'). Check val = metrics.get(key): if key not in metrics or isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val): mark failed ('missing or non-finite'). Else check min (if 'min' in bound: val >= bound['min']) and max (if 'max' in bound: val <= bound['max']). Collect checks list of {'metric': key, 'value': val, 'bound': bound, 'passed': ok} and failures list of failed metric names. Return {'passed': len(failures) == 0, 'checks': checks, 'failures': failures}.",
+  "cases": [
+    {
+      "id": "empty_limits",
+      "inputs": [
+        {
+          "a": 1
+        },
+        {}
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "pass_and_fail",
+      "code": "r1 = evaluate_validation_gate({'u_l2': 0.01, 'cd': 1.35}, {'u_l2': {'max': 0.02}, 'cd': {'min': 1.2, 'max': 1.5}})\nr2 = evaluate_validation_gate({'u_l2': 0.05}, {'u_l2': {'max': 0.02}})\nassert r1['passed'] is True and len(r1['failures']) == 0 and r2['passed'] is False and r2['failures'] == ['u_l2']"
+    }
+  ],
+  "check": [
+    "def test_evaluate_validation_gate():",
+    "    # Case \"empty_limits\"",
+    "    try:",
+    "        evaluate_validation_gate({\"a\": 1}, {})",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as e:",
+    "        assert str(e) == 'metrics and nonempty limits dicts are required'",
+    "    ",
+    "    # Case \"pass_and_fail\"",
+    "    r1 = evaluate_validation_gate({'u_l2': 0.01, 'cd': 1.35}, {'u_l2': {'max': 0.02}, 'cd': {'min': 1.2, 'max': 1.5}})",
+    "    r2 = evaluate_validation_gate({'u_l2': 0.05}, {'u_l2': {'max': 0.02}})",
+    "    ",
+    "    assert r1['passed'] is True",
+    "    assert len(r1['failures']) == 0",
+    "    assert r2['passed'] is False",
+    "    assert r2['failures'] == ['u_l2']",
+    "    ",
+    "    # Additional checks for structure",
+    "    assert 'checks' in r1",
+    "    assert isinstance(r1['checks'], list)",
+    "    assert len(r1['checks']) == 2",
+    "    ",
+    "    # Verify check order is sorted by key",
+    "    assert r1['checks'][0]['metric'] == 'cd'",
+    "    assert r1['checks'][1]['metric'] == 'u_l2'",
+    "    ",
+    "    # Verify passed checks have correct values",
+    "    for check in r1['checks']:",
+    "        assert check['passed'] is True",
+    "        assert 'value' in check",
+    "        assert 'bound' in check",
+    "        assert 'metric' in check",
+    "    ",
+    "    # Verify failed check structure",
+    "    assert r2['checks'][0]['passed'] is False",
+    "    assert r2['checks'][0]['value'] == pytest.approx(0.05)",
+    "    assert r2['checks'][0]['bound'] == {'max': 0.02}"
+  ],
+  "verification": {
+    "nodeId": "hawa/validation/evaluate_validation_gate",
+    "state": "passed",
+    "timestamp": 1797164760457,
+    "sourceHash": "sha256:96db8f0656b77cc5010f906209c0b6fadf58ebf8ffd75f9aeb374e36b990e0f5",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "from typing import Dict",
+    "from typing import List"
+  ],
+  "code": [
+    "def evaluate_validation_gate(metrics: Any, limits: Any) -> Dict[str, Any]:",
+    "    if not isinstance(metrics, dict) or not isinstance(limits, dict) or len(limits) == 0:",
+    "        raise ValueError('metrics and nonempty limits dicts are required')",
+    "    ",
+    "    checks: List[Dict[str, Any]] = []",
+    "    failures: List[str] = []",
+    "    ",
+    "    for key in sorted(limits.keys()):",
+    "        bound = limits[key]",
+    "        if not isinstance(bound, dict) or not set(bound).issubset({'min', 'max'}) or len(bound) == 0:",
+    "            raise ValueError('Each limit requires min and/or max')",
+    "        ",
+    "        val = metrics.get(key)",
+    "        if key not in metrics or isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):",
+    "            checks.append({'metric': key, 'value': val, 'bound': bound, 'passed': False})",
+    "            failures.append(key)",
+    "            continue",
+    "        ",
+    "        ok = True",
+    "        if 'min' in bound and val < bound['min']:",
+    "            ok = False",
+    "        if 'max' in bound and val > bound['max']:",
+    "            ok = False",
+    "        ",
+    "        checks.append({'metric': key, 'value': val, 'bound': bound, 'passed': ok})",
+    "        if not ok:",
+    "            failures.append(key)",
+    "    ",
+    "    return {'passed': len(failures) == 0, 'checks': checks, 'failures': failures}"
+  ]
+}
