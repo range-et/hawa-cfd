@@ -47,6 +47,13 @@ static class MonadAndPolicyContracts
 
             var manual = SolverPolicy.Resolve(0.1, 1.0, 0.01, hasSolid: false, requestedCollision: "trt");
             assert(manual.Collision == "trt" && !manual.AutoSelected && manual.Reason.Contains("Manual override"), "Manual override wrong");
+            assert(SolverPolicy.BootstrapRecoveryHint("Hawa dependency setup failed").Contains("Python 3.9"), "Bootstrap recovery hint missing");
+            assert(SolverPolicy.BootstrapRecoveryHint("Other error") == "" && SolverPolicy.BootstrapRecoveryHint(null) == "", "Unexpected bootstrap hint");
+
+            var coarse = JsonNode.Parse("""{"shape":[12,12,12],"dx":0.2,"spacing":0.2,"origin":[0,0,0]}""")!.AsObject();
+            var fine = JsonNode.Parse("""{"shape":[9,9,9],"dx":0.1,"spacing":0.1,"origin":[0.4,0.4,0.4],"refinement_lower":[2,2,2],"refinement_upper":[6,6,6]}""")!.AsObject();
+            var summary = RefinementAdmission.Summarize(coarse, fine);
+            assert(summary.Contains("9x9x9") && summary.Contains("729"), "Refinement summary wrong");
 
             foreach (var bad in new Action[]
             {
@@ -75,7 +82,7 @@ static class MonadAndPolicyContracts
                 CaseHub.UseBlockPreset(id);
                 using var panel = new HawaPanel(id);
                 var controls = Walk(panel).ToArray();
-                assert(panel.BackgroundColor.R == MonadTheme.Light.Background.R, "Panel background does not use Monad Light");
+                assert(panel.BackgroundColor.R == MonadTheme.Dark.Background.R, "Panel background does not use Monad Dark");
 
                 var fluid = controls.OfType<DropDown>().Single(d => d.DataStore.Contains("air") && d.DataStore.Contains("water"));
                 fluid.SelectedValue = "water";

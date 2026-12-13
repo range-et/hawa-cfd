@@ -51,7 +51,7 @@ public sealed partial class HawaPanel : Panel
         Text = "Annotations and legend"
     };
     private readonly Label state = Text(), solverSummary = Text(), link = Text(), error = Text(), geometry = Text(), grid = Text(), captured = Text();
-    private readonly MonadPalette theme = MonadTheme.Light;
+    private readonly MonadPalette theme = MonadTheme.Dark;
     private static Color ToColor(MonadRgb rgb) => Color.FromArgb(rgb.R, rgb.G, rgb.B);
     private readonly ProgressBar progress = new()
     {
@@ -162,19 +162,13 @@ public sealed partial class HawaPanel : Panel
             }
         }));
         var setup = Layout();
-        setup.AddSeparateRow(Text("1 / Geometry and domain · global +X flow"));
+        setup.AddSeparateRow(Text("1 / Geometry · global +X flow"));
         setup.AddSeparateRow(Action("Fit domain", "domain", "Refit domain padding around bodies already assigned with Select bodies.", () =>
         {
             NativeGeometry.FitDomain(document);
         }));
         setup.AddSeparateRow(geometry);
         setup.AddSeparateRow(curvedWalls);
-        setup.AddSeparateRow(Text("Solid Brep meshing adapts to cell size and body extent. Existing meshes keep their supplied surface shape. Curves must first form a closed solid."));
-        for (int i = 0; i < 3; i++)
-        {
-            setup.AddSeparateRow(new Label { Text = "Origin " + "XYZ"[i] + " (m)" }, origin[i]);
-            setup.AddSeparateRow(new Label { Text = "Length " + "XYZ"[i] + " (m)" }, size[i]);
-        }
 
         setup.AddSeparateRow(Text("2 / Fluid and solver defaults"));
         fluidPreset.SelectedIndexChanged += (_, _) =>
@@ -202,6 +196,11 @@ public sealed partial class HawaPanel : Panel
         setup.AddSeparateRow(solverSummary);
 
         var advanced = Layout();
+        for (int i = 0; i < 3; i++)
+        {
+            advanced.AddSeparateRow(new Label { Text = "Origin " + "XYZ"[i] + " (m)" }, origin[i]);
+            advanced.AddSeparateRow(new Label { Text = "Length " + "XYZ"[i] + " (m)" }, size[i]);
+        }
         advanced.AddSeparateRow(new Label { Text = "Kinematic viscosity (m²/s)" }, viscosity);
         advanced.AddSeparateRow(new Label { Text = "Density (kg/m³)" }, density);
         advanced.AddSeparateRow(new Label { Text = "Lattice Mach" }, mach);
@@ -220,7 +219,7 @@ public sealed partial class HawaPanel : Panel
         advanced.AddSeparateRow(Text("Native cases use an X− inlet and X+ outlet. Pair periodic side faces."));
         setup.AddSeparateRow(new Expander
         {
-            Header = new Label { Text = "Advanced solver and boundaries", TextColor = ToColor(theme.SecondaryText) },
+            Header = new Label { Text = "Advanced domain, solver and boundaries", TextColor = ToColor(theme.SecondaryText) },
             Expanded = false,
             Content = advanced
         });
@@ -535,7 +534,9 @@ public sealed partial class HawaPanel : Panel
             var visibility = c.View;
             showPreview.Enabled = !visibility["domain"]!.GetValue<bool>() || !visibility["body"]!.GetValue<bool>() || !visibility["field"]!.GetValue<bool>() || !(visibility["annotations"]?.GetValue<bool>() ?? true);
             hidePreview.Enabled = visibility["domain"]!.GetValue<bool>() || visibility["body"]!.GetValue<bool>() || visibility["field"]!.GetValue<bool>() || (visibility["annotations"]?.GetValue<bool>() ?? true);
-            error.Text = c.Error + (c.GeometryError.Length > 0 ? "\n" + c.GeometryError : "") + (c.ViewError.Length > 0 ? "\nField: " + c.ViewError + ". Use Refresh field." : "") + (CaseHub.PendingCleanupCount > 0 ? "\nCleanup pending; Hawa will retry." : "") + (viewDraftError.Length > 0 ? "\n" + viewDraftError : "");
+            var combinedError = c.Error + (c.GeometryError.Length > 0 ? "\n" + c.GeometryError : "") + (c.ViewError.Length > 0 ? "\nField: " + c.ViewError + ". Use Refresh field." : "") + (CaseHub.PendingCleanupCount > 0 ? "\nCleanup pending; Hawa will retry." : "") + (viewDraftError.Length > 0 ? "\n" + viewDraftError : "");
+            var recovery = SolverPolicy.BootstrapRecoveryHint(combinedError);
+            error.Text = recovery.Length > 0 ? combinedError + "\n" + recovery : combinedError;
         }
         finally
         {

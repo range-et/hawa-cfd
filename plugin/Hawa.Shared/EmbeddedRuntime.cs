@@ -40,7 +40,7 @@ public static class EmbeddedRuntime
                 var directory = Convert.ToBase64String(Encoding.UTF8.GetBytes(Root));
                 var code = File.ReadAllText(bootstrap).Replace("# hawa-bootstrap-root", $"import base64\nHAWA_PACKAGE_DIR = base64.b64decode('{directory}').decode()");
                 var ok = (bool)execute!.Invoke(script, new object[] { code })!;
-                if (!ok) throw new InvalidOperationException("Hawa dependency setup failed. See Rhino script output; a restart may be required after dependency changes.");
+                if (!ok) throw new InvalidOperationException("Hawa dependency setup failed. " + SolverPolicy.BootstrapRecoveryHint("dependency"));
                 initialized = true;
             }
             var folder = Path.Combine(Path.GetTempPath(), "hawa", Guid.NewGuid().ToString("N"));

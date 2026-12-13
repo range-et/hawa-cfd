@@ -97,4 +97,17 @@ public static class SolverPolicy
 
         return new(chosen, effMach, reCell, tauEst, req == "auto", hasSolid, reason);
     }
+
+    /// <summary>
+    /// Plain ASD-STE100 recovery hint for embedded Python dependency errors (#16).
+    /// </summary>
+    public static string BootstrapRecoveryHint(string? errorMessage)
+    {
+        if (string.IsNullOrWhiteSpace(errorMessage))
+            return "";
+        string lower = errorMessage.ToLowerInvariant();
+        if (lower.Contains("dependency") || lower.Contains("embedded python") || lower.Contains("torch") || lower.Contains("module"))
+            return "Recovery: open Rhino ScriptEditor, verify Python 3.9 packages, then restart Rhino.";
+        return "";
+    }
 }
