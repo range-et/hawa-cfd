@@ -1,0 +1,58 @@
+{
+  "slate": 3,
+  "name": "mesh_to_tensors",
+  "language": "python",
+  "intent": "Convert a mesh file or geometry dict into solver-ready solid voxel indices, dense solid_mask tensor, and optional Bouzidi wall_links.",
+  "contract": "Loads mesh if source is str/Path, validates domain via _domain, voxelizes via voxelize_mesh, builds boolean solid_mask of shape tuple(shape), optionally computes wall_links via wall_links_for_mesh, and returns dict.",
+  "context": [
+    "hawa/mesh_io/load_mesh",
+    "hawa/mesh_links/wall_links_for_mesh",
+    "hawa/mesh_voxel/_domain",
+    "hawa/mesh_voxel/voxelize_mesh"
+  ],
+  "cases": [],
+  "check": [],
+  "describedBy": "human",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from typing import Any, Dict",
+    "import numpy as np",
+    "from hawa.mesh_links import wall_links_for_mesh",
+    "from hawa.mesh_voxel import _domain, voxelize_mesh"
+  ],
+  "uses": [
+    "hawa/mesh_io/load_mesh",
+    "hawa/mesh_links/wall_links_for_mesh",
+    "hawa/mesh_voxel/_domain",
+    "hawa/mesh_voxel/voxelize_mesh"
+  ],
+  "code": [
+    "def mesh_to_tensors(",
+    "    source: Any,",
+    "    domain: Any,",
+    "    curved_walls: bool = False,",
+    "    checkpoint: Any = None,",
+    ") -> Dict[str, Any]:",
+    "    geometry = load_mesh(source) if isinstance(source, (str, Path)) else source",
+    "    shape, dx, origin = _domain(domain)",
+    "    solid = voxelize_mesh(geometry, domain, checkpoint=checkpoint)",
+    "    mask = np.zeros(tuple(shape), dtype=bool)",
+    "    mask.ravel()[solid] = True",
+    "    wall_links = (",
+    "        wall_links_for_mesh(geometry, domain, solid=solid, checkpoint=checkpoint)",
+    "        if curved_walls",
+    "        else None",
+    "    )",
+    "    return {",
+    "        'shape': list(shape),",
+    "        'dx': float(dx),",
+    "        'origin_world_m': origin.tolist(),",
+    "        'solid': solid,",
+    "        'solid_mask': mask,",
+    "        'wall_links': wall_links,",
+    "    }"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "intent": "Mesh I/O size and triangle/vertex bounds aligned with mesh_voxel validation.",
+  "contract": "Expose MAX_MESH_BYTES, MAX_VERTICES, MAX_TRIANGLES.",
+  "context": [],
+  "cases": [],
+  "check": [],
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [],
+  "code": [
+    "MAX_MESH_BYTES = 64 * 1024 * 1024",
+    "MAX_VERTICES = 26000",
+    "MAX_TRIANGLES = 52000"
+  ]
+}
