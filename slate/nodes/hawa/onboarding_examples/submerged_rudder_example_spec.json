@@ -1,0 +1,97 @@
+{
+  "slate": 3,
+  "name": "submerged_rudder_example_spec",
+  "intent": "Build a reproducible submerged small-boat rudder/fin onboarding WindFlow case spec in water with honest demo limits.",
+  "contract": "Validate dx_m > 0 and speed_m_s > 0 are finite int/float (not bool) else ValueError('dx_m and speed_m_s must be positive finite numbers'). Compute domain size [2.0, 1.0, 0.8] m -> shape = [max(8, int(round(s / float(dx_m))) + 1) for s in (2.0, 1.0, 0.8)]. Return {'name': 'submerged-rudder-onboarding', 'shape': shape, 'dx': float(dx_m), 'origin_world_m': [-0.5, -0.5, -0.4], 'speed': float(speed_m_s), 'viscosity': 0.005, 'density': 998.0, 'mach': 0.05, 'collision': 'regularized', 'boundaries': ['inlet', 'outlet', 'slip', 'slip', 'slip', 'slip'], 'vector_slice': {'axis': 2, 'index': shape[2] // 2, 'stride': 2, 'projection': 'in-plane'}, 'limits': 'Fully submerged single-phase water fin demo at synthetic viscosity; no free surface, waves, or cavitation.'}.",
+  "cases": [
+    {
+      "id": "bad_speed",
+      "inputs": [
+        0.05,
+        -1
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "default_spec",
+      "code": "s = submerged_rudder_example_spec()\nassert s['name'] == 'submerged-rudder-onboarding' and s['shape'] == [41, 21, 17] and s['density'] == 998.0 and s['vector_slice']['axis'] == 2"
+    }
+  ],
+  "check": [
+    "def test_submerged_rudder_example_spec():",
+    "    # Test default_spec",
+    "    s = submerged_rudder_example_spec()",
+    "    assert s['name'] == 'submerged-rudder-onboarding'",
+    "    assert s['shape'] == [41, 21, 17]",
+    "    assert s['density'] == 998.0",
+    "    assert s['vector_slice']['axis'] == 2",
+    "    ",
+    "    # Test bad_speed case",
+    "    import pytest",
+    "    with pytest.raises(ValueError, match='dx_m and speed_m_s must be positive finite numbers'):",
+    "        submerged_rudder_example_spec(dx_m=0.05, speed_m_s=-1)",
+    "    ",
+    "    # Additional validation tests",
+    "    with pytest.raises(ValueError, match='dx_m and speed_m_s must be positive finite numbers'):",
+    "        submerged_rudder_example_spec(dx_m=0, speed_m_s=2.0)",
+    "    ",
+    "    with pytest.raises(ValueError, match='dx_m and speed_m_s must be positive finite numbers'):",
+    "        submerged_rudder_example_spec(dx_m=True, speed_m_s=2.0)",
+    "    ",
+    "    # Test with explicit parameters",
+    "    s2 = submerged_rudder_example_spec(dx_m=0.1, speed_m_s=1.5)",
+    "    assert s2['dx'] == pytest.approx(0.1)",
+    "    assert s2['speed'] == pytest.approx(1.5)",
+    "    assert s2['shape'] == [21, 11, 9]"
+  ],
+  "verification": {
+    "nodeId": "hawa/onboarding_examples/submerged_rudder_example_spec",
+    "state": "passed",
+    "timestamp": 1797165508739,
+    "sourceHash": "sha256:03d8a014a6add53da5922fe23ac92bff50e33d0e3f8b1a88d722f5eb26b58071",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "from typing import Dict"
+  ],
+  "code": [
+    "def submerged_rudder_example_spec(dx_m: Any = 0.05, speed_m_s: Any = 2.0) -> Dict[str, Any]:",
+    "    # Validate inputs",
+    "    for name, val in [('dx_m', dx_m), ('speed_m_s', speed_m_s)]:",
+    "        if isinstance(val, bool) or not isinstance(val, (int, float)) or val <= 0 or not math.isfinite(val):",
+    "            raise ValueError('dx_m and speed_m_s must be positive finite numbers')",
+    "    ",
+    "    # Compute shape",
+    "    shape = [max(8, int(round(s / float(dx_m))) + 1) for s in (2.0, 1.0, 0.8)]",
+    "    ",
+    "    return {",
+    "        'name': 'submerged-rudder-onboarding',",
+    "        'shape': shape,",
+    "        'dx': float(dx_m),",
+    "        'origin_world_m': [-0.5, -0.5, -0.4],",
+    "        'speed': float(speed_m_s),",
+    "        'viscosity': 0.005,",
+    "        'density': 998.0,",
+    "        'mach': 0.05,",
+    "        'collision': 'regularized',",
+    "        'boundaries': ['inlet', 'outlet', 'slip', 'slip', 'slip', 'slip'],",
+    "        'vector_slice': {",
+    "            'axis': 2,",
+    "            'index': shape[2] // 2,",
+    "            'stride': 2,",
+    "            'projection': 'in-plane'",
+    "        },",
+    "        'limits': 'Fully submerged single-phase water fin demo at synthetic viscosity; no free surface, waves, or cavitation.'",
+    "    }"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "slate": 3,
+  "name": "normalize_fixed_legend",
+  "intent": "Normalize scalar overlay values against a fixed [vmin, vmax] legend range, preserving NaN for masked cells.",
+  "contract": "Validate vmin and vmax are finite int/float (not bool) and vmax > vmin else ValueError('Fixed legend requires finite vmax > vmin'). Convert arr = np.asarray(values, dtype=np.float64). Compute norm = (arr - float(vmin)) / (float(vmax) - float(vmin)). Clip finite entries to [0.0, 1.0] while keeping NaN entries as NaN via np.where(np.isfinite(arr), np.clip(norm, 0.0, 1.0), np.nan). Return float64 array.",
+  "cases": [
+    {
+      "id": "bad_range",
+      "inputs": [
+        [
+          0.5
+        ],
+        2,
+        1
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "clip_and_norm",
+      "code": "n = normalize_fixed_legend([-1.0, 0.5, 2.0], 0.0, 1.0)\nassert n[0] == 0.0 and abs(n[1] - 0.5) < 1e-12 and n[2] == 1.0"
+    }
+  ],
+  "check": [
+    "def test_normalize_fixed_legend():",
+    "    # Case \"bad_range\": inputs=[[0.5],2,1] error=\"ValueError\"",
+    "    try:",
+    "        normalize_fixed_legend([0.5], 2, 1)",
+    "        assert False, \"Expected ValueError for vmin >= vmax\"",
+    "    except ValueError as e:",
+    "        assert str(e) == \"Fixed legend requires finite vmax > vmin\"",
+    "    ",
+    "    # Case \"clip_and_norm\"",
+    "    n = normalize_fixed_legend([-1.0, 0.5, 2.0], 0.0, 1.0)",
+    "    assert n[0] == 0.0",
+    "    assert abs(n[1] - 0.5) < 1e-12",
+    "    assert n[2] == 1.0",
+    "    ",
+    "    # Additional test: NaN preservation",
+    "    arr_with_nan = np.array([0.25, np.nan, 0.75])",
+    "    result = normalize_fixed_legend(arr_with_nan, 0.0, 1.0)",
+    "    assert result[0] == 0.25",
+    "    assert np.isnan(result[1])",
+    "    assert result[2] == 0.75",
+    "    ",
+    "    # Test clipping beyond range",
+    "    result = normalize_fixed_legend([-0.5, 1.5], 0.0, 1.0)",
+    "    assert result[0] == 0.0",
+    "    assert result[1] == 1.0",
+    "    ",
+    "    # Test invalid inputs",
+    "    try:",
+    "        normalize_fixed_legend([0.5], True, 1.0)",
+    "        assert False, \"Expected ValueError for bool vmin\"",
+    "    except ValueError:",
+    "        pass",
+    "    ",
+    "    try:",
+    "        normalize_fixed_legend([0.5], 0.0, float('inf'))",
+    "        assert False, \"Expected ValueError for infinite vmax\"",
+    "    except ValueError:",
+    "        pass"
+  ],
+  "verification": {
+    "nodeId": "hawa/vector_slices/normalize_fixed_legend",
+    "state": "passed",
+    "timestamp": 1797165337476,
+    "sourceHash": "sha256:91eff385c3b1e1beb5a600f2266b9183a8f8911671e6a42d73f05e42719ec99f",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "code": [
+    "def normalize_fixed_legend(values: Any, vmin: Any, vmax: Any) -> np.ndarray:",
+    "    # Validate vmin and vmax are finite int/float (not bool)",
+    "    for bound, name in [(vmin, \"vmin\"), (vmax, \"vmax\")]:",
+    "        if isinstance(bound, bool) or not isinstance(bound, (int, float)):",
+    "            raise ValueError(\"Fixed legend requires finite vmax > vmin\")",
+    "        if not math.isfinite(bound):",
+    "            raise ValueError(\"Fixed legend requires finite vmax > vmin\")",
+    "    ",
+    "    # Validate vmax > vmin",
+    "    if not (vmax > vmin):",
+    "        raise ValueError(\"Fixed legend requires finite vmax > vmin\")",
+    "    ",
+    "    # Convert to float64 array",
+    "    arr = np.asarray(values, dtype=np.float64)",
+    "    ",
+    "    # Compute normalized values",
+    "    norm = (arr - float(vmin)) / (float(vmax) - float(vmin))",
+    "    ",
+    "    # Clip finite entries to [0.0, 1.0], preserve NaN",
+    "    result = np.where(np.isfinite(arr), np.clip(norm, 0.0, 1.0), np.nan)",
+    "    ",
+    "    return result"
+  ]
+}

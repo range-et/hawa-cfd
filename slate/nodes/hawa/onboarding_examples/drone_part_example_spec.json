@@ -1,0 +1,96 @@
+{
+  "slate": 3,
+  "name": "drone_part_example_spec",
+  "intent": "Build a reproducible stationary drone-part onboarding WindFlow case spec with honest demo limits and vector-slice preset.",
+  "contract": "Validate dx_m > 0 and speed_m_s > 0 are finite int/float (not bool) else ValueError('dx_m and speed_m_s must be positive finite numbers'). Compute domain size [0.8, 0.4, 0.4] m -> shape = [max(8, int(round(s / float(dx_m))) + 1) for s in (0.8, 0.4, 0.4)]. Return {'name': 'drone-arm-onboarding', 'shape': shape, 'dx': float(dx_m), 'origin_world_m': [-0.2, -0.2, -0.2], 'speed': float(speed_m_s), 'viscosity': 0.01, 'density': 1.225, 'mach': 0.05, 'collision': 'regularized', 'boundaries': ['inlet', 'outlet', 'slip', 'slip', 'slip', 'slip'], 'vector_slice': {'axis': 1, 'index': shape[1] // 2, 'stride': 2, 'projection': 'in-plane'}, 'limits': 'Stationary single-part airframe demo at synthetic eddy viscosity; no spinning rotors or validated thrust prediction.'}.",
+  "cases": [
+    {
+      "id": "bad_dx",
+      "inputs": [
+        0,
+        8
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "default_spec",
+      "code": "s = drone_part_example_spec()\nassert s['name'] == 'drone-arm-onboarding' and s['shape'] == [41, 21, 21] and s['density'] == 1.225 and s['vector_slice']['axis'] == 1"
+    }
+  ],
+  "check": [
+    "import pytest",
+    "",
+    "def test_drone_part_example_spec():",
+    "    # Test default_spec",
+    "    s = drone_part_example_spec()",
+    "    assert s['name'] == 'drone-arm-onboarding'",
+    "    assert s['shape'] == [41, 21, 21]",
+    "    assert s['density'] == pytest.approx(1.225)",
+    "    assert s['vector_slice']['axis'] == 1",
+    "    ",
+    "    # Test bad_dx cases",
+    "    with pytest.raises(ValueError, match='dx_m and speed_m_s must be positive finite numbers'):",
+    "        drone_part_example_spec(dx_m=0)",
+    "    ",
+    "    with pytest.raises(ValueError, match='dx_m and speed_m_s must be positive finite numbers'):",
+    "        drone_part_example_spec(dx_m=-1.0)",
+    "    ",
+    "    with pytest.raises(ValueError, match='dx_m and speed_m_s must be positive finite numbers'):",
+    "        drone_part_example_spec(dx_m=True)",
+    "    ",
+    "    # Test speed_m_s validation",
+    "    with pytest.raises(ValueError, match='dx_m and speed_m_s must be positive finite numbers'):",
+    "        drone_part_example_spec(speed_m_s=0)",
+    "    ",
+    "    with pytest.raises(ValueError, match='dx_m and speed_m_s must be positive finite numbers'):",
+    "        drone_part_example_spec(speed_m_s=float('inf'))"
+  ],
+  "verification": {
+    "nodeId": "hawa/onboarding_examples/drone_part_example_spec",
+    "state": "passed",
+    "timestamp": 1797165508936,
+    "sourceHash": "sha256:d8e53fe86090d4df6a98272c1838cd55c79018313528889506c126f865f7d6f2",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "from typing import Dict"
+  ],
+  "code": [
+    "def drone_part_example_spec(dx_m: Any = 0.02, speed_m_s: Any = 8.0) -> Dict[str, Any]:",
+    "    # Validate inputs",
+    "    for name, val in [('dx_m', dx_m), ('speed_m_s', speed_m_s)]:",
+    "        if isinstance(val, bool) or not isinstance(val, (int, float)):",
+    "            raise ValueError('dx_m and speed_m_s must be positive finite numbers')",
+    "        if not (val > 0 and math.isfinite(val)):",
+    "            raise ValueError('dx_m and speed_m_s must be positive finite numbers')",
+    "    ",
+    "    # Compute shape",
+    "    dims = [0.8, 0.4, 0.4]",
+    "    shape = [max(8, int(round(s / float(dx_m))) + 1) for s in dims]",
+    "    ",
+    "    return {",
+    "        'name': 'drone-arm-onboarding',",
+    "        'shape': shape,",
+    "        'dx': float(dx_m),",
+    "        'origin_world_m': [-0.2, -0.2, -0.2],",
+    "        'speed': float(speed_m_s),",
+    "        'viscosity': 0.01,",
+    "        'density': 1.225,",
+    "        'mach': 0.05,",
+    "        'collision': 'regularized',",
+    "        'boundaries': ['inlet', 'outlet', 'slip', 'slip', 'slip', 'slip'],",
+    "        'vector_slice': {'axis': 1, 'index': shape[1] // 2, 'stride': 2, 'projection': 'in-plane'},",
+    "        'limits': 'Stationary single-part airframe demo at synthetic eddy viscosity; no spinning rotors or validated thrust prediction.'",
+    "    }"
+  ]
+}
