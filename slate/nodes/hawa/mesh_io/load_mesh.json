@@ -1,0 +1,34 @@
+{
+  "slate": 3,
+  "name": "load_mesh",
+  "language": "python",
+  "intent": "Load a supported triangulated mesh file (.stl or .obj) into {'vertices_m', 'triangles'}.",
+  "contract": "Dispatches by lowercase suffix (.stl -> load_stl, .obj -> load_obj); rejects unsupported extensions.",
+  "context": [
+    "hawa/mesh_io/load_stl",
+    "hawa/mesh_io/load_obj"
+  ],
+  "cases": [],
+  "check": [],
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "from pathlib import Path",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/mesh_io/load_stl",
+    "hawa/mesh_io/load_obj"
+  ],
+  "code": [
+    "def load_mesh(path: Any) -> Dict[str, Any]:",
+    "    suffix = Path(path).suffix.lower()",
+    "    if suffix == '.stl':",
+    "        return load_stl(path)",
+    "    if suffix == '.obj':",
+    "        return load_obj(path)",
+    "    raise ValueError('Unsupported mesh format (expected .stl or .obj): ' + suffix)"
+  ]
+}

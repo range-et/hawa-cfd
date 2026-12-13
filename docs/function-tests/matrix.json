@@ -59,7 +59,7 @@
     "plugin/Hawa.Shared/SliceDisplay.cs": "4bc3476d837d2915b283e694455aeb38bc376624d99910bb3550e6c2f4bcb0d0",
     "plugin/Hawa.Shared/SurfaceMeshing.cs": "637792754e487bbf4980abcd0492d9736f3c7ba1182a6e5781a2ef08d74f3a63",
     "plugin/Hawa.Shared/WallLinks.cs": "5989aa8f160f2be9f64272a5a8021fca6cf5a6ca2ecb684db78f35ac37df01d1",
-    "pyproject.toml": "1c17295039a5e2c8709ad43f69308af524cc04c022a0d9d2d44a7880ae93c60b",
+    "pyproject.toml": "29c94ed3fbd2a45edeef2fb07569cdf1970eb61804ec3b24b2cb2e51e01c101a",
     "scripts/analyze_neutral_stationary.py": "9b1ac533247ed4a19fb737785f4411630efdc790a13669e8b932d7ac607dfbbf",
     "scripts/audit_backport.py": "4cc6db5545b4d799b4a5730705f21db5156b4d6cb70f85618c4211fd6f0a4333",
     "scripts/benchmark_curved_walls.py": "018b520b53def8f665597f04c88dc80f2e11578070ac855fea038b2a402589c8",
@@ -129,6 +129,7 @@
     "src/hawa/boundary_contracts.py": "84d0b92477bd81a332994b1937bf67708379957cc7d4ac190b19b4dc813b93a3",
     "src/hawa/boundary_data.py": "cac6c942d6251cbac23a910b83362d2066177f0d666a55113378402726da26a3",
     "src/hawa/boundary_series.py": "2fd64b00b1a49e6531a25fca7c79df7ad09cfd961a069a4c0e49fc7179c3aedb",
+    "src/hawa/case_cli.py": "94c74bb2ed10b9cf7928cf428bf09d7c35c69220dfec1fceafcaf0cfc0e0ad32",
     "src/hawa/cases.py": "174568f1e541958b8dddcb4a624c11bed0549525b9dba713d093c280a5ec784b",
     "src/hawa/cli.py": "5ed49097cb267fc162cc9ce92310aa16c9cef5abb60856b15bed315cdb90be2f",
     "src/hawa/collision.py": "103325ef6b7333f71a1ad564e3f5d681b8afd1cc7558e9bcbf2563587c9fcac0",
@@ -140,6 +141,7 @@
     "src/hawa/jobs.py": "b0b0fee702c160e273172fab52513a57ad67c5ac4b0429c9f355cb9c27efd8f0",
     "src/hawa/lbm.py": "59e6f12baff1c5921494bdc334450f23dfb7f00f555f30216e2105a2356e01f5",
     "src/hawa/measurements.py": "9586f5653da0feacb9a6360708a192c235e047a2e3ad9b14a039c31d052f34f2",
+    "src/hawa/mesh_io.py": "38c37930fc187a7f3e6d8d4c14c32b3707a06cda9b1c7d44fed0601207267273",
     "src/hawa/mesh_links.py": "bf28679b9440e679eec43cafdcc63151fbc28774549da63315e8bcbbc89d013f",
     "src/hawa/mesh_voxel.py": "33099ebfcdcc1395f37ba5159e8597a2526b205b4fe7e69429ab162da73fbcc6",
     "src/hawa/motion.py": "2a23505ac5e6d533293cb6a922951e89c87d313e8b1c9e27c07bc26ca308f19a",
@@ -223,6 +225,7 @@
     "tests/test_lbm.py": "47308abf2c82d70a0674b41ce48a9c86fff7ef346bea96b5312cacbd818ced4b",
     "tests/test_measurement_pipeline.py": "5772cf1186ab93ab96d87226a7d0b35875179517a746626df93dc30af0a0cab4",
     "tests/test_measurements.py": "148e8b9561bf17bdf744e7b80cd13683bc4264e2af93b63db93ae9e693343857",
+    "tests/test_mesh_io_and_cli.py": "d4f61d9310befb3324be1547b0412bfee2aa30a125b2d8fd965957f2a5ad9fb4",
     "tests/test_mesh_wall_links.py": "c17a344accf1393c8a2472b03b9ac1058fd9dc985b7387b0f8b2e946c08db215",
     "tests/test_motion.py": "7deee3b86f98d598ba63902e0e7b8d0966f04636c29cd3764b3c5413f3ede048",
     "tests/test_mps_memory.py": "5a14243c77d903c8dbdb89c5936cb8effeaf37effd06fa54d90ac58f9a67eb84",
@@ -289,7 +292,7 @@
   "python_exit": 0,
   "environment": {
     "python": "3.9.25",
-    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
   },
   "tests": {
     "collected": [
@@ -1522,6 +1525,11 @@
       "tests/test_measurements.py::test_rejections_keep_an_actionable_diagnostic[probe-body]",
       "tests/test_measurements.py::test_rejections_keep_an_actionable_diagnostic[sampler]",
       "tests/test_measurements.py::test_fixed_interval_roundoff_within_declared_tolerance_is_accepted",
+      "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+      "tests/test_mesh_io_and_cli.py::test_mesh_io_error_and_limit_paths",
+      "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand",
+      "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+      "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
       "tests/test_mesh_wall_links.py::test_d3q19_directions_match_lettuce",
       "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.25-0.5]",
       "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.375-0.75]",
@@ -4575,6 +4583,11 @@
       "tests/test_measurements.py::test_unit_axes_do_not_inherit_numpy_default_tolerances[2e-10]",
       "tests/test_measurements.py::test_warning_and_drift_unusable_and_population_statistics",
       "tests/test_measurements.py::test_window_filters_outside_samples_and_multiple_bodies",
+      "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+      "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+      "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+      "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand",
+      "tests/test_mesh_io_and_cli.py::test_mesh_io_error_and_limit_paths",
       "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.125-0.25]",
       "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.25-0.5]",
       "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.375-0.75]",
@@ -23404,6 +23417,76 @@
         ]
       ],
       "tests/test_measurements.py::test_fixed_interval_roundoff_within_declared_tolerance_is_accepted": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_mesh_io_and_cli.py::test_mesh_io_error_and_limit_paths": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint": [
         [
           "setup",
           "passed"
@@ -78513,6 +78596,7 @@
         "tests/test_jobs.py::test_closing_creation_job_stops_running_solver[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -78749,6 +78833,7 @@
         "tests/test_integration_review.py::test_external_memory_rejected_before_link_allocation",
         "tests/test_integration_review.py::test_imported_wall_filter_survives_repeated_reset",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -79491,6 +79576,7 @@
         "tests/test_integration_review.py::test_external_memory_rejected_before_link_allocation",
         "tests/test_integration_review.py::test_imported_wall_filter_survives_repeated_reset",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -80523,6 +80609,7 @@
         "tests/test_integration_review.py::test_external_memory_rejected_before_link_allocation",
         "tests/test_integration_review.py::test_imported_wall_filter_survives_repeated_reset",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -81767,6 +81854,7 @@
         "tests/test_integration_review.py::test_external_memory_rejected_before_link_allocation",
         "tests/test_integration_review.py::test_imported_wall_filter_survives_repeated_reset",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -82460,6 +82548,7 @@
         "tests/test_lbm.py::test_auto_falls_back_visibly",
         "tests/test_lbm.py::test_chunked_stepping_matches_single_run[cpu]",
         "tests/test_lbm.py::test_vortex_conservation_and_analytic_decay[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -82932,6 +83021,7 @@
         "tests/test_jobs.py::test_closing_creation_job_stops_running_solver[cpu]",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_lbm.py::test_vortex_conservation_and_analytic_decay[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_motion.py::test_moving_recording_pathlines_and_pause_cancel[cpu]",
         "tests/test_motion.py::test_moving_restart_matches_continuous[cpu]",
         "tests/test_mutation_cpu.py::test_refinement_omitted_steps_runs_default_200_coarse_400_fine",
@@ -83317,6 +83407,7 @@
         "tests/test_lbm.py::test_auto_falls_back_visibly",
         "tests/test_lbm.py::test_chunked_stepping_matches_single_run[cpu]",
         "tests/test_lbm.py::test_vortex_conservation_and_analytic_decay[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -83883,6 +83974,7 @@
         "tests/test_lbm.py::test_chunked_stepping_matches_single_run[cpu]",
         "tests/test_lbm.py::test_explicit_device_never_falls_back",
         "tests/test_lbm.py::test_vortex_conservation_and_analytic_decay[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -87400,6 +87492,94 @@
       "status": "covered"
     },
     {
+      "path": "src/hawa/case_cli.py",
+      "language": "Python",
+      "name": "voxelize_command",
+      "signature": "voxelize_command(args: argparse.Namespace) -> int",
+      "kind": "FunctionDef",
+      "line": 26,
+      "end_line": 54,
+      "first_line": 26,
+      "code_name": "voxelize_command",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "374ce533eecb0837e4c1d697323bcf449bb49ea78d72daad818164d6876a6d12",
+      "id": "src/hawa/case_cli.py::voxelize_command",
+      "branches": {
+        "hit": 2,
+        "total": 2
+      },
+      "tests": [
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand"
+      ],
+      "lines": {
+        "hit": 12,
+        "total": 12
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/case_cli.py",
+      "language": "Python",
+      "name": "run_case_command",
+      "signature": "run_case_command(args: argparse.Namespace) -> int",
+      "kind": "FunctionDef",
+      "line": 60,
+      "end_line": 119,
+      "first_line": 60,
+      "code_name": "run_case_command",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "10edc4366dc0b5f98ae29319deab4bdea2af1ba671c4f3081ad2d8f00d56b8a9",
+      "id": "src/hawa/case_cli.py::run_case_command",
+      "branches": {
+        "hit": 12,
+        "total": 12
+      },
+      "tests": [
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh"
+      ],
+      "lines": {
+        "hit": 33,
+        "total": 33
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/case_cli.py",
+      "language": "Python",
+      "name": "main",
+      "signature": "main(argv: Optional[Sequence[str]]=None) -> int",
+      "kind": "FunctionDef",
+      "line": 125,
+      "end_line": 148,
+      "first_line": 125,
+      "code_name": "main",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "432d5936d166d0c4f70c5a70da986cf6b845398ec7e0d836cf02cde996d8e8ad",
+      "id": "src/hawa/case_cli.py::main",
+      "branches": {
+        "hit": 2,
+        "total": 2
+      },
+      "tests": [
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand"
+      ],
+      "lines": {
+        "hit": 20,
+        "total": 20
+      },
+      "status": "covered"
+    },
+    {
       "path": "src/hawa/cases.py",
       "language": "Python",
       "name": "example_size",
@@ -87453,6 +87633,7 @@
         "tests/test_jobs.py::test_closing_creation_job_stops_running_solver[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_orchestration_quality_completion.py::test_parity_cli_runs_real_small_cpu_case_and_publishes_metadata",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
@@ -87594,6 +87775,7 @@
         "tests/test_jobs.py::test_closing_creation_job_stops_running_solver[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_orchestration_quality_completion.py::test_parity_cli_runs_real_small_cpu_case_and_publishes_metadata",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
@@ -99372,6 +99554,10 @@
         "tests/test_measurements.py::test_unit_axes_do_not_inherit_numpy_default_tolerances[2e-10]",
         "tests/test_measurements.py::test_warning_and_drift_unusable_and_population_statistics",
         "tests/test_measurements.py::test_window_filters_outside_samples_and_multiple_bodies",
+        "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.125-0.25]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.25-0.5]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.375-0.75]",
@@ -101286,6 +101472,162 @@
       "status": "covered"
     },
     {
+      "path": "src/hawa/mesh_io.py",
+      "language": "Python",
+      "name": "_dedup_triangles",
+      "signature": "_dedup_triangles(raw_tris: np.ndarray) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 25,
+      "end_line": 47,
+      "first_line": 25,
+      "code_name": "_dedup_triangles",
+      "declaration": false,
+      "visibility": "private",
+      "summary": "",
+      "fingerprint": "5977a5fb0f17585fbd8286bc2e3890ed606182193bcefc658ffc6cf4563a6077",
+      "id": "src/hawa/mesh_io.py::_dedup_triangles",
+      "branches": {
+        "hit": 12,
+        "total": 12
+      },
+      "tests": [
+        "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand",
+        "tests/test_mesh_io_and_cli.py::test_mesh_io_error_and_limit_paths"
+      ],
+      "lines": {
+        "hit": 22,
+        "total": 22
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/mesh_io.py",
+      "language": "Python",
+      "name": "load_stl",
+      "signature": "load_stl(path: Any) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 53,
+      "end_line": 93,
+      "first_line": 53,
+      "code_name": "load_stl",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "81eb09d31008755fa9e75b7c0f660c104fdc0f2e2ea4566cecfc542a8f94e9f4",
+      "id": "src/hawa/mesh_io.py::load_stl",
+      "branches": {
+        "hit": 20,
+        "total": 20
+      },
+      "tests": [
+        "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand",
+        "tests/test_mesh_io_and_cli.py::test_mesh_io_error_and_limit_paths"
+      ],
+      "lines": {
+        "hit": 36,
+        "total": 36
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/mesh_io.py",
+      "language": "Python",
+      "name": "load_obj",
+      "signature": "load_obj(path: Any) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 99,
+      "end_line": 146,
+      "first_line": 99,
+      "code_name": "load_obj",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "eb025e4d612431593b7f6726518248bbd2e651a9e02fec94ad90d5da9608ded9",
+      "id": "src/hawa/mesh_io.py::load_obj",
+      "branches": {
+        "hit": 30,
+        "total": 30
+      },
+      "tests": [
+        "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+        "tests/test_mesh_io_and_cli.py::test_mesh_io_error_and_limit_paths"
+      ],
+      "lines": {
+        "hit": 47,
+        "total": 47
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/mesh_io.py",
+      "language": "Python",
+      "name": "load_mesh",
+      "signature": "load_mesh(path: Any) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 152,
+      "end_line": 158,
+      "first_line": 152,
+      "code_name": "load_mesh",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "8a9ad8a86629c34d5134ff034c0b6cc3642b3e2bac90a2eddcf5b0682f825f75",
+      "id": "src/hawa/mesh_io.py::load_mesh",
+      "branches": {
+        "hit": 4,
+        "total": 4
+      },
+      "tests": [
+        "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand",
+        "tests/test_mesh_io_and_cli.py::test_mesh_io_error_and_limit_paths"
+      ],
+      "lines": {
+        "hit": 6,
+        "total": 6
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/mesh_io.py",
+      "language": "Python",
+      "name": "mesh_to_tensors",
+      "signature": "mesh_to_tensors(source: Any, domain: Any, curved_walls: bool=False, checkpoint: Any=None) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 164,
+      "end_line": 187,
+      "first_line": 164,
+      "code_name": "mesh_to_tensors",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "2ea97547d992701d02ee5a9bcc2308484718fb8018e6c6a2f2a426a83d965e3b",
+      "id": "src/hawa/mesh_io.py::mesh_to_tensors",
+      "branches": {
+        "hit": 0,
+        "total": 0
+      },
+      "tests": [
+        "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand"
+      ],
+      "lines": {
+        "hit": 7,
+        "total": 7
+      },
+      "status": "covered"
+    },
+    {
       "path": "src/hawa/mesh_links.py",
       "language": "Python",
       "name": "_link_fractions",
@@ -101305,6 +101647,9 @@
         "total": 28
       },
       "tests": [
+        "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.125-0.25]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.25-0.5]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.375-0.75]",
@@ -101342,6 +101687,9 @@
         "total": 20
       },
       "tests": [
+        "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.125-0.25]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.25-0.5]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.375-0.75]",
@@ -101389,6 +101737,10 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/cancel/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/open-mesh/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/rotated-domain/cpu]",
+        "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.125-0.25]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.25-0.5]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.375-0.75]",
@@ -101483,6 +101835,10 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/cancel/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/open-mesh/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/rotated-domain/cpu]",
+        "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.125-0.25]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.25-0.5]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.375-0.75]",
@@ -101580,6 +101936,10 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle-10.0/speed-1.0/selection-0/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle-10.0/speed-1.0/selection-1/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/open-mesh/cpu]",
+        "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.125-0.25]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.25-0.5]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.375-0.75]",
@@ -101648,6 +102008,10 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle-10.0/speed-0.5/selection-1/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle-10.0/speed-1.0/selection-0/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle-10.0/speed-1.0/selection-1/cpu]",
+        "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.125-0.25]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.25-0.5]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.375-0.75]",
@@ -101715,6 +102079,10 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle-10.0/speed-1.0/selection-0/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle-10.0/speed-1.0/selection-1/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/open-mesh/cpu]",
+        "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.125-0.25]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.25-0.5]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.375-0.75]",
@@ -110792,6 +111160,7 @@
         "tests/test_jobs.py::test_query_failure_preserves_diagnostic",
         "tests/test_jobs.py::test_queued_pause_and_cancel_are_nonblocking[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -111551,6 +111920,7 @@
         "tests/test_jobs.py::test_query_failure_preserves_diagnostic",
         "tests/test_jobs.py::test_queued_pause_and_cancel_are_nonblocking[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -112165,6 +112535,7 @@
         "tests/test_jobs.py::test_closing_creation_job_stops_running_solver[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -112396,6 +112767,7 @@
         "tests/test_integration_review.py::test_external_memory_rejected_before_link_allocation",
         "tests/test_integration_review.py::test_imported_wall_filter_survives_repeated_reset",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -113029,6 +113401,7 @@
         "tests/test_integration_review.py::test_external_memory_rejected_before_link_allocation",
         "tests/test_integration_review.py::test_imported_wall_filter_survives_repeated_reset",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -113694,6 +114067,7 @@
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -115459,6 +115833,7 @@
         "tests/test_general_boundaries.py::test_composition_mapped_curved_walls",
         "tests/test_general_boundaries.py::test_smagorinsky_manufactured_stress",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -115834,6 +116209,7 @@
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
         "tests/test_general_boundaries.py::test_composition_mapped_curved_walls",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -116140,6 +116516,7 @@
         "tests/test_general_boundaries.py::test_composition_mapped_curved_walls",
         "tests/test_general_boundaries.py::test_smagorinsky_manufactured_stress",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -116525,6 +116902,7 @@
         "tests/test_general_boundaries.py::test_composition_mapped_curved_walls",
         "tests/test_general_boundaries.py::test_smagorinsky_manufactured_stress",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -117023,6 +117401,7 @@
         "tests/test_general_boundaries.py::test_smagorinsky_manufactured_stress",
         "tests/test_integration_review.py::test_imported_wall_filter_survives_repeated_reset",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -117471,6 +117850,7 @@
         "tests/test_general_boundaries.py::test_slip_edges_and_shear_projection",
         "tests/test_general_boundaries.py::test_smagorinsky_manufactured_stress",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -117959,6 +118339,7 @@
         "tests/test_general_boundaries.py::test_slip_edges_and_shear_projection",
         "tests/test_general_boundaries.py::test_smagorinsky_manufactured_stress",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -118430,6 +118811,7 @@
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -119012,6 +119394,7 @@
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -119532,6 +119915,7 @@
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -120052,6 +120436,7 @@
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -120636,6 +121021,7 @@
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -121155,6 +121541,7 @@
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -121674,6 +122061,7 @@
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -122192,6 +122580,7 @@
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -122691,6 +123080,7 @@
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -123337,6 +123727,7 @@
         "tests/test_jobs.py::test_background_creation_cleanup[cpu]",
         "tests/test_jobs.py::test_closing_creation_job_stops_running_solver[cpu]",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_motion.py::test_moving_recording_pathlines_and_pause_cancel[cpu]",
         "tests/test_motion.py::test_moving_restart_matches_continuous[cpu]",
         "tests/test_native_data.py::test_bounded_archive_headers[declared_size]",
@@ -123576,6 +123967,7 @@
         "tests/test_jobs.py::test_background_creation_cleanup[cpu]",
         "tests/test_jobs.py::test_closing_creation_job_stops_running_solver[cpu]",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_motion.py::test_moving_recording_pathlines_and_pause_cancel[cpu]",
         "tests/test_motion.py::test_moving_restart_matches_continuous[cpu]",
         "tests/test_native_data.py::test_bounded_archive_headers[declared_size]",
@@ -125760,6 +126152,7 @@
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -126289,6 +126682,7 @@
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -126818,6 +127212,7 @@
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_jobs.py::test_mean_independent_of_call_batch[cpu]",
         "tests/test_jobs.py::test_quick_pause_resume_does_not_lose_run[cpu]",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -130221,6 +130616,7 @@
         "tests/test_general_boundaries.py::test_sgs_zero_and_device",
         "tests/test_general_boundaries.py::test_slip_edges_and_shear_projection",
         "tests/test_integration_review.py::test_imported_wall_filter_survives_repeated_reset",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -130379,6 +130775,7 @@
         "tests/test_general_boundaries.py::test_sgs_zero_and_device",
         "tests/test_general_boundaries.py::test_slip_edges_and_shear_projection",
         "tests/test_integration_review.py::test_imported_wall_filter_survives_repeated_reset",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -130527,6 +130924,7 @@
         "tests/test_general_boundaries.py::test_rotation_and_order",
         "tests/test_general_boundaries.py::test_sgs_zero_and_device",
         "tests/test_integration_review.py::test_imported_wall_filter_survives_repeated_reset",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -130725,6 +131123,7 @@
         "tests/test_general_boundaries.py::test_sgs_zero_and_device",
         "tests/test_general_boundaries.py::test_slip_edges_and_shear_projection",
         "tests/test_integration_review.py::test_imported_wall_filter_survives_repeated_reset",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -134322,6 +134721,7 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
         "tests/test_general_boundaries.py::test_composition_mapped_curved_walls",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -134382,6 +134782,7 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
         "tests/test_general_boundaries.py::test_composition_mapped_curved_walls",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -134441,6 +134842,7 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
         "tests/test_general_boundaries.py::test_composition_mapped_curved_walls",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -134498,6 +134900,7 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
         "tests/test_general_boundaries.py::test_composition_mapped_curved_walls",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
         "tests/test_mesh_wall_links.py::test_concave_l_shape_triggers_wall_fallback_links",
         "tests/test_mesh_wall_links.py::test_cylinder_links_match_analytic_and_step",
         "tests/test_mesh_wall_links.py::test_sphere_links_match_analytic_and_run_in_session",
@@ -136083,6 +136486,11 @@
         "tests/test_measurements.py::test_unit_axes_do_not_inherit_numpy_default_tolerances[2e-10]",
         "tests/test_measurements.py::test_warning_and_drift_unusable_and_population_statistics",
         "tests/test_measurements.py::test_window_filters_outside_samples_and_multiple_bodies",
+        "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
+        "tests/test_mesh_io_and_cli.py::test_case_cli_voxelize_subcommand",
+        "tests/test_mesh_io_and_cli.py::test_mesh_io_error_and_limit_paths",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.125-0.25]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.25-0.5]",
         "tests/test_mesh_wall_links.py::test_axis_aligned_box_exact_subgrid_fractions[0.375-0.75]",
