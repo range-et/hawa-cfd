@@ -76,11 +76,11 @@ def d3q19_relaxation_rates(tau: Any, s_e: Any = 1.19, s_eps: Any = 1.4, s_q: Any
 # intent: Apply a single D3Q19 MRT collision step in moment space using f - M_inv @ diag(rates) @ M @ (f - feq).
 # contract: Convert inputs if needed via torch.as_tensor (preserving tensor dtype/device when already torch.Tensor). Compute df = f - feq. Project dm = torch.einsum('ab,b...->a...', m_mat, df). Relax dm_rel = torch.einsum('a,a...->a...', rates, dm). Invert df_rel = torch.einsum('ab,b...->a...', m_inv, dm_rel). Return f - df_rel without mutating inputs.
 def mrt_collide_step(f: Any, feq: Any, m_mat: Any, m_inv: Any, rates: Any) -> Any:
-    f = torch.as_tensor(f)
-    feq = torch.as_tensor(feq)
-    m_mat = torch.as_tensor(m_mat)
-    m_inv = torch.as_tensor(m_inv)
-    rates = torch.as_tensor(rates)
+    f = f if isinstance(f, torch.Tensor) else torch.as_tensor(f)
+    feq = feq.to(dtype=f.dtype, device=f.device) if isinstance(feq, torch.Tensor) else torch.as_tensor(feq, dtype=f.dtype, device=f.device)
+    m_mat = m_mat.to(dtype=f.dtype, device=f.device) if isinstance(m_mat, torch.Tensor) else torch.as_tensor(m_mat, dtype=f.dtype, device=f.device)
+    m_inv = m_inv.to(dtype=f.dtype, device=f.device) if isinstance(m_inv, torch.Tensor) else torch.as_tensor(m_inv, dtype=f.dtype, device=f.device)
+    rates = rates.to(dtype=f.dtype, device=f.device) if isinstance(rates, torch.Tensor) else torch.as_tensor(rates, dtype=f.dtype, device=f.device)
 
     df = f - feq
     dm = torch.einsum('ab,b...->a...', m_mat, df)

@@ -134,3 +134,8 @@ def test_evaluate_validation_gate_all_branches():
         evaluate_validation_gate({}, {})
     with pytest.raises(ValueError, match='min and/or max'):
         evaluate_validation_gate({'a': 1.0}, {'a': {'unknown': 1.0}})
+    for bad_bound in ({'max': float('nan')}, {'min': float('inf')}, {'max': True}, {'min': '0'}):
+        with pytest.raises(ValueError, match='finite numbers'):
+            evaluate_validation_gate({'a': 1.0}, {'a': bad_bound})
+    with pytest.raises(ValueError, match='min must be <= max'):
+        evaluate_validation_gate({'a': 1.0}, {'a': {'min': 2.0, 'max': 1.0}})

@@ -43,12 +43,16 @@ def test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff()
     assert spec_reg['shape'] == [8, 6, 6] and spec_reg['collision'] == 'regularized'
     assert of_handoff['cells'] == [7, 5, 5] and of_handoff['faces'][:2] == ['velocity', 'pressure']
 
-    # Run the exact same physical case on two actual Hawa methods and compare SI probes
+    # Run every supported adapt_case_to_lbm method in a live Session and compare SI probes
     lbm_keys = ('shape', 'dx', 'origin_world_m', 'speed', 'viscosity', 'density', 'mach', 'collision', 'boundaries')
+    spec_trt = adapt_case_to_lbm(case, method='lbm-trt', mach=0.05)
+    assert spec_trt['collision'] == 'trt'
     s_bgk = Session({k: spec_bgk[k] for k in lbm_keys}, 'cpu')
+    s_trt = Session({k: spec_trt[k] for k in lbm_keys}, 'cpu')
     s_reg = Session({k: spec_reg[k] for k in lbm_keys}, 'cpu')
     try:
         s_bgk.advance(5)
+        s_trt.advance(2)
         s_reg.advance(5)
         va = [s_bgk.flow.u_pu[:, 3, 2, 2].detach().cpu().numpy().tolist()]
         vb = [s_reg.flow.u_pu[:, 3, 2, 2].detach().cpu().numpy().tolist()]
@@ -56,6 +60,7 @@ def test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff()
         pb = [float(s_reg.flow.p_pu[0, 3, 2, 2].detach().cpu())]
     finally:
         s_bgk.release()
+        s_trt.release()
         s_reg.release()
 
     cmp = compare_method_probes(va, vb, pa, pb, velocity_rel_tol=0.15, pressure_abs_tol=2.0)
@@ -92,14 +97,16 @@ def test_physical_case_validation_and_adapter_rejection_branches():
         validate_physical_case(_sample_case(physics_flags={'thermal': 'yes'}))
 
     # adapt_case_to_lbm rejections
-    with pytest.raises(ValueError, match='Unsupported LBM method'):
-        adapt_case_to_lbm(_sample_case(), method='fvm')
+    for bad_method in ('fvm', 'lbm-mrt', 'lbm-vandriest'):
+        with pytest.raises(ValueError, match='Unsupported LBM method'):
+            adapt_case_to_lbm(_sample_case(), method=bad_method)
     with pytest.raises(ValueError, match='mach'):
         adapt_case_to_lbm(_sample_case(), mach=True)
     with pytest.raises(ValueError, match='mach'):
         adapt_case_to_lbm(_sample_case(), mach=0.5)
-    with pytest.raises(ValueError, match='Unsupported LBM physics'):
-        adapt_case_to_lbm(_sample_case(physics_flags={'free_surface': True}))
+    for flag in ('free_surface', 'moving_bodies', 'neutral_atmosphere', 'refinement', 'custom_physics'):
+        with pytest.raises(ValueError, match='Unsupported LBM physics'):
+            adapt_case_to_lbm(_sample_case(physics_flags={flag: True}))
     with pytest.raises(ValueError, match='pressure'):
         adapt_case_to_lbm(_sample_case(boundaries=['inlet', 'pressure', 'wall', 'wall', 'slip', 'slip']))
 

@@ -125,19 +125,23 @@ def test_refinement_regions_topology_and_mass_conservation():
             {'id': 'orphan', 'level': 2, 'lower': [2, 2, 2], 'upper': [8, 8, 8]},
         ])
 
-    # Mass conservation
-    cr = np.ones((4, 4, 4), dtype=np.float64)
-    fr = np.ones((4, 4, 4), dtype=np.float64)
-    mc = refinement_mass_conservation(cr, fr, [1, 1, 1], [3, 3, 3], 2)
+    # Mass conservation — cell-centered (2*span) AND RefinedStepper inclusive-endpoint (2*span + 1)
+    cr = np.ones((8, 8, 8), dtype=np.float64)
+    fr_cell = np.ones((4, 4, 4), dtype=np.float64)
+    mc = refinement_mass_conservation(cr, fr_cell, [1, 1, 1], [3, 3, 3], 2)
     assert mc['coarse_mass'] == pytest.approx(8.0) and mc['relative_error'] == pytest.approx(0.0)
 
+    fr_vertex = np.ones((9, 9, 9), dtype=np.float64)
+    mc_v = refinement_mass_conservation(cr, fr_vertex, [2, 2, 2], [6, 6, 6], 2)
+    assert mc_v['coarse_mass'] == pytest.approx(64.0) and mc_v['relative_error'] == pytest.approx(0.0)
+
     with pytest.raises(ValueError, match='Only 2:1'):
-        refinement_mass_conservation(cr, fr, [1, 1, 1], [3, 3, 3], 4)
+        refinement_mass_conservation(cr, fr_cell, [1, 1, 1], [3, 3, 3], 4)
     with pytest.raises(ValueError, match='finite positive 3D'):
-        refinement_mass_conservation(np.zeros((4, 4, 4)), fr, [1, 1, 1], [3, 3, 3], 2)
-    for lo, hi in [('bad', [3, 3, 3]), ([True, 1, 1], [3, 3, 3]), ([1, 1], [3, 3, 3]), ([0, 0, 0], [5, 3, 3]), ([1, 1, 1], [2, 2, 2])]:
+        refinement_mass_conservation(np.zeros((8, 8, 8)), fr_cell, [1, 1, 1], [3, 3, 3], 2)
+    for lo, hi in [('bad', [3, 3, 3]), ([True, 1, 1], [3, 3, 3]), ([1, 1], [3, 3, 3]), ([0, 0, 0], [9, 3, 3]), ([1, 1, 1], [2, 2, 2])]:
         with pytest.raises(ValueError, match='Fine patch shape'):
-            refinement_mass_conservation(cr, fr, lo, hi, 2)
+            refinement_mass_conservation(cr, fr_cell, lo, hi, 2)
 
 
 def test_bootstrap_recovery_plans_and_diagnostics():
@@ -161,9 +165,13 @@ def test_bootstrap_recovery_plans_and_diagnostics():
     with pytest.raises(ValueError, match='Unsupported Linux CUDA'):
         select_torch_wheel_plan('linux', 'x86_64', 'cu999')
 
-    healthy = diagnose_install_state({'python': '3.9.25', 'torch': '2.8.0'}, {'torch': '2.8.0'})
+    healthy = diagnose_install_state({'python': '3.9.25', 'torch': '2.8.0+cu128'}, {'torch': '2.8.0'})
     assert healthy['healthy'] is True and healthy['actions'] == []
-    broken = diagnose_install_state({'python': '3.12.0', 'torch': '2.7.0'}, {'torch': '2.8.0', 'numpy': '2.0.2'})
+    healthy_cpu = diagnose_install_state({'python': '3.9.25', 'torch': '2.8.0+cpu'}, {'torch': '2.8.0'})
+    assert healthy_cpu['healthy'] is True
+    suffix_mismatch = diagnose_install_state({'python': '3.9.25', 'torch': '2.8.0+cpu'}, {'torch': '2.8.0+cu128'})
+    assert suffix_mismatch['healthy'] is False and suffix_mismatch['mismatched'] == ['torch']
+    broken = diagnose_install_state({'python': '3.12.0', 'torch': '2.7.0+cu128'}, {'torch': '2.8.0', 'numpy': '2.0.2'})
     assert broken['healthy'] is False and broken['missing'] == ['numpy'] and broken['mismatched'] == ['torch']
     assert len(broken['actions']) == 3
     with pytest.raises(ValueError, match='nonempty required'):

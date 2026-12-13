@@ -85,6 +85,14 @@ def test_mrt_bgk_equivalence_conservation_and_low_tau_stability():
     sim(5)
     assert bool(torch.isfinite(flow.f).all())
 
+    # mrt_collide_step composes float32 tensors directly with float64 NumPy helper outputs
+    m_np, m_inv_np = d3q19_mrt_matrix(flow.stencil.e)
+    rates_np = d3q19_relaxation_rates(0.75)
+    f32 = flow.f.to(torch.float32)
+    feq32 = flow.equilibrium(flow, flow.rho(), flow.u()).to(torch.float32)
+    out32 = mrt_collide_step(f32, feq32, m_np, m_inv_np, rates_np)
+    assert out32.dtype == torch.float32 and out32.shape == f32.shape and bool(torch.isfinite(out32).all())
+
     # Portable-only contract
     assert mrt_std.native_available() is False
     assert object.__new__(MRTCollisionV1).native_available() is False
@@ -175,6 +183,28 @@ def test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped():
     )
     # Everywhere damped tau_eff <= undamped tau_eff
     assert bool((vd_wall.tau_eff <= undamped.tau_eff + 1e-14).all())
+
+    # Exact unit-consistent Van Driest damping check on nonzero shear (invariant to physical dx)
+    flow_shear = lt.TaylorGreenVortex(resolution=[6, 6, 6], reynolds_number=20, mach_number=0.05, context=ctx)
+    flow_shear.f[7, :, :, :] += 0.02
+    flow_shear.f[8, :, :, :] -= 0.02
+    vd_dx1 = VanDriestSmagorinskyV1(0.65, 0.17, a_plus=26.0, dx=0.05, viscosity=1.5e-5, solid=solid)
+    vd_dx2 = VanDriestSmagorinskyV1(0.65, 0.17, a_plus=26.0, dx=2.0, viscosity=1.5e-5, solid=solid)
+    vd_dx1(flow_shear)
+    vd_dx2(flow_shear)
+    torch.testing.assert_close(vd_dx1.tau_eff, vd_dx2.tau_eff, atol=1e-14, rtol=1e-14)
+    rho_s = flow_shear.rho()
+    eq_s = flow_shear.equilibrium(flow_shear, rho_s, flow_shear.u())
+    a_s = flow_shear.shear_tensor(flow_shear.f - eq_s) / (2 * rho_s * flow_shear.stencil.cs ** 2)
+    mag_s = torch.sqrt(2 * torch.einsum('ab...,ab...->...', a_s, a_s))
+    nu_lu = (0.65 - 0.5) * float(flow_shear.stencil.cs ** 2)
+    tau_und = damped_smagorinsky_tau(0.65, mag_s, 0.17)
+    s_lu = mag_s / tau_und
+    y_plus_1 = 0.5 * torch.sqrt(s_lu[1, 2, 2] / nu_lu)
+    fd_1 = 1.0 - torch.exp(-y_plus_1 / 26.0)
+    expected_tau_1 = damped_smagorinsky_tau(0.65, mag_s[1, 2, 2], 0.17 * fd_1)
+    assert float(vd_dx1.tau_eff[1, 2, 2]) == pytest.approx(float(expected_tau_1), abs=1e-13)
+    assert 0.65 < float(vd_dx1.tau_eff[1, 2, 2]) < float(tau_und[1, 2, 2])
 
     # Portable-only contract and __init__ validation branches
     assert vd_wall.native_available() is False

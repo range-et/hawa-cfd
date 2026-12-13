@@ -21,6 +21,11 @@ def evaluate_validation_gate(metrics: Any, limits: Any) -> Dict[str, Any]:
         bound = limits[key]
         if not isinstance(bound, dict) or not set(bound).issubset({'min', 'max'}) or len(bound) == 0:
             raise ValueError('Each limit requires min and/or max')
+        for bval in bound.values():
+            if isinstance(bval, bool) or not isinstance(bval, (int, float)) or not math.isfinite(bval):
+                raise ValueError('Limit bounds must be finite numbers')
+        if 'min' in bound and 'max' in bound and bound['min'] > bound['max']:
+            raise ValueError('Limit min must be <= max')
         
         val = metrics.get(key)
         if key not in metrics or isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val):

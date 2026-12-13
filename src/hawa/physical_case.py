@@ -26,9 +26,13 @@ def adapt_case_to_lbm(case: Any, method: Any = 'lbm-bgk', mach: Any = 0.05) -> D
     # Validate physical case
     c = validate_physical_case(case)
     
-    # Validate method
-    valid_methods = {'lbm-bgk', 'lbm-trt', 'lbm-regularized', 'lbm-mrt', 'lbm-vandriest'}
-    if method not in valid_methods:
+    # Validate method (only methods wired into Session / make_solver)
+    method_to_collision = {
+        'lbm-bgk': 'bgk',
+        'lbm-trt': 'trt',
+        'lbm-regularized': 'regularized',
+    }
+    if method not in method_to_collision:
         raise ValueError('Unsupported LBM method')
     
     # Validate mach
@@ -37,10 +41,9 @@ def adapt_case_to_lbm(case: Any, method: Any = 'lbm-bgk', mach: Any = 0.05) -> D
     if not (0.0 < mach <= 0.2) or not math.isfinite(mach):
         raise ValueError('mach must be in (0, 0.2]')
     
-    # Validate physics flags
-    unsupported_flags = {'free_surface', 'thermal', 'compressible'}
+    # Reject any enabled physics flag that this stationary LBM adapter cannot describe
     physics_flags = c.get('physics_flags', {})
-    for flag in unsupported_flags:
+    for flag in sorted(physics_flags.keys()):
         if physics_flags.get(flag, False):
             raise ValueError(f'Unsupported LBM physics: {flag}')
     
@@ -51,14 +54,6 @@ def adapt_case_to_lbm(case: Any, method: Any = 'lbm-bgk', mach: Any = 0.05) -> D
     # Compute shape
     shape = [max(4, int(round(s / c['domain']['dx_m'])) + 1) for s in c['domain']['size_m']]
     
-    # Map method to collision
-    method_to_collision = {
-        'lbm-bgk': 'bgk',
-        'lbm-trt': 'trt',
-        'lbm-regularized': 'regularized',
-        'lbm-mrt': 'mrt-v1',
-        'lbm-vandriest': 'vandriest-v1'
-    }
     collision = method_to_collision[method]
     
     return {

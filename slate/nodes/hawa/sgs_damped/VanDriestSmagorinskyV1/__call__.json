@@ -15,6 +15,7 @@
     "    from unittest.mock import MagicMock",
     "",
     "    # Mock flow object",
+    "    torch.manual_seed(0)",
     "    flow = MagicMock()",
     "    flow.f = torch.rand(3, 4, 5, 6)",
     "    flow.rho = MagicMock(return_value=torch.ones(4, 5, 6))",

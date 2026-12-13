@@ -19,12 +19,14 @@ def diagnose_install_state(installed: Any, required: Any, expected_python_minor:
     mismatched = []
     
     for pkg in sorted(required.keys()):
-        req_ver = required[pkg]
+        req_ver = str(required[pkg])
         inst_ver = installed.get(pkg)
-        if inst_ver is None or inst_ver != req_ver:
-            if inst_ver is None:
-                missing.append(pkg)
-            else:
+        if not inst_ver:
+            missing.append(pkg)
+        else:
+            inst_str = str(inst_ver)
+            matches = (inst_str == req_ver) if '+' in req_ver else (inst_str.split('+', 1)[0] == req_ver)
+            if not matches:
                 mismatched.append(pkg)
     
     actions = []
