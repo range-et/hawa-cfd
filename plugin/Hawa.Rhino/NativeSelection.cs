@@ -26,7 +26,10 @@ public static partial class NativeGeometry
         bounds.Transform(Transform.Scale(Point3d.Origin, scale));
         var c = CaseHub.Find(serial) ?? new CaseState();
         var setup = c.Setup;
+        bool switchingToSelected = setup["mode"]?.GetValue<string>() != "selected";
         setup["mode"] = "selected";
+        if (switchingToSelected)
+            setup["curved_walls"] = true;
         setup["objects"] = new JsonArray(ids.Select(id =>
         {
             return JsonValue.Create(id.ToString());

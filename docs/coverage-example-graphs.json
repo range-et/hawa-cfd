@@ -158,7 +158,7 @@
           "parameter_type": "Param_String"
         },
         {
-          "name": "X\u002B",
+          "name": "X+",
           "description": "inlet, outlet, wall, slip or periodic",
           "access": "item",
           "optional": false,
@@ -172,7 +172,7 @@
           "parameter_type": "Param_String"
         },
         {
-          "name": "Y\u002B",
+          "name": "Y+",
           "description": "inlet, outlet, wall, slip or periodic",
           "access": "item",
           "optional": false,
@@ -186,7 +186,7 @@
           "parameter_type": "Param_String"
         },
         {
-          "name": "Z\u002B",
+          "name": "Z+",
           "description": "inlet, outlet, wall, slip or periodic",
           "access": "item",
           "optional": false,
@@ -329,7 +329,7 @@
       "inputs": [
         {
           "name": "Face",
-          "description": "x-, x\u002B, y-, y\u002B, z-, z\u002B",
+          "description": "x-, x+, y-, y+, z-, z+",
           "access": "item",
           "optional": false,
           "parameter_type": "Param_String"
@@ -745,7 +745,7 @@
         },
         {
           "name": "Reference volume",
-          "description": "Fixed reference volume in m\u00B3",
+          "description": "Fixed reference volume in m\u00b3",
           "access": "item",
           "optional": false,
           "parameter_type": "Param_Number"
@@ -1115,7 +1115,7 @@
         },
         {
           "name": "Volume",
-          "description": "Occupied volume in m\u00B3",
+          "description": "Occupied volume in m\u00b3",
           "access": "item",
           "optional": false,
           "parameter_type": "Param_Number"
@@ -1630,21 +1630,21 @@
       "inputs": [
         {
           "name": "Speed",
-          "description": "Inlet speed in m/s along \u002BX",
+          "description": "Inlet speed in m/s along +X",
           "access": "item",
           "optional": false,
           "parameter_type": "Param_Number"
         },
         {
           "name": "Viscosity",
-          "description": "Physical kinematic viscosity in m\u00B2/s",
+          "description": "Physical kinematic viscosity in m\u00b2/s",
           "access": "item",
           "optional": false,
           "parameter_type": "Param_Number"
         },
         {
           "name": "Density",
-          "description": "Reference density in kg/m\u00B3",
+          "description": "Reference density in kg/m\u00b3",
           "access": "item",
           "optional": false,
           "parameter_type": "Param_Number"
@@ -2581,7 +2581,7 @@
         },
         {
           "name": "Angles",
-          "description": "Degrees about world \u002BY; ordered outer loop",
+          "description": "Degrees about world +Y; ordered outer loop",
           "access": "list",
           "optional": false,
           "parameter_type": "Param_Number"
@@ -2595,7 +2595,7 @@
         },
         {
           "name": "Reference area",
-          "description": "Fixed physical reference area in m\u00B2",
+          "description": "Fixed physical reference area in m\u00b2",
           "access": "item",
           "optional": false,
           "parameter_type": "Param_Number"
@@ -2758,14 +2758,14 @@
         },
         {
           "name": "Lift",
-          "description": "Whole-body mean force projected on world \u002BZ, N",
+          "description": "Whole-body mean force projected on world +Z, N",
           "access": "item",
           "optional": false,
           "parameter_type": "Param_Number"
         },
         {
           "name": "Drag",
-          "description": "Whole-body mean force projected on world \u002BX, N",
+          "description": "Whole-body mean force projected on world +X, N",
           "access": "item",
           "optional": false,
           "parameter_type": "Param_Number"
@@ -2974,7 +2974,7 @@
         },
         {
           "name": "Roughness lengths",
-          "description": "One metre value per region, or one shared value; 0 \u003C z0 \u003C dx/2",
+          "description": "One metre value per region, or one shared value; 0 < z0 < dx/2",
           "access": "list",
           "optional": false,
           "parameter_type": "Param_Number"
@@ -8624,6 +8624,102 @@
       ],
       "guide_panels": 3,
       "true_toggles": []
+    },
+    {
+      "file": "examples/grasshopper/36-drone-part-air-auto.gh",
+      "sha256": "520f98c32ceddb502461ed0c434ddbef9ffebe40b9bd56585daaabd934ade754",
+      "true_toggles": [],
+      "archive_errors": [],
+      "guide_panels": [
+        "examples/grasshopper/36-drone-part-air-auto.gh"
+      ],
+      "nodes": [
+        "DomainComponent",
+        "GeometryComponent",
+        "PhysicsComponent",
+        "CaseComponent",
+        "SolveComponent"
+      ],
+      "edges": [
+        {
+          "from_type": "DomainComponent",
+          "from_port": "Domain",
+          "to_type": "GeometryComponent",
+          "to_port": "Domain"
+        },
+        {
+          "from_type": "DomainComponent",
+          "from_port": "Domain",
+          "to_type": "CaseComponent",
+          "to_port": "Domain"
+        },
+        {
+          "from_type": "GeometryComponent",
+          "from_port": "Geometry",
+          "to_type": "CaseComponent",
+          "to_port": "Geometry"
+        },
+        {
+          "from_type": "PhysicsComponent",
+          "from_port": "Physics",
+          "to_type": "CaseComponent",
+          "to_port": "Physics"
+        },
+        {
+          "from_type": "CaseComponent",
+          "from_port": "Case",
+          "to_type": "SolveComponent",
+          "to_port": "Case"
+        }
+      ]
+    },
+    {
+      "file": "examples/grasshopper/37-submerged-rudder-water-auto.gh",
+      "sha256": "e51cdb4ab0b68e1fb728667035f4f69833ea5796363948061104dd8a150e4cec",
+      "true_toggles": [],
+      "archive_errors": [],
+      "guide_panels": [
+        "examples/grasshopper/37-submerged-rudder-water-auto.gh"
+      ],
+      "nodes": [
+        "DomainComponent",
+        "GeometryComponent",
+        "PhysicsComponent",
+        "CaseComponent",
+        "SolveComponent"
+      ],
+      "edges": [
+        {
+          "from_type": "DomainComponent",
+          "from_port": "Domain",
+          "to_type": "GeometryComponent",
+          "to_port": "Domain"
+        },
+        {
+          "from_type": "DomainComponent",
+          "from_port": "Domain",
+          "to_type": "CaseComponent",
+          "to_port": "Domain"
+        },
+        {
+          "from_type": "GeometryComponent",
+          "from_port": "Geometry",
+          "to_type": "CaseComponent",
+          "to_port": "Geometry"
+        },
+        {
+          "from_type": "PhysicsComponent",
+          "from_port": "Physics",
+          "to_type": "CaseComponent",
+          "to_port": "Physics"
+        },
+        {
+          "from_type": "CaseComponent",
+          "from_port": "Case",
+          "to_type": "SolveComponent",
+          "to_port": "Case"
+        }
+      ]
     },
     {
       "file": "examples/native-prototype/21-native-live-sync.gh",

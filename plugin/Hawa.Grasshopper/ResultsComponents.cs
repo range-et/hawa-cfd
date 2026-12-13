@@ -79,11 +79,13 @@ public sealed class VectorsComponent : HawaComponent
 {
     public VectorsComponent() : base("Hawa Vectors", "Vectors", "Velocity segments for field visualization; lengths are scaled for display", "07 Visualize") { }
     public override Guid ComponentGuid => new("a7bb3b0a-ae4f-42ae-9301-a3c55f077113");
-    protected override void RegisterInputParams(GH_InputParamManager p) { p.AddPointParameter("Points", "P", "Sample points", GH_ParamAccess.list); p.AddVectorParameter("Velocity", "U", "Vectors from Hawa Sample", GH_ParamAccess.list); p.AddNumberParameter("Scale", "S", "Model length per velocity unit", GH_ParamAccess.item, 1); }
+    protected override void RegisterInputParams(GH_InputParamManager p) { p.AddPointParameter("Points", "P", "Sample points", GH_ParamAccess.list); p.AddVectorParameter("Velocity", "U", "Vectors from Hawa Sample", GH_ParamAccess.list); p.AddNumberParameter("Scale", "S", "Model length per velocity unit", GH_ParamAccess.item, 1); p.AddTextParameter("Projection", "J", "3d (default) or in-plane (zeroes Z component)", GH_ParamAccess.item, "3d"); p[3].Optional = true; }
     protected override void RegisterOutputParams(GH_OutputParamManager p) { p.AddLineParameter("Lines", "L", "Velocity segments, index-aligned with Points; null where the sample is not simulated", GH_ParamAccess.list); }
-    protected override void SolveHawa(IGH_DataAccess da) { var points = new List<Point3d>(); var u = new List<Vector3d>(); double scale = 1; da.GetDataList(0, points); da.GetDataList(1, u); da.GetData(2, ref scale); if (points.Count != u.Count) throw new ArgumentException("Point and velocity counts differ"); da.SetDataList(0, points.Zip(u).Select(p =>
-        p.Second.IsValid ? (object)new Line(p.First, p.First + p.Second * scale) : null
-    )); }
+    protected override void SolveHawa(IGH_DataAccess da) { var points = new List<Point3d>(); var u = new List<Vector3d>(); double scale = 1; string projection = "3d"; da.GetDataList(0, points); da.GetDataList(1, u); da.GetData(2, ref scale); da.GetData(3, ref projection); string proj = (projection ?? "3d").Trim().ToLowerInvariant(); if (proj is not ("3d" or "in-plane")) throw new ArgumentException("Projection must be 3d or in-plane"); if (points.Count != u.Count) throw new ArgumentException("Point and velocity counts differ"); da.SetDataList(0, points.Zip(u).Select(p => {
+        if (!p.Second.IsValid) return null;
+        var vec = proj == "in-plane" ? new Vector3d(p.Second.X, p.Second.Y, 0) : p.Second;
+        return (object)new Line(p.First, p.First + vec * scale);
+    })); }
 }
 
 public sealed class StreamlinesComponent : HawaQueryComponent

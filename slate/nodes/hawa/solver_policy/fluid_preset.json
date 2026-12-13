@@ -1,0 +1,88 @@
+{
+  "slate": 3,
+  "name": "fluid_preset",
+  "intent": "Return standard SI density and kinematic viscosity for named fluid presets (air or water).",
+  "contract": "Require isinstance(name, str) else ValueError('Fluid preset must be air or water'). Normalize key = name.strip().lower(). If key == 'air': return {'name': 'air', 'label': 'Air (20 C)', 'viscosity_m2_s': 1.5e-5, 'density_kg_m3': 1.225}. If key == 'water': return {'name': 'water', 'label': 'Water (20 C)', 'viscosity_m2_s': 1.0e-6, 'density_kg_m3': 998.0}. Else raise ValueError('Fluid preset must be air or water').",
+  "cases": [
+    {
+      "id": "air",
+      "code": "p = fluid_preset('Air')\nassert p['density_kg_m3'] == 1.225 and abs(p['viscosity_m2_s'] - 1.5e-5) < 1e-12"
+    },
+    {
+      "id": "water",
+      "code": "p = fluid_preset('water')\nassert p['density_kg_m3'] == 998.0 and abs(p['viscosity_m2_s'] - 1.0e-6) < 1e-12"
+    },
+    {
+      "inputs": [
+        "helium"
+      ],
+      "error": "ValueError",
+      "id": "bad"
+    }
+  ],
+  "check": [
+    "import pytest",
+    "",
+    "def test_fluid_preset():",
+    "    # Case \"air\"",
+    "    p = fluid_preset('Air')",
+    "    assert p['density_kg_m3'] == pytest.approx(1.225, rel=1e-9)",
+    "    assert p['viscosity_m2_s'] == pytest.approx(1.5e-5, rel=1e-9)",
+    "    ",
+    "    # Case \"water\"",
+    "    p = fluid_preset('water')",
+    "    assert p['density_kg_m3'] == pytest.approx(998.0, rel=1e-9)",
+    "    assert p['viscosity_m2_s'] == pytest.approx(1.0e-6, rel=1e-9)",
+    "    ",
+    "    # Case \"bad\"",
+    "    with pytest.raises(ValueError):",
+    "        fluid_preset('helium')",
+    "    ",
+    "    # Additional type check",
+    "    with pytest.raises(ValueError):",
+    "        fluid_preset(123)"
+  ],
+  "verification": {
+    "nodeId": "hawa/solver_policy/fluid_preset",
+    "state": "passed",
+    "timestamp": 1797197641817,
+    "sourceHash": "sha256:af7d04d3cde24657c15135b5c5c386dc99dc833714f24709afec854b0388706b",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "from typing import Dict"
+  ],
+  "code": [
+    "def fluid_preset(name: Any) -> Dict[str, Any]:",
+    "    if not isinstance(name, str):",
+    "        raise ValueError('Fluid preset must be air or water')",
+    "    ",
+    "    key = name.strip().lower()",
+    "    ",
+    "    if key == 'air':",
+    "        return {",
+    "            'name': 'air',",
+    "            'label': 'Air (20 C)',",
+    "            'viscosity_m2_s': 1.5e-5,",
+    "            'density_kg_m3': 1.225",
+    "        }",
+    "    elif key == 'water':",
+    "        return {",
+    "            'name': 'water',",
+    "            'label': 'Water (20 C)',",
+    "            'viscosity_m2_s': 1.0e-6,",
+    "            'density_kg_m3': 998.0",
+    "        }",
+    "    else:",
+    "        raise ValueError('Fluid preset must be air or water')"
+  ]
+}

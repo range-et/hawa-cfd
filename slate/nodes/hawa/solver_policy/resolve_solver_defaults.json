@@ -1,0 +1,74 @@
+{
+    "slate":  3,
+    "name":  "resolve_solver_defaults",
+    "intent":  "Select sensible LBM collision defaults and a plain ASD-STE100 explanation from physical flow regime without exposing solver jargon.",
+    "contract":  "Validate dx, speed, viscosity are finite positive int/float (no bools) else ValueError(\u0027dx, speed, and viscosity must be positive finite numbers\u0027). Validate mach is None or (finite int/float, no bool, 0.0 \u003c mach \u003c= 0.2) else ValueError(\u0027mach must be in (0, 0.2]\u0027). Validate isinstance(has_solid, bool) else ValueError(\u0027has_solid must be a bool\u0027). Validate isinstance(requested_collision, str) else ValueError(\u0027Unsupported collision model\u0027). Normalize req = requested_collision.strip().lower(). Valid explicit = (\u0027bgk\u0027, \u0027trt\u0027, \u0027regularized\u0027, \u0027smagorinsky\u0027, \u0027smagorinsky-v1\u0027). If req != \u0027auto\u0027 and req not in valid_explicit: raise ValueError(\u0027Unsupported collision model\u0027). Compute re_cell = float(speed) * float(dx) / float(viscosity), eff_mach = 0.05 if mach is None else float(mach), tau_est = 0.5 + (math.sqrt(3.0) * eff_mach) / max(re_cell, 1e-12). If req == \u0027auto\u0027: if re_cell \u003c= 20.0: chosen = \u0027regularized\u0027; reason = \u0027Auto selected regularized LBM for well-resolved flow.\u0027 else: chosen = \u0027smagorinsky-v1\u0027; reason = \u0027Auto selected Smagorinsky SGS for high-Re flow.\u0027 Else: chosen = req; reason = \u0027Manual override selected \u0027 + chosen + \u0027.\u0027 Return {\u0027collision\u0027: chosen, \u0027mach\u0027: eff_mach, \u0027re_cell\u0027: float(re_cell), \u0027tau_est\u0027: float(tau_est), \u0027auto_selected\u0027: (req == \u0027auto\u0027), \u0027curved_walls_recommended\u0027: bool(has_solid), \u0027reason\u0027: reason}.",
+    "cases":  [
+                  {
+                      "id":  "auto_low_re",
+                      "code":  "r = resolve_solver_defaults(0.1, 0.5, 0.01, False, \u0027auto\u0027)\nassert r[\u0027collision\u0027] == \u0027regularized\u0027 and r[\u0027auto_selected\u0027] is True"
+                  },
+                  {
+                      "id":  "auto_high_re",
+                      "code":  "r = resolve_solver_defaults(0.1, 10.0, 1.5e-5, True, \u0027auto\u0027)\nassert r[\u0027collision\u0027] == \u0027smagorinsky-v1\u0027 and r[\u0027curved_walls_recommended\u0027] is True"
+                  },
+                  {
+                      "inputs":  [
+                                     0.1,
+                                     1,
+                                     0.00001,
+                                     false,
+                                     "unknown"
+                                 ],
+                      "error":  "ValueError",
+                      "id":  "bad_model"
+                  }
+              ],
+    "describedBy":  "human",
+    "locked":  false,
+    "imports":  [
+                    "from __future__ import annotations",
+                    "import math",
+                    "from typing import Any",
+                    "from typing import Dict"
+                ],
+    "code":  [
+                 "def resolve_solver_defaults(dx: Any, speed: Any, viscosity: Any, has_solid: Any = False, requested_collision: Any = \u0027auto\u0027, mach: Any = None) -\u003e Dict[str, Any]:",
+                 "    for val in (dx, speed, viscosity):",
+                 "        if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(float(val)) or float(val) \u003c= 0.0:",
+                 "            raise ValueError(\u0027dx, speed, and viscosity must be positive finite numbers\u0027)",
+                 "    if mach is not None:",
+                 "        if isinstance(mach, bool) or not isinstance(mach, (int, float)) or not math.isfinite(float(mach)) or not (0.0 \u003c float(mach) \u003c= 0.2):",
+                 "            raise ValueError(\u0027mach must be in (0, 0.2]\u0027)",
+                 "    if not isinstance(has_solid, bool):",
+                 "        raise ValueError(\u0027has_solid must be a bool\u0027)",
+                 "    if not isinstance(requested_collision, str):",
+                 "        raise ValueError(\u0027Unsupported collision model\u0027)",
+                 "    req = requested_collision.strip().lower()",
+                 "    valid_explicit = (\u0027bgk\u0027, \u0027trt\u0027, \u0027regularized\u0027, \u0027smagorinsky\u0027, \u0027smagorinsky-v1\u0027)",
+                 "    if req != \u0027auto\u0027 and req not in valid_explicit:",
+                 "        raise ValueError(\u0027Unsupported collision model\u0027)",
+                 "    re_cell = float(speed) * float(dx) / float(viscosity)",
+                 "    eff_mach = 0.05 if mach is None else float(mach)",
+                 "    tau_est = 0.5 + (math.sqrt(3.0) * eff_mach) / max(re_cell, 1e-12)",
+                 "    if req == \u0027auto\u0027:",
+                 "        if re_cell \u003c= 20.0:",
+                 "            chosen = \u0027regularized\u0027",
+                 "            reason = \u0027Auto selected regularized LBM for well-resolved flow.\u0027",
+                 "        else:",
+                 "            chosen = \u0027smagorinsky-v1\u0027",
+                 "            reason = \u0027Auto selected Smagorinsky SGS for high-Re flow.\u0027",
+                 "    else:",
+                 "        chosen = req",
+                 "        reason = \u0027Manual override selected \u0027 + chosen + \u0027.\u0027",
+                 "    return {",
+                 "        \u0027collision\u0027: chosen,",
+                 "        \u0027mach\u0027: eff_mach,",
+                 "        \u0027re_cell\u0027: float(re_cell),",
+                 "        \u0027tau_est\u0027: float(tau_est),",
+                 "        \u0027auto_selected\u0027: (req == \u0027auto\u0027),",
+                 "        \u0027curved_walls_recommended\u0027: bool(has_solid),",
+                 "        \u0027reason\u0027: reason,",
+                 "    }"
+             ]
+}

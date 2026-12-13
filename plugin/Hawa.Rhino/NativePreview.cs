@@ -39,6 +39,11 @@ public sealed class NativePreview : DisplayConduit, IDisposable
             entry.mesh?.Dispose(); var range = CaseGeometry.Range(c); entry = (c.Id,c.ResultVersion,e.RhinoDoc.ModelUnitSystem,CaseGeometry.ResultMesh(c),range.Min,range.Max); cache[c.Document] = entry;
         }
         if (view["field"]!.GetValue<bool>() && entry.mesh != null) e.Display.DrawMeshFalseColors(entry.mesh);
+        if (view["field"]!.GetValue<bool>() && (view["show_vectors"]?.GetValue<bool>() ?? false)) {
+            var ink = Color.FromArgb(MonadTheme.Light.PrimaryText.R, MonadTheme.Light.PrimaryText.G, MonadTheme.Light.PrimaryText.B);
+            foreach (var arrow in CaseGeometry.ResultVectors(c))
+                e.Display.DrawArrow(arrow, ink);
+        }
     }
     protected override void DrawForeground(DrawEventArgs e) {
         var c = CaseHub.Find(e.RhinoDoc.RuntimeSerialNumber); if (c == null || c.DataPlaceholder) return;

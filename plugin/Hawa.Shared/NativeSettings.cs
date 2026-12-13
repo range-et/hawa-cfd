@@ -14,7 +14,8 @@ public static class NativeSettings
         ["viscosity"] = .1,
         ["density"] = 1.225,
         ["mach"] = .04,
-        ["collision"] = "bgk",
+        ["fluid_preset"] = "custom",
+        ["collision"] = "auto",
         ["boundaries"] = new JsonArray("inlet", "outlet", "periodic", "periodic", "wall", "slip")
     };
     public static JsonObject DefaultView() => new()
@@ -28,7 +29,10 @@ public static class NativeSettings
         ["domain"] = true,
         ["body"] = true,
         ["field"] = true,
-        ["annotations"] = true
+        ["annotations"] = true,
+        ["show_vectors"] = false,
+        ["vector_projection"] = "in-plane",
+        ["vector_stride"] = 2
     };
     public static Parameter[] Parameters(bool selected) => selected ? new[]
     {
@@ -85,13 +89,7 @@ public static class NativeSettings
                 throw new ArgumentException(key + " must be finite and positive");
         if (setup["mach"]!.GetValue<double>() > .2)
             throw new ArgumentException("Lattice Mach must be at most 0.2");
-        if (!new[]
-        {
-            "bgk",
-            "trt",
-            "regularized",
-            "smagorinsky"
-        }.Contains(setup["collision"]!.GetValue<string>()))
+        if (!SolverPolicy.IsSupportedCollision(setup["collision"]?.GetValue<string>()))
             throw new ArgumentException("Unsupported collision model");
         _ = setup["curved_walls"]?.GetValue<bool>();
         if ((setup["curved_walls"]?.GetValue<bool>() ?? false) && setup["mode"]!.GetValue<string>() != "selected")
@@ -150,7 +148,22 @@ public static class NativeSettings
 
         )
             _ = view[key]!.GetValue<bool>();
-        // Older schema-2 documents predate the independent annotation switch.
+        // Older schema-2 documents predate the independent annotation and vector switches.
         _ = view["annotations"]?.GetValue<bool>();
+        if (view["show_vectors"] != null)
+        {
+            if (view["show_vectors"] is not JsonValue sv || !sv.TryGetValue<bool>(out _))
+                throw new ArgumentException("show_vectors must be a boolean");
+        }
+        if (view["vector_projection"] != null)
+        {
+            if (view["vector_projection"] is not JsonValue vp || !vp.TryGetValue<string>(out var proj) || proj is not ("in-plane" or "3d"))
+                throw new ArgumentException("vector_projection must be in-plane or 3d");
+        }
+        if (view["vector_stride"] != null)
+        {
+            if (view["vector_stride"] is not JsonValue vs || !vs.TryGetValue<int>(out int stride) || stride < 1 || stride > 16)
+                throw new ArgumentException("vector_stride must be an integer 1..16");
+        }
     }
 }
