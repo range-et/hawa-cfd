@@ -115,13 +115,13 @@ static class MonadAndPolicyContracts
             var daLow = new GhAccess(c, domain, null, lowPhys, null);
             c.Compute(daLow);
             var outLow = ((Hawa.Grasshopper.HawaGoo)daLow.Outputs[0]!).Data;
-            assert(outLow["collision"]!.GetValue<string>() == "regularized" && outLow["solver_reason"]!.GetValue<string>().Contains("Auto selected"), "Low-Re CaseComponent auto failed");
+            assert(outLow["collision"]!.GetValue<string>() == "regularized" && outLow["solver_reason"]!.GetValue<string>().Contains("Auto selected") && c.Message == "auto → regularized", "Low-Re CaseComponent auto failed");
 
             var highPhys = new Hawa.Grasshopper.HawaGoo(JsonNode.Parse("""{"kind":"Physics","label":"p","speed":10.0,"viscosity":1.5e-5,"density":1.225,"mach":0.05,"collision":"auto"}""")!.AsObject());
             var daHigh = new GhAccess(c, domain, null, highPhys, null);
             c.Compute(daHigh);
             var outHigh = ((Hawa.Grasshopper.HawaGoo)daHigh.Outputs[0]!).Data;
-            assert(outHigh["collision"]!.GetValue<string>() == "smagorinsky-v1" && outHigh["solver_reason"]!.GetValue<string>().Contains("Smagorinsky"), "High-Re CaseComponent auto failed");
+            assert(outHigh["collision"]!.GetValue<string>() == "smagorinsky-v1" && outHigh["solver_reason"]!.GetValue<string>().Contains("Smagorinsky") && c.Message == "auto → smagorinsky-v1", "High-Re CaseComponent auto failed");
         });
     }
 

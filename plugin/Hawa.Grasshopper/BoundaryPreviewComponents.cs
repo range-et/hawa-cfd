@@ -89,7 +89,10 @@ public sealed class CaseComponent : HawaComponent
                 mach: result["mach"]?.GetValue<double>());
             result["collision"] = decision.Collision;
             result["solver_reason"] = decision.Reason;
+            Message = "auto → " + decision.Collision;
         }
+        else
+            Message = "";
         result["kind"] = "Case"; result["label"] = "Hawa wind case";
         da.SetData(0, new HawaGoo(result));
     }
