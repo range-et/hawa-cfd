@@ -1,0 +1,95 @@
+{
+  "slate": 3,
+  "name": "van_driest_factor",
+  "intent": "Compute Van Driest near-wall damping factor f_d = 1 - exp(-y+ / A+) in PyTorch.",
+  "contract": "Validate viscosity and a_plus are finite int/float (not bool) and > 0 (else ValueError('viscosity and a_plus must be positive finite numbers')). Convert y = torch.as_tensor(wall_distance, dtype=torch.float64) if not isinstance(wall_distance, torch.Tensor) else wall_distance; u_tau = torch.as_tensor(friction_velocity, dtype=y.dtype, device=y.device) if not isinstance(friction_velocity, torch.Tensor) else friction_velocity.to(dtype=y.dtype, device=y.device). Require bool((y >= 0).all()) and bool((u_tau >= 0).all()) and bool(torch.isfinite(u_tau).all()) else ValueError('wall_distance and friction_velocity must be nonnegative (and friction_velocity finite)'). Compute y_plus = torch.where(torch.isinf(y), torch.full_like(y, float('inf')), y * u_tau / float(viscosity)). Return 1.0 - torch.exp(-y_plus / float(a_plus)).",
+  "cases": [
+    {
+      "id": "neg_y",
+      "inputs": [
+        [
+          -0.1
+        ],
+        0.5,
+        0.0001
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "zero_nu",
+      "inputs": [
+        [
+          0.1
+        ],
+        0.5,
+        0
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "zero_and_pos",
+      "code": "f = van_driest_factor([0.0, 0.01], 0.5, 1e-4, 26.0)\nassert f[0] == 0.0 and 0.8 < f[1] < 0.9"
+    }
+  ],
+  "check": [
+    "def test_van_driest_factor():",
+    "    import pytest",
+    "    ",
+    "    # Case \"neg_y\"",
+    "    with pytest.raises(ValueError, match=\"wall_distance and friction_velocity must be nonnegative\"):",
+    "        van_driest_factor([-0.1], 0.5, 0.0001)",
+    "    ",
+    "    # Case \"zero_nu\"",
+    "    with pytest.raises(ValueError, match=\"viscosity and a_plus must be positive finite numbers\"):",
+    "        van_driest_factor([0.1], 0.5, 0)",
+    "    ",
+    "    # Case \"zero_and_pos\"",
+    "    f = van_driest_factor([0.0, 0.01], 0.5, 1e-4, 26.0)",
+    "    assert f[0] == 0.0",
+    "    assert f[1] == pytest.approx(0.85, abs=0.05)"
+  ],
+  "verification": {
+    "nodeId": "hawa/sgs_damped/van_driest_factor",
+    "state": "passed",
+    "timestamp": 1797164379479,
+    "sourceHash": "sha256:86d8343871cbc72dc2ee962588ba847613c837f420c617aba5bb37254431ab44",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "import torch"
+  ],
+  "code": [
+    "def van_driest_factor(wall_distance: Any, friction_velocity: Any, viscosity: float, a_plus: float = 26.0) -> Any:",
+    "    # Validate viscosity and a_plus",
+    "    if not isinstance(viscosity, (int, float)) or isinstance(viscosity, bool) or not math.isfinite(viscosity) or viscosity <= 0:",
+    "        raise ValueError('viscosity and a_plus must be positive finite numbers')",
+    "    if not isinstance(a_plus, (int, float)) or isinstance(a_plus, bool) or not math.isfinite(a_plus) or a_plus <= 0:",
+    "        raise ValueError('viscosity and a_plus must be positive finite numbers')",
+    "    ",
+    "    # Convert wall_distance to tensor",
+    "    y = torch.as_tensor(wall_distance, dtype=torch.float64) if not isinstance(wall_distance, torch.Tensor) else wall_distance",
+    "    ",
+    "    # Convert friction_velocity to tensor with matching dtype and device",
+    "    u_tau = torch.as_tensor(friction_velocity, dtype=y.dtype, device=y.device) if not isinstance(friction_velocity, torch.Tensor) else friction_velocity.to(dtype=y.dtype, device=y.device)",
+    "    ",
+    "    # Validate y and u_tau",
+    "    if not bool((y >= 0).all()) or not bool((u_tau >= 0).all()) or not bool(torch.isfinite(u_tau).all()):",
+    "        raise ValueError('wall_distance and friction_velocity must be nonnegative (and friction_velocity finite)')",
+    "    ",
+    "    # Compute y_plus",
+    "    y_plus = torch.where(torch.isinf(y), torch.full_like(y, float('inf')), y * u_tau / float(viscosity))",
+    "    ",
+    "    # Compute Van Driest factor",
+    "    return 1.0 - torch.exp(-y_plus / float(a_plus))"
+  ]
+}

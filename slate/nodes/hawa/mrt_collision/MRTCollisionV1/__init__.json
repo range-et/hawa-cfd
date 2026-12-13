@@ -1,0 +1,59 @@
+{
+  "slate": 3,
+  "name": "__init__",
+  "classOwner": "hawa/mrt_collision/MRTCollisionV1",
+  "intent": "Initialize MRTCollisionV1 with molecular relaxation tau and d'Humieres moment relaxation rates.",
+  "contract": "Call self.rates_np = d3q19_relaxation_rates(tau, s_e, s_eps, s_q, s_pi, s_m). Store self.tau = float(tau) and self._cache = {}.",
+  "context": [
+    "hawa/mrt_collision/d3q19_relaxation_rates"
+  ],
+  "check": [
+    "def test___init__():",
+    "    import numpy as np",
+    "    from numpy.testing import assert_allclose",
+    "    ",
+    "    # Test with default parameters",
+    "    obj = MRTCollisionV1(tau=0.6)",
+    "    assert obj.tau == 0.6",
+    "    assert isinstance(obj._cache, dict)",
+    "    assert len(obj._cache) == 0",
+    "    expected_rates = d3q19_relaxation_rates(0.6)",
+    "    assert_allclose(obj.rates_np, expected_rates)",
+    "    ",
+    "    # Test with custom parameters",
+    "    obj2 = MRTCollisionV1(tau=0.7, s_e=1.2, s_eps=1.3, s_q=1.1, s_pi=1.5, s_m=1.8)",
+    "    assert obj2.tau == 0.7",
+    "    expected_rates2 = d3q19_relaxation_rates(0.7, 1.2, 1.3, 1.1, 1.5, 1.8)",
+    "    assert_allclose(obj2.rates_np, expected_rates2)",
+    "    ",
+    "    # Test tau conversion",
+    "    obj3 = MRTCollisionV1(tau=1)",
+    "    assert obj3.tau == 1.0",
+    "    assert isinstance(obj3.tau, float)"
+  ],
+  "verification": {
+    "nodeId": "hawa/mrt_collision/MRTCollisionV1/__init__",
+    "state": "passed",
+    "timestamp": 1797164551154,
+    "sourceHash": "sha256:71db281e7569729b37166e140fe61acdddbd292bd13df41378ec179c84a4c7c1",
+    "pydanticValid": true,
+    "testsPassed": 1,
+    "testsTotal": 1,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 2
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def __init__(self, tau: Any, s_e: Any = 1.19, s_eps: Any = 1.4, s_q: Any = 1.2, s_pi: Any = 1.4, s_m: Any = 1.98) -> None:",
+    "    self.rates_np = d3q19_relaxation_rates(tau, s_e, s_eps, s_q, s_pi, s_m)",
+    "    self.tau = float(tau)",
+    "    self._cache = {}"
+  ]
+}

@@ -21,9 +21,31 @@
     "endpoint": "https://openrouter.ai/api/v1",
     "model": "qwen/qwen3-coder-next",
     "apiKeyEnv": "OPENROUTER_API_KEY",
-    "concurrency": 3,
+    "concurrency": 4,
     "contextWindow": 6000,
     "inputBudgetTokens": 4000,
     "outputTokens": 2000
+  },
+  "forge": {
+    "policy": {
+      "candidates": 2,
+      "metric": [
+        "mutation",
+        "complexity",
+        "loc",
+        "tokens"
+      ],
+      "autoMerge": true,
+      "reviewer": {
+        "enabled": true,
+        "provider": "jev",
+        "endpoint": "https://openrouter.ai/api/alpha/decisions",
+        "model": "typesafe/jev-1.14",
+        "apiKeyEnv": "OPENROUTER_API_KEY",
+        "when": "always",
+        "minConfidence": 0.7,
+        "timeoutSeconds": 30
+      }
+    }
   }
 }

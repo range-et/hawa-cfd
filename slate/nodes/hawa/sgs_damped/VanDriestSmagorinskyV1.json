@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "VanDriestSmagorinskyV1",
+  "kind": "class",
+  "intent": "Smagorinsky BGK collision with Van Driest near-wall damping subclassing lettuce.Collision.",
+  "contract": "Subclasses lettuce.Collision. Computes wall distance via wall_distance_field on solid mask (or uniform inf if no solid), estimates local friction velocity u_tau from near-wall strain/shear, applies van_driest_factor to Cs, and computes tau_eff via damped_smagorinsky_tau.",
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import lettuce as lt"
+  ],
+  "code": [
+    "class VanDriestSmagorinskyV1(lt.Collision):",
+    "    tau: float",
+    "    constant: float",
+    "    a_plus: float",
+    "    dx: float",
+    "    viscosity: float",
+    "    wall_distance_np: object",
+    "    tau_eff: object"
+  ]
+}

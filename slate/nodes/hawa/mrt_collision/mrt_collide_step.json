@@ -1,0 +1,70 @@
+{
+  "slate": 3,
+  "name": "mrt_collide_step",
+  "intent": "Apply a single D3Q19 MRT collision step in moment space using f - M_inv @ diag(rates) @ M @ (f - feq).",
+  "contract": "Convert inputs if needed via torch.as_tensor (preserving tensor dtype/device when already torch.Tensor). Compute df = f - feq. Project dm = torch.einsum('ab,b...->a...', m_mat, df). Relax dm_rel = torch.einsum('a,a...->a...', rates, dm). Invert df_rel = torch.einsum('ab,b...->a...', m_inv, dm_rel). Return f - df_rel without mutating inputs.",
+  "cases": [
+    {
+      "id": "identity_half",
+      "code": "out = mrt_collide_step([[0.1], [0.2]], [[0.06], [0.1]], [[1.0, 0.0], [0.0, 1.0]], [[1.0, 0.0], [0.0, 1.0]], [0.5, 0.5])\nassert abs(out[0][0] - 0.08) < 1e-12 and abs(out[1][0] - 0.15) < 1e-12"
+    }
+  ],
+  "check": [
+    "def test_mrt_collide_step():",
+    "    # Case \"identity_half\"",
+    "    out = mrt_collide_step(",
+    "        [[0.1], [0.2]], ",
+    "        [[0.06], [0.1]], ",
+    "        [[1.0, 0.0], [0.0, 1.0]], ",
+    "        [[1.0, 0.0], [0.0, 1.0]], ",
+    "        [0.5, 0.5]",
+    "    )",
+    "    assert abs(out[0][0] - 0.08) < 1e-12",
+    "    assert abs(out[1][0] - 0.15) < 1e-12",
+    "",
+    "    # Additional verification: with identity matrices and half relaxation,",
+    "    # result should be f - 0.5*(f - feq) = 0.5*f + 0.5*feq",
+    "    f = torch.tensor([[0.1], [0.2]])",
+    "    feq = torch.tensor([[0.06], [0.1]])",
+    "    m_mat = torch.eye(2)",
+    "    m_inv = torch.eye(2)",
+    "    rates = torch.tensor([0.5, 0.5])",
+    "    expected = 0.5 * f + 0.5 * feq",
+    "    out = mrt_collide_step(f, feq, m_mat, m_inv, rates)",
+    "    assert torch.allclose(out, expected, atol=1e-12)"
+  ],
+  "verification": {
+    "nodeId": "hawa/mrt_collision/mrt_collide_step",
+    "state": "passed",
+    "timestamp": 1797164384136,
+    "sourceHash": "sha256:5df6e1fd04ee293631f0b4135958bdc848e842bf24c7b02bf7ed1252d3131f54",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import torch"
+  ],
+  "code": [
+    "def mrt_collide_step(f: Any, feq: Any, m_mat: Any, m_inv: Any, rates: Any) -> Any:",
+    "    f = torch.as_tensor(f)",
+    "    feq = torch.as_tensor(feq)",
+    "    m_mat = torch.as_tensor(m_mat)",
+    "    m_inv = torch.as_tensor(m_inv)",
+    "    rates = torch.as_tensor(rates)",
+    "",
+    "    df = f - feq",
+    "    dm = torch.einsum('ab,b...->a...', m_mat, df)",
+    "    dm_rel = torch.einsum('a,a...->a...', rates, dm)",
+    "    df_rel = torch.einsum('ab,b...->a...', m_inv, dm_rel)",
+    "    return f - df_rel"
+  ]
+}

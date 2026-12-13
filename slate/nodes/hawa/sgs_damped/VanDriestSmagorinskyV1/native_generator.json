@@ -1,0 +1,36 @@
+{
+  "slate": 3,
+  "name": "native_generator",
+  "classOwner": "hawa/sgs_damped/VanDriestSmagorinskyV1",
+  "intent": "Reject native kernel code generation for VanDriestSmagorinskyV1.",
+  "contract": "Always raise NotImplementedError('Use the portable tensor path'). In unit check, never import slate.*; test with object.__new__(VanDriestSmagorinskyV1).native_generator(0) inside pytest.raises(NotImplementedError).",
+  "check": [
+    "def test_native_generator():",
+    "    from pytest import raises",
+    "    obj = object.__new__(VanDriestSmagorinskyV1)",
+    "    with raises(NotImplementedError, match='Use the portable tensor path'):",
+    "        obj.native_generator(0)"
+  ],
+  "verification": {
+    "nodeId": "hawa/sgs_damped/VanDriestSmagorinskyV1/native_generator",
+    "state": "passed",
+    "timestamp": 1797164605372,
+    "sourceHash": "sha256:023fdb45b46aea032bd0ddd1d24498533c21bbf63f1548d425a3aff2438dee08",
+    "pydanticValid": true,
+    "testsPassed": 1,
+    "testsTotal": 1,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def native_generator(self, index: Any) -> Any:",
+    "    raise NotImplementedError('Use the portable tensor path')"
+  ]
+}

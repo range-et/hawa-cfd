@@ -1,0 +1,40 @@
+{
+  "slate": 3,
+  "name": "native_generator",
+  "classOwner": "hawa/mrt_collision/MRTCollisionV1",
+  "intent": "Reject native kernel code generation for MRTCollisionV1.",
+  "contract": "Always raise NotImplementedError('Use the portable tensor path').",
+  "check": [
+    "def test_native_generator():",
+    "    mrt = MRTCollisionV1(tau=0.6)",
+    "    try:",
+    "        mrt.native_generator(0)",
+    "    except NotImplementedError as e:",
+    "        assert str(e) == 'Use the portable tensor path'",
+    "    else:",
+    "        raise AssertionError(\"Expected NotImplementedError not raised\")"
+  ],
+  "verification": {
+    "nodeId": "hawa/mrt_collision/MRTCollisionV1/native_generator",
+    "state": "passed",
+    "timestamp": 1797164570658,
+    "sourceHash": "sha256:023fdb45b46aea032bd0ddd1d24498533c21bbf63f1548d425a3aff2438dee08",
+    "pydanticValid": true,
+    "testsPassed": 1,
+    "testsTotal": 1,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any"
+  ],
+  "code": [
+    "def native_generator(self, index: Any) -> Any:",
+    "    raise NotImplementedError('Use the portable tensor path')"
+  ]
+}

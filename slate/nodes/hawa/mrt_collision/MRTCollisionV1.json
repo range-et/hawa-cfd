@@ -1,0 +1,19 @@
+{
+  "slate": 3,
+  "name": "MRTCollisionV1",
+  "kind": "class",
+  "intent": "Orthogonal d'Humieres D3Q19 MRT collision operator subclassing lettuce.Collision (portable PyTorch path).",
+  "contract": "Subclasses lettuce.Collision. Validates tau and optional non-hydrodynamic relaxation rates via d3q19_relaxation_rates, caches (M, M_inv, rates) tensors per (device, dtype), and executes moment-space collision via mrt_collide_step.",
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import lettuce as lt"
+  ],
+  "code": [
+    "class MRTCollisionV1(lt.Collision):",
+    "    tau: float",
+    "    rates_np: object",
+    "    _cache: object"
+  ]
+}

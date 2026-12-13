@@ -1,0 +1,34 @@
+{
+  "slate": 3,
+  "name": "native_available",
+  "classOwner": "hawa/sgs_damped/VanDriestSmagorinskyV1",
+  "intent": "Report that VanDriestSmagorinskyV1 uses the portable PyTorch tensor path.",
+  "contract": "Always return False without accessing instance attributes.",
+  "check": [
+    "def test_native_available():",
+    "    model = VanDriestSmagorinskyV1(tau=0.6)",
+    "    assert model.native_available() is False"
+  ],
+  "verification": {
+    "nodeId": "hawa/sgs_damped/VanDriestSmagorinskyV1/native_available",
+    "state": "passed",
+    "timestamp": 1797164572199,
+    "sourceHash": "sha256:8c7acca9b6621c6927f605809476726f9053b84f3d554504488e7cb046d65990",
+    "pydanticValid": true,
+    "testsPassed": 1,
+    "testsTotal": 1,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def native_available(self) -> bool:",
+    "    return False"
+  ]
+}
