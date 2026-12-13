@@ -414,7 +414,13 @@ public static partial class CaseHub
                 ["viscosity"] = c.SetupData["viscosity"]!.DeepClone(),
                 ["density"] = c.SetupData["density"]!.DeepClone(),
                 ["mach"] = c.SetupData["mach"]!.DeepClone(),
-                ["collision"] = c.SetupData["collision"]!.DeepClone(),
+                ["collision"] = SolverPolicy.Resolve(
+                    c.Cell,
+                    c.Speed,
+                    c.SetupData["viscosity"]!.GetValue<double>(),
+                    hasSolid: true,
+                    requestedCollision: c.SetupData["collision"]!.GetValue<string>(),
+                    mach: c.SetupData["mach"]!.GetValue<double>()).Collision,
                 ["boundaries"] = c.SetupData["boundaries"]!.DeepClone()
             };
         }
@@ -452,7 +458,13 @@ public static partial class CaseHub
             ["viscosity"] = c.SetupData["viscosity"]!.DeepClone(),
             ["density"] = c.SetupData["density"]!.DeepClone(),
             ["mach"] = c.SetupData["mach"]!.DeepClone(),
-            ["collision"] = c.SetupData["collision"]!.DeepClone(),
+            ["collision"] = SolverPolicy.Resolve(
+                c.Cell,
+                c.Speed,
+                c.SetupData["viscosity"]!.GetValue<double>(),
+                hasSolid: true,
+                requestedCollision: c.SetupData["collision"]!.GetValue<string>(),
+                mach: c.SetupData["mach"]!.GetValue<double>()).Collision,
             ["boundaries"] = c.SetupData["boundaries"]!.DeepClone(),
             ["solid"] = solid
         };

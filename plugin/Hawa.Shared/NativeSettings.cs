@@ -14,7 +14,8 @@ public static class NativeSettings
         ["viscosity"] = .1,
         ["density"] = 1.225,
         ["mach"] = .04,
-        ["collision"] = "bgk",
+        ["fluid_preset"] = "custom",
+        ["collision"] = "auto",
         ["boundaries"] = new JsonArray("inlet", "outlet", "periodic", "periodic", "wall", "slip")
     };
     public static JsonObject DefaultView() => new()
@@ -28,7 +29,10 @@ public static class NativeSettings
         ["domain"] = true,
         ["body"] = true,
         ["field"] = true,
-        ["annotations"] = true
+        ["annotations"] = true,
+        ["show_vectors"] = false,
+        ["vector_projection"] = "in-plane",
+        ["vector_stride"] = 2
     };
     public static Parameter[] Parameters(bool selected) => selected ? new[]
     {
@@ -85,13 +89,7 @@ public static class NativeSettings
                 throw new ArgumentException(key + " must be finite and positive");
         if (setup["mach"]!.GetValue<double>() > .2)
             throw new ArgumentException("Lattice Mach must be at most 0.2");
-        if (!new[]
-        {
-            "bgk",
-            "trt",
-            "regularized",
-            "smagorinsky"
-        }.Contains(setup["collision"]!.GetValue<string>()))
+        if (!SolverPolicy.IsSupportedCollision(setup["collision"]?.GetValue<string>()))
             throw new ArgumentException("Unsupported collision model");
         _ = setup["curved_walls"]?.GetValue<bool>();
         if ((setup["curved_walls"]?.GetValue<bool>() ?? false) && setup["mode"]!.GetValue<string>() != "selected")

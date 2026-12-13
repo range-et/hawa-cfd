@@ -26,7 +26,7 @@ public sealed partial class HawaPanel : Panel
         Text = "Interpolated stationary walls",
         ToolTip = "Resolve subcell surface intersections. Requires two-cell clearance and resolved gaps. Off uses voxel walls."
     };
-    private readonly DropDown device = Choice("cpu", "mps", "auto", "cuda:0"), field = Choice("speed", "pressure", "density"), collision = Choice("bgk", "trt", "regularized", "smagorinsky"), axis = Choice("YZ · X normal", "XZ · Y normal", "XY · Z normal"), palette = Choice("blue-green", "spectrum", "diverging");
+    private readonly DropDown device = Choice("cpu", "mps", "auto", "cuda:0"), field = Choice("speed", "pressure", "density"), fluidPreset = Choice("air", "water", "custom"), collision = Choice(SolverPolicy.SupportedCollisions), axis = Choice("YZ · X normal", "XZ · Y normal", "XY · Z normal"), palette = Choice("blue-green", "spectrum", "diverging"), vectorProjection = Choice("in-plane", "3d");
     private readonly DropDown[] boundaries = Enumerable.Range(0, 6).Select(_ =>
     {
         return Choice("inlet", "outlet", "wall", "slip", "periodic");
@@ -43,11 +43,16 @@ public sealed partial class HawaPanel : Panel
     }, showField = new()
     {
         Text = "Field plane"
+    }, showVectors = new()
+    {
+        Text = "Vector arrows"
     }, showAnnotations = new()
     {
         Text = "Annotations and legend"
     };
-    private readonly Label state = Text(), link = Text(), error = Text(), geometry = Text(), grid = Text(), captured = Text();
+    private readonly Label state = Text(), solverSummary = Text(), link = Text(), error = Text(), geometry = Text(), grid = Text(), captured = Text();
+    private readonly MonadPalette theme = MonadTheme.Light;
+    private static Color ToColor(MonadRgb rgb) => Color.FromArgb(rgb.R, rgb.G, rgb.B);
     private readonly ProgressBar progress = new()
     {
         MinValue = 0,
@@ -104,9 +109,12 @@ public sealed partial class HawaPanel : Panel
     {
         document = documentSerialNumber;
         MinimumSize = new Size(350, 570);
-        error.TextColor = Colors.DarkRed;
+        BackgroundColor = ToColor(theme.Background);
+        error.TextColor = ToColor(theme.SignalAlert);
+        solverSummary.TextColor = ToColor(theme.SecondaryText);
         var root = Layout();
-        root.AddSeparateRow(new ImageView { Image = NativeIcons.Get("hawa") }, new Label { Text = "Hawa 0.5", Font = new Font(SystemFont.Bold, 17), TextAlignment = TextAlignment.Left }, null);
+        root.BackgroundColor = ToColor(theme.Background);
+        root.AddSeparateRow(new ImageView { Image = NativeIcons.Get("hawa") }, new Label { Text = "Hawa 0.5", Font = new Font(SystemFont.Bold, 17), TextAlignment = TextAlignment.Left, TextColor = ToColor(theme.PrimaryText) }, null);
         root.AddSeparateRow(state);
         root.AddSeparateRow(progress);
         showPreview = Action("Show preview", "field", "Show the native domain, body bounds and field preview. Keep the saved case and solver unchanged.", () =>
@@ -168,12 +176,36 @@ public sealed partial class HawaPanel : Panel
             setup.AddSeparateRow(new Label { Text = "Length " + "XYZ"[i] + " (m)" }, size[i]);
         }
 
-        setup.AddSeparateRow(Text("2 / Fluid · SI units"));
-        setup.AddSeparateRow(Text("Defaults use demonstration viscosity. Enter the physical properties of your fluid before interpreting a design."));
-        setup.AddSeparateRow(new Label { Text = "Kinematic viscosity (m²/s)" }, viscosity);
-        setup.AddSeparateRow(new Label { Text = "Density (kg/m³)" }, density);
-        setup.AddSeparateRow(new Label { Text = "Lattice Mach" }, mach);
-        setup.AddSeparateRow(new Label { Text = "Collision model" }, collision);
+        setup.AddSeparateRow(Text("2 / Fluid and solver defaults"));
+        fluidPreset.SelectedIndexChanged += (_, _) =>
+        {
+            if (refreshing || fluidPreset.SelectedIndex < 0)
+                return;
+            var sel = fluidPreset.SelectedValue.ToString() ?? "custom";
+            if (sel is "air" or "water")
+            {
+                var preset = SolverPolicy.FluidPreset(sel);
+                refreshing = true;
+                try
+                {
+                    viscosity.Value = preset.Viscosity;
+                    density.Value = preset.Density;
+                }
+                finally
+                {
+                    refreshing = false;
+                }
+            }
+            Safe(ApplySetup);
+        };
+        setup.AddSeparateRow(new Label { Text = "Fluid preset" }, fluidPreset);
+        setup.AddSeparateRow(solverSummary);
+
+        var advanced = Layout();
+        advanced.AddSeparateRow(new Label { Text = "Kinematic viscosity (m²/s)" }, viscosity);
+        advanced.AddSeparateRow(new Label { Text = "Density (kg/m³)" }, density);
+        advanced.AddSeparateRow(new Label { Text = "Lattice Mach" }, mach);
+        advanced.AddSeparateRow(new Label { Text = "Collision model" }, collision);
         string[] faces =
         {
             "X−",
@@ -184,9 +216,15 @@ public sealed partial class HawaPanel : Panel
             "Z+"
         };
         for (int i = 0; i < 6; i++)
-            setup.AddSeparateRow(new Label { Text = faces[i] + " boundary" }, boundaries[i]);
-        setup.AddSeparateRow(Text("Native cases use an X− inlet and X+ outlet. Pair periodic side faces. Moving bodies and refinement remain available through their GH workflows."));
-        setup.AddSeparateRow(Text("Changes apply automatically and stop the old physical run. Run remains explicit. Periodic faces update as a pair."));
+            advanced.AddSeparateRow(new Label { Text = faces[i] + " boundary" }, boundaries[i]);
+        advanced.AddSeparateRow(Text("Native cases use an X− inlet and X+ outlet. Pair periodic side faces."));
+        setup.AddSeparateRow(new Expander
+        {
+            Header = new Label { Text = "Advanced solver and boundaries", TextColor = ToColor(theme.SecondaryText) },
+            Expanded = false,
+            Content = advanced
+        });
+        setup.AddSeparateRow(Text("Changes stop the old physical run. Run stays explicit."));
         setup.Add(null);
         var solve = Layout();
         solve.AddSeparateRow(Text("3 / Resolution and run"));
@@ -234,6 +272,10 @@ public sealed partial class HawaPanel : Panel
         view.AddSeparateRow(showDomain);
         view.AddSeparateRow(showBody);
         view.AddSeparateRow(showField);
+        showVectors.CheckedChanged += (_, _) => { if (!refreshing && CaseHub.Find(document) != null) Safe(ApplyView); };
+        vectorProjection.SelectedIndexChanged += (_, _) => { if (!refreshing && vectorProjection.SelectedIndex >= 0 && CaseHub.Find(document) != null) Safe(ApplyView); };
+        view.AddSeparateRow(showVectors);
+        view.AddSeparateRow(new Label { Text = "Vector projection" }, vectorProjection);
         view.AddSeparateRow(showAnnotations);
 
         refresh = Action("Refresh field", "reset", "Retry a failed or stale field query while preserving a healthy run.", () =>
@@ -278,6 +320,7 @@ public sealed partial class HawaPanel : Panel
         setup["viscosity"] = viscosity.Value;
         setup["density"] = density.Value;
         setup["mach"] = mach.Value;
+        setup["fluid_preset"] = fluidPreset.SelectedIndex >= 0 ? fluidPreset.SelectedValue.ToString() : "custom";
         setup["collision"] = collision.SelectedValue.ToString();
         setup["boundaries"] = new JsonArray(boundaries.Select(v =>
         {
@@ -314,6 +357,9 @@ public sealed partial class HawaPanel : Panel
             ["domain"] = showDomain.Checked == true,
             ["body"] = showBody.Checked == true,
             ["field"] = showField.Checked == true,
+            ["show_vectors"] = showVectors.Checked == true,
+            ["vector_projection"] = vectorProjection.SelectedIndex >= 0 ? vectorProjection.SelectedValue.ToString() : "in-plane",
+            ["vector_stride"] = 2,
             ["annotations"] = showAnnotations.Checked == true
         };
         EditView(view);
@@ -429,6 +475,8 @@ public sealed partial class HawaPanel : Panel
                 viscosity.Value = setup["viscosity"]!.GetValue<double>();
                 density.Value = setup["density"]!.GetValue<double>();
                 mach.Value = setup["mach"]!.GetValue<double>();
+                fluidPreset.SelectedValue = setup["fluid_preset"]?.GetValue<string>() ?? "custom";
+                fluidPreset.Enabled = !c.Imported;
                 collision.SelectedValue = setup["collision"]!.GetValue<string>();
                 for (int i = 0; i < 6; i++)
                 {
@@ -448,6 +496,8 @@ public sealed partial class HawaPanel : Panel
                 showDomain.Checked = view["domain"]!.GetValue<bool>();
                 showBody.Checked = view["body"]!.GetValue<bool>();
                 showField.Checked = view["field"]!.GetValue<bool>();
+                showVectors.Checked = view["show_vectors"]?.GetValue<bool>() ?? false;
+                vectorProjection.SelectedValue = view["vector_projection"]?.GetValue<string>() ?? "in-plane";
                 showAnnotations.Checked = view["annotations"]?.GetValue<bool>() ?? true;
                 displayedVersion = c.Version;
             }
@@ -456,6 +506,15 @@ public sealed partial class HawaPanel : Panel
             foreach (var p in CaseHub.Parameters)
                 numbers[p.Key].Enabled = !c.Imported && !c.Driven.Contains(p.Key) && (!c.SelectedGeometry || p.Key != "width");
             state.Text = c.DataPlaceholder ? "NO ACCEPTED CASE · import data or choose Block preset" : $"{c.State.ToUpperInvariant()} · {c.Steps:N0} / {c.Target:N0} steps\nQuality: {c.Status?["quality"]?["status"]?.GetValue<string>() ?? "unchecked"}";
+            state.TextColor = ToColor(MonadTheme.SignalColor(theme, MonadTheme.SignalForCaseState(c.State, c.Outdated)));
+            var decision = SolverPolicy.Resolve(
+                c.Cell,
+                c.Speed,
+                c.Setup["viscosity"]!.GetValue<double>(),
+                hasSolid: true,
+                requestedCollision: c.Setup["collision"]!.GetValue<string>(),
+                mach: c.Setup["mach"]!.GetValue<double>());
+            solverSummary.Text = $"{decision.Reason} (Re_cell={decision.ReCell:g3})";
             if (c.Status?["quality"]?["reasons"] is JsonArray reasons)
                 foreach (var reason in reasons)
                     if (reason is JsonValue value && value.TryGetValue<string>(out var text))

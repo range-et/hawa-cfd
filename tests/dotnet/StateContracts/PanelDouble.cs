@@ -5,8 +5,11 @@ namespace Eto.Drawing {
     public record Point(int X, int Y);
     public record Padding(int All);
     public record Font(SystemFont Kind, int Size);
-    public enum SystemFont { Bold }
-    public static class Colors { public static object DarkRed => new(); }
+    public enum SystemFont { Bold, Default }
+    public readonly record struct Color(int R, int G, int B) {
+        public static Color FromArgb(int r, int g, int b) => new(r, g, b);
+    }
+    public static class Colors { public static Color DarkRed => new(139, 0, 0); }
 }
 namespace Eto.Forms {
     using Eto.Drawing;
@@ -19,6 +22,7 @@ namespace Eto.Forms {
         public bool Visible { get; set; } = true;
         public int Width { get; set; }
         public string ToolTip { get; set; } = "";
+        public Color BackgroundColor { get; set; }
         public Size? MinimumSize { get; set; }
         public virtual IEnumerable<Control> Children => Array.Empty<Control>();
         protected virtual void Dispose(bool disposing) { }
@@ -65,6 +69,10 @@ namespace Eto.Forms {
     public class TabControl : Control { public int SelectedIndex { get; set; } public List<TabPage> Pages { get; } = new(); public override IEnumerable<Control> Children => Pages; }
     public class TabPage : Panel { public string Text { get; set; } = ""; }
     public class Scrollable : Panel { }
+    public class Expander : Panel {
+        public Control? Header { get; set; }
+        public bool Expanded { get; set; }
+    }
 }
 namespace Hawa.Native {
     public static class NativeIcons { public static object Get(string name) => name; }
