@@ -1,0 +1,122 @@
+{
+  "slate": 3,
+  "name": "compare_method_probes",
+  "intent": "Compare shared SI probe velocities and pressures from two numerical methods on the same physical case.",
+  "contract": "Validate velocity_rel_tol > 0 and pressure_abs_tol >= 0 are finite int/float (not bool) else ValueError('Invalid comparison tolerances'). Convert va, vb to float64 arrays of shape (N, 3) with N >= 1 and pa, pb to 1D float64 arrays of length N, all finite (else ValueError('Probe arrays must be finite with matching shapes (N, 3) and (N,)')). Compute u_l2_rel = float(np.linalg.norm(va - vb) / max(float(np.linalg.norm(vb)), 1e-12)). Compute dp_linf = float(np.max(np.abs(pa - pb))). Return {'passed': bool(u_l2_rel <= float(velocity_rel_tol) and dp_linf <= float(pressure_abs_tol)), 'u_l2_rel': u_l2_rel, 'dp_linf': dp_linf, 'probe_count': int(len(pa))}.",
+  "cases": [
+    {
+      "id": "bad_tol",
+      "inputs": [
+        [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        0
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "exact_match",
+      "code": "r = compare_method_probes([[1.0, 0.0, 0.0]], [[1.0, 0.0, 0.0]], [10.0], [10.0])\nassert r['passed'] is True and r['u_l2_rel'] == 0.0 and r['dp_linf'] == 0.0"
+    }
+  ],
+  "check": [
+    "def test_compare_method_probes():",
+    "    # Case \"bad_tol\"",
+    "    import pytest",
+    "    with pytest.raises(ValueError, match=\"Invalid comparison tolerances\"):",
+    "        compare_method_probes([[1, 0, 0]], [[1, 0, 0]], [0], [0], 0, 0)",
+    "",
+    "    # Case \"exact_match\"",
+    "    r = compare_method_probes([[1.0, 0.0, 0.0]], [[1.0, 0.0, 0.0]], [10.0], [10.0])",
+    "    assert r['passed'] is True",
+    "    assert r['u_l2_rel'] == pytest.approx(0.0)",
+    "    assert r['dp_linf'] == pytest.approx(0.0)",
+    "    assert r['probe_count'] == 1",
+    "",
+    "    # Additional tests",
+    "    r = compare_method_probes([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0]], [[2.0, 0.0, 0.0], [0.0, 2.0, 0.0]], [10.0, 20.0], [12.0, 22.0], velocity_rel_tol=1.0, pressure_abs_tol=2.0)",
+    "    assert r['passed'] is True",
+    "    assert r['u_l2_rel'] == pytest.approx(math.sqrt((1**2 + 1**2) / (math.sqrt(2**2 + 2**2)**2)), rel=1e-9)",
+    "    assert r['dp_linf'] == pytest.approx(2.0)",
+    "    assert r['probe_count'] == 2",
+    "",
+    "    # Test error on mismatched shapes",
+    "    with pytest.raises(ValueError, match=\"Probe arrays must be finite\"):",
+    "        compare_method_probes([[1.0, 0.0, 0.0]], [[1.0, 0.0]], [10.0], [10.0])",
+    "",
+    "    # Test error on non-finite values",
+    "    with pytest.raises(ValueError, match=\"Probe arrays must be finite\"):",
+    "        compare_method_probes([[1.0, float('inf'), 0.0]], [[1.0, 0.0, 0.0]], [10.0], [10.0])"
+  ],
+  "verification": {
+    "nodeId": "hawa/physical_case/compare_method_probes",
+    "state": "passed",
+    "timestamp": 1797165113655,
+    "sourceHash": "sha256:cac27e6d96fb88ad8e2e7416fb0dabc5889b000571ddaaccf3634b8e9346d0ee",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "from typing import Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def compare_method_probes(velocities_a: Any, velocities_b: Any, pressures_a: Any, pressures_b: Any, velocity_rel_tol: Any = 0.05, pressure_abs_tol: Any = 1.0) -> Dict[str, Any]:",
+    "    # Validate tolerances",
+    "    if isinstance(velocity_rel_tol, bool) or not isinstance(velocity_rel_tol, (int, float)) or not math.isfinite(velocity_rel_tol) or velocity_rel_tol <= 0:",
+    "        raise ValueError('Invalid comparison tolerances')",
+    "    if isinstance(pressure_abs_tol, bool) or not isinstance(pressure_abs_tol, (int, float)) or not math.isfinite(pressure_abs_tol) or pressure_abs_tol < 0:",
+    "        raise ValueError('Invalid comparison tolerances')",
+    "",
+    "    # Convert to numpy arrays",
+    "    va = np.asarray(velocities_a, dtype=np.float64)",
+    "    vb = np.asarray(velocities_b, dtype=np.float64)",
+    "    pa = np.asarray(pressures_a, dtype=np.float64)",
+    "    pb = np.asarray(pressures_b, dtype=np.float64)",
+    "",
+    "    # Validate shapes and finiteness",
+    "    if va.shape != vb.shape or va.shape != (len(pa), 3) or pa.shape != pb.shape or pa.ndim != 1:",
+    "        raise ValueError('Probe arrays must be finite with matching shapes (N, 3) and (N,)')",
+    "    if not (np.all(np.isfinite(va)) and np.all(np.isfinite(vb)) and np.all(np.isfinite(pa)) and np.all(np.isfinite(pb))):",
+    "        raise ValueError('Probe arrays must be finite with matching shapes (N, 3) and (N,)')",
+    "",
+    "    N = len(pa)",
+    "    if N < 1:",
+    "        raise ValueError('Probe arrays must be finite with matching shapes (N, 3) and (N,)')",
+    "",
+    "    # Compute metrics",
+    "    u_l2_rel = float(np.linalg.norm(va - vb) / max(float(np.linalg.norm(vb)), 1e-12))",
+    "    dp_linf = float(np.max(np.abs(pa - pb)))",
+    "",
+    "    # Determine pass/fail",
+    "    passed = bool(u_l2_rel <= float(velocity_rel_tol) and dp_linf <= float(pressure_abs_tol))",
+    "",
+    "    return {'passed': passed, 'u_l2_rel': u_l2_rel, 'dp_linf': dp_linf, 'probe_count': int(N)}"
+  ]
+}

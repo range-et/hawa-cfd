@@ -1,0 +1,99 @@
+{
+  "slate": 3,
+  "name": "_check_vec3",
+  "intent": "Validate a 3-element finite (and optionally positive) numeric sequence.",
+  "contract": "Require isinstance(val, (list, tuple)) and len(val) == 3 and all(not isinstance(x, bool) and isinstance(x, (int, float)) and math.isfinite(x) and (not positive or x > 0) for x in val) else ValueError(message). Return [float(x) for x in val]. Keep <= 10 lines.",
+  "cases": [
+    {
+      "id": "bad_len",
+      "inputs": [
+        [
+          1,
+          2
+        ],
+        false,
+        "bad"
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "non_pos",
+      "inputs": [
+        [
+          1,
+          0,
+          1
+        ],
+        true,
+        "bad"
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "valid",
+      "inputs": [
+        [
+          1,
+          2.5,
+          3
+        ],
+        true,
+        "bad"
+      ],
+      "expected": [
+        1,
+        2.5,
+        3
+      ]
+    }
+  ],
+  "check": [
+    "def test__check_vec3():",
+    "    # bad_len case",
+    "    try:",
+    "        _check_vec3([1, 2], False, \"bad\")",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError:",
+    "        pass",
+    "",
+    "    # non_pos case",
+    "    try:",
+    "        _check_vec3([1, 0, 1], True, \"bad\")",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError:",
+    "        pass",
+    "",
+    "    # valid case",
+    "    result = _check_vec3([1, 2.5, 3], True, \"bad\")",
+    "    assert result == pytest.approx([1.0, 2.5, 3.0])"
+  ],
+  "verification": {
+    "nodeId": "hawa/physical_case/_check_vec3",
+    "state": "passed",
+    "timestamp": 1797165183030,
+    "sourceHash": "sha256:c872b7e812b68f81d6db1fc97af24689ad0f9e0249dc32aef6f234d4855f0c5e",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "from typing import List"
+  ],
+  "code": [
+    "def _check_vec3(val: Any, positive: bool, message: str) -> List[float]:",
+    "    if not isinstance(val, (list, tuple)) or len(val) != 3:",
+    "        raise ValueError(message)",
+    "    for x in val:",
+    "        if isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) or (positive and x <= 0):",
+    "            raise ValueError(message)",
+    "    return [float(x) for x in val]"
+  ]
+}
