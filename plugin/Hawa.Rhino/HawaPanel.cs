@@ -185,7 +185,7 @@ public sealed partial class HawaPanel : Panel
         setup.AddSeparateRow(Text("2 / Fluid and solver defaults"));
         fluidPreset.SelectedIndexChanged += (_, _) =>
         {
-            if (refreshing || fluidPreset.SelectedIndex < 0)
+            if (refreshing || fluidPreset.SelectedIndex < 0 || CaseHub.Find(document) == null)
                 return;
             var sel = fluidPreset.SelectedValue.ToString() ?? "custom";
             if (sel is "air" or "water")
