@@ -84,6 +84,8 @@ def load_stl(path: Any) -> Dict[str, Any]:
                 raise ValueError('Invalid ASCII STL vertex coordinate') from exc
             current.append(pt)
             if len(current) == 3:
+                if len(tris) >= MAX_TRIANGLES:
+                    raise ValueError('Mesh exceeds maximum triangle count of {}'.format(MAX_TRIANGLES))
                 tris.append(current)
                 current = []
     if current or not tris:

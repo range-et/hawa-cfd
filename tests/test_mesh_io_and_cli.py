@@ -179,6 +179,13 @@ def test_mesh_io_error_and_limit_paths(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match='Invalid or empty ASCII STL'):
         load_stl(empty_asc)
 
+    # ASCII STL triangle cap enforced during parse loop
+    asc_over = _write_ascii_stl(tmp_path / 'asc_over.stl', _box_mesh())
+    monkeypatch.setattr(mesh_io, 'MAX_TRIANGLES', 4)
+    with pytest.raises(ValueError, match='maximum triangle count'):
+        load_stl(asc_over)
+    monkeypatch.setattr(mesh_io, 'MAX_TRIANGLES', 52000)
+
     # OBJ error cases
     for name, content, pattern in [
         ('short_v.obj', 'v 1 2\n', 'requires 3 coordinates'),
@@ -262,6 +269,27 @@ def test_case_cli_run_subcommand_plain_and_curved_mesh(tmp_path, capsys):
     assert case_cli.main([
         'run', '--spec', str(spec_path), '--device', 'cpu', '--steps', '0', '--output', str(out_plain),
     ]) == 0
+
+    # Replacing mesh without --curved-walls clears stale wall_links from spec
+    stale_spec = _base_spec()
+    stale_spec['wall_links'] = [[1, 0, 0.5]]
+    stale_path = tmp_path / 'stale.json'
+    stale_path.write_text(json.dumps(stale_spec), encoding='utf-8')
+    out_replaced = tmp_path / 'run_replaced'
+    assert case_cli.main([
+        'run', '--spec', str(stale_path), '--mesh', str(stl),
+        '--device', 'cpu', '--steps', '1', '--output', str(out_replaced),
+    ]) == 0
+
+    # Example spec (TaylorGreenVortex has no flow.solid attribute)
+    ex_spec = tmp_path / 'example.json'
+    ex_spec.write_text(json.dumps({'example': 'tgv2d-bgk', 'size': 8}), encoding='utf-8')
+    out_ex = tmp_path / 'run_example'
+    assert case_cli.main([
+        'run', '--spec', str(ex_spec), '--device', 'cpu', '--steps', '1', '--output', str(out_ex),
+    ]) == 0
+    with np.load(out_ex / 'fields.npz', allow_pickle=False) as data:
+        assert data['solid'].shape == (8, 8) and not bool(data['solid'].any())
 
 
 def test_case_cli_run_rejected_and_error_paths_and_entrypoint(tmp_path, monkeypatch):

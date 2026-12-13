@@ -76,17 +76,24 @@ def run_case_command(args: argparse.Namespace) -> int:
         }
         tensors = mesh_to_tensors(args.mesh, domain, curved_walls=bool(args.curved_walls))
         spec['solid'] = tensors['solid']
+        spec.pop('wall_links', None)
         if tensors['wall_links'] is not None:
             spec['wall_links'] = tensors['wall_links']
     session = Session(spec, args.device)
     try:
         session.advance(int(args.steps))
         flow = session.flow
+        solid_attr = getattr(flow, 'solid', None)
+        solid_arr = (
+            solid_attr.detach().cpu().numpy()
+            if solid_attr is not None
+            else np.zeros(tuple(flow.resolution), dtype=bool)
+        )
         snapshot = {
             'velocity': flow.u_pu.detach().cpu().numpy(),
             'pressure': flow.p_pu.detach().cpu().numpy(),
             'density': flow.rho_pu.detach().cpu().numpy(),
-            'solid': flow.solid.detach().cpu().numpy(),
+            'solid': solid_arr,
             'iteration': np.asarray(flow.i, dtype=np.int64),
         }
         passed = session.quality.get('status') != 'rejected'
