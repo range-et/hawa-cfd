@@ -1,0 +1,184 @@
+{
+  "slate": 3,
+  "name": "_validate_single_region",
+  "intent": "Validate one 2:1 refinement region dict (id, level, lower, upper) against coarse_shape and 2-cell clearance.",
+  "contract": "Require isinstance(region, dict) and set(region) == {'id', 'level', 'lower', 'upper'} else ValueError('Invalid refinement region specification'). Require isinstance(region['id'], str) and bool(region['id'].strip()) else ValueError('Invalid refinement region specification'). Require type(region['level']) is int and 1 <= region['level'] <= max_levels else ValueError('Invalid refinement region specification'). Validate lower and upper are 3-int lists/tuples (no bools) with 2 <= lower[a] < upper[a] <= coarse_shape[a] - 2 and upper[a] - lower[a] >= 2 for a in range(3) else ValueError('Invalid refinement region specification'). Return {'id': region['id'], 'level': region['level'], 'lower': list(region['lower']), 'upper': list(region['upper'])}.",
+  "cases": [
+    {
+      "id": "bad_margin",
+      "inputs": [
+        {
+          "id": "a",
+          "level": 1,
+          "lower": [
+            0,
+            2,
+            2
+          ],
+          "upper": [
+            6,
+            6,
+            6
+          ]
+        },
+        [
+          16,
+          16,
+          16
+        ],
+        3
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "valid",
+      "inputs": [
+        {
+          "id": "a",
+          "level": 1,
+          "lower": [
+            2,
+            2,
+            2
+          ],
+          "upper": [
+            8,
+            8,
+            8
+          ]
+        },
+        [
+          16,
+          16,
+          16
+        ],
+        3
+      ],
+      "expected": {
+        "id": "a",
+        "level": 1,
+        "lower": [
+          2,
+          2,
+          2
+        ],
+        "upper": [
+          8,
+          8,
+          8
+        ]
+      }
+    }
+  ],
+  "check": [
+    "import pytest",
+    "",
+    "def test__validate_single_region():",
+    "    # Valid case",
+    "    result = _validate_single_region(",
+    "        {\"id\":\"a\",\"level\":1,\"lower\":[2,2,2],\"upper\":[8,8,8]},",
+    "        [16,16,16],",
+    "        3",
+    "    )",
+    "    assert result == {\"id\":\"a\",\"level\":1,\"lower\":[2,2,2],\"upper\":[8,8,8]}",
+    "    ",
+    "    # Bad margin case",
+    "    with pytest.raises(ValueError, match=\"Invalid refinement region specification\"):",
+    "        _validate_single_region(",
+    "            {\"id\":\"a\",\"level\":1,\"lower\":[0,2,2],\"upper\":[6,6,6]},",
+    "            [16,16,16],",
+    "            3",
+    "        )",
+    "    ",
+    "    # Additional validation tests",
+    "    with pytest.raises(ValueError):",
+    "        _validate_single_region(",
+    "            {\"id\":\"\",\"level\":1,\"lower\":[2,2,2],\"upper\":[8,8,8]},",
+    "            [16,16,16],",
+    "            3",
+    "        )",
+    "    ",
+    "    with pytest.raises(ValueError):",
+    "        _validate_single_region(",
+    "            {\"id\":\"a\",\"level\":0,\"lower\":[2,2,2],\"upper\":[8,8,8]},",
+    "            [16,16,16],",
+    "            3",
+    "        )",
+    "    ",
+    "    with pytest.raises(ValueError):",
+    "        _validate_single_region(",
+    "            {\"id\":\"a\",\"level\":4,\"lower\":[2,2,2],\"upper\":[8,8,8]},",
+    "            [16,16,16],",
+    "            3",
+    "        )",
+    "    ",
+    "    with pytest.raises(ValueError):",
+    "        _validate_single_region(",
+    "            {\"id\":\"a\",\"level\":1,\"lower\":[1,2,2],\"upper\":[8,8,8]},",
+    "            [16,16,16],",
+    "            3",
+    "        )",
+    "    ",
+    "    with pytest.raises(ValueError):",
+    "        _validate_single_region(",
+    "            {\"id\":\"a\",\"level\":1,\"lower\":[2,2,2],\"upper\":[16,8,8]},",
+    "            [16,16,16],",
+    "            3",
+    "        )"
+  ],
+  "verification": {
+    "nodeId": "hawa/refinement_regions/_validate_single_region",
+    "state": "passed",
+    "timestamp": 1797165429931,
+    "sourceHash": "sha256:3275db93bf9b2cb158bc3eb67bf7fc6760c777c8319ae61cb3d179a9567968c6",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "from typing import Dict"
+  ],
+  "code": [
+    "def _validate_single_region(region: Any, coarse_shape: Any, max_levels: int) -> Dict[str, Any]:",
+    "    if not isinstance(region, dict) or set(region) != {'id', 'level', 'lower', 'upper'}:",
+    "        raise ValueError('Invalid refinement region specification')",
+    "    ",
+    "    if not isinstance(region['id'], str) or not region['id'].strip():",
+    "        raise ValueError('Invalid refinement region specification')",
+    "    ",
+    "    if type(region['level']) is not int or not (1 <= region['level'] <= max_levels):",
+    "        raise ValueError('Invalid refinement region specification')",
+    "    ",
+    "    lower = region['lower']",
+    "    upper = region['upper']",
+    "    ",
+    "    for arr in (lower, upper):",
+    "        if not isinstance(arr, (list, tuple)) or isinstance(arr, bool):",
+    "            raise ValueError('Invalid refinement region specification')",
+    "        if len(arr) != 3:",
+    "            raise ValueError('Invalid refinement region specification')",
+    "        for val in arr:",
+    "            if type(val) is not int or isinstance(val, bool):",
+    "                raise ValueError('Invalid refinement region specification')",
+    "    ",
+    "    for a in range(3):",
+    "        if not (2 <= lower[a] < upper[a] <= coarse_shape[a] - 2):",
+    "            raise ValueError('Invalid refinement region specification')",
+    "        if upper[a] - lower[a] < 2:",
+    "            raise ValueError('Invalid refinement region specification')",
+    "    ",
+    "    return {",
+    "        'id': region['id'],",
+    "        'level': region['level'],",
+    "        'lower': list(region['lower']),",
+    "        'upper': list(region['upper'])",
+    "    }"
+  ]
+}

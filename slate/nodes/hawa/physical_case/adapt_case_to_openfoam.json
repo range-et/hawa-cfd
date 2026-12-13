@@ -1,0 +1,134 @@
+{
+  "slate": 3,
+  "name": "adapt_case_to_openfoam",
+  "intent": "Adapt a validated hawa-physical-case-1 dict into a Cartesian OpenFOAM laminar handoff descriptor, failing closed on unsupported physics.",
+  "contract": "Call c = validate_physical_case(case). Reject any enabled unsupported physics flag in {'moving_bodies', 'neutral_atmosphere', 'refinement', 'free_surface', 'thermal', 'compressible'} with ValueError('Unsupported OpenFOAM physics: ' + flag). Map boundaries: 'inlet' -> 'velocity', 'outlet' -> 'pressure', keeping 'wall', 'slip', 'periodic', 'pressure'. Compute cells = [max(1, int(round(s / c['domain']['dx_m']))) for s in c['domain']['size_m']]. Return {'schema': 'hawa-openfoam-handoff-1', 'solver': 'simpleFoam', 'origin_m': list(c['domain']['origin_m']), 'size_m': list(c['domain']['size_m']), 'cells': cells, 'density_kg_m3': float(c['fluid']['density_kg_m3']), 'nu_m2_s': float(c['fluid']['viscosity_m2_s']), 'inlet_speed_m_s': float(c['fluid']['speed_m_s']), 'faces': mapped_faces, 'probes_m': list(c['probes_m'])}.",
+  "context": [
+    "hawa/physical_case/validate_physical_case"
+  ],
+  "cases": [
+    {
+      "id": "reject_moving",
+      "inputs": [
+        {
+          "schema": "hawa-physical-case-1",
+          "name": "x",
+          "domain": {
+            "origin_m": [
+              0,
+              0,
+              0
+            ],
+            "size_m": [
+              2,
+              1,
+              1
+            ],
+            "dx_m": 0.25
+          },
+          "fluid": {
+            "density_kg_m3": 1.2,
+            "viscosity_m2_s": 0.01,
+            "speed_m_s": 1
+          },
+          "boundaries": [
+            "inlet",
+            "outlet",
+            "wall",
+            "wall",
+            "slip",
+            "slip"
+          ],
+          "physics_flags": {
+            "moving_bodies": true
+          }
+        }
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "valid_of",
+      "code": "o = adapt_case_to_openfoam({'schema': 'hawa-physical-case-1', 'name': 'x', 'domain': {'origin_m': [0, 0, 0], 'size_m': [2.0, 1.0, 1.0], 'dx_m': 0.25}, 'fluid': {'density_kg_m3': 1.2, 'viscosity_m2_s': 0.01, 'speed_m_s': 1.0}, 'boundaries': ['inlet', 'outlet', 'wall', 'wall', 'slip', 'slip']})\nassert o['solver'] == 'simpleFoam' and o['cells'] == [8, 4, 4] and o['faces'][0] == 'velocity' and o['faces'][1] == 'pressure'"
+    }
+  ],
+  "check": [
+    "def test_adapt_case_to_openfoam():",
+    "    # Test valid case",
+    "    o = adapt_case_to_openfoam({",
+    "        'schema': 'hawa-physical-case-1',",
+    "        'name': 'x',",
+    "        'domain': {'origin_m': [0, 0, 0], 'size_m': [2.0, 1.0, 1.0], 'dx_m': 0.25},",
+    "        'fluid': {'density_kg_m3': 1.2, 'viscosity_m2_s': 0.01, 'speed_m_s': 1.0},",
+    "        'boundaries': ['inlet', 'outlet', 'wall', 'wall', 'slip', 'slip']",
+    "    })",
+    "    assert o['solver'] == 'simpleFoam'",
+    "    assert o['cells'] == [8, 4, 4]",
+    "    assert o['faces'][0] == 'velocity'",
+    "    assert o['faces'][1] == 'pressure'",
+    "    assert o['schema'] == 'hawa-openfoam-handoff-1'",
+    "    assert o['origin_m'] == [0, 0, 0]",
+    "    assert o['size_m'] == [2.0, 1.0, 1.0]",
+    "    assert o['density_kg_m3'] == pytest.approx(1.2)",
+    "    assert o['nu_m2_s'] == pytest.approx(0.01)",
+    "    assert o['inlet_speed_m_s'] == pytest.approx(1.0)",
+    "    assert o['faces'] == ['velocity', 'pressure', 'wall', 'wall', 'slip', 'slip']",
+    "    assert o['probes_m'] == []",
+    "    ",
+    "    # Test reject_moving",
+    "    with pytest.raises(ValueError, match=\"Unsupported OpenFOAM physics: moving_bodies\"):",
+    "        adapt_case_to_openfoam({",
+    "            'schema': 'hawa-physical-case-1',",
+    "            'name': 'x',",
+    "            'domain': {'origin_m': [0, 0, 0], 'size_m': [2, 1, 1], 'dx_m': 0.25},",
+    "            'fluid': {'density_kg_m3': 1.2, 'viscosity_m2_s': 0.01, 'speed_m_s': 1},",
+    "            'boundaries': ['inlet', 'outlet', 'wall', 'wall', 'slip', 'slip'],",
+    "            'physics_flags': {'moving_bodies': True}",
+    "        })"
+  ],
+  "verification": {
+    "nodeId": "hawa/physical_case/adapt_case_to_openfoam",
+    "state": "passed",
+    "timestamp": 1797165207714,
+    "sourceHash": "sha256:ff17db7bd14e1c09f078b6b1887c02a64ccb0d393ab55605eef6a0dff33a2368",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "from typing import Dict"
+  ],
+  "code": [
+    "def adapt_case_to_openfoam(case: Any) -> Dict[str, Any]:",
+    "    c = validate_physical_case(case)",
+    "    ",
+    "    unsupported = {'moving_bodies', 'neutral_atmosphere', 'refinement', 'free_surface', 'thermal', 'compressible'}",
+    "    enabled_unsupported = [f for f in unsupported if c.get('physics_flags', {}).get(f, False)]",
+    "    if enabled_unsupported:",
+    "        raise ValueError('Unsupported OpenFOAM physics: ' + enabled_unsupported[0])",
+    "    ",
+    "    face_map = {'inlet': 'velocity', 'outlet': 'pressure', 'wall': 'wall', 'slip': 'slip', 'periodic': 'periodic', 'pressure': 'pressure'}",
+    "    mapped_faces = [face_map[b] for b in c['boundaries']]",
+    "    ",
+    "    cells = [max(1, int(round(s / c['domain']['dx_m']))) for s in c['domain']['size_m']]",
+    "    ",
+    "    return {",
+    "        'schema': 'hawa-openfoam-handoff-1',",
+    "        'solver': 'simpleFoam',",
+    "        'origin_m': list(c['domain']['origin_m']),",
+    "        'size_m': list(c['domain']['size_m']),",
+    "        'cells': cells,",
+    "        'density_kg_m3': float(c['fluid']['density_kg_m3']),",
+    "        'nu_m2_s': float(c['fluid']['viscosity_m2_s']),",
+    "        'inlet_speed_m_s': float(c['fluid']['speed_m_s']),",
+    "        'faces': mapped_faces,",
+    "        'probes_m': list(c.get('probes_m', []))",
+    "    }"
+  ]
+}

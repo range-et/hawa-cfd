@@ -1,0 +1,101 @@
+{
+  "slate": 3,
+  "name": "d3q19_relaxation_rates",
+  "intent": "Validate MRT relaxation parameters and return the 19-element D3Q19 moment relaxation rate vector.",
+  "contract": "Validate tau is finite int/float (not bool) and tau > 0.5 (else ValueError('MRT requires tau > 0.5')). Validate each of (s_e, s_eps, s_q, s_pi, s_m) is finite int/float (not bool) strictly in (0.0, 2.0) (else ValueError('MRT relaxation rates must be finite and in (0, 2)')). Compute s_nu = 1.0 / float(tau). Return np.array([0.0, s_e, s_eps, 0.0, s_q, 0.0, s_q, 0.0, s_q, s_nu, s_pi, s_nu, s_pi, s_nu, s_nu, s_nu, s_m, s_m, s_m], dtype=np.float64).",
+  "cases": [
+    {
+      "id": "tau_half",
+      "inputs": [
+        0.5
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "tau_bool",
+      "inputs": [
+        true
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "rate_oob",
+      "inputs": {
+        "tau": 0.8,
+        "s_e": 2
+      },
+      "error": "ValueError"
+    },
+    {
+      "id": "valid_rates",
+      "code": "r = d3q19_relaxation_rates(0.8)\nassert len(r) == 19 and r[0] == 0.0 and r[3] == 0.0 and abs(r[9] - 1.25) < 1e-12 and abs(r[18] - 1.98) < 1e-12"
+    }
+  ],
+  "check": [
+    "def test_d3q19_relaxation_rates():",
+    "    import pytest",
+    "    ",
+    "    # Case \"tau_half\": tau = 0.5 should raise ValueError",
+    "    with pytest.raises(ValueError, match='MRT requires tau > 0.5'):",
+    "        d3q19_relaxation_rates(0.5)",
+    "    ",
+    "    # Case \"tau_bool\": tau = True should raise ValueError",
+    "    with pytest.raises(ValueError, match='MRT requires tau > 0.5'):",
+    "        d3q19_relaxation_rates(True)",
+    "    ",
+    "    # Case \"rate_oob\": s_e = 2 is out of bounds",
+    "    with pytest.raises(ValueError, match='MRT relaxation rates must be finite and in \\\\(0, 2\\\\)'):",
+    "        d3q19_relaxation_rates(0.8, s_e=2)",
+    "    ",
+    "    # Case \"valid_rates\": valid inputs",
+    "    r = d3q19_relaxation_rates(0.8)",
+    "    assert len(r) == 19",
+    "    assert r[0] == 0.0",
+    "    assert r[3] == 0.0",
+    "    assert abs(r[9] - 1.25) < 1e-12  # s_nu = 1/0.8 = 1.25",
+    "    assert abs(r[18] - 1.98) < 1e-12  # default s_m",
+    "    ",
+    "    # Additional validation for default parameters",
+    "    r2 = d3q19_relaxation_rates(0.8, s_e=1.19, s_eps=1.4, s_q=1.2, s_pi=1.4, s_m=1.98)",
+    "    assert np.allclose(r, r2)"
+  ],
+  "verification": {
+    "nodeId": "hawa/mrt_collision/d3q19_relaxation_rates",
+    "state": "passed",
+    "timestamp": 1797164446170,
+    "sourceHash": "sha256:dadf76be4960902c4a2725887b6e88bca8ccd2203d647ce5b0a4abd6180e9e57",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "code": [
+    "def d3q19_relaxation_rates(tau: Any, s_e: Any = 1.19, s_eps: Any = 1.4, s_q: Any = 1.2, s_pi: Any = 1.4, s_m: Any = 1.98) -> np.ndarray:",
+    "    # Validate tau",
+    "    if isinstance(tau, bool) or not isinstance(tau, (int, float)) or not math.isfinite(tau) or tau <= 0.5:",
+    "        raise ValueError('MRT requires tau > 0.5')",
+    "    ",
+    "    # Validate relaxation rates",
+    "    for name, val in [('s_e', s_e), ('s_eps', s_eps), ('s_q', s_q), ('s_pi', s_pi), ('s_m', s_m)]:",
+    "        if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val) or not (0.0 < val < 2.0):",
+    "            raise ValueError('MRT relaxation rates must be finite and in (0, 2)')",
+    "    ",
+    "    s_nu = 1.0 / float(tau)",
+    "    ",
+    "    return np.array([",
+    "        0.0, s_e, s_eps, 0.0, s_q, 0.0, s_q, 0.0, s_q,",
+    "        s_nu, s_pi, s_nu, s_pi, s_nu, s_nu, s_nu, s_m, s_m, s_m",
+    "    ], dtype=np.float64)"
+  ]
+}

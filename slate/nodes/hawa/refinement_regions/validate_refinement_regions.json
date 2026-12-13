@@ -1,0 +1,167 @@
+{
+  "slate": 3,
+  "name": "validate_refinement_regions",
+  "intent": "Validate multi-region 2:1 refinement topology (uniqueness, non-overlap per level, parent nesting margin, and total fine cells).",
+  "contract": "Use _validate_single_region (already in scope). Keep <= 35 lines! Require isinstance(coarse_shape, (list, tuple)) and len(coarse_shape) == 3 and all(type(v) is int and v >= 8 for v in coarse_shape) else ValueError('coarse_shape must be 3 ints >= 8'). Require type(max_levels) is int and 1 <= max_levels <= 4 else ValueError('max_levels must be in [1, 4]'). Require isinstance(regions, list) and len(regions) > 0 else ValueError('Invalid refinement region specification'). Normalize parsed = [_validate_single_region(r, coarse_shape, max_levels) for r in regions]. Require unique ids else ValueError('Duplicate refinement region id'). Check no two regions at the same level overlap (all(a['lower'][k] < b['upper'][k] and b['lower'][k] < a['upper'][k] for k in range(3))) else ValueError('Overlapping refinement regions at the same level'). For every region with level > 1, require at least one region at level - 1 containing it with 1-cell margin (p['lower'][k] + 1 <= c['lower'][k] and c['upper'][k] <= p['upper'][k] - 1) else ValueError('Nested refinement region must sit inside a parent region with 1-cell margin'). Compute total_fine_cells = sum(math.prod((r['upper'][k] - r['lower'][k]) * (2 ** r['level']) for k in range(3)) for r in parsed). Return {'region_count': len(parsed), 'max_level_used': max(r['level'] for r in parsed), 'total_fine_cells': int(total_fine_cells)}.",
+  "context": [
+    "hawa/refinement_regions/_validate_single_region"
+  ],
+  "cases": [
+    {
+      "id": "empty_regions",
+      "inputs": [
+        [
+          16,
+          16,
+          16
+        ],
+        []
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "overlap",
+      "inputs": [
+        [
+          16,
+          16,
+          16
+        ],
+        [
+          {
+            "id": "a",
+            "level": 1,
+            "lower": [
+              2,
+              2,
+              2
+            ],
+            "upper": [
+              8,
+              8,
+              8
+            ]
+          },
+          {
+            "id": "b",
+            "level": 1,
+            "lower": [
+              6,
+              6,
+              6
+            ],
+            "upper": [
+              12,
+              12,
+              12
+            ]
+          }
+        ]
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "nested_valid",
+      "code": "r = validate_refinement_regions([20, 20, 20], [{'id': 'outer', 'level': 1, 'lower': [2, 2, 2], 'upper': [14, 14, 14]}, {'id': 'inner', 'level': 2, 'lower': [4, 4, 4], 'upper': [10, 10, 10]}])\nassert r['region_count'] == 2 and r['max_level_used'] == 2 and r['total_fine_cells'] > 0"
+    }
+  ],
+  "check": [
+    "def test_validate_refinement_regions():",
+    "    # Case \"empty_regions\"",
+    "    try:",
+    "        validate_refinement_regions([16, 16, 16], [])",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError:",
+    "        pass",
+    "    ",
+    "    # Case \"overlap\"",
+    "    try:",
+    "        validate_refinement_regions(",
+    "            [16, 16, 16],",
+    "            [",
+    "                {\"id\": \"a\", \"level\": 1, \"lower\": [2, 2, 2], \"upper\": [8, 8, 8]},",
+    "                {\"id\": \"b\", \"level\": 1, \"lower\": [6, 6, 6], \"upper\": [12, 12, 12]}",
+    "            ]",
+    "        )",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError:",
+    "        pass",
+    "    ",
+    "    # Case \"nested_valid\"",
+    "    r = validate_refinement_regions(",
+    "        [20, 20, 20],",
+    "        [",
+    "            {'id': 'outer', 'level': 1, 'lower': [2, 2, 2], 'upper': [14, 14, 14]},",
+    "            {'id': 'inner', 'level': 2, 'lower': [4, 4, 4], 'upper': [10, 10, 10]}",
+    "        ]",
+    "    )",
+    "    assert r['region_count'] == 2 and r['max_level_used'] == 2 and r['total_fine_cells'] > 0"
+  ],
+  "verification": {
+    "nodeId": "hawa/refinement_regions/validate_refinement_regions",
+    "state": "passed",
+    "timestamp": 1797165474553,
+    "sourceHash": "sha256:2145af07bf9082e77994ed68b8b540a060e6bf6f484d04b8d193e50bb69441ed",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "from typing import Dict",
+    "from typing import List"
+  ],
+  "code": [
+    "def validate_refinement_regions(coarse_shape: Any, regions: Any, max_levels: Any = 3) -> Dict[str, Any]:",
+    "    if not (isinstance(coarse_shape, (list, tuple)) and len(coarse_shape) == 3 and all(type(v) is int and v >= 8 for v in coarse_shape)):",
+    "        raise ValueError('coarse_shape must be 3 ints >= 8')",
+    "    if not (type(max_levels) is int and 1 <= max_levels <= 4):",
+    "        raise ValueError('max_levels must be in [1, 4]')",
+    "    if not (isinstance(regions, list) and len(regions) > 0):",
+    "        raise ValueError('Invalid refinement region specification')",
+    "    ",
+    "    parsed = [_validate_single_region(r, coarse_shape, max_levels) for r in regions]",
+    "    ",
+    "    ids = [r['id'] for r in parsed]",
+    "    if len(ids) != len(set(ids)):",
+    "        raise ValueError('Duplicate refinement region id')",
+    "    ",
+    "    level_groups = {}",
+    "    for r in parsed:",
+    "        level_groups.setdefault(r['level'], []).append(r)",
+    "    ",
+    "    for level, group in level_groups.items():",
+    "        for i in range(len(group)):",
+    "            for j in range(i + 1, len(group)):",
+    "                a, b = group[i], group[j]",
+    "                if all(a['lower'][k] < b['upper'][k] and b['lower'][k] < a['upper'][k] for k in range(3)):",
+    "                    raise ValueError('Overlapping refinement regions at the same level')",
+    "    ",
+    "    for r in parsed:",
+    "        if r['level'] > 1:",
+    "            parent_level = r['level'] - 1",
+    "            found = False",
+    "            for p in parsed:",
+    "                if p['level'] == parent_level:",
+    "                    if all(p['lower'][k] + 1 <= r['lower'][k] and r['upper'][k] <= p['upper'][k] - 1 for k in range(3)):",
+    "                        found = True",
+    "                        break",
+    "            if not found:",
+    "                raise ValueError('Nested refinement region must sit inside a parent region with 1-cell margin')",
+    "    ",
+    "    total_fine_cells = sum(math.prod((r['upper'][k] - r['lower'][k]) * (2 ** r['level']) for k in range(3)) for r in parsed)",
+    "    ",
+    "    return {",
+    "        'region_count': len(parsed),",
+    "        'max_level_used': max(r['level'] for r in parsed),",
+    "        'total_fine_cells': int(total_fine_cells)",
+    "    }"
+  ]
+}

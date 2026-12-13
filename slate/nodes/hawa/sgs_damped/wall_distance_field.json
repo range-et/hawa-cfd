@@ -1,0 +1,161 @@
+{
+  "slate": 3,
+  "name": "wall_distance_field",
+  "intent": "Compute exact 3D Euclidean distance in meters from every lattice node to the nearest solid surface (half-cell wall offset) in pure NumPy.",
+  "contract": "Convert mask = np.asarray(solid, dtype=bool); require mask.ndim == 3 and all(s >= 1 for s in mask.shape) else ValueError('solid must be a 3D boolean array'). Require dx is finite int/float (not bool) and dx > 0 else ValueError('dx must be a positive finite number'). If not np.any(mask): return np.full(mask.shape, np.inf, dtype=np.float64). Compute exact squared Euclidean distance transform in lattice cells using separable 1D parabolic lower envelope (Felzenszwalb-Huttenlocher) along axes 0, 1, 2 (starting with 0.0 where mask is True and inf where False). Convert to physical half-cell wall distance: np.maximum(np.sqrt(sq_dist) - 0.5, 0.0) * float(dx). Return float64 array of shape mask.shape.",
+  "cases": [
+    {
+      "id": "bad_ndim",
+      "inputs": [
+        [
+          [
+            true,
+            false
+          ]
+        ],
+        1
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "bad_dx",
+      "inputs": [
+        [
+          [
+            [
+              false
+            ]
+          ]
+        ],
+        0
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "plane_dist",
+      "code": "d = wall_distance_field([[[True, True], [True, True]], [[False, False], [False, False]], [[False, False], [False, False]]], 0.5)\nassert d[0][0][0] == 0.0 and abs(d[1][0][0] - 0.25) < 1e-12 and abs(d[2][0][0] - 0.75) < 1e-12"
+    }
+  ],
+  "check": [
+    "def test_wall_distance_field():",
+    "    import pytest",
+    "    ",
+    "    # Case \"bad_ndim\"",
+    "    with pytest.raises(ValueError):",
+    "        wall_distance_field([[[True, False]], 1])",
+    "    ",
+    "    # Case \"bad_dx\"",
+    "    with pytest.raises(ValueError):",
+    "        wall_distance_field([[[[False]]]], 0)",
+    "    ",
+    "    # Case \"plane_dist\"",
+    "    solid = [[[True, True], [True, True]], ",
+    "             [[False, False], [False, False]], ",
+    "             [[False, False], [False, False]]]",
+    "    d = wall_distance_field(solid, 0.5)",
+    "    assert d[0][0][0] == 0.0",
+    "    assert abs(d[1][0][0] - 0.25) < 1e-12",
+    "    assert abs(d[2][0][0] - 0.75) < 1e-12",
+    "    ",
+    "    # Additional sanity checks",
+    "    # All True -> all zeros",
+    "    all_true = np.ones((2,2,2), dtype=bool)",
+    "    d_all_true = wall_distance_field(all_true, 1.0)",
+    "    assert np.allclose(d_all_true, 0.0)",
+    "    ",
+    "    # All False -> all inf",
+    "    all_false = np.zeros((2,2,2), dtype=bool)",
+    "    d_all_false = wall_distance_field(all_false, 1.0)",
+    "    assert np.all(np.isinf(d_all_false))",
+    "    ",
+    "    # Single True point",
+    "    single_true = np.zeros((3,3,3), dtype=bool)",
+    "    single_true[1,1,1] = True",
+    "    d_single = wall_distance_field(single_true, 1.0)",
+    "    expected = np.sqrt(np.sum((np.indices((3,3,3)) - 1)**2, axis=0)) - 0.5",
+    "    expected = np.maximum(expected, 0.0)",
+    "    assert np.allclose(d_single, expected)"
+  ],
+  "verification": {
+    "nodeId": "hawa/sgs_damped/wall_distance_field",
+    "state": "passed",
+    "timestamp": 1797164403209,
+    "sourceHash": "sha256:2d8697c1ebbae0535f8453e2ef677aeafd36949d94162ecbcfa3921233d29838",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "import numpy as np"
+  ],
+  "code": [
+    "def wall_distance_field(solid: Any, dx: float) -> np.ndarray:",
+    "    mask = np.asarray(solid, dtype=bool)",
+    "    if mask.ndim != 3:",
+    "        raise ValueError('solid must be a 3D boolean array')",
+    "    if not all(s >= 1 for s in mask.shape):",
+    "        raise ValueError('solid must be a 3D boolean array')",
+    "    if not isinstance(dx, (int, float)) or isinstance(dx, bool) or not math.isfinite(dx) or dx <= 0:",
+    "        raise ValueError('dx must be a positive finite number')",
+    "    ",
+    "    if not np.any(mask):",
+    "        return np.full(mask.shape, np.inf, dtype=np.float64)",
+    "    ",
+    "    # Initialize squared distance: 0 where solid, finite sentinel where fluid",
+    "    sentinel = float(sum(s * s for s in mask.shape)) + 1.0",
+    "    sq_dist = np.where(mask, 0.0, sentinel)",
+    "    ",
+    "    # Helper: 1D squared distance transform using FH algorithm",
+    "    def fdist1d(a):",
+    "        n = len(a)",
+    "        d = np.zeros(n, dtype=np.float64)",
+    "        k = 0",
+    "        v = np.zeros(n, dtype=np.int64)",
+    "        z = np.zeros(n + 1, dtype=np.float64)",
+    "        v[0] = 0",
+    "        z[0] = -np.inf",
+    "        z[1] = np.inf",
+    "        for q in range(1, n):",
+    "            s = ((a[q] + q*q) - (a[v[k]] + v[k]*v[k])) / (2*q - 2*v[k])",
+    "            while s <= z[k] and k > 0:",
+    "                k -= 1",
+    "                s = ((a[q] + q*q) - (a[v[k]] + v[k]*v[k])) / (2*q - 2*v[k])",
+    "            k += 1",
+    "            v[k] = q",
+    "            z[k] = s",
+    "            z[k+1] = np.inf",
+    "        k = 0",
+    "        for q in range(n):",
+    "            while z[k+1] < q:",
+    "                k += 1",
+    "            d[q] = (q - v[k])**2 + a[v[k]]",
+    "        return d",
+    "    ",
+    "    # Apply along axis 0",
+    "    for i in range(mask.shape[1]):",
+    "        for j in range(mask.shape[2]):",
+    "            sq_dist[:, i, j] = fdist1d(sq_dist[:, i, j])",
+    "    ",
+    "    # Apply along axis 1",
+    "    for i in range(mask.shape[0]):",
+    "        for j in range(mask.shape[2]):",
+    "            sq_dist[i, :, j] = fdist1d(sq_dist[i, :, j])",
+    "    ",
+    "    # Apply along axis 2",
+    "    for i in range(mask.shape[0]):",
+    "        for j in range(mask.shape[1]):",
+    "            sq_dist[i, j, :] = fdist1d(sq_dist[i, j, :])",
+    "    ",
+    "    # Convert to physical half-cell wall distance",
+    "    return np.maximum(np.sqrt(sq_dist) - 0.5, 0.0) * float(dx)"
+  ]
+}

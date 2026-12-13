@@ -124,7 +124,11 @@
     "src/hawa/admission.py": "1e52c1ca36d583f8504db764364bbc3b413c733a5ad457850b21a971308e344e",
     "src/hawa/airfoils.py": "bb0990828513d0ecc4669c1d64e462eae84e3982900c97ba0bd223457c420367",
     "src/hawa/atmosphere.py": "fc856ec6e78c45601296849c5b5544151a3db226eb6852607d45f61a8414838c",
+    "src/hawa/atmosphere_delivery.py": "ebbc526ee76bd6beda792ce88ed32295b77ae7bd4e172a617bd1538bfc60b1e3",
+    "src/hawa/atmosphere_nesting.py": "7e056c22d8b638366b26e54493db2806342d7674509693222bc68a8b0746f428",
+    "src/hawa/atmosphere_stability.py": "1d540514291ee7703f2d4bdc968e6bd2587690f279823344e5571f10e92fc89a",
     "src/hawa/backends.py": "ecac9344064824ed88c80b73e4bcc9ebfd98841484fc5ae5f58dfa1c5b39e876",
+    "src/hawa/bootstrap_recovery.py": "1e3acd794ccfa9ad423c4f047b6b2ed45c49e65e7c8d364478810638122c164a",
     "src/hawa/boundaries.py": "e67884c2f3ae06c3e4513f238bae776780c22c4f73a36ec8520f9942b817f03e",
     "src/hawa/boundary_contracts.py": "84d0b92477bd81a332994b1937bf67708379957cc7d4ac190b19b4dc813b93a3",
     "src/hawa/boundary_data.py": "cac6c942d6251cbac23a910b83362d2066177f0d666a55113378402726da26a3",
@@ -146,21 +150,28 @@
     "src/hawa/mesh_voxel.py": "33099ebfcdcc1395f37ba5159e8597a2526b205b4fe7e69429ab162da73fbcc6",
     "src/hawa/motion.py": "2a23505ac5e6d533293cb6a922951e89c87d313e8b1c9e27c07bc26ca308f19a",
     "src/hawa/moving_boundaries.py": "559e6dc86f160fd93cad7424555fecfc53badc7128ea4bf455328ab5dbc94683",
+    "src/hawa/mrt_collision.py": "df211053dd5dece55b76c56d813cf3079805d690ced4c2903eccee862513dac5",
     "src/hawa/native_data.py": "40e0d2c7ad3689e0f1f1ee1edbf8955225edb4b58460dffb2e697b4f8da68fb1",
     "src/hawa/neutral.py": "ef4e95c965637c34e1d134955160cb6765bc391fb9cfca3105a3628506c51a71",
     "src/hawa/neutral_external.py": "06e84f8418a8cfbc5618d0edfd3d113a8bc03f12bc849c2e56fa24da84acc447",
+    "src/hawa/onboarding_examples.py": "b1ba1733a4326765fdff5334d2704f5ee6ea9986541ad5ff995a44dee5d9e51d",
     "src/hawa/openfoam.py": "4862aa3b3d6abea99a2fcd0f1c1f1b8c40644b1024ac1eeec16ed85d8fbe0da1",
     "src/hawa/optimization.py": "8e2ff694f910238888d55a92c80608a5a2b748c18c28d0639bad5900f51d84d5",
+    "src/hawa/physical_case.py": "53005feb66d14f3fb1deb93f7582171ddc243c07dd5c6ee2d024e42739708780",
     "src/hawa/plugin.py": "3547b4d33e3efa3c8e320098cce72a2c0aa16051f211ff2ff7f8ea050f311b4c",
     "src/hawa/quality.py": "4cc81d5275fe5c88dade58800255db783e469b6a8ad70e0a34258c952172e261",
     "src/hawa/recording.py": "e6dbf80ae1316bd9cd4a5044b5f634ed1d866688495f9db054685ef259aea6ea",
     "src/hawa/refinement.py": "a1714f31323a90432eb51eda69cbc2f27272588e9979003a99a0133a4f8db944",
+    "src/hawa/refinement_regions.py": "2267d987b218dbd9083ac9efcab9ab65fe0f2c89dac5b3e710054cb71d8351d8",
     "src/hawa/roughness.py": "97a9dc7f3e97346c75d4d2eb654543967e88222069ea15892ecdc5ff65195912",
+    "src/hawa/sgs_damped.py": "ffeaf06ca862eba6860890783792ac75596eb4d1cf2fb1352a1b83a39df4d9a7",
     "src/hawa/stationary_loads.py": "6c3f7153e5f3cdea83c4b8f6f404796a1e2e2466325e9eddeb4467b3b9f62f92",
     "src/hawa/stationary_study.py": "fbd299a9a362ca30289f34d630eabe2a951d3270e76fd25ac9c9bc2722978c32",
     "src/hawa/step.py": "3d035b5e8365b33c3d149bfeb61a1d0c3e7e563bb32ea78977c390cd85242259",
     "src/hawa/sweep_executor.py": "7a6fafe7eccf6cbea7db61902d0e160acc965cda96684cd150b90234ae980f0c",
     "src/hawa/sweeps.py": "7195b7f97fca3e12dff4fa53db79a940ee34ada535419f8a0b107ad73e905b26",
+    "src/hawa/validation.py": "70e3342b07369ac2b2dfad6e6acd0241dd4adc1549d977137bbcb3d8630a904d",
+    "src/hawa/vector_slices.py": "deef6b727f4c2ab4196badfa3eff4a2332dcf938700a3c4939c6b27c121c4059",
     "src/hawa/walls.py": "4b81e8cd53a429d7463a0decc4a854aee6eb3b39eae366400d9582f7e47e7d7b",
     "tests/conftest.py": "b65fe00a71921533958965682f13c6fa142ed2a75c002d909e4fb4084782bd56",
     "tests/dotnet/StateContracts/ComponentContracts.cs": "4e50125226e76245c164747d35c0a73c55f15d75bb7b0b6b834d3d66b1309a68",
@@ -193,6 +204,7 @@
     "tests/test_airfoil_dispatch.py": "f1a5a19b4ef3e4046009a332e23800686eb4706ef36c7d93a01a410e9af0c2c0",
     "tests/test_airfoils.py": "289172bb568c7932ec15b0d760ab39896eb8b76f80d1d846a0f8f89a585d7895",
     "tests/test_atmosphere.py": "a058d0502e1cf55bfa4e3c3841211f762726d34f3dee0a6aec96630bba6a3a99",
+    "tests/test_atmosphere_qualification.py": "151cabf786a79dd21ebbf8cef388a194d0d49767c7cb12a7f40b1bb64dc1f795",
     "tests/test_atmospheric_precision.py": "9a12a00e3c90978a40d6608f3dcdbaf00c17226947fa4f2466268ba15196bce6",
     "tests/test_backport_audit.py": "01802ceafaa8aa7d945b4fbcecaf654067f586c27d3d9245cd82af372894111d",
     "tests/test_boundary_data.py": "c02370f353f88eb4751db6e9bfb347be306168e7ea19966b1bd1cc9917e639a4",
@@ -229,6 +241,7 @@
     "tests/test_mesh_wall_links.py": "c17a344accf1393c8a2472b03b9ac1058fd9dc985b7387b0f8b2e946c08db215",
     "tests/test_motion.py": "7deee3b86f98d598ba63902e0e7b8d0966f04636c29cd3764b3c5413f3ede048",
     "tests/test_mps_memory.py": "5a14243c77d903c8dbdb89c5936cb8effeaf37effd06fa54d90ac58f9a67eb84",
+    "tests/test_mrt_and_sgs_damped.py": "f5355184a81b52ae91cbc74397dfabf195a8d7ce372f8d44416bef5efbec6c02",
     "tests/test_mutation_cpu.py": "2887ba45d15f4a049be00fe1f337762921915460d67ec714f2d18ca23c77213d",
     "tests/test_mutation_policy.py": "5a63294094f54a7fa2c5ec663cb4df0732101e2d27fbbe34f898f00e7a9b9adc",
     "tests/test_native_data.py": "226a6df47b95536518e421eaa104938e150ae63828303dee006b8bce7bb178ac",
@@ -245,6 +258,7 @@
     "tests/test_orchestration_quality_completion.py": "57d67e7e900474c64ebfe376f3886cd59fe7a060341d35b6a03baed82ac4c0a6",
     "tests/test_outflow.py": "6be72f0ab31ce4eacb61eea778126d63a2cc13790ee1c8c8f8a8add0c3355e70",
     "tests/test_payload_schemas.py": "841435c2f5e933c7c1f4dcdff799dc4e8ee65443946b02461aab79421807b836",
+    "tests/test_physical_case.py": "c68cee38bd45dc72e9d2bf336ef2eb879c78f7fec45af129eb3187b76b2487ad",
     "tests/test_plugin_quality_completion.py": "2c25311ca0be14f52a260c2441e198b88b2ce288e0ddb3961e92cb51242c32b9",
     "tests/test_plugin_quality_edges.py": "6aa685f36ceb03f2d9f84c0c52c38788467aa6d1e2e637cea4a92a7d77da1e66",
     "tests/test_plugin_service.py": "a51ba4909e2cc0bc391b2a5e5a08f292b95cd6f7209092a052fcb6ddd67a5cc2",
@@ -278,7 +292,9 @@
     "tests/test_tooling_failure_paths.py": "a2b161ede6127f79392f298c85d8aa196c05dbf09b9af0512b5b4d67231abf4e",
     "tests/test_tooling_media.py": "5f6207f112655b255e3fb7db8a88e434bcd32404b8a40844611f20ef3c096e18",
     "tests/test_tooling_recordings.py": "10be591c568a908fa1dced1f9607d693b6d48a1698193fcded551ac796ff875f",
+    "tests/test_validation_suite.py": "24c408a3185c87edecf18a51ebfbbe12ec8bf454108b3edf8f82386892526f88",
     "tests/test_walls.py": "ccf7782a586b339b460e11d02dd0b0e61afc94a60b43d3d784d3679fd4077b78",
+    "tests/test_wave4_5_modules.py": "a67d3b1be296615ede6ce48ae6ff1eb64b618bcd858c7e61946367e43e6db13e",
     "tests/test_wing_measurement_recipe.py": "b7229827c964488aebb067d023d7d91dc87a5ef3f9b24b42da9d626912fb575b",
     "tests/test_wing_solver_recipe.py": "86d7a01e2f335a16f55eb6d9b1908195e50e4a2fbdae192587dac46b137ef51f",
     "tests/test_wing_sweep_report.py": "83af609422e40ad54b3f12840602ef49aef535ac25a614fa951e3fc6f6ca9822",
@@ -365,6 +381,11 @@
       "tests/test_atmosphere.py::test_actual_air_scaling_and_production_rejection",
       "tests/test_atmosphere.py::test_preflight_reports_scaling_without_changing_legacy_case",
       "tests/test_atmosphere.py::test_numerical_range_is_explicit",
+      "tests/test_atmosphere_qualification.py::test_sponge_damping_profile_ramps_and_validation",
+      "tests/test_atmosphere_qualification.py::test_apply_sponge_relaxation_and_live_d3q19_damping",
+      "tests/test_atmosphere_qualification.py::test_assess_long_window_stationarity",
+      "tests/test_atmosphere_qualification.py::test_turbulence_statistics_aij_hit_rate_and_nesting_gate",
+      "tests/test_atmosphere_qualification.py::test_atmosphere_delivery_checklist",
       "tests/test_atmospheric_precision.py::test_storage_status_boundaries_and_device_qualification",
       "tests/test_atmospheric_precision.py::test_collision_relaxation_matches_absolute_regularized_reference",
       "tests/test_atmospheric_precision.py::test_storage_resolution_threshold_tracks_fp32_roundoff",
@@ -1672,6 +1693,12 @@
       "tests/test_motion.py::test_integer_and_boundary_values_accepted[path6-value6]",
       "tests/test_motion.py::test_sdf_at_the_sample_budget_is_accepted",
       "tests/test_mps_memory.py::test_mps_teardown_returns_current_and_driver_memory",
+      "tests/test_mrt_and_sgs_damped.py::test_d3q19_mrt_matrix_orthogonality_inverse_and_errors",
+      "tests/test_mrt_and_sgs_damped.py::test_d3q19_relaxation_rates_and_validation",
+      "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability",
+      "tests/test_mrt_and_sgs_damped.py::test_wall_distance_field_matches_scipy_edt_on_3d_box_and_errors",
+      "tests/test_mrt_and_sgs_damped.py::test_van_driest_factor_and_damped_smagorinsky_tau",
+      "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped",
       "tests/test_mutation_cpu.py::test_mutation_cpu_guard_blocks_auto_and_explicit_accelerator_probes",
       "tests/test_mutation_cpu.py::test_refinement_omitted_steps_runs_default_200_coarse_400_fine",
       "tests/test_mutation_policy.py::test_exact_reviewed_inventory_passes_without_hiding_survivors",
@@ -2101,6 +2128,8 @@
       "tests/test_payload_schemas.py::test_json_schema_snapshot_matches_live_model[sweep-candidate.schema.json]",
       "tests/test_payload_schemas.py::test_json_schema_snapshot_matches_live_model[sweep-poll.schema.json]",
       "tests/test_payload_schemas.py::test_every_model_with_fields_is_documented_by_a_snapshot",
+      "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
+      "tests/test_physical_case.py::test_physical_case_validation_and_adapter_rejection_branches",
       "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[True]",
       "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[False]",
       "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
@@ -3287,6 +3316,10 @@
       "tests/test_tooling_recordings.py::test_curved_benchmark_grid_property_matches_cartesian_resolution",
       "tests/test_tooling_recordings.py::test_rhino_preview_preserves_unowned_geometry_and_validates_document",
       "tests/test_tooling_recordings.py::test_rhino_entrypoint_persists_failed_diagnostics_before_preview",
+      "tests/test_validation_suite.py::test_ghia_cavity_reference_and_live_lbm_cavity_re100",
+      "tests/test_validation_suite.py::test_poiseuille_analytic_profile_and_live_lbm_poiseuille",
+      "tests/test_validation_suite.py::test_strouhal_and_drag_sinusoidal_shedding_and_validation",
+      "tests/test_validation_suite.py::test_evaluate_validation_gate_all_branches",
       "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.25]",
       "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.5]",
       "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
@@ -3296,6 +3329,10 @@
       "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
       "tests/test_walls.py::test_invalid_fraction_rejected[cuda:0]",
       "tests/test_walls.py::test_invalid_fraction_rejected[mps]",
+      "tests/test_wave4_5_modules.py::test_vector_slices_sampling_projection_legend_and_no_mutation",
+      "tests/test_wave4_5_modules.py::test_refinement_regions_topology_and_mass_conservation",
+      "tests/test_wave4_5_modules.py::test_bootstrap_recovery_plans_and_diagnostics",
+      "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
       "tests/test_wing_measurement_recipe.py::test_full_span_closed_oriented_distinct_sections_and_reference_area",
       "tests/test_wing_measurement_recipe.py::test_positive_angle_rotation_and_pivot_invariance",
       "tests/test_wing_measurement_recipe.py::test_sweep_order_hashes_fresh_geometry_fixed_area_and_no_start",
@@ -3468,6 +3505,11 @@
       "tests/test_atmosphere.py::test_preflight_reports_scaling_without_changing_legacy_case",
       "tests/test_atmosphere.py::test_profile_and_wall_law_consistency",
       "tests/test_atmosphere.py::test_stress_reversal_rotation_and_no_work_in_normal_direction",
+      "tests/test_atmosphere_qualification.py::test_apply_sponge_relaxation_and_live_d3q19_damping",
+      "tests/test_atmosphere_qualification.py::test_assess_long_window_stationarity",
+      "tests/test_atmosphere_qualification.py::test_atmosphere_delivery_checklist",
+      "tests/test_atmosphere_qualification.py::test_sponge_damping_profile_ramps_and_validation",
+      "tests/test_atmosphere_qualification.py::test_turbulence_statistics_aij_hit_rate_and_nesting_gate",
       "tests/test_atmospheric_precision.py::test_amplitude_projects_only_the_sine_mode",
       "tests/test_atmospheric_precision.py::test_collision_relaxation_matches_absolute_regularized_reference",
       "tests/test_atmospheric_precision.py::test_compare_applies_five_percent_tolerance_and_flags_disagreement",
@@ -4696,6 +4738,12 @@
       "tests/test_motion.py::test_sdf_sampling_matches_sphere[cpu]",
       "tests/test_motion.py::test_two_body_load_ids_and_domain_exit[cpu]",
       "tests/test_motion.py::test_uniform_flow_translates_with_body_without_force_spikes[cpu]",
+      "tests/test_mrt_and_sgs_damped.py::test_d3q19_mrt_matrix_orthogonality_inverse_and_errors",
+      "tests/test_mrt_and_sgs_damped.py::test_d3q19_relaxation_rates_and_validation",
+      "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability",
+      "tests/test_mrt_and_sgs_damped.py::test_van_driest_factor_and_damped_smagorinsky_tau",
+      "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped",
+      "tests/test_mrt_and_sgs_damped.py::test_wall_distance_field_matches_scipy_edt_on_3d_box_and_errors",
       "tests/test_mutation_cpu.py::test_mutation_cpu_guard_blocks_auto_and_explicit_accelerator_probes",
       "tests/test_mutation_cpu.py::test_refinement_omitted_steps_runs_default_200_coarse_400_fine",
       "tests/test_mutation_policy.py::test_changed_lines_are_the_added_new_side_lines_only",
@@ -5108,6 +5156,8 @@
       "tests/test_payload_schemas.py::test_json_schema_snapshot_matches_live_model[sweep-candidate.schema.json]",
       "tests/test_payload_schemas.py::test_json_schema_snapshot_matches_live_model[sweep-poll.schema.json]",
       "tests/test_payload_schemas.py::test_rule_checks_catch_each_violation",
+      "tests/test_physical_case.py::test_physical_case_validation_and_adapter_rejection_branches",
+      "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
       "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
       "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
       "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -6216,11 +6266,19 @@
       "tests/test_tooling_recordings.py::test_recording_recipe_steps_initialization_and_progress[record_vortex_demo-300-10-True]",
       "tests/test_tooling_recordings.py::test_rhino_entrypoint_persists_failed_diagnostics_before_preview",
       "tests/test_tooling_recordings.py::test_rhino_preview_preserves_unowned_geometry_and_validates_document",
+      "tests/test_validation_suite.py::test_evaluate_validation_gate_all_branches",
+      "tests/test_validation_suite.py::test_ghia_cavity_reference_and_live_lbm_cavity_re100",
+      "tests/test_validation_suite.py::test_poiseuille_analytic_profile_and_live_lbm_poiseuille",
+      "tests/test_validation_suite.py::test_strouhal_and_drag_sinusoidal_shedding_and_validation",
       "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.25]",
       "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.5]",
       "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
       "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
       "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+      "tests/test_wave4_5_modules.py::test_bootstrap_recovery_plans_and_diagnostics",
+      "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
+      "tests/test_wave4_5_modules.py::test_refinement_regions_topology_and_mass_conservation",
+      "tests/test_wave4_5_modules.py::test_vector_slices_sampling_projection_legend_and_no_mutation",
       "tests/test_wing_measurement_recipe.py::test_full_span_closed_oriented_distinct_sections_and_reference_area",
       "tests/test_wing_measurement_recipe.py::test_invalid_geometry_rejects[kwargs0]",
       "tests/test_wing_measurement_recipe.py::test_invalid_geometry_rejects[kwargs10]",
@@ -7277,6 +7335,76 @@
         ]
       ],
       "tests/test_atmosphere.py::test_numerical_range_is_explicit": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_atmosphere_qualification.py::test_sponge_damping_profile_ramps_and_validation": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_atmosphere_qualification.py::test_apply_sponge_relaxation_and_live_d3q19_damping": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_atmosphere_qualification.py::test_assess_long_window_stationarity": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_atmosphere_qualification.py::test_turbulence_statistics_aij_hit_rate_and_nesting_gate": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_atmosphere_qualification.py::test_atmosphere_delivery_checklist": [
         [
           "setup",
           "passed"
@@ -25356,6 +25484,90 @@
           "passed"
         ]
       ],
+      "tests/test_mrt_and_sgs_damped.py::test_d3q19_mrt_matrix_orthogonality_inverse_and_errors": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_mrt_and_sgs_damped.py::test_d3q19_relaxation_rates_and_validation": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_mrt_and_sgs_damped.py::test_wall_distance_field_matches_scipy_edt_on_3d_box_and_errors": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_mrt_and_sgs_damped.py::test_van_driest_factor_and_damped_smagorinsky_tau": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
       "tests/test_mutation_cpu.py::test_mutation_cpu_guard_blocks_auto_and_explicit_accelerator_probes": [
         [
           "setup",
@@ -31293,6 +31505,34 @@
         ]
       ],
       "tests/test_payload_schemas.py::test_every_model_with_fields_is_documented_by_a_snapshot": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_physical_case.py::test_physical_case_validation_and_adapter_rejection_branches": [
         [
           "setup",
           "passed"
@@ -47598,6 +47838,62 @@
           "passed"
         ]
       ],
+      "tests/test_validation_suite.py::test_ghia_cavity_reference_and_live_lbm_cavity_re100": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_validation_suite.py::test_poiseuille_analytic_profile_and_live_lbm_poiseuille": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_validation_suite.py::test_strouhal_and_drag_sinusoidal_shedding_and_validation": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_validation_suite.py::test_evaluate_validation_gate_all_branches": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
       "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.25]": [
         [
           "setup",
@@ -47702,6 +47998,62 @@
         [
           "setup",
           "skipped"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_wave4_5_modules.py::test_vector_slices_sampling_projection_legend_and_no_mutation": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_wave4_5_modules.py::test_refinement_regions_topology_and_mass_conservation": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_wave4_5_modules.py::test_bootstrap_recovery_plans_and_diagnostics": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
         ],
         [
           "teardown",
@@ -79005,6 +79357,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_edges.py::test_dispatch_information_and_scalar_routes",
         "tests/test_plugin_quality_edges.py::test_filtered_wall_checkpoint_rejects_invalid_or_missing_history",
         "tests/test_plugin_quality_edges.py::test_rejected_case_contracts[patch10-boundary set]",
@@ -79278,6 +79631,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_solver_recipe.py::test_demo_final_angle_geometry_and_spec_identity",
         "tests/test_wing_solver_recipe.py::test_refined_demo_preserves_geometry_physics_bounds_and_references",
         "tests/test_wing_solver_recipe.py::test_speed_changes_final_case_not_geometry_and_no_mutation",
@@ -79749,6 +80103,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_edges.py::test_dispatch_information_and_scalar_routes",
         "tests/test_plugin_quality_edges.py::test_filtered_wall_checkpoint_rejects_invalid_or_missing_history",
         "tests/test_plugin_quality_edges.py::test_rejected_case_contracts[patch10-boundary set]",
@@ -80022,6 +80377,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_solver_recipe.py::test_demo_final_angle_geometry_and_spec_identity",
         "tests/test_wing_solver_recipe.py::test_refined_demo_preserves_geometry_physics_bounds_and_references",
         "tests/test_wing_solver_recipe.py::test_speed_changes_final_case_not_geometry_and_no_mutation",
@@ -80796,6 +81152,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_edges.py::test_dispatch_information_and_scalar_routes",
         "tests/test_plugin_quality_edges.py::test_filtered_wall_checkpoint_rejects_invalid_or_missing_history",
         "tests/test_plugin_quality_edges.py::test_mapped_boundary_admission_rejects_incompatible_inputs[curved-overlaps]",
@@ -81139,6 +81496,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_solver_recipe.py::test_demo_final_angle_geometry_and_spec_identity",
         "tests/test_wing_solver_recipe.py::test_refined_demo_preserves_geometry_physics_bounds_and_references",
         "tests/test_wing_solver_recipe.py::test_speed_changes_final_case_not_geometry_and_no_mutation",
@@ -82041,6 +82399,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_edges.py::test_dispatch_information_and_scalar_routes",
         "tests/test_plugin_quality_edges.py::test_filtered_wall_checkpoint_rejects_invalid_or_missing_history",
         "tests/test_plugin_quality_edges.py::test_mapped_boundary_admission_rejects_incompatible_inputs[curved-overlaps]",
@@ -82349,6 +82708,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_solver_recipe.py::test_demo_final_angle_geometry_and_spec_identity",
         "tests/test_wing_solver_recipe.py::test_refined_demo_preserves_geometry_physics_bounds_and_references",
         "tests/test_wing_solver_recipe.py::test_speed_changes_final_case_not_geometry_and_no_mutation",
@@ -82357,6 +82717,203 @@
       "lines": {
         "hit": 18,
         "total": 18
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/atmosphere_delivery.py",
+      "language": "Python",
+      "name": "evaluate_atmosphere_delivery_checklist",
+      "signature": "evaluate_atmosphere_delivery_checklist(gates: Any) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 11,
+      "end_line": 49,
+      "first_line": 11,
+      "code_name": "evaluate_atmosphere_delivery_checklist",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "68867fc18b22cec11d9f0c5de376393a1c80f4a876b907a24ee18911445f08e5",
+      "id": "src/hawa/atmosphere_delivery.py::evaluate_atmosphere_delivery_checklist",
+      "branches": {
+        "hit": 17,
+        "total": 18
+      },
+      "tests": [
+        "tests/test_atmosphere_qualification.py::test_atmosphere_delivery_checklist"
+      ],
+      "lines": {
+        "hit": 25,
+        "total": 25
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/atmosphere_nesting.py",
+      "language": "Python",
+      "name": "compute_turbulence_statistics",
+      "signature": "compute_turbulence_statistics(u_history: Any) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 13,
+      "end_line": 25,
+      "first_line": 13,
+      "code_name": "compute_turbulence_statistics",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "6e388dc869f8596569ac6ecd90674e5d35288f089a26e700168a4a6cef7f1184",
+      "id": "src/hawa/atmosphere_nesting.py::compute_turbulence_statistics",
+      "branches": {
+        "hit": 2,
+        "total": 2
+      },
+      "tests": [
+        "tests/test_atmosphere_qualification.py::test_turbulence_statistics_aij_hit_rate_and_nesting_gate"
+      ],
+      "lines": {
+        "hit": 10,
+        "total": 10
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/atmosphere_nesting.py",
+      "language": "Python",
+      "name": "evaluate_aij_hit_rate",
+      "signature": "evaluate_aij_hit_rate(predicted: Any, reference: Any, abs_tol: Any=0.05, rel_tol: Any=0.25) -> Dict[str, float]",
+      "kind": "FunctionDef",
+      "line": 31,
+      "end_line": 58,
+      "first_line": 31,
+      "code_name": "evaluate_aij_hit_rate",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "adf6a358081beae660032e4d503b534e5b8e3a165f35822f061e10745ed5255f",
+      "id": "src/hawa/atmosphere_nesting.py::evaluate_aij_hit_rate",
+      "branches": {
+        "hit": 10,
+        "total": 10
+      },
+      "tests": [
+        "tests/test_atmosphere_qualification.py::test_turbulence_statistics_aij_hit_rate_and_nesting_gate"
+      ],
+      "lines": {
+        "hit": 17,
+        "total": 17
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/atmosphere_nesting.py",
+      "language": "Python",
+      "name": "evaluate_nesting_transfer_gate",
+      "signature": "evaluate_nesting_transfer_gate(parent_mean: Any, child_mean: Any, parent_tke: Any, child_tke: Any, max_mean_rms: Any=0.1, max_tke_l2: Any=0.25, min_hit_rate: Any=0.66) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 64,
+      "end_line": 93,
+      "first_line": 64,
+      "code_name": "evaluate_nesting_transfer_gate",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "022a47033b9b9952521e1f621450f5e286093d03f30f10c7c43998073a3d892c",
+      "id": "src/hawa/atmosphere_nesting.py::evaluate_nesting_transfer_gate",
+      "branches": {
+        "hit": 8,
+        "total": 8
+      },
+      "tests": [
+        "tests/test_atmosphere_qualification.py::test_turbulence_statistics_aij_hit_rate_and_nesting_gate"
+      ],
+      "lines": {
+        "hit": 15,
+        "total": 15
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/atmosphere_stability.py",
+      "language": "Python",
+      "name": "apply_sponge_relaxation",
+      "signature": "apply_sponge_relaxation(f: Any, feq_target: Any, sigma: Any) -> Any",
+      "kind": "FunctionDef",
+      "line": 14,
+      "end_line": 26,
+      "first_line": 14,
+      "code_name": "apply_sponge_relaxation",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "94e2af75a1a22352b425458aff756941242f27dac888f99e5923e4e52a9eead3",
+      "id": "src/hawa/atmosphere_stability.py::apply_sponge_relaxation",
+      "branches": {
+        "hit": 6,
+        "total": 6
+      },
+      "tests": [
+        "tests/test_atmosphere_qualification.py::test_apply_sponge_relaxation_and_live_d3q19_damping"
+      ],
+      "lines": {
+        "hit": 10,
+        "total": 10
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/atmosphere_stability.py",
+      "language": "Python",
+      "name": "assess_long_window_stationarity",
+      "signature": "assess_long_window_stationarity(series: Any, window_fraction: Any=0.5, max_drift: Any=0.05) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 32,
+      "end_line": 69,
+      "first_line": 32,
+      "code_name": "assess_long_window_stationarity",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "13cd0993e18daa4484fc72d000510a2b56301b59b5f0b6461e9ef56387495f10",
+      "id": "src/hawa/atmosphere_stability.py::assess_long_window_stationarity",
+      "branches": {
+        "hit": 10,
+        "total": 10
+      },
+      "tests": [
+        "tests/test_atmosphere_qualification.py::test_assess_long_window_stationarity"
+      ],
+      "lines": {
+        "hit": 21,
+        "total": 21
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/atmosphere_stability.py",
+      "language": "Python",
+      "name": "sponge_damping_profile",
+      "signature": "sponge_damping_profile(shape: Any, thickness: Any, sigma_max: Any, open_faces: Any) -> np.ndarray",
+      "kind": "FunctionDef",
+      "line": 75,
+      "end_line": 117,
+      "first_line": 75,
+      "code_name": "sponge_damping_profile",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "9ee2ca0f287863b738b766c574b8863fcf6006ce51b4187e7891b6bb8893c772",
+      "id": "src/hawa/atmosphere_stability.py::sponge_damping_profile",
+      "branches": {
+        "hit": 18,
+        "total": 18
+      },
+      "tests": [
+        "tests/test_atmosphere_qualification.py::test_apply_sponge_relaxation_and_live_d3q19_damping",
+        "tests/test_atmosphere_qualification.py::test_sponge_damping_profile_ramps_and_validation"
+      ],
+      "lines": {
+        "hit": 33,
+        "total": 33
       },
       "status": "covered"
     },
@@ -82710,6 +83267,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -82918,6 +83476,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -83147,6 +83706,7 @@
         "tests/test_openfoam.py::test_hawa_control_runners_and_cli_script",
         "tests/test_openfoam_contracts.py::test_real_control_runners_preserve_units_steps_and_probe_identity",
         "tests/test_optimization.py::test_completed_evaluation_repeatability_and_device_parity",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_service.py::test_async_close_reply_survives_immediate_cleanup",
         "tests/test_plugin_service.py::test_async_pause_and_reset_preserve_transition_and_worker_contract",
         "tests/test_plugin_service.py::test_async_release_waits_for_complete_cpu_capture[separate-session-lock]",
@@ -83211,7 +83771,8 @@
         "tests/test_runtime_job_contracts.py::test_jobs_hold_the_shared_device_lock_outside_checkpoints",
         "tests/test_tooling_recordings.py::test_recording_recipe_steps_initialization_and_progress[record_motion_demo-1000-10-False]",
         "tests/test_tooling_recordings.py::test_recording_recipe_steps_initialization_and_progress[record_motion_demo-1000-10-True]",
-        "tests/test_tooling_recordings.py::test_rhino_preview_preserves_unowned_geometry_and_validates_document"
+        "tests/test_tooling_recordings.py::test_rhino_preview_preserves_unowned_geometry_and_validates_document",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs"
       ],
       "lines": {
         "hit": 1,
@@ -83568,6 +84129,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -83777,6 +84339,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -84136,6 +84699,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -84353,11 +84917,68 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
         "hit": 28,
         "total": 28
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/bootstrap_recovery.py",
+      "language": "Python",
+      "name": "diagnose_install_state",
+      "signature": "diagnose_install_state(installed: Any, required: Any, expected_python_minor: str='3.9') -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 11,
+      "end_line": 46,
+      "first_line": 11,
+      "code_name": "diagnose_install_state",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "3f5e67c386fafb75e9fcfed9799975b987bb6f874b4d3c745a0678c39c0dbfa6",
+      "id": "src/hawa/bootstrap_recovery.py::diagnose_install_state",
+      "branches": {
+        "hit": 14,
+        "total": 14
+      },
+      "tests": [
+        "tests/test_wave4_5_modules.py::test_bootstrap_recovery_plans_and_diagnostics"
+      ],
+      "lines": {
+        "hit": 23,
+        "total": 23
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/bootstrap_recovery.py",
+      "language": "Python",
+      "name": "select_torch_wheel_plan",
+      "signature": "select_torch_wheel_plan(platform_name: Any, arch: Any, cuda_version: Any=None, torch_version: str='2.8.0') -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 52,
+      "end_line": 103,
+      "first_line": 52,
+      "code_name": "select_torch_wheel_plan",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "2998ac59580f53bc4cdab14144b2cd44b2535faf1a0c324e3408c8238b77c1ff",
+      "id": "src/hawa/bootstrap_recovery.py::select_torch_wheel_plan",
+      "branches": {
+        "hit": 12,
+        "total": 12
+      },
+      "tests": [
+        "tests/test_wave4_5_modules.py::test_bootstrap_recovery_plans_and_diagnostics"
+      ],
+      "lines": {
+        "hit": 19,
+        "total": 19
       },
       "status": "covered"
     },
@@ -87914,6 +88535,7 @@
       "tests": [
         "tests/test_general_boundaries.py::test_sgs_zero_and_device",
         "tests/test_general_boundaries.py::test_smagorinsky_manufactured_stress",
+        "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped",
         "tests/test_runtime_rejection_edges.py::test_collision_rejects_unphysical_relaxation[0.5-0.17-tau]",
         "tests/test_runtime_rejection_edges.py::test_collision_rejects_unphysical_relaxation[0.8--0.01-constant]",
         "tests/test_runtime_rejection_edges.py::test_collision_rejects_unphysical_relaxation[0.8-nan-constant]",
@@ -87946,7 +88568,8 @@
       },
       "tests": [
         "tests/test_general_boundaries.py::test_sgs_zero_and_device",
-        "tests/test_general_boundaries.py::test_smagorinsky_manufactured_stress"
+        "tests/test_general_boundaries.py::test_smagorinsky_manufactured_stress",
+        "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped"
       ],
       "lines": {
         "hit": 6,
@@ -104170,6 +104793,204 @@
       "status": "covered"
     },
     {
+      "path": "src/hawa/mrt_collision.py",
+      "language": "Python",
+      "name": "d3q19_mrt_matrix",
+      "signature": "d3q19_mrt_matrix(e: Any) -> Tuple[np.ndarray, np.ndarray]",
+      "kind": "FunctionDef",
+      "line": 15,
+      "end_line": 51,
+      "first_line": 15,
+      "code_name": "d3q19_mrt_matrix",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "b1277d818632d2709dc8a6e883ac37e4a04a0db19e890feafdc6f426ae70a081",
+      "id": "src/hawa/mrt_collision.py::d3q19_mrt_matrix",
+      "branches": {
+        "hit": 4,
+        "total": 4
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_d3q19_mrt_matrix_orthogonality_inverse_and_errors",
+        "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability"
+      ],
+      "lines": {
+        "hit": 32,
+        "total": 32
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/mrt_collision.py",
+      "language": "Python",
+      "name": "d3q19_relaxation_rates",
+      "signature": "d3q19_relaxation_rates(tau: Any, s_e: Any=1.19, s_eps: Any=1.4, s_q: Any=1.2, s_pi: Any=1.4, s_m: Any=1.98) -> np.ndarray",
+      "kind": "FunctionDef",
+      "line": 57,
+      "end_line": 72,
+      "first_line": 57,
+      "code_name": "d3q19_relaxation_rates",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "0ad0542238519e852c393d4dee0359049b09c828d9afa221fa68d1e723c00f93",
+      "id": "src/hawa/mrt_collision.py::d3q19_relaxation_rates",
+      "branches": {
+        "hit": 6,
+        "total": 6
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_d3q19_relaxation_rates_and_validation",
+        "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability"
+      ],
+      "lines": {
+        "hit": 7,
+        "total": 7
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/mrt_collision.py",
+      "language": "Python",
+      "name": "mrt_collide_step",
+      "signature": "mrt_collide_step(f: Any, feq: Any, m_mat: Any, m_inv: Any, rates: Any) -> Any",
+      "kind": "FunctionDef",
+      "line": 78,
+      "end_line": 89,
+      "first_line": 78,
+      "code_name": "mrt_collide_step",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "7ec9d883263900f92e64c39b909f1c06e2546d5e45267b3699cfc8cbd0063575",
+      "id": "src/hawa/mrt_collision.py::mrt_collide_step",
+      "branches": {
+        "hit": 0,
+        "total": 0
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability"
+      ],
+      "lines": {
+        "hit": 10,
+        "total": 10
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/mrt_collision.py",
+      "language": "Python",
+      "name": "MRTCollisionV1.__init__",
+      "signature": "__init__(self, tau: Any, s_e: Any=1.19, s_eps: Any=1.4, s_q: Any=1.2, s_pi: Any=1.4, s_m: Any=1.98) -> None",
+      "kind": "FunctionDef",
+      "line": 103,
+      "end_line": 106,
+      "first_line": 103,
+      "code_name": "__init__",
+      "declaration": false,
+      "visibility": "private",
+      "summary": "",
+      "fingerprint": "751b338edd0752345c4716c0a8eb093dcab09e9c599665e8b7c24467616a5724",
+      "id": "src/hawa/mrt_collision.py::MRTCollisionV1.__init__",
+      "branches": {
+        "hit": 0,
+        "total": 0
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability"
+      ],
+      "lines": {
+        "hit": 3,
+        "total": 3
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/mrt_collision.py",
+      "language": "Python",
+      "name": "MRTCollisionV1.__call__",
+      "signature": "__call__(self, flow: Any) -> Any",
+      "kind": "FunctionDef",
+      "line": 111,
+      "end_line": 125,
+      "first_line": 111,
+      "code_name": "__call__",
+      "declaration": false,
+      "visibility": "private",
+      "summary": "",
+      "fingerprint": "2905fa2a28b7220f3a2b8745f530510a02fae3060a5d0e7446ac376fa37f19ff",
+      "id": "src/hawa/mrt_collision.py::MRTCollisionV1.__call__",
+      "branches": {
+        "hit": 2,
+        "total": 2
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability"
+      ],
+      "lines": {
+        "hit": 12,
+        "total": 12
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/mrt_collision.py",
+      "language": "Python",
+      "name": "MRTCollisionV1.native_available",
+      "signature": "native_available(self) -> bool",
+      "kind": "FunctionDef",
+      "line": 130,
+      "end_line": 131,
+      "first_line": 130,
+      "code_name": "native_available",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "dcc32a9c1970af9f1ed8f491a64ee610cce3648798690b8370531d126ecfa4ef",
+      "id": "src/hawa/mrt_collision.py::MRTCollisionV1.native_available",
+      "branches": {
+        "hit": 0,
+        "total": 0
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability"
+      ],
+      "lines": {
+        "hit": 1,
+        "total": 1
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/mrt_collision.py",
+      "language": "Python",
+      "name": "MRTCollisionV1.native_generator",
+      "signature": "native_generator(self, index: Any) -> Any",
+      "kind": "FunctionDef",
+      "line": 136,
+      "end_line": 137,
+      "first_line": 136,
+      "code_name": "native_generator",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "9d037b1baf919930144634b4b4cd3c284ff945943c1b5ee11fc0e33f1898b921",
+      "id": "src/hawa/mrt_collision.py::MRTCollisionV1.native_generator",
+      "branches": {
+        "hit": 0,
+        "total": 0
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability"
+      ],
+      "lines": {
+        "hit": 1,
+        "total": 1
+      },
+      "status": "covered"
+    },
+    {
       "path": "src/hawa/native_data.py",
       "language": "Python",
       "name": "_freeze_json",
@@ -108788,6 +109609,62 @@
       "status": "covered"
     },
     {
+      "path": "src/hawa/onboarding_examples.py",
+      "language": "Python",
+      "name": "drone_part_example_spec",
+      "signature": "drone_part_example_spec(dx_m: Any=0.02, speed_m_s: Any=8.0) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 12,
+      "end_line": 37,
+      "first_line": 12,
+      "code_name": "drone_part_example_spec",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "3461dba9935a5262c8c5aed5054a362672de518fb20bcc93bf251a56260f5b62",
+      "id": "src/hawa/onboarding_examples.py::drone_part_example_spec",
+      "branches": {
+        "hit": 6,
+        "total": 6
+      },
+      "tests": [
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs"
+      ],
+      "lines": {
+        "hit": 8,
+        "total": 8
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/onboarding_examples.py",
+      "language": "Python",
+      "name": "submerged_rudder_example_spec",
+      "signature": "submerged_rudder_example_spec(dx_m: Any=0.05, speed_m_s: Any=2.0) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 43,
+      "end_line": 70,
+      "first_line": 43,
+      "code_name": "submerged_rudder_example_spec",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "3e8600985991ac4a56e1a8176ff39f73c16837b02ce87ec17a41e94322485e32",
+      "id": "src/hawa/onboarding_examples.py::submerged_rudder_example_spec",
+      "branches": {
+        "hit": 4,
+        "total": 4
+      },
+      "tests": [
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs"
+      ],
+      "lines": {
+        "hit": 5,
+        "total": 5
+      },
+      "status": "covered"
+    },
+    {
       "path": "src/hawa/openfoam.py",
       "language": "Python",
       "name": "_validate_bundle_boundaries",
@@ -110966,6 +111843,151 @@
       "status": "covered"
     },
     {
+      "path": "src/hawa/physical_case.py",
+      "language": "Python",
+      "name": "_check_vec3",
+      "signature": "_check_vec3(val: Any, positive: bool, message: str) -> List[float]",
+      "kind": "FunctionDef",
+      "line": 13,
+      "end_line": 19,
+      "first_line": 13,
+      "code_name": "_check_vec3",
+      "declaration": false,
+      "visibility": "private",
+      "summary": "",
+      "fingerprint": "ddb36fa9146741cddb62ca6cf4b288a6dbfa0d1866e60ed8c34d74698575f714",
+      "id": "src/hawa/physical_case.py::_check_vec3",
+      "branches": {
+        "hit": 6,
+        "total": 6
+      },
+      "tests": [
+        "tests/test_physical_case.py::test_physical_case_validation_and_adapter_rejection_branches",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff"
+      ],
+      "lines": {
+        "hit": 6,
+        "total": 6
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/physical_case.py",
+      "language": "Python",
+      "name": "adapt_case_to_lbm",
+      "signature": "adapt_case_to_lbm(case: Any, method: Any='lbm-bgk', mach: Any=0.05) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 25,
+      "end_line": 71,
+      "first_line": 25,
+      "code_name": "adapt_case_to_lbm",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "3b749aaa1928ec5a640ba600a5716dce08f4e74fc2b7aa6cdd1288ca5555ad9e",
+      "id": "src/hawa/physical_case.py::adapt_case_to_lbm",
+      "branches": {
+        "hit": 11,
+        "total": 12
+      },
+      "tests": [
+        "tests/test_physical_case.py::test_physical_case_validation_and_adapter_rejection_branches",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff"
+      ],
+      "lines": {
+        "hit": 17,
+        "total": 17
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/physical_case.py",
+      "language": "Python",
+      "name": "adapt_case_to_openfoam",
+      "signature": "adapt_case_to_openfoam(case: Any) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 77,
+      "end_line": 101,
+      "first_line": 77,
+      "code_name": "adapt_case_to_openfoam",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "2d2548924b772da6943878b05f2a4e8d55d58012a17b7fbaf9b31eed6a41a893",
+      "id": "src/hawa/physical_case.py::adapt_case_to_openfoam",
+      "branches": {
+        "hit": 2,
+        "total": 2
+      },
+      "tests": [
+        "tests/test_physical_case.py::test_physical_case_validation_and_adapter_rejection_branches",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff"
+      ],
+      "lines": {
+        "hit": 9,
+        "total": 9
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/physical_case.py",
+      "language": "Python",
+      "name": "compare_method_probes",
+      "signature": "compare_method_probes(velocities_a: Any, velocities_b: Any, pressures_a: Any, pressures_b: Any, velocity_rel_tol: Any=0.05, pressure_abs_tol: Any=1.0) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 107,
+      "end_line": 137,
+      "first_line": 107,
+      "code_name": "compare_method_probes",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "f99cfae0cc5d492227b9c637018f47a1d62cb527279bd37b667ec2c1a47e26e1",
+      "id": "src/hawa/physical_case.py::compare_method_probes",
+      "branches": {
+        "hit": 10,
+        "total": 10
+      },
+      "tests": [
+        "tests/test_physical_case.py::test_physical_case_validation_and_adapter_rejection_branches",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff"
+      ],
+      "lines": {
+        "hit": 19,
+        "total": 19
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/physical_case.py",
+      "language": "Python",
+      "name": "validate_physical_case",
+      "signature": "validate_physical_case(case: Any) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 143,
+      "end_line": 202,
+      "first_line": 143,
+      "code_name": "validate_physical_case",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "01babb80d88291e87408dc1056912e21e242a8bce88b06e2d11be34293fe35ec",
+      "id": "src/hawa/physical_case.py::validate_physical_case",
+      "branches": {
+        "hit": 20,
+        "total": 20
+      },
+      "tests": [
+        "tests/test_physical_case.py::test_physical_case_validation_and_adapter_rejection_branches",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff"
+      ],
+      "lines": {
+        "hit": 34,
+        "total": 34
+      },
+      "status": "covered"
+    },
+    {
       "path": "src/hawa/plugin.py",
       "language": "Python",
       "name": "canonical",
@@ -111331,6 +112353,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -111714,6 +112737,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_solver_recipe.py::test_demo_final_angle_geometry_and_spec_identity",
         "tests/test_wing_solver_recipe.py::test_refined_demo_preserves_geometry_physics_bounds_and_references",
         "tests/test_wing_solver_recipe.py::test_speed_changes_final_case_not_geometry_and_no_mutation",
@@ -112091,6 +113115,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -112473,6 +113498,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_solver_recipe.py::test_demo_final_angle_geometry_and_spec_identity",
         "tests/test_wing_solver_recipe.py::test_refined_demo_preserves_geometry_physics_bounds_and_references",
         "tests/test_wing_solver_recipe.py::test_speed_changes_final_case_not_geometry_and_no_mutation",
@@ -112941,6 +113967,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_edges.py::test_dispatch_information_and_scalar_routes",
         "tests/test_plugin_quality_edges.py::test_filtered_wall_checkpoint_rejects_invalid_or_missing_history",
         "tests/test_plugin_quality_edges.py::test_mapped_boundary_admission_rejects_incompatible_inputs[curved-overlaps]",
@@ -113226,6 +114253,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_solver_recipe.py::test_demo_final_angle_geometry_and_spec_identity",
         "tests/test_wing_solver_recipe.py::test_refined_demo_preserves_geometry_physics_bounds_and_references",
         "tests/test_wing_solver_recipe.py::test_speed_changes_final_case_not_geometry_and_no_mutation",
@@ -113575,6 +114603,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_edges.py::test_dispatch_information_and_scalar_routes",
         "tests/test_plugin_quality_edges.py::test_filtered_wall_checkpoint_rejects_invalid_or_missing_history",
         "tests/test_plugin_quality_edges.py::test_mapped_boundary_admission_rejects_incompatible_inputs[curved-overlaps]",
@@ -113860,6 +114889,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_solver_recipe.py::test_demo_final_angle_geometry_and_spec_identity",
         "tests/test_wing_solver_recipe.py::test_refined_demo_preserves_geometry_physics_bounds_and_references",
         "tests/test_wing_solver_recipe.py::test_speed_changes_final_case_not_geometry_and_no_mutation",
@@ -114242,6 +115272,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -114592,6 +115623,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_solver_recipe.py::test_demo_final_angle_geometry_and_spec_identity",
         "tests/test_wing_solver_recipe.py::test_invalid_preparation[change6]",
         "tests/test_wing_solver_recipe.py::test_refined_demo_preserves_geometry_physics_bounds_and_references",
@@ -114775,6 +115807,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes0]",
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes1]",
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_service.py::test_physical_wind_boundaries_and_solid_device_parity",
         "tests/test_plugin_service.py::test_wall_and_slip_face_nodes_are_exported_as_not_simulated",
         "tests/test_quality_provenance.py::test_checkpoint_rejects_invalid_provenance_before_mutating[peak_sampled_density_deviation--1]",
@@ -114884,6 +115917,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -115052,6 +116086,7 @@
         "tests/test_numerical_tool_quality_completion.py::test_curved_parity_records_cpu_fixture_comparison_and_failed_rows[nonfinite]",
         "tests/test_optimization.py::test_completed_evaluation_repeatability_and_device_parity",
         "tests/test_optimization.py::test_force_units_scale_with_density_but_fitness_does_not[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_service.py::test_physical_wind_boundaries_and_solid_device_parity",
         "tests/test_plugin_service.py::test_wall_and_slip_face_nodes_are_exported_as_not_simulated",
         "tests/test_real_sweep_pipeline.py::test_blended_wing_recipe_runs_real_short_cases_without_claiming_settling",
@@ -115097,6 +116132,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.25]",
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.5]",
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -115276,6 +116312,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes0]",
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes1]",
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_service.py::test_physical_wind_boundaries_and_solid_device_parity",
         "tests/test_plugin_service.py::test_wall_and_slip_face_nodes_are_exported_as_not_simulated",
         "tests/test_quality_provenance.py::test_checkpoint_rejects_invalid_provenance_before_mutating[peak_sampled_density_deviation--1]",
@@ -115385,6 +116422,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -115564,6 +116602,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes0]",
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes1]",
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_service.py::test_physical_wind_boundaries_and_solid_device_parity",
         "tests/test_plugin_service.py::test_wall_and_slip_face_nodes_are_exported_as_not_simulated",
         "tests/test_quality_provenance.py::test_checkpoint_rejects_invalid_provenance_before_mutating[peak_sampled_density_deviation--1]",
@@ -115673,6 +116712,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -115978,6 +117018,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_service.py::test_physical_wind_boundaries_and_solid_device_parity",
         "tests/test_plugin_service.py::test_refined_run_waits_on_pause_outside_the_device_lock",
         "tests/test_plugin_service.py::test_wall_and_slip_face_nodes_are_exported_as_not_simulated",
@@ -116115,6 +117156,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -116345,6 +117387,7 @@
         "tests/test_optimization.py::test_force_units_scale_with_density_but_fitness_does_not[cpu]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_service.py::test_physical_wind_boundaries_and_solid_device_parity",
         "tests/test_plugin_service.py::test_refined_run_waits_on_pause_outside_the_device_lock",
         "tests/test_plugin_service.py::test_wall_and_slip_face_nodes_are_exported_as_not_simulated",
@@ -116412,6 +117455,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.25]",
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.5]",
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -116661,6 +117705,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_service.py::test_physical_wind_boundaries_and_solid_device_parity",
         "tests/test_plugin_service.py::test_refined_run_waits_on_pause_outside_the_device_lock",
         "tests/test_plugin_service.py::test_wall_and_slip_face_nodes_are_exported_as_not_simulated",
@@ -116798,6 +117843,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -117047,6 +118093,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_service.py::test_physical_wind_boundaries_and_solid_device_parity",
         "tests/test_plugin_service.py::test_refined_run_waits_on_pause_outside_the_device_lock",
         "tests/test_plugin_service.py::test_wall_and_slip_face_nodes_are_exported_as_not_simulated",
@@ -117184,6 +118231,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -117576,6 +118624,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_edges.py::test_filtered_wall_checkpoint_rejects_invalid_or_missing_history",
         "tests/test_plugin_service.py::test_physical_wind_boundaries_and_solid_device_parity",
         "tests/test_plugin_service.py::test_refined_run_waits_on_pause_outside_the_device_lock",
@@ -117724,6 +118773,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -117999,6 +119049,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_service.py::test_physical_wind_boundaries_and_solid_device_parity",
         "tests/test_plugin_service.py::test_refined_run_waits_on_pause_outside_the_device_lock",
         "tests/test_plugin_service.py::test_wall_and_slip_face_nodes_are_exported_as_not_simulated",
@@ -118139,6 +119190,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -118486,6 +119538,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_service.py::test_physical_wind_boundaries_and_solid_device_parity",
         "tests/test_plugin_service.py::test_refined_run_waits_on_pause_outside_the_device_lock",
         "tests/test_plugin_service.py::test_wall_and_slip_face_nodes_are_exported_as_not_simulated",
@@ -118626,6 +119679,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -118973,6 +120027,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -119173,6 +120228,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -119556,6 +120612,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -119758,6 +120815,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -120077,6 +121135,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -120279,6 +121338,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -120598,6 +121658,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -120800,6 +121861,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -121183,6 +122245,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -121384,6 +122447,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -121703,6 +122767,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -121904,6 +122969,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -122223,6 +123289,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -122423,6 +123490,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -122742,6 +123810,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -122942,6 +124011,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -123231,6 +124301,7 @@
         "tests/test_optimization.py::test_force_units_scale_with_density_but_fitness_does_not[cpu]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -123310,6 +124381,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.25]",
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.5]",
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -123848,6 +124920,7 @@
         "tests/test_neutral.py::test_filter_checkpoint_continuation",
         "tests/test_neutral.py::test_reversal_and_checkpoint_reset",
         "tests/test_optimization.py::test_completed_evaluation_repeatability_and_device_parity",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_service.py::test_async_close_reply_survives_immediate_cleanup",
         "tests/test_plugin_service.py::test_async_pause_and_reset_preserve_transition_and_worker_contract",
         "tests/test_plugin_service.py::test_async_release_waits_for_complete_cpu_capture[separate-session-lock]",
@@ -123890,7 +124963,8 @@
         "tests/test_runtime_job_contracts.py::test_failed_worker_release_retains_retryable_session",
         "tests/test_runtime_job_contracts.py::test_finalizer_claims_cleanup_and_blocks_restart_before_pause_failure",
         "tests/test_runtime_job_contracts.py::test_job_cleanup_thread_start_failure_retains_retry_owner",
-        "tests/test_runtime_job_contracts.py::test_jobs_hold_the_shared_device_lock_outside_checkpoints"
+        "tests/test_runtime_job_contracts.py::test_jobs_hold_the_shared_device_lock_outside_checkpoints",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs"
       ],
       "lines": {
         "hit": 10,
@@ -124088,6 +125162,7 @@
         "tests/test_neutral.py::test_filter_checkpoint_continuation",
         "tests/test_neutral.py::test_reversal_and_checkpoint_reset",
         "tests/test_optimization.py::test_completed_evaluation_repeatability_and_device_parity",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_service.py::test_async_close_reply_survives_immediate_cleanup",
         "tests/test_plugin_service.py::test_async_pause_and_reset_preserve_transition_and_worker_contract",
         "tests/test_plugin_service.py::test_async_release_waits_for_complete_cpu_capture[separate-session-lock]",
@@ -124134,7 +125209,8 @@
         "tests/test_runtime_job_contracts.py::test_job_cleanup_thread_start_failure_retains_retry_owner",
         "tests/test_runtime_job_contracts.py::test_jobs_hold_the_shared_device_lock_outside_checkpoints",
         "tests/test_tooling_recordings.py::test_recording_recipe_steps_initialization_and_progress[record_motion_demo-1000-10-False]",
-        "tests/test_tooling_recordings.py::test_recording_recipe_steps_initialization_and_progress[record_motion_demo-1000-10-True]"
+        "tests/test_tooling_recordings.py::test_recording_recipe_steps_initialization_and_progress[record_motion_demo-1000-10-True]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs"
       ],
       "lines": {
         "hit": 4,
@@ -126312,6 +127388,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -126527,6 +127604,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.5]",
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -126842,6 +127920,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -127057,6 +128136,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.5]",
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -127372,6 +128452,7 @@
         "tests/test_optimization.py::test_invalid_evaluation_does_not_register_a_session[cpu-changes2]",
         "tests/test_outflow.py::test_open_cylinder_outflow_stays_bounded[cpu]",
         "tests/test_outflow.py::test_uniform_open_flow_remains_uniform[cpu]",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -127587,6 +128668,7 @@
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.5]",
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
         "tests/test_wing_sweep_report.py::test_real_report_and_clickable_segments"
       ],
       "lines": {
@@ -128916,6 +129998,90 @@
       "status": "covered"
     },
     {
+      "path": "src/hawa/refinement_regions.py",
+      "language": "Python",
+      "name": "_validate_single_region",
+      "signature": "_validate_single_region(region: Any, coarse_shape: Any, max_levels: int) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 13,
+      "end_line": 46,
+      "first_line": 13,
+      "code_name": "_validate_single_region",
+      "declaration": false,
+      "visibility": "private",
+      "summary": "",
+      "fingerprint": "6960840bbc02c15064b3daa652eb4cfdb67e9dee9bd9adceb48ad62db139a557",
+      "id": "src/hawa/refinement_regions.py::_validate_single_region",
+      "branches": {
+        "hit": 22,
+        "total": 22
+      },
+      "tests": [
+        "tests/test_wave4_5_modules.py::test_refinement_regions_topology_and_mass_conservation"
+      ],
+      "lines": {
+        "hit": 22,
+        "total": 22
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/refinement_regions.py",
+      "language": "Python",
+      "name": "refinement_mass_conservation",
+      "signature": "refinement_mass_conservation(coarse_rho: Any, fine_rho: Any, lower: Any, upper: Any, ratio: Any=2) -> Dict[str, float]",
+      "kind": "FunctionDef",
+      "line": 52,
+      "end_line": 94,
+      "first_line": 52,
+      "code_name": "refinement_mass_conservation",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "73455c62019a9707baf959ce8d8ed3904f2db4d8f4f300ec68ae2cae44ccbf91",
+      "id": "src/hawa/refinement_regions.py::refinement_mass_conservation",
+      "branches": {
+        "hit": 20,
+        "total": 20
+      },
+      "tests": [
+        "tests/test_wave4_5_modules.py::test_refinement_regions_topology_and_mass_conservation"
+      ],
+      "lines": {
+        "hit": 32,
+        "total": 32
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/refinement_regions.py",
+      "language": "Python",
+      "name": "validate_refinement_regions",
+      "signature": "validate_refinement_regions(coarse_shape: Any, regions: Any, max_levels: Any=3) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 100,
+      "end_line": 143,
+      "first_line": 100,
+      "code_name": "validate_refinement_regions",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "f205384a076e5985fa58ee3fe580f352a282526ec0133d952487f8c99d0b46a8",
+      "id": "src/hawa/refinement_regions.py::validate_refinement_regions",
+      "branches": {
+        "hit": 30,
+        "total": 30
+      },
+      "tests": [
+        "tests/test_wave4_5_modules.py::test_refinement_regions_topology_and_mass_conservation"
+      ],
+      "lines": {
+        "hit": 32,
+        "total": 32
+      },
+      "status": "covered"
+    },
+    {
       "path": "src/hawa/roughness.py",
       "language": "Python",
       "name": "grid",
@@ -129073,6 +130239,234 @@
       "lines": {
         "hit": 29,
         "total": 29
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/sgs_damped.py",
+      "language": "Python",
+      "name": "damped_smagorinsky_tau",
+      "signature": "damped_smagorinsky_tau(tau: float, strain_mag: Any, cs_field: Any) -> Any",
+      "kind": "FunctionDef",
+      "line": 15,
+      "end_line": 39,
+      "first_line": 15,
+      "code_name": "damped_smagorinsky_tau",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "64e92553c262d8246afa1db7821d306eb65309c302c9500e298e861a7899e678",
+      "id": "src/hawa/sgs_damped.py::damped_smagorinsky_tau",
+      "branches": {
+        "hit": 6,
+        "total": 6
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_van_driest_factor_and_damped_smagorinsky_tau",
+        "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped"
+      ],
+      "lines": {
+        "hit": 12,
+        "total": 12
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/sgs_damped.py",
+      "language": "Python",
+      "name": "van_driest_factor",
+      "signature": "van_driest_factor(wall_distance: Any, friction_velocity: Any, viscosity: float, a_plus: float=26.0) -> Any",
+      "kind": "FunctionDef",
+      "line": 45,
+      "end_line": 66,
+      "first_line": 45,
+      "code_name": "van_driest_factor",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "25054cc36e44dfdd48a3402126e34c02e91b60b2eb57d0ae07ed419823e4c8a3",
+      "id": "src/hawa/sgs_damped.py::van_driest_factor",
+      "branches": {
+        "hit": 6,
+        "total": 6
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_van_driest_factor_and_damped_smagorinsky_tau",
+        "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped"
+      ],
+      "lines": {
+        "hit": 10,
+        "total": 10
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/sgs_damped.py",
+      "language": "Python",
+      "name": "VanDriestSmagorinskyV1.__init__",
+      "signature": "__init__(self, tau: Any, smagorinsky_constant: Any=0.17, a_plus: Any=26.0, dx: Any=1.0, viscosity: Any=1.0, solid: Any=None) -> None",
+      "kind": "FunctionDef",
+      "line": 84,
+      "end_line": 127,
+      "first_line": 84,
+      "code_name": "__init__",
+      "declaration": false,
+      "visibility": "private",
+      "summary": "",
+      "fingerprint": "811ef51a64bb29eeae9913f0b6cf75870387705a43b309b9e2efa2281a630d49",
+      "id": "src/hawa/sgs_damped.py::VanDriestSmagorinskyV1.__init__",
+      "branches": {
+        "hit": 22,
+        "total": 22
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped"
+      ],
+      "lines": {
+        "hit": 29,
+        "total": 29
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/sgs_damped.py",
+      "language": "Python",
+      "name": "VanDriestSmagorinskyV1.__call__",
+      "signature": "__call__(self, flow: Any) -> Any",
+      "kind": "FunctionDef",
+      "line": 132,
+      "end_line": 151,
+      "first_line": 132,
+      "code_name": "__call__",
+      "declaration": false,
+      "visibility": "private",
+      "summary": "",
+      "fingerprint": "c33b52acf7512df5676ad80a24e8bee77fa5f6d8f77ac6b863bb19f53406e115",
+      "id": "src/hawa/sgs_damped.py::VanDriestSmagorinskyV1.__call__",
+      "branches": {
+        "hit": 2,
+        "total": 2
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped"
+      ],
+      "lines": {
+        "hit": 16,
+        "total": 16
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/sgs_damped.py",
+      "language": "Python",
+      "name": "VanDriestSmagorinskyV1.native_available",
+      "signature": "native_available(self) -> bool",
+      "kind": "FunctionDef",
+      "line": 156,
+      "end_line": 157,
+      "first_line": 156,
+      "code_name": "native_available",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "dcc32a9c1970af9f1ed8f491a64ee610cce3648798690b8370531d126ecfa4ef",
+      "id": "src/hawa/sgs_damped.py::VanDriestSmagorinskyV1.native_available",
+      "branches": {
+        "hit": 0,
+        "total": 0
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped"
+      ],
+      "lines": {
+        "hit": 1,
+        "total": 1
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/sgs_damped.py",
+      "language": "Python",
+      "name": "VanDriestSmagorinskyV1.native_generator",
+      "signature": "native_generator(self, index: Any) -> Any",
+      "kind": "FunctionDef",
+      "line": 162,
+      "end_line": 163,
+      "first_line": 162,
+      "code_name": "native_generator",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "9d037b1baf919930144634b4b4cd3c284ff945943c1b5ee11fc0e33f1898b921",
+      "id": "src/hawa/sgs_damped.py::VanDriestSmagorinskyV1.native_generator",
+      "branches": {
+        "hit": 0,
+        "total": 0
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped"
+      ],
+      "lines": {
+        "hit": 1,
+        "total": 1
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/sgs_damped.py",
+      "language": "Python",
+      "name": "wall_distance_field",
+      "signature": "wall_distance_field(solid: Any, dx: float) -> np.ndarray",
+      "kind": "FunctionDef",
+      "line": 169,
+      "end_line": 227,
+      "first_line": 169,
+      "code_name": "wall_distance_field",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "e1f8f85ae62209f38f6f155a9de6d11618fc1dc6309d0076cf6b29c5ea7c19f2",
+      "id": "src/hawa/sgs_damped.py::wall_distance_field",
+      "branches": {
+        "hit": 20,
+        "total": 20
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped",
+        "tests/test_mrt_and_sgs_damped.py::test_wall_distance_field_matches_scipy_edt_on_3d_box_and_errors"
+      ],
+      "lines": {
+        "hit": 21,
+        "total": 21
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/sgs_damped.py",
+      "language": "Python",
+      "name": "wall_distance_field.fdist1d",
+      "signature": "fdist1d(a) -> unannotated",
+      "kind": "FunctionDef",
+      "line": 186,
+      "end_line": 209,
+      "first_line": 186,
+      "code_name": "fdist1d",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "9ee2b702607cff8f1eab141063b41ca9e649132fc9a340a75f7e9d36c16ac3e2",
+      "id": "src/hawa/sgs_damped.py::wall_distance_field.fdist1d",
+      "branches": {
+        "hit": 8,
+        "total": 8
+      },
+      "tests": [
+        "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped",
+        "tests/test_mrt_and_sgs_damped.py::test_wall_distance_field_matches_scipy_edt_on_3d_box_and_errors"
+      ],
+      "lines": {
+        "hit": 23,
+        "total": 23
       },
       "status": "covered"
     },
@@ -134684,6 +136078,177 @@
       "status": "covered"
     },
     {
+      "path": "src/hawa/validation.py",
+      "language": "Python",
+      "name": "evaluate_validation_gate",
+      "signature": "evaluate_validation_gate(metrics: Any, limits: Any) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 13,
+      "end_line": 46,
+      "first_line": 13,
+      "code_name": "evaluate_validation_gate",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "43c72add65f8ff02476d27062736cb70989cd2bbaf782d91bdfe621ab87ff8a8",
+      "id": "src/hawa/validation.py::evaluate_validation_gate",
+      "branches": {
+        "hit": 20,
+        "total": 20
+      },
+      "tests": [
+        "tests/test_validation_suite.py::test_evaluate_validation_gate_all_branches",
+        "tests/test_validation_suite.py::test_ghia_cavity_reference_and_live_lbm_cavity_re100",
+        "tests/test_validation_suite.py::test_poiseuille_analytic_profile_and_live_lbm_poiseuille"
+      ],
+      "lines": {
+        "hit": 27,
+        "total": 27
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/validation.py",
+      "language": "Python",
+      "name": "ghia_cavity_reference",
+      "signature": "ghia_cavity_reference(reynolds: Any) -> Tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]",
+      "kind": "FunctionDef",
+      "line": 52,
+      "end_line": 71,
+      "first_line": 52,
+      "code_name": "ghia_cavity_reference",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "24d1a72335ea5d99ea352ab185db8d8357776eaa0169147a1197951f3a0db0ba",
+      "id": "src/hawa/validation.py::ghia_cavity_reference",
+      "branches": {
+        "hit": 4,
+        "total": 4
+      },
+      "tests": [
+        "tests/test_validation_suite.py::test_ghia_cavity_reference_and_live_lbm_cavity_re100"
+      ],
+      "lines": {
+        "hit": 10,
+        "total": 10
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/validation.py",
+      "language": "Python",
+      "name": "poiseuille_analytic_profile",
+      "signature": "poiseuille_analytic_profile(y: Any, height: Any, force_x: Any, viscosity: Any) -> np.ndarray",
+      "kind": "FunctionDef",
+      "line": 77,
+      "end_line": 101,
+      "first_line": 77,
+      "code_name": "poiseuille_analytic_profile",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "527f44dd963412a6444eabf63e5543b1e31eac387657530fda94330626973b6b",
+      "id": "src/hawa/validation.py::poiseuille_analytic_profile",
+      "branches": {
+        "hit": 10,
+        "total": 10
+      },
+      "tests": [
+        "tests/test_validation_suite.py::test_poiseuille_analytic_profile_and_live_lbm_poiseuille"
+      ],
+      "lines": {
+        "hit": 12,
+        "total": 12
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/validation.py",
+      "language": "Python",
+      "name": "strouhal_and_drag",
+      "signature": "strouhal_and_drag(times: Any, drag_force: Any, lift_force: Any, rho: Any, u_inf: Any, diameter: Any, span: Any=1.0) -> Dict[str, float]",
+      "kind": "FunctionDef",
+      "line": 107,
+      "end_line": 158,
+      "first_line": 107,
+      "code_name": "strouhal_and_drag",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "0ce752c54c378696579f9d73a7ee6e1e039618542ed298dd7fcbf6fe670f4c5c",
+      "id": "src/hawa/validation.py::strouhal_and_drag",
+      "branches": {
+        "hit": 12,
+        "total": 12
+      },
+      "tests": [
+        "tests/test_validation_suite.py::test_strouhal_and_drag_sinusoidal_shedding_and_validation"
+      ],
+      "lines": {
+        "hit": 28,
+        "total": 28
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/vector_slices.py",
+      "language": "Python",
+      "name": "normalize_fixed_legend",
+      "signature": "normalize_fixed_legend(values: Any, vmin: Any, vmax: Any) -> np.ndarray",
+      "kind": "FunctionDef",
+      "line": 13,
+      "end_line": 34,
+      "first_line": 13,
+      "code_name": "normalize_fixed_legend",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "9d87996f98bce6650ed283cf603a2f7b401b5e23d17b8205111726c2f677214b",
+      "id": "src/hawa/vector_slices.py::normalize_fixed_legend",
+      "branches": {
+        "hit": 8,
+        "total": 8
+      },
+      "tests": [
+        "tests/test_wave4_5_modules.py::test_vector_slices_sampling_projection_legend_and_no_mutation"
+      ],
+      "lines": {
+        "hit": 11,
+        "total": 11
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/vector_slices.py",
+      "language": "Python",
+      "name": "sample_vector_slice",
+      "signature": "sample_vector_slice(velocity: Any, solid: Any, axis: Any, index: Any, stride: Any=1, projection: Any='in-plane', scale: Any=1.0) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 40,
+      "end_line": 98,
+      "first_line": 40,
+      "code_name": "sample_vector_slice",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "96e0dbf6af34420fc761076d7c75b2edf22cec02d906a8ebaa82569fc9dfa363",
+      "id": "src/hawa/vector_slices.py::sample_vector_slice",
+      "branches": {
+        "hit": 16,
+        "total": 16
+      },
+      "tests": [
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
+        "tests/test_wave4_5_modules.py::test_vector_slices_sampling_projection_legend_and_no_mutation"
+      ],
+      "lines": {
+        "hit": 31,
+        "total": 31
+      },
+      "status": "covered"
+    },
+    {
       "path": "src/hawa/walls.py",
       "language": "Python",
       "name": "_validate_wall_links",
@@ -135371,6 +136936,11 @@
         "tests/test_atmosphere.py::test_preflight_reports_scaling_without_changing_legacy_case",
         "tests/test_atmosphere.py::test_profile_and_wall_law_consistency",
         "tests/test_atmosphere.py::test_stress_reversal_rotation_and_no_work_in_normal_direction",
+        "tests/test_atmosphere_qualification.py::test_apply_sponge_relaxation_and_live_d3q19_damping",
+        "tests/test_atmosphere_qualification.py::test_assess_long_window_stationarity",
+        "tests/test_atmosphere_qualification.py::test_atmosphere_delivery_checklist",
+        "tests/test_atmosphere_qualification.py::test_sponge_damping_profile_ramps_and_validation",
+        "tests/test_atmosphere_qualification.py::test_turbulence_statistics_aij_hit_rate_and_nesting_gate",
         "tests/test_atmospheric_precision.py::test_amplitude_projects_only_the_sine_mode",
         "tests/test_atmospheric_precision.py::test_collision_relaxation_matches_absolute_regularized_reference",
         "tests/test_atmospheric_precision.py::test_compare_applies_five_percent_tolerance_and_flags_disagreement",
@@ -136599,6 +138169,12 @@
         "tests/test_motion.py::test_sdf_sampling_matches_sphere[cpu]",
         "tests/test_motion.py::test_two_body_load_ids_and_domain_exit[cpu]",
         "tests/test_motion.py::test_uniform_flow_translates_with_body_without_force_spikes[cpu]",
+        "tests/test_mrt_and_sgs_damped.py::test_d3q19_mrt_matrix_orthogonality_inverse_and_errors",
+        "tests/test_mrt_and_sgs_damped.py::test_d3q19_relaxation_rates_and_validation",
+        "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability",
+        "tests/test_mrt_and_sgs_damped.py::test_van_driest_factor_and_damped_smagorinsky_tau",
+        "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped",
+        "tests/test_mrt_and_sgs_damped.py::test_wall_distance_field_matches_scipy_edt_on_3d_box_and_errors",
         "tests/test_mutation_cpu.py::test_mutation_cpu_guard_blocks_auto_and_explicit_accelerator_probes",
         "tests/test_mutation_cpu.py::test_refinement_omitted_steps_runs_default_200_coarse_400_fine",
         "tests/test_mutation_policy.py::test_changed_lines_are_the_added_new_side_lines_only",
@@ -137011,6 +138587,8 @@
         "tests/test_payload_schemas.py::test_json_schema_snapshot_matches_live_model[sweep-candidate.schema.json]",
         "tests/test_payload_schemas.py::test_json_schema_snapshot_matches_live_model[sweep-poll.schema.json]",
         "tests/test_payload_schemas.py::test_rule_checks_catch_each_violation",
+        "tests/test_physical_case.py::test_physical_case_validation_and_adapter_rejection_branches",
+        "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[-1]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1.5]",
         "tests/test_plugin_quality_completion.py::test_session_rejects_invalid_steps_without_mutating_state[1]",
@@ -138119,11 +139697,19 @@
         "tests/test_tooling_recordings.py::test_recording_recipe_steps_initialization_and_progress[record_vortex_demo-300-10-True]",
         "tests/test_tooling_recordings.py::test_rhino_entrypoint_persists_failed_diagnostics_before_preview",
         "tests/test_tooling_recordings.py::test_rhino_preview_preserves_unowned_geometry_and_validates_document",
+        "tests/test_validation_suite.py::test_evaluate_validation_gate_all_branches",
+        "tests/test_validation_suite.py::test_ghia_cavity_reference_and_live_lbm_cavity_re100",
+        "tests/test_validation_suite.py::test_poiseuille_analytic_profile_and_live_lbm_poiseuille",
+        "tests/test_validation_suite.py::test_strouhal_and_drag_sinusoidal_shedding_and_validation",
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.25]",
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.5]",
         "tests/test_walls.py::test_fractional_reflection_and_force_parity[0.75]",
         "tests/test_walls.py::test_interpolated_wall_equilibrium[cpu]",
         "tests/test_walls.py::test_invalid_fraction_rejected[cpu]",
+        "tests/test_wave4_5_modules.py::test_bootstrap_recovery_plans_and_diagnostics",
+        "tests/test_wave4_5_modules.py::test_onboarding_examples_build_valid_runnable_windflow_specs",
+        "tests/test_wave4_5_modules.py::test_refinement_regions_topology_and_mass_conservation",
+        "tests/test_wave4_5_modules.py::test_vector_slices_sampling_projection_legend_and_no_mutation",
         "tests/test_wing_measurement_recipe.py::test_full_span_closed_oriented_distinct_sections_and_reference_area",
         "tests/test_wing_measurement_recipe.py::test_invalid_geometry_rejects[kwargs0]",
         "tests/test_wing_measurement_recipe.py::test_invalid_geometry_rejects[kwargs10]",

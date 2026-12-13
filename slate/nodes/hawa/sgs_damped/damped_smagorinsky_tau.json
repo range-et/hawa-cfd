@@ -1,0 +1,115 @@
+{
+  "slate": 3,
+  "name": "damped_smagorinsky_tau",
+  "intent": "Compute effective Smagorinsky relaxation time tau_eff from molecular tau, strain magnitude, and spatially damped Cs field.",
+  "contract": "Validate tau is finite int/float (not bool) and tau > 0.5 (else ValueError('Smagorinsky requires tau > 0.5')). Convert s = strain_mag if isinstance(strain_mag, torch.Tensor) else torch.as_tensor(strain_mag, dtype=torch.float64); cs = cs_field.to(dtype=s.dtype, device=s.device) if isinstance(cs_field, torch.Tensor) else torch.as_tensor(cs_field, dtype=s.dtype, device=s.device). Require bool(torch.isfinite(s).all()) and bool((s >= 0).all()) and bool(torch.isfinite(cs).all()) and bool((cs >= 0).all()) else ValueError('strain_mag and cs_field must be finite and nonnegative'). Return 0.5 * (float(tau) + torch.sqrt(float(tau) ** 2 + 12.0 * (cs ** 2) * s)).",
+  "cases": [
+    {
+      "id": "tau_half",
+      "inputs": [
+        0.5,
+        [
+          0.1
+        ],
+        0.17
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "neg_strain",
+      "inputs": [
+        0.6,
+        [
+          -0.1
+        ],
+        0.17
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "zero_cs_equals_tau",
+      "code": "t0 = damped_smagorinsky_tau(0.6, [0.2], [0.0])\nt1 = damped_smagorinsky_tau(0.6, [0.2], [0.17])\nassert abs(t0[0] - 0.6) < 1e-14 and t1[0] > 0.6"
+    }
+  ],
+  "check": [
+    "def test_damped_smagorinsky_tau():",
+    "    import pytest",
+    "    ",
+    "    # Case \"tau_half\": tau=0.5 should raise ValueError",
+    "    with pytest.raises(ValueError, match='Smagorinsky requires tau > 0.5'):",
+    "        damped_smagorinsky_tau(0.5, [0.1], 0.17)",
+    "    ",
+    "    # Case \"neg_strain\": negative strain should raise ValueError",
+    "    with pytest.raises(ValueError, match='strain_mag and cs_field must be finite and nonnegative'):",
+    "        damped_smagorinsky_tau(0.6, [-0.1], 0.17)",
+    "    ",
+    "    # Case \"zero_cs_equals_tau\": verify behavior when cs=0 and cs>0",
+    "    t0 = damped_smagorinsky_tau(0.6, [0.2], [0.0])",
+    "    t1 = damped_smagorinsky_tau(0.6, [0.2], [0.17])",
+    "    assert abs(t0[0] - 0.6) < 1e-14",
+    "    assert t1[0] > 0.6",
+    "    ",
+    "    # Additional sanity checks",
+    "    # Test with tensor inputs",
+    "    import torch",
+    "    strain = torch.tensor([0.3, 0.5], dtype=torch.float64)",
+    "    cs = torch.tensor([0.1, 0.2], dtype=torch.float64)",
+    "    result = damped_smagorinsky_tau(0.8, strain, cs)",
+    "    assert isinstance(result, torch.Tensor)",
+    "    assert result.shape == (2,)",
+    "    assert torch.all(result > 0.8)",
+    "    ",
+    "    # Test with scalar inputs",
+    "    scalar_result = damped_smagorinsky_tau(1.0, 0.4, 0.3)",
+    "    assert isinstance(scalar_result, torch.Tensor)",
+    "    assert scalar_result.shape == ()",
+    "    assert scalar_result > 1.0"
+  ],
+  "verification": {
+    "nodeId": "hawa/sgs_damped/damped_smagorinsky_tau",
+    "state": "passed",
+    "timestamp": 1797164372811,
+    "sourceHash": "sha256:607e4b2b2c4b3be9c4f009e241686dfc3415776ab1b7909c7173371d7763550e",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "import torch"
+  ],
+  "code": [
+    "def damped_smagorinsky_tau(tau: float, strain_mag: Any, cs_field: Any) -> Any:",
+    "    # Validate tau",
+    "    if isinstance(tau, bool) or not isinstance(tau, (int, float)) or not math.isfinite(tau) or tau <= 0.5:",
+    "        raise ValueError('Smagorinsky requires tau > 0.5')",
+    "    ",
+    "    # Convert strain_mag to tensor",
+    "    s = strain_mag if isinstance(strain_mag, torch.Tensor) else torch.as_tensor(strain_mag, dtype=torch.float64)",
+    "    ",
+    "    # Convert cs_field to tensor",
+    "    cs = cs_field if isinstance(cs_field, torch.Tensor) else torch.as_tensor(cs_field, dtype=torch.float64)",
+    "    ",
+    "    # Ensure consistent dtype and device",
+    "    cs = cs.to(dtype=s.dtype, device=s.device)",
+    "    ",
+    "    # Validate strain_mag and cs_field",
+    "    if not bool(torch.isfinite(s).all()) or not bool((s >= 0).all()):",
+    "        raise ValueError('strain_mag and cs_field must be finite and nonnegative')",
+    "    if not bool(torch.isfinite(cs).all()) or not bool((cs >= 0).all()):",
+    "        raise ValueError('strain_mag and cs_field must be finite and nonnegative')",
+    "    ",
+    "    # Compute effective Smagorinsky relaxation time",
+    "    tau_val = float(tau)",
+    "    result = 0.5 * (tau_val + torch.sqrt(tau_val ** 2 + 12.0 * (cs ** 2) * s))",
+    "    ",
+    "    return result"
+  ]
+}

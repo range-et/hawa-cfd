@@ -1,0 +1,213 @@
+{
+  "slate": 3,
+  "name": "sample_vector_slice",
+  "intent": "Extract a movable vector slice from a detached 3D velocity snapshot with stride, projection mode, scale, and solid masking without touching the solver.",
+  "contract": "Convert u = np.asarray(velocity, dtype=np.float64) (require shape (3, nx, ny, nz) and finite) and mask = np.asarray(solid, dtype=bool) (require shape (nx, ny, nz)) else ValueError('velocity (3,nx,ny,nz) finite and matching solid (nx,ny,nz) required'). Validate axis in (0, 1, 2) (not bool) else ValueError('axis must be 0, 1, or 2'). Validate index is int (not bool) with 0 <= index < mask.shape[axis] else ValueError('slice index out of range'). Validate stride is int (not bool) >= 1 else ValueError('stride must be >= 1'). Validate projection in ('in-plane', '3d') else ValueError('projection must be in-plane or 3d'). Validate scale is finite positive int/float (not bool) else ValueError('scale must be positive finite'). Slice u and mask along axis at index, then subsample both remaining 2D axes by [::stride, ::stride]. Compute speed = np.linalg.norm(u_slice, axis=0). If projection == 'in-plane': zero out u_slice[axis]. Set valid = ~mask_slice; zero out vectors where not valid; scale vectors by float(scale). Return {'axis': int(axis), 'index': int(index), 'stride': int(stride), 'projection': projection, 'vectors': u_slice * float(scale), 'speed': np.where(valid, speed, np.nan), 'valid': valid}.",
+  "cases": [
+    {
+      "id": "bad_axis",
+      "inputs": [
+        [
+          [
+            [
+              [
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              false
+            ]
+          ]
+        ],
+        3,
+        0
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "bad_proj",
+      "inputs": [
+        [
+          [
+            [
+              [
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                0
+              ]
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              false
+            ]
+          ]
+        ],
+        0,
+        0,
+        1,
+        "bad"
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "in_plane_zeroes_normal",
+      "code": "r = sample_vector_slice([[[[1.0, 2.0], [3.0, 4.0]]], [[[0.5, 0.5], [0.5, 0.5]]], [[[0.0, 0.0], [0.0, 0.0]]]], [[[False, True], [False, False]]], 0, 0, 1, 'in-plane', 2.0)\nassert r['vectors'][0][0][0] == 0.0 and abs(r['vectors'][1][0][0] - 1.0) < 1e-12 and r['valid'][0][1] == False and r['vectors'][1][0][1] == 0.0"
+    }
+  ],
+  "check": [
+    "def test_sample_vector_slice():",
+    "    # Case \"bad_axis\"",
+    "    try:",
+    "        sample_vector_slice([[[[0]]],[[[0]]],[[[0]]]], [[[False]]], 3, 0)",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as e:",
+    "        assert 'axis must be 0, 1, or 2' in str(e)",
+    "    ",
+    "    # Case \"bad_proj\"",
+    "    try:",
+    "        sample_vector_slice([[[[0]]],[[[0]]],[[[0]]]], [[[False]]], 0, 0, 1, \"bad\")",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as e:",
+    "        assert 'projection must be in-plane or 3d' in str(e)",
+    "    ",
+    "    # Case \"in_plane_zeroes_normal\"",
+    "    r = sample_vector_slice(",
+    "        [[[[1.0, 2.0], [3.0, 4.0]]], [[[0.5, 0.5], [0.5, 0.5]]], [[[0.0, 0.0], [0.0, 0.0]]]],",
+    "        [[[False, True], [False, False]]],",
+    "        0, 0, 1, 'in-plane', 2.0",
+    "    )",
+    "    assert r['vectors'][0][0][0] == 0.0",
+    "    assert abs(r['vectors'][1][0][0] - 1.0) < 1e-12",
+    "    assert r['valid'][0][1] == False",
+    "    assert r['vectors'][1][0][1] == 0.0",
+    "    ",
+    "    # Additional sanity checks",
+    "    rng = np.random.default_rng(0)",
+    "    u = rng.random((3, 4, 4, 4))",
+    "    s = rng.random((4, 4, 4)) > 0.5",
+    "    r = sample_vector_slice(u, s, 1, 2, 2, '3d', 3.0)",
+    "    assert r['axis'] == 1",
+    "    assert r['index'] == 2",
+    "    assert r['stride'] == 2",
+    "    assert r['projection'] == '3d'",
+    "    assert r['vectors'].shape == (3, 2, 2)",
+    "    assert r['speed'].shape == (2, 2)",
+    "    assert r['valid'].shape == (2, 2)"
+  ],
+  "verification": {
+    "nodeId": "hawa/vector_slices/sample_vector_slice",
+    "state": "passed",
+    "timestamp": 1797165377654,
+    "sourceHash": "sha256:c98961c04984ab4106ab70390d14213eb207c45ffb94b7f16bec30dbfd2ce46c",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "from typing import Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def sample_vector_slice(velocity: Any, solid: Any, axis: Any, index: Any, stride: Any = 1, projection: Any = 'in-plane', scale: Any = 1.0) -> Dict[str, Any]:",
+    "    # Validate inputs",
+    "    velocity = np.asarray(velocity, dtype=np.float64)",
+    "    solid = np.asarray(solid, dtype=bool)",
+    "    ",
+    "    if velocity.shape != (3, *solid.shape):",
+    "        raise ValueError('velocity (3,nx,ny,nz) finite and matching solid (nx,ny,nz) required')",
+    "    if not np.all(np.isfinite(velocity)):",
+    "        raise ValueError('velocity (3,nx,ny,nz) finite and matching solid (nx,ny,nz) required')",
+    "    ",
+    "    if not isinstance(axis, int) or isinstance(axis, bool) or axis not in (0, 1, 2):",
+    "        raise ValueError('axis must be 0, 1, or 2')",
+    "    ",
+    "    if not isinstance(index, int) or isinstance(index, bool) or not (0 <= index < solid.shape[axis]):",
+    "        raise ValueError('slice index out of range')",
+    "    ",
+    "    if not isinstance(stride, int) or isinstance(stride, bool) or stride < 1:",
+    "        raise ValueError('stride must be >= 1')",
+    "    ",
+    "    if projection not in ('in-plane', '3d'):",
+    "        raise ValueError('projection must be in-plane or 3d')",
+    "    ",
+    "    if not isinstance(scale, (int, float)) or isinstance(scale, bool) or scale <= 0 or not math.isfinite(scale):",
+    "        raise ValueError('scale must be positive finite')",
+    "    ",
+    "    # Slice velocity and mask (copy to avoid mutating caller snapshot)",
+    "    slices = [slice(None)] * 4",
+    "    slices[0] = slice(None)  # vector components",
+    "    slices[axis + 1] = index",
+    "    u_slice = velocity[tuple(slices)].copy()",
+    "    ",
+    "    mask_slices = [slice(None)] * 3",
+    "    mask_slices[axis] = index",
+    "    mask_slice = solid[tuple(mask_slices)]",
+    "    ",
+    "    # Subsample by stride",
+    "    u_slice = u_slice[:, ::stride, ::stride]",
+    "    mask_slice = mask_slice[::stride, ::stride]",
+    "    ",
+    "    # Compute speed",
+    "    speed = np.linalg.norm(u_slice, axis=0)",
+    "    ",
+    "    # Apply projection",
+    "    if projection == 'in-plane':",
+    "        u_slice[axis] = 0.0",
+    "    ",
+    "    # Apply mask",
+    "    valid = ~mask_slice",
+    "    u_slice = np.where(valid, u_slice, 0.0)",
+    "    ",
+    "    return {",
+    "        'axis': int(axis),",
+    "        'index': int(index),",
+    "        'stride': int(stride),",
+    "        'projection': projection,",
+    "        'vectors': u_slice * float(scale),",
+    "        'speed': np.where(valid, speed, np.nan),",
+    "        'valid': valid",
+    "    }"
+  ]
+}

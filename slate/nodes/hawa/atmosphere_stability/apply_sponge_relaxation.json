@@ -1,0 +1,105 @@
+{
+  "slate": 3,
+  "name": "apply_sponge_relaxation",
+  "intent": "Blend populations toward equilibrium target inside sponge zone while leaving interior (sigma == 0) untouched.",
+  "contract": "Convert f_t = f if isinstance(f, torch.Tensor) else torch.as_tensor(f, dtype=torch.float64); feq_t = feq_target.to(dtype=f_t.dtype, device=f_t.device) if isinstance(feq_target, torch.Tensor) else torch.as_tensor(feq_target, dtype=f_t.dtype, device=f_t.device); sig_t = sigma.to(dtype=f_t.dtype, device=f_t.device) if isinstance(sigma, torch.Tensor) else torch.as_tensor(sigma, dtype=f_t.dtype, device=f_t.device). Require f_t.shape == feq_t.shape and sig_t.shape == f_t.shape[1:] and bool(torch.isfinite(sig_t).all()) and bool(((sig_t >= 0.0) & (sig_t <= 1.0)).all()) else ValueError('Incompatible sponge shapes or sigma outside [0, 1]'). Return f_t - sig_t.unsqueeze(0) * (f_t - feq_t).",
+  "cases": [
+    {
+      "id": "bad_sigma",
+      "inputs": [
+        [
+          [
+            [
+              1
+            ]
+          ]
+        ],
+        [
+          [
+            [
+              0.5
+            ]
+          ]
+        ],
+        [
+          [
+            1.5
+          ]
+        ]
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "blend_half",
+      "code": "out = apply_sponge_relaxation([[[1.0, 1.0]]], [[[0.2, 0.2]]], [[0.0, 0.5]])\nassert abs(out[0][0][0] - 1.0) < 1e-12 and abs(out[0][0][1] - 0.6) < 1e-12"
+    }
+  ],
+  "check": [
+    "def test_apply_sponge_relaxation():",
+    "    # Case \"bad_sigma\"",
+    "    try:",
+    "        apply_sponge_relaxation([[[[1]]]], [[[[0.5]]]], [[1.5]])",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as e:",
+    "        assert \"Incompatible sponge shapes or sigma outside [0, 1]\" in str(e)",
+    "    ",
+    "    # Case \"blend_half\"",
+    "    out = apply_sponge_relaxation([[[1.0, 1.0]]], [[[0.2, 0.2]]], [[0.0, 0.5]])",
+    "    assert abs(out[0][0][0] - 1.0) < 1e-12",
+    "    assert abs(out[0][0][1] - 0.6) < 1e-12",
+    "    ",
+    "    # Additional sanity checks",
+    "    import torch",
+    "    # Test with tensors",
+    "    f = torch.tensor([[[1.0, 2.0]]], dtype=torch.float64)",
+    "    feq = torch.tensor([[[0.0, 0.0]]], dtype=torch.float64)",
+    "    sig = torch.tensor([[0.5, 0.5]], dtype=torch.float64)",
+    "    out = apply_sponge_relaxation(f, feq, sig)",
+    "    expected = torch.tensor([[[0.5, 1.0]]], dtype=torch.float64)",
+    "    assert torch.allclose(out, expected, atol=1e-12)",
+    "    ",
+    "    # Test with sigma=0 (no change)",
+    "    sig_zero = torch.tensor([[0.0, 0.0]], dtype=torch.float64)",
+    "    out = apply_sponge_relaxation(f, feq, sig_zero)",
+    "    assert torch.allclose(out, f, atol=1e-12)",
+    "    ",
+    "    # Test with sigma=1 (full relaxation)",
+    "    sig_one = torch.tensor([[1.0, 1.0]], dtype=torch.float64)",
+    "    out = apply_sponge_relaxation(f, feq, sig_one)",
+    "    assert torch.allclose(out, feq, atol=1e-12)"
+  ],
+  "verification": {
+    "nodeId": "hawa/atmosphere_stability/apply_sponge_relaxation",
+    "state": "passed",
+    "timestamp": 1797166001186,
+    "sourceHash": "sha256:a66677b594ffa24b184d4434de400741d367cbc74f6ee9f09886a823704a84d1",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "import torch"
+  ],
+  "code": [
+    "def apply_sponge_relaxation(f: Any, feq_target: Any, sigma: Any) -> Any:",
+    "    f_t = f if isinstance(f, torch.Tensor) else torch.as_tensor(f, dtype=torch.float64)",
+    "    feq_t = feq_target.to(dtype=f_t.dtype, device=f_t.device) if isinstance(feq_target, torch.Tensor) else torch.as_tensor(feq_target, dtype=f_t.dtype, device=f_t.device)",
+    "    sig_t = sigma.to(dtype=f_t.dtype, device=f_t.device) if isinstance(sigma, torch.Tensor) else torch.as_tensor(sigma, dtype=f_t.dtype, device=f_t.device)",
+    "    ",
+    "    if f_t.shape != feq_t.shape:",
+    "        raise ValueError('Incompatible sponge shapes or sigma outside [0, 1]')",
+    "    if sig_t.shape != f_t.shape[1:]:",
+    "        raise ValueError('Incompatible sponge shapes or sigma outside [0, 1]')",
+    "    if not (torch.isfinite(sig_t).all() and ((sig_t >= 0.0) & (sig_t <= 1.0)).all()):",
+    "        raise ValueError('Incompatible sponge shapes or sigma outside [0, 1]')",
+    "    ",
+    "    return f_t - sig_t.unsqueeze(0) * (f_t - feq_t)"
+  ]
+}

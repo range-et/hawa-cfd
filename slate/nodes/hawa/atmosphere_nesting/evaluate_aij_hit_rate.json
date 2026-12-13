@@ -1,0 +1,97 @@
+{
+  "slate": 3,
+  "name": "evaluate_aij_hit_rate",
+  "intent": "Compute VDI/AIJ wind-engineering hit rate, RMS error, and relative L2 error between predicted and reference samples.",
+  "contract": "Validate abs_tol >= 0 and rel_tol >= 0 are finite int/float (not bool) else ValueError('abs_tol and rel_tol must be finite nonnegative numbers'). Convert p = np.asarray(predicted, dtype=np.float64).ravel(), r = np.asarray(reference, dtype=np.float64).ravel(); require len(p) >= 1 and p.shape == r.shape and np.isfinite(p).all() and np.isfinite(r).all() else ValueError('predicted and reference must be nonempty finite arrays of equal size'). Compute err = np.abs(p - r), tol = np.maximum(float(abs_tol), float(rel_tol) * np.abs(r)), hit_rate = float(np.mean(err <= tol)). Compute rms_error = float(np.sqrt(np.mean(err ** 2))), rel_l2 = float(np.linalg.norm(p - r) / max(float(np.linalg.norm(r)), 1e-12)). Return {'hit_rate': hit_rate, 'rms_error': rms_error, 'relative_l2': rel_l2}.",
+  "cases": [
+    {
+      "id": "bad_tol",
+      "inputs": [
+        [
+          1
+        ],
+        [
+          1
+        ],
+        -0.1,
+        0.25
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "perfect_hit",
+      "code": "h = evaluate_aij_hit_rate([1.0, 2.0], [1.0, 2.0])\nassert h['hit_rate'] == 1.0 and h['rms_error'] == 0.0 and h['relative_l2'] == 0.0"
+    }
+  ],
+  "check": [
+    "def test_evaluate_aij_hit_rate():",
+    "    # Test bad tolerance case",
+    "    import pytest",
+    "    with pytest.raises(ValueError, match='abs_tol and rel_tol must be finite nonnegative numbers'):",
+    "        evaluate_aij_hit_rate([1], [1], -0.1, 0.25)",
+    "    ",
+    "    # Test perfect hit case",
+    "    h = evaluate_aij_hit_rate([1.0, 2.0], [1.0, 2.0])",
+    "    assert h['hit_rate'] == pytest.approx(1.0)",
+    "    assert h['rms_error'] == pytest.approx(0.0)",
+    "    assert h['relative_l2'] == pytest.approx(0.0)",
+    "    ",
+    "    # Test general case",
+    "    h2 = evaluate_aij_hit_rate([1.0, 2.0, 3.0], [1.1, 2.2, 2.9], abs_tol=0.2, rel_tol=0.1)",
+    "    assert 'hit_rate' in h2 and 'rms_error' in h2 and 'relative_l2' in h2",
+    "    assert 0.0 <= h2['hit_rate'] <= 1.0",
+    "    assert h2['rms_error'] >= 0.0",
+    "    assert h2['relative_l2'] >= 0.0"
+  ],
+  "verification": {
+    "nodeId": "hawa/atmosphere_nesting/evaluate_aij_hit_rate",
+    "state": "passed",
+    "timestamp": 1797165996709,
+    "sourceHash": "sha256:3de061bd11437edc98cee5cf9f904ebbdcb18c9bdccfd73aefaed0d06537fb8a",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "from typing import Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def evaluate_aij_hit_rate(predicted: Any, reference: Any, abs_tol: Any = 0.05, rel_tol: Any = 0.25) -> Dict[str, float]:",
+    "    # Validate tolerances",
+    "    for tol_val, name in [(abs_tol, 'abs_tol'), (rel_tol, 'rel_tol')]:",
+    "        if isinstance(tol_val, bool) or not isinstance(tol_val, (int, float)):",
+    "            raise ValueError('abs_tol and rel_tol must be finite nonnegative numbers')",
+    "        if not math.isfinite(tol_val) or tol_val < 0:",
+    "            raise ValueError('abs_tol and rel_tol must be finite nonnegative numbers')",
+    "    ",
+    "    # Convert inputs to numpy arrays",
+    "    p = np.asarray(predicted, dtype=np.float64).ravel()",
+    "    r = np.asarray(reference, dtype=np.float64).ravel()",
+    "    ",
+    "    # Validate arrays",
+    "    if len(p) < 1 or p.shape != r.shape:",
+    "        raise ValueError('predicted and reference must be nonempty finite arrays of equal size')",
+    "    if not (np.isfinite(p).all() and np.isfinite(r).all()):",
+    "        raise ValueError('predicted and reference must be nonempty finite arrays of equal size')",
+    "    ",
+    "    # Compute errors and tolerances",
+    "    err = np.abs(p - r)",
+    "    tol = np.maximum(float(abs_tol), float(rel_tol) * np.abs(r))",
+    "    hit_rate = float(np.mean(err <= tol))",
+    "    ",
+    "    # Compute RMS error and relative L2 error",
+    "    rms_error = float(np.sqrt(np.mean(err ** 2)))",
+    "    rel_l2 = float(np.linalg.norm(p - r) / max(float(np.linalg.norm(r)), 1e-12))",
+    "    ",
+    "    return {'hit_rate': hit_rate, 'rms_error': rms_error, 'relative_l2': rel_l2}"
+  ]
+}

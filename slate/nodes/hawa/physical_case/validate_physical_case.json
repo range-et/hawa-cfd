@@ -1,0 +1,152 @@
+{
+  "slate": 3,
+  "name": "validate_physical_case",
+  "intent": "Validate a solver-agnostic SI physical case dict (schema hawa-physical-case-1) with strict bounds and fail-closed unknown keys.",
+  "contract": "Use _check_vec3 (already in scope). Keep <= 42 lines! Require isinstance(case, dict) and case.get('schema') == 'hawa-physical-case-1' else ValueError('Expected hawa-physical-case-1 dict'). Reject keys outside {'schema', 'name', 'domain', 'fluid', 'boundaries', 'probes_m', 'physics_flags'} with ValueError('Unknown physical case keys'). Validate domain dict keys == {'origin_m', 'size_m', 'dx_m'}: origin=_check_vec3(d['origin_m'], False, 'Invalid physical domain'), size=_check_vec3(d['size_m'], True, 'Invalid physical domain'), dx finite positive non-bool else ValueError('Invalid physical domain'). Validate fluid dict keys == {'density_kg_m3', 'viscosity_m2_s', 'speed_m_s'}: all finite positive non-bool else ValueError('Invalid fluid properties'). Validate boundaries list len==6 of strings in {'inlet', 'outlet', 'wall', 'slip', 'periodic', 'pressure'} else ValueError('Six valid boundary face types required'). Validate optional probes_m (default []): list of _check_vec3(p, False, 'probes_m must be finite 3D coordinates'). Validate optional physics_flags (default {}): dict with bool values only else ValueError('physics_flags must map names to booleans'). Return normalized dict copy with defaults populated.",
+  "context": [
+    "hawa/physical_case/_check_vec3"
+  ],
+  "cases": [
+    {
+      "id": "bad_schema",
+      "inputs": [
+        {
+          "schema": "wrong"
+        }
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "unknown_key",
+      "inputs": [
+        {
+          "schema": "hawa-physical-case-1",
+          "extra": 1
+        }
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "valid_case",
+      "code": "c = validate_physical_case({'schema': 'hawa-physical-case-1', 'name': 'ch', 'domain': {'origin_m': [0, 0, 0], 'size_m': [2.0, 1.0, 1.0], 'dx_m': 0.25}, 'fluid': {'density_kg_m3': 1.225, 'viscosity_m2_s': 0.01, 'speed_m_s': 1.0}, 'boundaries': ['inlet', 'outlet', 'wall', 'wall', 'slip', 'slip']})\nassert c['schema'] == 'hawa-physical-case-1' and c['probes_m'] == [] and c['physics_flags'] == {}"
+    }
+  ],
+  "check": [
+    "def test_validate_physical_case():",
+    "    # bad_schema",
+    "    try:",
+    "        validate_physical_case({\"schema\": \"wrong\"})",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as e:",
+    "        assert str(e) == \"Expected hawa-physical-case-1 dict\"",
+    "    ",
+    "    # unknown_key",
+    "    try:",
+    "        validate_physical_case({\"schema\": \"hawa-physical-case-1\", \"extra\": 1})",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as e:",
+    "        assert str(e) == \"Unknown physical case keys\"",
+    "    ",
+    "    # valid_case",
+    "    c = validate_physical_case({",
+    "        'schema': 'hawa-physical-case-1',",
+    "        'name': 'ch',",
+    "        'domain': {'origin_m': [0, 0, 0], 'size_m': [2.0, 1.0, 1.0], 'dx_m': 0.25},",
+    "        'fluid': {'density_kg_m3': 1.225, 'viscosity_m2_s': 0.01, 'speed_m_s': 1.0},",
+    "        'boundaries': ['inlet', 'outlet', 'wall', 'wall', 'slip', 'slip']",
+    "    })",
+    "    assert c['schema'] == 'hawa-physical-case-1'",
+    "    assert c['probes_m'] == []",
+    "    assert c['physics_flags'] == {}",
+    "    assert c['name'] == 'ch'",
+    "    assert c['domain']['origin_m'] == [0.0, 0.0, 0.0]",
+    "    assert c['domain']['size_m'] == pytest.approx([2.0, 1.0, 1.0])",
+    "    assert c['domain']['dx_m'] == pytest.approx(0.25)",
+    "    assert c['fluid']['density_kg_m3'] == pytest.approx(1.225)",
+    "    assert c['fluid']['viscosity_m2_s'] == pytest.approx(0.01)",
+    "    assert c['fluid']['speed_m_s'] == pytest.approx(1.0)",
+    "    assert c['boundaries'] == ['inlet', 'outlet', 'wall', 'wall', 'slip', 'slip']"
+  ],
+  "verification": {
+    "nodeId": "hawa/physical_case/validate_physical_case",
+    "state": "passed",
+    "timestamp": 1797165197266,
+    "sourceHash": "sha256:c7ac53807a6b709e13c0aa9302dcd676cdbc71bfe1db049e3795232028bed921",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "from typing import Dict"
+  ],
+  "code": [
+    "def validate_physical_case(case: Any) -> Dict[str, Any]:",
+    "    if not isinstance(case, dict) or case.get('schema') != 'hawa-physical-case-1':",
+    "        raise ValueError('Expected hawa-physical-case-1 dict')",
+    "    ",
+    "    allowed_keys = {'schema', 'name', 'domain', 'fluid', 'boundaries', 'probes_m', 'physics_flags'}",
+    "    unknown_keys = set(case.keys()) - allowed_keys",
+    "    if unknown_keys:",
+    "        raise ValueError('Unknown physical case keys')",
+    "    ",
+    "    # Validate domain",
+    "    d = case.get('domain', {})",
+    "    if not isinstance(d, dict) or set(d.keys()) != {'origin_m', 'size_m', 'dx_m'}:",
+    "        raise ValueError('Invalid physical domain')",
+    "    dx = d['dx_m']",
+    "    if isinstance(dx, bool) or not isinstance(dx, (int, float)) or not math.isfinite(dx) or dx <= 0:",
+    "        raise ValueError('Invalid physical domain')",
+    "    d_out = {",
+    "        'origin_m': _check_vec3(d['origin_m'], False, 'Invalid physical domain'),",
+    "        'size_m': _check_vec3(d['size_m'], True, 'Invalid physical domain'),",
+    "        'dx_m': float(dx),",
+    "    }",
+    "",
+    "    # Validate fluid",
+    "    f = case.get('fluid', {})",
+    "    if not isinstance(f, dict) or set(f.keys()) != {'density_kg_m3', 'viscosity_m2_s', 'speed_m_s'}:",
+    "        raise ValueError('Invalid fluid properties')",
+    "    f_out = {}",
+    "    for key in f:",
+    "        val = f[key]",
+    "        if isinstance(val, bool) or not isinstance(val, (int, float)) or not math.isfinite(val) or val <= 0:",
+    "            raise ValueError('Invalid fluid properties')",
+    "        f_out[key] = float(val)",
+    "",
+    "    # Validate boundaries",
+    "    b = case.get('boundaries', [])",
+    "    valid_boundaries = {'inlet', 'outlet', 'wall', 'slip', 'periodic', 'pressure'}",
+    "    if not isinstance(b, list) or len(b) != 6 or not all(isinstance(x, str) and x in valid_boundaries for x in b):",
+    "        raise ValueError('Six valid boundary face types required')",
+    "",
+    "    # Validate probes_m",
+    "    p = case.get('probes_m', [])",
+    "    if not isinstance(p, list):",
+    "        raise ValueError('probes_m must be finite 3D coordinates')",
+    "    p_out = [_check_vec3(probe, False, 'probes_m must be finite 3D coordinates') for probe in p]",
+    "",
+    "    # Validate physics_flags",
+    "    pf = case.get('physics_flags', {})",
+    "    if not isinstance(pf, dict) or not all(isinstance(v, bool) for v in pf.values()):",
+    "        raise ValueError('physics_flags must map names to booleans')",
+    "",
+    "    # Build normalized copy with defaults",
+    "    return {",
+    "        'schema': case['schema'],",
+    "        'name': case.get('name', ''),",
+    "        'domain': d_out,",
+    "        'fluid': f_out,",
+    "        'boundaries': list(b),",
+    "        'probes_m': p_out,",
+    "        'physics_flags': dict(pf),",
+    "    }"
+  ]
+}

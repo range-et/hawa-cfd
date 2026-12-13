@@ -1,0 +1,119 @@
+{
+  "slate": 3,
+  "name": "assess_long_window_stationarity",
+  "intent": "Assess trailing-window stationarity of a long-run observable (e.g. KE or streamwise speed) against a fixed relative drift gate.",
+  "contract": "Validate window_fraction in (0.0, 1.0] and max_drift > 0 are finite int/float (not bool) else ValueError('Invalid stationarity parameters'). Convert arr = np.asarray(series, dtype=np.float64); require arr.ndim == 1 and len(arr) >= 8 and np.isfinite(arr).all() else ValueError('series must be a finite 1D array of length >= 8'). Take tail = arr[-max(4, int(round(len(arr) * float(window_fraction)))):]; split mid = len(tail) // 2 into first = tail[:mid], second = tail[mid:]. Compute mean_first = float(np.mean(first)), mean_second = float(np.mean(second)), denom = max(abs(mean_second), 1e-12), relative_drift = abs(mean_second - mean_first) / denom. Return {'passed': bool(relative_drift <= float(max_drift)), 'relative_drift': float(relative_drift), 'mean_first': mean_first, 'mean_second': mean_second, 'window_samples': int(len(tail))}.",
+  "cases": [
+    {
+      "id": "short",
+      "inputs": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "steady_pass",
+      "code": "r = assess_long_window_stationarity([1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])\nassert r['passed'] is True and r['relative_drift'] == 0.0"
+    }
+  ],
+  "check": [
+    "def test_assess_long_window_stationarity():",
+    "    # Case \"short\": inputs=[[1,2,3]] error=\"ValueError\"",
+    "    with pytest.raises(ValueError, match=\"series must be a finite 1D array of length >= 8\"):",
+    "        assess_long_window_stationarity([1, 2, 3])",
+    "    ",
+    "    # Case \"steady_pass\"",
+    "    r = assess_long_window_stationarity([1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])",
+    "    assert r['passed'] is True",
+    "    assert r['relative_drift'] == pytest.approx(0.0)",
+    "    ",
+    "    # Additional test cases for drift calculation verification",
+    "    # Case: drift = 1.0 with [0,0,0,0,1,1,1,1] and window_fraction=1.0",
+    "    r = assess_long_window_stationarity([0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0], window_fraction=1.0, max_drift=1.0)",
+    "    assert r['passed'] is True",
+    "    assert r['relative_drift'] == pytest.approx(1.0)",
+    "    ",
+    "    # Case: drift = 0.666... with [0,0,0,0,1,1,1,1] and window_fraction=0.75",
+    "    r = assess_long_window_stationarity([0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0], window_fraction=0.75, max_drift=0.7)",
+    "    assert r['passed'] is True",
+    "    assert r['relative_drift'] == pytest.approx(2/3)",
+    "    ",
+    "    # Case: invalid parameters",
+    "    with pytest.raises(ValueError, match=\"Invalid stationarity parameters\"):",
+    "        assess_long_window_stationarity([1.0]*8, window_fraction=0.0)",
+    "    with pytest.raises(ValueError, match=\"Invalid stationarity parameters\"):",
+    "        assess_long_window_stationarity([1.0]*8, window_fraction=1.5)",
+    "    with pytest.raises(ValueError, match=\"Invalid stationarity parameters\"):",
+    "        assess_long_window_stationarity([1.0]*8, max_drift=0)",
+    "    with pytest.raises(ValueError, match=\"Invalid stationarity parameters\"):",
+    "        assess_long_window_stationarity([1.0]*8, window_fraction=True)",
+    "    with pytest.raises(ValueError, match=\"Invalid stationarity parameters\"):",
+    "        assess_long_window_stationarity([1.0]*8, max_drift=float('inf'))"
+  ],
+  "verification": {
+    "nodeId": "hawa/atmosphere_stability/assess_long_window_stationarity",
+    "state": "passed",
+    "timestamp": 1797166029326,
+    "sourceHash": "sha256:9eff8f6606d8a9fd7b66341c588e272d8dce733f14de273b54bdd156117a1a93",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ],
+    "retryCount": 1
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "import math",
+    "from typing import Any",
+    "from typing import Dict",
+    "import numpy as np"
+  ],
+  "code": [
+    "def assess_long_window_stationarity(series: Any, window_fraction: Any = 0.5, max_drift: Any = 0.05) -> Dict[str, Any]:",
+    "    # Validate window_fraction and max_drift",
+    "    for param, name in [(window_fraction, \"window_fraction\"), (max_drift, \"max_drift\")]:",
+    "        if isinstance(param, bool) or not isinstance(param, (int, float)) or not math.isfinite(param):",
+    "            raise ValueError(\"Invalid stationarity parameters\")",
+    "        if name == \"window_fraction\" and not (0.0 < param <= 1.0):",
+    "            raise ValueError(\"Invalid stationarity parameters\")",
+    "        if name == \"max_drift\" and param <= 0:",
+    "            raise ValueError(\"Invalid stationarity parameters\")",
+    "    ",
+    "    # Validate series",
+    "    arr = np.asarray(series, dtype=np.float64)",
+    "    if arr.ndim != 1 or len(arr) < 8 or not np.isfinite(arr).all():",
+    "        raise ValueError(\"series must be a finite 1D array of length >= 8\")",
+    "    ",
+    "    # Compute tail window",
+    "    n = len(arr)",
+    "    window_size = max(4, int(round(n * float(window_fraction))))",
+    "    tail = arr[-window_size:]",
+    "    ",
+    "    # Split tail into two halves",
+    "    mid = len(tail) // 2",
+    "    first = tail[:mid]",
+    "    second = tail[mid:]",
+    "    ",
+    "    # Compute means and relative drift",
+    "    mean_first = float(np.mean(first))",
+    "    mean_second = float(np.mean(second))",
+    "    denom = max(abs(mean_second), 1e-12)",
+    "    relative_drift = abs(mean_second - mean_first) / denom",
+    "    ",
+    "    return {",
+    "        'passed': bool(relative_drift <= float(max_drift)),",
+    "        'relative_drift': float(relative_drift),",
+    "        'mean_first': mean_first,",
+    "        'mean_second': mean_second,",
+    "        'window_samples': int(len(tail))",
+    "    }"
+  ]
+}

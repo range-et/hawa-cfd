@@ -1,0 +1,35 @@
+{
+  "slate": 3,
+  "name": "native_available",
+  "classOwner": "hawa/mrt_collision/MRTCollisionV1",
+  "intent": "Report that MRTCollisionV1 uses the portable PyTorch tensor path.",
+  "contract": "Always return False without accessing instance attributes.",
+  "check": [
+    "def test_native_available():",
+    "    instance = MRTCollisionV1(tau=1.0)",
+    "    result = instance.native_available()",
+    "    assert result is False",
+    "    assert isinstance(result, bool)"
+  ],
+  "verification": {
+    "nodeId": "hawa/mrt_collision/MRTCollisionV1/native_available",
+    "state": "passed",
+    "timestamp": 1797164557012,
+    "sourceHash": "sha256:8c7acca9b6621c6927f605809476726f9053b84f3d554504488e7cb046d65990",
+    "pydanticValid": true,
+    "testsPassed": 1,
+    "testsTotal": 1,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "code": [
+    "def native_available(self) -> bool:",
+    "    return False"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "slate": 3,
+  "name": "diagnose_install_state",
+  "intent": "Compare installed embedded environment versions against pinned requirements and return actionable repair steps.",
+  "contract": "Require isinstance(installed, dict) and isinstance(required, dict) and len(required) > 0 else ValueError('installed and nonempty required dicts are required'). Check python_version = str(installed.get('python', '')); python_ok = python_version.startswith(expected_python_minor + '.') or python_version == expected_python_minor. For each sorted pkg, req_ver in required.items(): compare installed.get(pkg) == req_ver; collect missing (pkg not in installed or not installed[pkg]) and mismatched (present but != req_ver). Build actions list: if not python_ok append 'Reinstall Rhino embedded Python ' + expected_python_minor; if missing append 'Install missing packages: ' + ', '.join(missing); if mismatched append 'Re-sync pinned versions: ' + ', '.join(mismatched). Return {'healthy': bool(python_ok and not missing and not mismatched), 'python_ok': python_ok, 'missing': missing, 'mismatched': mismatched, 'actions': actions}.",
+  "cases": [
+    {
+      "id": "empty_req",
+      "inputs": [
+        {},
+        {}
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "healthy_and_broken",
+      "code": "h = diagnose_install_state({'python': '3.9.25', 'torch': '2.8.0'}, {'torch': '2.8.0'})\nb = diagnose_install_state({'python': '3.12.0', 'torch': '2.7.0'}, {'torch': '2.8.0', 'numpy': '2.0.2'})\nassert h['healthy'] is True and h['actions'] == [] and b['healthy'] is False and b['missing'] == ['numpy'] and b['mismatched'] == ['torch']"
+    }
+  ],
+  "check": [
+    "def test_diagnose_install_state():",
+    "    # Case \"empty_req\"",
+    "    try:",
+    "        diagnose_install_state({}, {})",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as e:",
+    "        assert str(e) == 'installed and nonempty required dicts are required'",
+    "    ",
+    "    # Case \"healthy_and_broken\"",
+    "    h = diagnose_install_state({'python': '3.9.25', 'torch': '2.8.0'}, {'torch': '2.8.0'})",
+    "    b = diagnose_install_state({'python': '3.12.0', 'torch': '2.7.0'}, {'torch': '2.8.0', 'numpy': '2.0.2'})",
+    "    ",
+    "    assert h['healthy'] is True and h['actions'] == []",
+    "    assert b['healthy'] is False",
+    "    assert b['missing'] == ['numpy']",
+    "    assert b['mismatched'] == ['torch']",
+    "    ",
+    "    # Additional checks",
+    "    assert h['python_ok'] is True",
+    "    assert b['python_ok'] is False",
+    "    assert 'Reinstall Rhino embedded Python 3.9' in b['actions']",
+    "    assert 'Install missing packages: numpy' in b['actions']",
+    "    assert 'Re-sync pinned versions: torch' in b['actions']"
+  ],
+  "verification": {
+    "nodeId": "hawa/bootstrap_recovery/diagnose_install_state",
+    "state": "passed",
+    "timestamp": 1797165420548,
+    "sourceHash": "sha256:41e5e3102030ef5594ca9d1a68c2d42712949ee6291b9a117387a4690b765bad",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "from typing import Dict",
+    "from typing import List"
+  ],
+  "code": [
+    "def diagnose_install_state(installed: Any, required: Any, expected_python_minor: str = '3.9') -> Dict[str, Any]:",
+    "    if not isinstance(installed, dict) or not isinstance(required, dict) or len(required) == 0:",
+    "        raise ValueError('installed and nonempty required dicts are required')",
+    "    ",
+    "    python_version = str(installed.get('python', ''))",
+    "    python_ok = python_version.startswith(expected_python_minor + '.') or python_version == expected_python_minor",
+    "    ",
+    "    missing = []",
+    "    mismatched = []",
+    "    ",
+    "    for pkg in sorted(required.keys()):",
+    "        req_ver = str(required[pkg])",
+    "        inst_ver = installed.get(pkg)",
+    "        if not inst_ver:",
+    "            missing.append(pkg)",
+    "        else:",
+    "            inst_str = str(inst_ver)",
+    "            matches = (inst_str == req_ver) if '+' in req_ver else (inst_str.split('+', 1)[0] == req_ver)",
+    "            if not matches:",
+    "                mismatched.append(pkg)",
+    "    ",
+    "    actions = []",
+    "    if not python_ok:",
+    "        actions.append(f'Reinstall Rhino embedded Python {expected_python_minor}')",
+    "    if missing:",
+    "        actions.append('Install missing packages: ' + ', '.join(missing))",
+    "    if mismatched:",
+    "        actions.append('Re-sync pinned versions: ' + ', '.join(mismatched))",
+    "    ",
+    "    return {",
+    "        'healthy': bool(python_ok and not missing and not mismatched),",
+    "        'python_ok': python_ok,",
+    "        'missing': missing,",
+    "        'mismatched': mismatched,",
+    "        'actions': actions",
+    "    }"
+  ]
+}

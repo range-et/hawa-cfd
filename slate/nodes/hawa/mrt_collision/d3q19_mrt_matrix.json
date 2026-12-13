@@ -1,0 +1,118 @@
+{
+  "slate": 3,
+  "name": "d3q19_mrt_matrix",
+  "intent": "Build exact orthogonal 19x19 d'Humieres D3Q19 MRT moment matrix M and its exact inverse M_inv from velocity set e.",
+  "contract": "Accept e as array-like of shape (19, 3) finite numbers (else raise ValueError('Expected (19, 3) D3Q19 velocity set')). Extract cx, cy, cz = e[:, 0], e[:, 1], e[:, 2] and c2 = cx**2 + cy**2 + cz**2. Construct 19x19 float64 matrix M with rows: 0: ones(19); 1: 19*c2 - 30; 2: (21*c2**2 - 53*c2 + 24)/2; 3: cx; 4: (5*c2 - 9)*cx; 5: cy; 6: (5*c2 - 9)*cy; 7: cz; 8: (5*c2 - 9)*cz; 9: 3*cx**2 - c2; 10: (3*c2 - 5)*(3*cx**2 - c2); 11: cy**2 - cz**2; 12: (3*c2 - 5)*(cy**2 - cz**2); 13: cx*cy; 14: cy*cz; 15: cz*cx; 16: (cy**2 - cz**2)*cx; 17: (cz**2 - cx**2)*cy; 18: (cx**2 - cy**2)*cz. Verify diag = np.sum(M * M, axis=1) has all diag > 0 and compute M_inv = M.T / diag[None, :]. Return (M, M_inv) as float64 arrays of shape (19, 19).",
+  "cases": [
+    {
+      "id": "bad_shape",
+      "inputs": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      ],
+      "error": "ValueError"
+    },
+    {
+      "id": "shape_and_row0",
+      "code": "res = d3q19_mrt_matrix([[0, 0, 0], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1], [0, 1, 1], [0, -1, -1], [0, 1, -1], [0, -1, 1], [1, 0, 1], [-1, 0, -1], [1, 0, -1], [-1, 0, 1], [1, 1, 0], [-1, -1, 0], [1, -1, 0], [-1, 1, 0]])\nassert len(res) == 2 and len(res[0]) == 19 and len(res[1]) == 19 and abs(res[0][0][0] - 1.0) < 1e-12 and abs(res[1][0][0] - 1.0 / 19.0) < 1e-12"
+    }
+  ],
+  "check": [
+    "def test_d3q19_mrt_matrix():",
+    "    # Case \"bad_shape\"",
+    "    try:",
+    "        d3q19_mrt_matrix([[0, 0], [1, 0]])",
+    "        assert False, \"Expected ValueError\"",
+    "    except ValueError as ex:",
+    "        assert str(ex) == \"Expected (19, 3) D3Q19 velocity set\"",
+    "    ",
+    "    # Case \"shape_and_row0\"",
+    "    e = [",
+    "        [0, 0, 0], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0],",
+    "        [0, 0, 1], [0, 0, -1], [0, 1, 1], [0, -1, -1], [0, 1, -1],",
+    "        [0, -1, 1], [1, 0, 1], [-1, 0, -1], [1, 0, -1], [-1, 0, 1],",
+    "        [1, 1, 0], [-1, -1, 0], [1, -1, 0], [-1, 1, 0]",
+    "    ]",
+    "    res = d3q19_mrt_matrix(e)",
+    "    assert len(res) == 2",
+    "    assert len(res[0]) == 19 and len(res[1]) == 19",
+    "    assert abs(res[0][0][0] - 1.0) < 1e-12",
+    "    assert abs(res[1][0][0] - 1.0 / 19.0) < 1e-12",
+    "    ",
+    "    # Additional sanity checks",
+    "    M, M_inv = res",
+    "    assert M.shape == (19, 19) and M.dtype == np.float64",
+    "    assert M_inv.shape == (19, 19) and M_inv.dtype == np.float64",
+    "    ",
+    "    # Verify orthogonality relation M @ M_inv \u2248 I",
+    "    I = M @ M_inv",
+    "    assert np.allclose(I, np.eye(19), atol=1e-12)"
+  ],
+  "verification": {
+    "nodeId": "hawa/mrt_collision/d3q19_mrt_matrix",
+    "state": "passed",
+    "timestamp": 1797164361578,
+    "sourceHash": "sha256:03e164bbe6efe0e753444e29e6fd02c49d94766ce99bea68eb17b625799a05f7",
+    "pydanticValid": true,
+    "testsPassed": 2,
+    "testsTotal": 2,
+    "diagnostics": [
+      "Pytest passed; mutmut mutation testing skipped (mutmut not found in environment)."
+    ]
+  },
+  "describedBy": "human",
+  "locked": false,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any",
+    "from typing import Tuple",
+    "import numpy as np"
+  ],
+  "code": [
+    "def d3q19_mrt_matrix(e: Any) -> Tuple[np.ndarray, np.ndarray]:",
+    "    e_arr = np.asarray(e, dtype=np.float64)",
+    "    if e_arr.shape != (19, 3) or not np.isfinite(e_arr).all():",
+    "        raise ValueError('Expected (19, 3) D3Q19 velocity set')",
+    "    ",
+    "    cx = e_arr[:, 0]",
+    "    cy = e_arr[:, 1]",
+    "    cz = e_arr[:, 2]",
+    "    c2 = cx**2 + cy**2 + cz**2",
+    "    ",
+    "    M = np.empty((19, 19), dtype=np.float64)",
+    "    M[0] = np.ones(19)",
+    "    M[1] = 19 * c2 - 30",
+    "    M[2] = (21 * c2**2 - 53 * c2 + 24) / 2",
+    "    M[3] = cx",
+    "    M[4] = (5 * c2 - 9) * cx",
+    "    M[5] = cy",
+    "    M[6] = (5 * c2 - 9) * cy",
+    "    M[7] = cz",
+    "    M[8] = (5 * c2 - 9) * cz",
+    "    M[9] = 3 * cx**2 - c2",
+    "    M[10] = (3 * c2 - 5) * (3 * cx**2 - c2)",
+    "    M[11] = cy**2 - cz**2",
+    "    M[12] = (3 * c2 - 5) * (cy**2 - cz**2)",
+    "    M[13] = cx * cy",
+    "    M[14] = cy * cz",
+    "    M[15] = cz * cx",
+    "    M[16] = (cy**2 - cz**2) * cx",
+    "    M[17] = (cz**2 - cx**2) * cy",
+    "    M[18] = (cx**2 - cy**2) * cz",
+    "    ",
+    "    diag = np.sum(M * M, axis=1)",
+    "    if np.any(diag <= 0):",
+    "        raise ValueError('Orthogonality diagonal elements must be positive')",
+    "    ",
+    "    M_inv = M.T / diag[None, :]",
+    "    return M, M_inv"
+  ]
+}
