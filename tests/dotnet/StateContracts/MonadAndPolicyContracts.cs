@@ -123,6 +123,61 @@ static class MonadAndPolicyContracts
             var outHigh = ((Hawa.Grasshopper.HawaGoo)daHigh.Outputs[0]!).Data;
             assert(outHigh["collision"]!.GetValue<string>() == "smagorinsky-v1" && outHigh["solver_reason"]!.GetValue<string>().Contains("Smagorinsky") && c.Message == "auto → smagorinsky-v1", "High-Re CaseComponent auto failed");
         });
+
+        test("CaseGeometry.ResultVectors and VectorsComponent support 3d and in-plane projection (#17)", () =>
+        {
+            uint id = 9502;
+            var doc = new RhinoDoc(id);
+            try
+            {
+                CaseHub.UseBlockPreset(id);
+                var c = CaseHub.Find(id)!;
+                c.ResultSpecData = new JsonObject { ["dx"] = 0.5, ["origin_m"] = new JsonArray(0d, 0d, 0d) };
+                c.SliceData = new JsonObject
+                {
+                    ["shape"] = new JsonArray(2, 2),
+                    ["coordinates"] = new JsonArray(new JsonArray(0, 0, 1), new JsonArray(0, 1, 1), new JsonArray(1, 0, 1), new JsonArray(1, 1, 1)),
+                    ["values"] = new JsonArray(1.0, 2.0, 0.0, 1.5),
+                    ["valid"] = new JsonArray(true, true, false, true),
+                    ["vectors"] = new JsonArray(new JsonArray(1.0, 0.0, 5.0), new JsonArray(0.0, 2.0, 3.0), new JsonArray(0.0, 0.0, 0.0), new JsonArray(1.0, 1.0, 4.0))
+                };
+                assert(CaseGeometry.ResultVectors(c).Length == 0, "Vectors drawn when show_vectors is false");
+
+                c.ViewData["show_vectors"] = true;
+                c.ViewData["vector_stride"] = 1;
+                c.ViewData["axis"] = 2;
+                c.ViewData["vector_projection"] = "in-plane";
+                var inPlane = CaseGeometry.ResultVectors(c);
+                assert(inPlane.Length == 3 && inPlane.All(l => Math.Abs(l.To.Z - l.From.Z) < 1e-12), "In-plane vectors did not zero Z");
+
+                c.ViewData["vector_projection"] = "3d";
+                var full3d = CaseGeometry.ResultVectors(c);
+                assert(full3d.Length == 3 && full3d.Any(l => Math.Abs(l.To.Z - l.From.Z) > 1e-6), "3D vectors lost Z component");
+
+                c.SliceData.Remove("vectors");
+                var scalarArrows = CaseGeometry.ResultVectors(c);
+                assert(scalarArrows.Length == 3, "Scalar fallback vectors wrong count");
+
+                var vc = new Hawa.Grasshopper.VectorsComponent();
+                var pts = new[] { new Rhino.Geometry.Point3d(0, 0, 0) };
+                var vel = new[] { new Rhino.Geometry.Vector3d(1, 2, 3) };
+                var daIn = new GhAccess(vc, pts, vel, 1.0, "in-plane");
+                vc.Compute(daIn);
+                var linesIn = (IEnumerable<object?>)daIn.Outputs[0]!;
+                var firstIn = (Rhino.Geometry.Line)linesIn.First()!;
+                assert(Math.Abs(firstIn.To.Z) < 1e-12 && Math.Abs(firstIn.To.X - 1.0) < 1e-12, "GH Vectors in-plane failed");
+
+                var da3d = new GhAccess(vc, pts, vel, 1.0, "3d");
+                vc.Compute(da3d);
+                var first3d = (Rhino.Geometry.Line)((IEnumerable<object?>)da3d.Outputs[0]!).First()!;
+                assert(Math.Abs(first3d.To.Z - 3.0) < 1e-12, "GH Vectors 3d failed");
+            }
+            finally
+            {
+                CaseHub.Close(id);
+                RhinoDoc.Remove(id);
+            }
+        });
     }
 
     private static IEnumerable<Control> Walk(Control root)
