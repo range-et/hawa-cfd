@@ -967,3 +967,16 @@ links. Both capture formats write to their validated expanded paths, and existin
 dangling links fail before parent data is sampled. CPU round-trip and refusal
 regressions pass; live example 33 acceptance remains open.
 [Review and measured scope](docs/review-admission-followup.md).
+
+### December 13, 2026 — v0.6 development build log (#144–#147)
+
+Merged headless Bouzidi mesh links (`#140`), CLI and STL/OBJ import (`#143`),
+the quantitative validation suite (`#139`), MRT and Van Driest SGS modules
+(`#141`, `#142`), physical case adapters (`#20`), slice/refinement/bootstrap/
+atmosphere gates (`#16`–`#19`, `#21`, `#26`, `#27`), Auto solver defaults
+(`#37`), Monad Dark and Light `HawaPanel` styling, and onboarding examples 36
+and 37. Headless Python and C# coverage passed at 100% across 1,397 covered
+functions. Live Rhino 8 captures document the panel, curved sphere, and
+Grasshopper definitions. Device qualification on CUDA/MPS and `plugin.py`
+mutation-policy refreshes remain open.
+[v0.6 build log](docs/build-log-v0.6.md).
