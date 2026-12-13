@@ -5,26 +5,29 @@
   "intent": "Generate stationary D3Q19 Bouzidi wall_links [direction, fluid_flat_index, q] headlessly from a closed mesh.",
   "contract": "Validates domain and closed manifold mesh, voxelizes if solid is None, enforces 2-cell clearance, computes exact ray-triangle fractions via _link_fractions, and fails closed on unresolved intersections.",
   "context": [
+    "hawa/mesh_links/_prelude",
+    "hawa/mesh_links/_link_fractions",
     "hawa/mesh_voxel/_domain",
     "hawa/mesh_voxel/_validate_mesh",
-    "hawa/mesh_voxel/voxelize_mesh",
-    "hawa/mesh_voxel/_link_fractions"
+    "hawa/mesh_voxel/voxelize_mesh"
   ],
   "cases": [],
   "check": [],
   "describedBy": "human",
   "locked": false,
-  "order": 7,
+  "order": 3,
   "imports": [
     "from __future__ import annotations",
     "from typing import Any, List",
-    "import numpy as np"
+    "import numpy as np",
+    "from hawa.mesh_voxel import _domain, _validate_mesh, voxelize_mesh"
   ],
   "uses": [
+    "hawa/mesh_links/_prelude",
+    "hawa/mesh_links/_link_fractions",
     "hawa/mesh_voxel/_domain",
     "hawa/mesh_voxel/_validate_mesh",
-    "hawa/mesh_voxel/voxelize_mesh",
-    "hawa/mesh_voxel/_link_fractions"
+    "hawa/mesh_voxel/voxelize_mesh"
   ],
   "code": [
     "def wall_links_for_mesh(",

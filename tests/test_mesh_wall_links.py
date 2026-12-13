@@ -6,12 +6,12 @@ import numpy as np
 import pytest
 import lettuce as lt
 
-from hawa.mesh_voxel import (
+from hawa.mesh_links import (
     _D3Q19_DIRECTIONS,
     _link_fractions,
-    voxelize_mesh,
     wall_links_for_mesh,
 )
+from hawa.mesh_voxel import voxelize_mesh
 from hawa.neutral import validate as validate_neutral
 from hawa.plugin import Session
 
@@ -360,12 +360,20 @@ def test_wall_links_validation_errors_and_checkpoint():
         wall_links_for_mesh(mesh, domain, solid=[outside_site])
 
 
-def test_link_fractions_no_candidates_and_coplanar_ray():
+def test_link_fractions_no_candidates_empty_bin_and_coplanar_ray():
     verts = np.array([[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]])
     faces = np.array([[0, 1, 2]])
-    # Far-away segment -> cand.size == 0
-    far = _link_fractions(verts, faces, np.array([[5.0, 5.0, 5.0]]), np.array([[1.0, 0.0, 0.0]]))
-    assert np.isinf(far[0])
+    # Far-away segments -> hi < 0 and lo > max_cell fast skips
+    far_lo = _link_fractions(verts, faces, np.array([[5.0, 5.0, 5.0]]), np.array([[1.0, 0.0, 0.0]]))
+    assert np.isinf(far_lo[0])
+    far_hi = _link_fractions(verts, faces, np.array([[-5.0, -5.0, -5.0]]), np.array([[1.0, 0.0, 0.0]]))
+    assert np.isinf(far_hi[0])
+    # Two separated segments create an empty interior bin at (2, 2, 0) where the triangle sits -> not cand_set
+    tri_mid = np.array([[2.2, 2.2, 0.0], [2.8, 2.2, 0.0], [2.2, 2.8, 0.0]])
+    sep_starts = np.array([[0.0, 0.0, 0.0], [5.0, 5.0, 0.0]])
+    sep_segs = np.array([[1.0, 0.0, 0.0], [1.0, 0.0, 0.0]])
+    empty_bin = _link_fractions(tri_mid, faces, sep_starts, sep_segs)
+    assert np.all(np.isinf(empty_bin))
     # Coplanar segment overlapping AABB -> det == 0 (not np.any(valid))
     coplanar = _link_fractions(verts, faces, np.array([[0.1, 0.1, 0.0]]), np.array([[0.5, 0.0, 0.0]]))
     assert np.isinf(coplanar[0])

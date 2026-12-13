@@ -1,0 +1,31 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "intent": "Lettuce D3Q19 non-rest lattice directions (indices 1..18), matching Hawa.Shared.WallLinks.",
+  "contract": "Expose _D3Q19_DIRECTIONS as a (18, 3) int numpy array matching lettuce.D3Q19().e[1:].",
+  "context": [],
+  "cases": [],
+  "check": [],
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import numpy as np"
+  ],
+  "uses": [],
+  "code": [
+    "_D3Q19_DIRECTIONS = np.array([",
+    "    [1, 0, 0], [-1, 0, 0],",
+    "    [0, 1, 0], [0, -1, 0],",
+    "    [0, 0, 1], [0, 0, -1],",
+    "    [0, 1, 1], [0, -1, -1],",
+    "    [0, 1, -1], [0, -1, 1],",
+    "    [1, 0, 1], [-1, 0, -1],",
+    "    [1, 0, -1], [-1, 0, 1],",
+    "    [1, 1, 0], [-1, -1, 0],",
+    "    [1, -1, 0], [-1, 1, 0],",
+    "], dtype=int)"
+  ]
+}
