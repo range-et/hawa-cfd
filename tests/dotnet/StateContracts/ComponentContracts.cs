@@ -216,7 +216,7 @@ static class ComponentContracts
             assert(da.List(0).SequenceEqual(new object?[] { null, new Line(new(1, 0, 0), new(1, 0, 1)), null }), "Leading or non-finite sample shifted the remaining lines (#81)");
             Solve(vectors, new List<Point3d> { new(0, 0, 0) }, new List<Vector3d> { new(1, 0, 0), new(0, 1, 0) }, D); assert(vectors.Errors.Single() == "Point and velocity counts differ", "Count mismatch accepted");
             assert(slice.ComponentGuid == new Guid("a7bb3b0a-ae4f-42ae-9301-a3c55f077111") && sample.ComponentGuid == new Guid("a7bb3b0a-ae4f-42ae-9301-a3c55f077112") && vectors.ComponentGuid == new Guid("a7bb3b0a-ae4f-42ae-9301-a3c55f077113") && stream.ComponentGuid == new Guid("a7bb3b0a-ae4f-42ae-9301-a3c55f077114"), "Component GUID changed; saved definitions would break");
-            assert(Names(slice) == "Solution,Axis,Index,Field,Mean|Mesh,Values,Range,Valid" && Names(sample) == "Solution,Points,Mean|Velocity,Pressure,Valid" && Names(vectors) == "Points,Velocity,Scale|Lines" && Names(stream) == "Solution,Seeds,Steps|Streamlines", "Parameter layout changed");
+            assert(Names(slice) == "Solution,Axis,Index,Field,Mean|Mesh,Values,Range,Valid" && Names(sample) == "Solution,Points,Mean|Velocity,Pressure,Valid" && Names(vectors) == "Points,Velocity,Scale,Projection|Lines" && Names(stream) == "Solution,Seeds,Steps|Streamlines", "Parameter layout changed");
             Reset();
         });
 

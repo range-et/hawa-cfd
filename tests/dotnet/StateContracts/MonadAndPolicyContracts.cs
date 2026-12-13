@@ -142,7 +142,7 @@ static class MonadAndPolicyContracts
                 c.SliceData = new JsonObject
                 {
                     ["shape"] = new JsonArray(2, 2),
-                    ["coordinates"] = new JsonArray(new JsonArray(0, 0, 1), new JsonArray(0, 1, 1), new JsonArray(1, 0, 1), new JsonArray(1, 1, 1)),
+                    ["coordinates"] = new JsonArray(new JsonArray(0d, 0d, 1d), new JsonArray(0d, 1d, 1d), new JsonArray(1d, 0d, 1d), new JsonArray(1d, 1d, 1d)),
                     ["values"] = new JsonArray(1.0, 2.0, 0.0, 1.5),
                     ["valid"] = new JsonArray(true, true, false, true),
                     ["vectors"] = new JsonArray(new JsonArray(1.0, 0.0, 5.0), new JsonArray(0.0, 2.0, 3.0), new JsonArray(0.0, 0.0, 0.0), new JsonArray(1.0, 1.0, 4.0))
@@ -151,10 +151,24 @@ static class MonadAndPolicyContracts
 
                 c.ViewData["show_vectors"] = true;
                 c.ViewData["vector_stride"] = 1;
-                c.ViewData["axis"] = 2;
                 c.ViewData["vector_projection"] = "in-plane";
+                c.ViewData["axis"] = 0;
+                var inPlaneX = CaseGeometry.ResultVectors(c);
+                assert(inPlaneX.Length == 3 && inPlaneX.All(l => Math.Abs(l.To.X - l.From.X) < 1e-12), "In-plane X vectors did not zero X");
+                c.ViewData["axis"] = 1;
+                var inPlaneY = CaseGeometry.ResultVectors(c);
+                assert(inPlaneY.Length == 3 && inPlaneY.All(l => Math.Abs(l.To.Y - l.From.Y) < 1e-12), "In-plane Y vectors did not zero Y");
+                c.ViewData["axis"] = 2;
                 var inPlane = CaseGeometry.ResultVectors(c);
                 assert(inPlane.Length == 3 && inPlane.All(l => Math.Abs(l.To.Z - l.From.Z) < 1e-12), "In-plane vectors did not zero Z");
+
+                // Exercise NativePreview PostDrawObjects vector arrow drawing path
+                using (var preview = new NativePreview())
+                {
+                    var disp = new Rhino.Display.DisplayPipeline();
+                    preview.RaisePostDraw(new Rhino.Display.DrawEventArgs(doc, disp));
+                    assert(disp.Of("arrow").Count() == 3, "NativePreview did not draw 3 vector arrows");
+                }
 
                 c.ViewData["vector_projection"] = "3d";
                 var full3d = CaseGeometry.ResultVectors(c);
@@ -194,6 +208,10 @@ static class MonadAndPolicyContracts
                 vc.Compute(da3d);
                 var first3d = (Rhino.Geometry.Line)((IEnumerable<object?>)da3d.Outputs[0]!).First()!;
                 assert(Math.Abs(first3d.To.Z - 3.0) < 1e-12, "GH Vectors 3d failed");
+
+                var daBad = new GhAccess(vc, pts, vel, 1.0, "oblique");
+                vc.Compute(daBad);
+                assert(vc.Errors.Any(e => e.Contains("3d or in-plane")), "GH Vectors accepted invalid projection");
             }
             finally
             {
