@@ -26,7 +26,7 @@ public sealed partial class HawaPanel : Panel
         Text = "Interpolated stationary walls",
         ToolTip = "Resolve subcell surface intersections. Requires two-cell clearance and resolved gaps. Off uses voxel walls."
     };
-    private readonly DropDown device = Choice("cpu", "mps", "auto", "cuda:0"), field = Choice("speed", "pressure", "density"), fluidPreset = Choice("air", "water", "custom"), collision = Choice(SolverPolicy.SupportedCollisions), axis = Choice("YZ · X normal", "XZ · Y normal", "XY · Z normal"), palette = Choice("blue-green", "spectrum", "diverging"), vectorProjection = Choice("in-plane", "3d");
+    private readonly DropDown device = Choice("cpu", "mps", "auto", "cuda:0"), field = Choice("speed", "pressure", "density"), fluidPreset = Choice("air", "water", "custom"), collision = Choice(SolverPolicy.SupportedCollisions), axis = Choice("YZ · X normal", "XZ · Y normal", "XY · Z normal"), palette = Choice("blue-green", "spectrum", "diverging"), vectorProjection = Choice("in-plane", "3d"), themeMode = Choice("dark", "light");
     private readonly DropDown[] boundaries = Enumerable.Range(0, 6).Select(_ =>
     {
         return Choice("inlet", "outlet", "wall", "slip", "periodic");
@@ -50,9 +50,21 @@ public sealed partial class HawaPanel : Panel
     {
         Text = "Annotations and legend"
     };
+    private readonly Label title = new() { Text = "Hawa 0.5", Font = new Font(SystemFont.Bold, 17), TextAlignment = TextAlignment.Left };
     private readonly Label state = Text(), solverSummary = Text(), link = Text(), error = Text(), geometry = Text(), grid = Text(), captured = Text();
-    private readonly MonadPalette theme = MonadTheme.Dark;
+    private MonadPalette theme = MonadTheme.Dark;
     private static Color ToColor(MonadRgb rgb) => Color.FromArgb(rgb.R, rgb.G, rgb.B);
+    private void ApplyTheme(bool dark)
+    {
+        theme = MonadTheme.ForMode(dark);
+        BackgroundColor = ToColor(theme.Background);
+        if (Content != null) Content.BackgroundColor = ToColor(theme.Background);
+        title.TextColor = ToColor(theme.PrimaryText);
+        solverSummary.TextColor = ToColor(theme.SecondaryText);
+        error.TextColor = ToColor(theme.SignalAlert);
+        var c = CaseHub.Find(document);
+        if (c != null) state.TextColor = ToColor(MonadTheme.SignalColor(theme, MonadTheme.SignalForCaseState(c.State, c.Outdated)));
+    }
     private readonly ProgressBar progress = new()
     {
         MinValue = 0,
@@ -114,7 +126,7 @@ public sealed partial class HawaPanel : Panel
         solverSummary.TextColor = ToColor(theme.SecondaryText);
         var root = Layout();
         root.BackgroundColor = ToColor(theme.Background);
-        root.AddSeparateRow(new ImageView { Image = NativeIcons.Get("hawa") }, new Label { Text = "Hawa 0.5", Font = new Font(SystemFont.Bold, 17), TextAlignment = TextAlignment.Left, TextColor = ToColor(theme.PrimaryText) }, null);
+        root.AddSeparateRow(new ImageView { Image = NativeIcons.Get("hawa") }, title, null);
         root.AddSeparateRow(state);
         root.AddSeparateRow(progress);
         showPreview = Action("Show preview", "field", "Show the native domain, body bounds and field preview. Keep the saved case and solver unchanged.", () =>
@@ -275,6 +287,9 @@ public sealed partial class HawaPanel : Panel
         vectorProjection.SelectedIndexChanged += (_, _) => { if (!refreshing && vectorProjection.SelectedIndex >= 0 && CaseHub.Find(document) != null) Safe(ApplyView); };
         view.AddSeparateRow(showVectors);
         view.AddSeparateRow(new Label { Text = "Vector projection" }, vectorProjection);
+        themeMode.SelectedValue = "dark";
+        themeMode.SelectedIndexChanged += (_, _) => { if (themeMode.SelectedIndex >= 0) ApplyTheme(themeMode.SelectedValue.ToString() != "light"); };
+        view.AddSeparateRow(new Label { Text = "Panel theme" }, themeMode);
         view.AddSeparateRow(showAnnotations);
 
         refresh = Action("Refresh field", "reset", "Retry a failed or stale field query while preserving a healthy run.", () =>

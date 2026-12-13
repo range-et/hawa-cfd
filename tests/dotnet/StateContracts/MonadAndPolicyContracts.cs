@@ -98,6 +98,12 @@ static class MonadAndPolicyContracts
                 var proj = controls.OfType<DropDown>().Single(d => d.DataStore.Contains("in-plane") && d.DataStore.Contains("3d"));
                 proj.SelectedValue = "3d";
                 assert(CaseHub.Find(id)!.View["vector_projection"]!.GetValue<string>() == "3d", "Vector projection did not persist");
+
+                var themePick = controls.OfType<DropDown>().Single(d => d.DataStore.Contains("dark") && d.DataStore.Contains("light"));
+                themePick.SelectedValue = "light";
+                assert(panel.BackgroundColor.R == MonadTheme.Light.Background.R, "Panel did not switch to Monad Light");
+                themePick.SelectedValue = "dark";
+                assert(panel.BackgroundColor.R == MonadTheme.Dark.Background.R, "Panel did not switch back to Monad Dark");
             }
             finally
             {
@@ -155,8 +161,25 @@ static class MonadAndPolicyContracts
                 assert(full3d.Length == 3 && full3d.Any(l => Math.Abs(l.To.Z - l.From.Z) > 1e-6), "3D vectors lost Z component");
 
                 c.SliceData.Remove("vectors");
-                var scalarArrows = CaseGeometry.ResultVectors(c);
-                assert(scalarArrows.Length == 3, "Scalar fallback vectors wrong count");
+                var noVectors = CaseGeometry.ResultVectors(c);
+                assert(noVectors.Length == 0, "Should not invent arrows when vectors are absent");
+
+                // Security validation: crafted .3dm JSON with wrong vector view key types must fail closed
+                foreach (var badPatch in new[]
+                {
+                    new JsonObject { ["show_vectors"] = "yes" },
+                    new JsonObject { ["vector_projection"] = "oblique" },
+                    new JsonObject { ["vector_stride"] = 2.0 },
+                    new JsonObject { ["vector_stride"] = 0 }
+                })
+                {
+                    var s = NativeSettings.DefaultSetup();
+                    var v = NativeSettings.DefaultView();
+                    foreach (var kv in badPatch) v[kv.Key] = kv.Value!.DeepClone();
+                    bool rejected = false;
+                    try { NativeSettings.Validate(s, v, 0.5); } catch (ArgumentException) { rejected = true; }
+                    assert(rejected, "Malformed vector view setting was not rejected: " + badPatch.ToJsonString());
+                }
 
                 var vc = new Hawa.Grasshopper.VectorsComponent();
                 var pts = new[] { new Rhino.Geometry.Point3d(0, 0, 0) };

@@ -148,7 +148,22 @@ public static class NativeSettings
 
         )
             _ = view[key]!.GetValue<bool>();
-        // Older schema-2 documents predate the independent annotation switch.
+        // Older schema-2 documents predate the independent annotation and vector switches.
         _ = view["annotations"]?.GetValue<bool>();
+        if (view["show_vectors"] != null)
+        {
+            if (view["show_vectors"] is not JsonValue sv || !sv.TryGetValue<bool>(out _))
+                throw new ArgumentException("show_vectors must be a boolean");
+        }
+        if (view["vector_projection"] != null)
+        {
+            if (view["vector_projection"] is not JsonValue vp || !vp.TryGetValue<string>(out var proj) || proj is not ("in-plane" or "3d"))
+                throw new ArgumentException("vector_projection must be in-plane or 3d");
+        }
+        if (view["vector_stride"] != null)
+        {
+            if (view["vector_stride"] is not JsonValue vs || !vs.TryGetValue<int>(out int stride) || stride < 1 || stride > 16)
+                throw new ArgumentException("vector_stride must be an integer 1..16");
+        }
     }
 }
