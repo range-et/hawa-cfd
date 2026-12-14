@@ -968,15 +968,22 @@ dangling links fail before parent data is sampled. CPU round-trip and refusal
 regressions pass; live example 33 acceptance remains open.
 [Review and measured scope](docs/review-admission-followup.md).
 
-### December 13, 2026 — v0.6 development build log (#144–#147)
+### December 13, 2026 — v0.6 development build log and Windows CUDA / OpenFOAM evidence (#144–#148)
 
 Merged headless Bouzidi mesh links (`#140`), CLI and STL/OBJ import (`#143`),
 the quantitative validation suite (`#139`), MRT and Van Driest SGS modules
 (`#141`, `#142`), physical case adapters (`#20`), slice/refinement/bootstrap/
 atmosphere gates (`#16`–`#19`, `#21`, `#26`, `#27`), Auto solver defaults
-(`#37`), Monad Dark and Light `HawaPanel` styling, and onboarding examples 36
-and 37. Headless Python and C# coverage passed at 100% across 1,397 covered
-functions. Live Rhino 8 captures document the panel, curved sphere, and
-Grasshopper definitions. Device qualification on CUDA/MPS and `plugin.py`
-mutation-policy refreshes remain open.
+(`#37`), Monad Dark and Light `HawaPanel` styling, onboarding examples 36
+and 37, and `src/hawa/dispatch_v06.py` (`PR #148`). Headless Python and C#
+coverage passed at 100% across 1,402 covered functions. On `main` commit
+`080fe8a` (Windows, NVIDIA GeForce GTX 1050, `torch 2.7.1+cu118`): live
+Rhino 8 `CUDA:0` runs completed 200/200 steps on examples 36 and 37 (`#18`),
+the official CUDA device smoke gate passed 5/5, `mrt-v1` (`rel_u_diff 2.42e-6`)
+and `vandriest-v1` (`rel_u_diff 1.04e-5`) passed CPU-vs-CUDA parity (`#141`,
+`#142`), and a shared 3D laminar Poiseuille channel matched OpenFOAM 2606
+`simpleFoam` within `0.19%` centerline and `0.79%` L2 profile difference
+(`#20`). Evidence comments were attached to `#18`, `#20`, `#141`, and `#142`.
+Apple Silicon MPS qualification, macOS Rhino 8 host checks, and C#/GH runtime
+wiring to `dispatch_v06_json` remain open.
 [v0.6 build log](docs/build-log-v0.6.md).
