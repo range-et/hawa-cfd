@@ -97,9 +97,8 @@ def test_physical_case_validation_and_adapter_rejection_branches():
         validate_physical_case(_sample_case(physics_flags={'thermal': 'yes'}))
 
     # adapt_case_to_lbm rejections
-    for bad_method in ('fvm', 'lbm-mrt', 'lbm-vandriest'):
-        with pytest.raises(ValueError, match='Unsupported LBM method'):
-            adapt_case_to_lbm(_sample_case(), method=bad_method)
+    with pytest.raises(ValueError, match='Unsupported LBM method'):
+        adapt_case_to_lbm(_sample_case(), method='fvm')
     with pytest.raises(ValueError, match='mach'):
         adapt_case_to_lbm(_sample_case(), mach=True)
     with pytest.raises(ValueError, match='mach'):

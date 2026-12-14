@@ -139,6 +139,7 @@
     "src/hawa/cases.py": "174568f1e541958b8dddcb4a624c11bed0549525b9dba713d093c280a5ec784b",
     "src/hawa/cli.py": "5ed49097cb267fc162cc9ce92310aa16c9cef5abb60856b15bed315cdb90be2f",
     "src/hawa/collision.py": "103325ef6b7333f71a1ad564e3f5d681b8afd1cc7558e9bcbf2563587c9fcac0",
+    "src/hawa/dispatch_v06.py": "ab0018c200c62c42ba4b2b970fd352da08282be82aeba265a3566e5df664fc15",
     "src/hawa/engine.py": "fffb176cfa02f93256466964908ec54422078187da1d455d110aa88a29f259e1",
     "src/hawa/exports.py": "1dddbfc464315af0672be564c84517768473706f02ab6a5ef61bfb48ccca819f",
     "src/hawa/field_collection.py": "20f539288ebeea0974dd045118f3303ccedeaade83d36ef3291e58888f8daf04",
@@ -159,7 +160,7 @@
     "src/hawa/onboarding_examples.py": "b1ba1733a4326765fdff5334d2704f5ee6ea9986541ad5ff995a44dee5d9e51d",
     "src/hawa/openfoam.py": "4862aa3b3d6abea99a2fcd0f1c1f1b8c40644b1024ac1eeec16ed85d8fbe0da1",
     "src/hawa/optimization.py": "8e2ff694f910238888d55a92c80608a5a2b748c18c28d0639bad5900f51d84d5",
-    "src/hawa/physical_case.py": "53005feb66d14f3fb1deb93f7582171ddc243c07dd5c6ee2d024e42739708780",
+    "src/hawa/physical_case.py": "d93c78b36500cd07896857946a8713279659c13cf42e75493032da97f1e7100d",
     "src/hawa/plugin.py": "3547b4d33e3efa3c8e320098cce72a2c0aa16051f211ff2ff7f8ea050f311b4c",
     "src/hawa/quality.py": "4cc81d5275fe5c88dade58800255db783e469b6a8ad70e0a34258c952172e261",
     "src/hawa/recording.py": "e6dbf80ae1316bd9cd4a5044b5f634ed1d866688495f9db054685ef259aea6ea",
@@ -223,6 +224,7 @@
     "tests/test_cuda_tooling.py": "ba80273c0966fa5922d0904f32ae3874f2259d1e47bc675dbf36133ea04b947a",
     "tests/test_cuda_verification.py": "f47cc33d8b328f496f5a14c84482d911500f35abd00af00d14104a405987b735",
     "tests/test_device_smoke.py": "a581e7fc72489c1b7d97ee9eecc4b8e3f2b4db872b73d66b024f6c71c7df0f07",
+    "tests/test_dispatch_v06.py": "cd8e067826c557c404637988725b90da4a05a47ab6a34e28fd8220193e2089b5",
     "tests/test_domain_relationships.py": "95f7ef9953e4878711b7c76f740471578efc7b294016897fbbadad76ba3fd156",
     "tests/test_engine.py": "c7c0f3dd4058338788584e036dad0af68d3cf7884da3914962b5a2c3daff52b8",
     "tests/test_example_inventory.py": "04fdc3a5ddae56e610844b508adc55391f18dde39f2eb0178866caaa5883f338",
@@ -263,7 +265,7 @@
     "tests/test_orchestration_quality_completion.py": "57d67e7e900474c64ebfe376f3886cd59fe7a060341d35b6a03baed82ac4c0a6",
     "tests/test_outflow.py": "6be72f0ab31ce4eacb61eea778126d63a2cc13790ee1c8c8f8a8add0c3355e70",
     "tests/test_payload_schemas.py": "841435c2f5e933c7c1f4dcdff799dc4e8ee65443946b02461aab79421807b836",
-    "tests/test_physical_case.py": "c68cee38bd45dc72e9d2bf336ef2eb879c78f7fec45af129eb3187b76b2487ad",
+    "tests/test_physical_case.py": "dbbcba745a7485be82523b8d298d02186e92f7485ab7db9bcb9ee0f8d2906169",
     "tests/test_plugin_quality_completion.py": "2c25311ca0be14f52a260c2441e198b88b2ce288e0ddb3961e92cb51242c32b9",
     "tests/test_plugin_quality_edges.py": "6aa685f36ceb03f2d9f84c0c52c38788467aa6d1e2e637cea4a92a7d77da1e66",
     "tests/test_plugin_service.py": "a51ba4909e2cc0bc391b2a5e5a08f292b95cd6f7209092a052fcb6ddd67a5cc2",
@@ -1165,6 +1167,11 @@
       "tests/test_device_smoke.py::test_kbc_builder_reproduces_the_existing_precision_fixture",
       "tests/test_device_smoke.py::test_neutral_reference_reports_relative_mass_change",
       "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+      "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+      "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
+      "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+      "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+      "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
       "tests/test_domain_relationships.py::test_view_relationships_keep_declared_sample_ownership[0.0-origin0-0.5-point0-2.0]",
       "tests/test_domain_relationships.py::test_view_relationships_keep_declared_sample_ownership[0.0-origin1-0.5-point1-None]",
       "tests/test_domain_relationships.py::test_view_relationships_keep_declared_sample_ownership[0.0-origin2-0.5-point2-2.0]",
@@ -4286,6 +4293,11 @@
       "tests/test_device_smoke.py::test_provenance_records_commit_dirty_state_and_source_digest",
       "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
       "tests/test_device_smoke.py::test_script_help_runs_without_creating_outputs",
+      "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+      "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+      "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+      "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+      "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
       "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
       "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
       "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -18235,6 +18247,76 @@
         ]
       ],
       "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session": [
         [
           "setup",
           "passed"
@@ -79353,6 +79435,7 @@
         "tests/test_compatibility_matrix.py::test_legacy_2d_streamlines_accept_planar_seeds[2]",
         "tests/test_compatibility_matrix.py::test_legacy_2d_streamlines_accept_planar_seeds[3]",
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_export.py::test_export_metadata_describes_capture_before_later_steps",
         "tests/test_export.py::test_export_round_trip_keeps_raw_fields_and_capture_metadata",
         "tests/test_export.py::test_export_supports_long_valid_destination_name[False]",
@@ -79580,6 +79663,11 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -80326,6 +80414,11 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -81362,6 +81455,11 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -82610,6 +82708,11 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -83486,6 +83589,11 @@
         "tests/test_device_smoke.py::test_main_writes_manifest_without_counting_guarded_cases_as_passes",
         "tests/test_device_smoke.py::test_module_loaded_from_elsewhere_during_cases_fails_the_run",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -83989,6 +84097,11 @@
         "tests/test_device_smoke.py::test_main_fails_on_source_drift_or_failed_case",
         "tests/test_device_smoke.py::test_main_writes_manifest_without_counting_guarded_cases_as_passes",
         "tests/test_device_smoke.py::test_module_loaded_from_elsewhere_during_cases_fails_the_run",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_engine.py::test_actual_lettuce_engine_runs_3d_in_chunks[cpu]",
         "tests/test_export.py::test_export_metadata_describes_capture_before_later_steps",
         "tests/test_export.py::test_export_round_trip_keeps_raw_fields_and_capture_metadata",
@@ -84351,6 +84464,11 @@
         "tests/test_device_smoke.py::test_main_writes_manifest_without_counting_guarded_cases_as_passes",
         "tests/test_device_smoke.py::test_module_loaded_from_elsewhere_during_cases_fails_the_run",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -84920,6 +85038,11 @@
         "tests/test_device_smoke.py::test_main_writes_manifest_without_counting_guarded_cases_as_passes",
         "tests/test_device_smoke.py::test_module_loaded_from_elsewhere_during_cases_fails_the_run",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -85944,6 +86067,7 @@
         "tests/test_boundary_series.py::test_v2_rotated_world_velocity_and_millimetres",
         "tests/test_boundary_series.py::test_v2_time_pressure_ground_initialization_and_live_step",
         "tests/test_boundary_series.py::test_wall_filter_memory_transfers_only_at_matching_physical_height",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_flow_statistics.py::test_spatial_roughness_impulse_and_no_mutation",
         "tests/test_general_boundaries.py::test_boundary_neq_preserved_and_pressure_moment",
         "tests/test_general_boundaries.py::test_channel_prescribed_moments[0]",
@@ -86184,6 +86308,7 @@
         "tests/test_boundary_series.py::test_v2_rotated_world_velocity_and_millimetres",
         "tests/test_boundary_series.py::test_v2_time_pressure_ground_initialization_and_live_step",
         "tests/test_boundary_series.py::test_wall_filter_memory_transfers_only_at_matching_physical_height",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_flow_statistics.py::test_spatial_roughness_impulse_and_no_mutation",
         "tests/test_general_boundaries.py::test_boundary_neq_preserved_and_pressure_moment",
         "tests/test_general_boundaries.py::test_channel_prescribed_moments[0]",
@@ -86439,6 +86564,7 @@
         "tests/test_boundary_series.py::test_v2_rotated_world_velocity_and_millimetres",
         "tests/test_boundary_series.py::test_v2_time_pressure_ground_initialization_and_live_step",
         "tests/test_boundary_series.py::test_wall_filter_memory_transfers_only_at_matching_physical_height",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_flow_statistics.py::test_spatial_roughness_impulse_and_no_mutation",
         "tests/test_general_boundaries.py::test_boundary_neq_preserved_and_pressure_moment",
         "tests/test_general_boundaries.py::test_channel_prescribed_moments[0]",
@@ -88666,6 +88792,7 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_cuda_tooling.py::test_parity_worker_captures_all_checkpoints_from_real_cpu_solver",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_engine.py::test_actual_lettuce_engine_runs_3d_in_chunks[cpu]",
         "tests/test_export.py::test_export_metadata_describes_capture_before_later_steps",
         "tests/test_export.py::test_export_round_trip_keeps_raw_fields_and_capture_metadata",
@@ -88808,6 +88935,7 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_cuda_tooling.py::test_parity_worker_captures_all_checkpoints_from_real_cpu_solver",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_engine.py::test_actual_lettuce_engine_runs_3d_in_chunks[cpu]",
         "tests/test_export.py::test_export_metadata_describes_capture_before_later_steps",
         "tests/test_export.py::test_export_round_trip_keeps_raw_fields_and_capture_metadata",
@@ -89062,6 +89190,153 @@
       "lines": {
         "hit": 1,
         "total": 1
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/dispatch_v06.py",
+      "language": "Python",
+      "name": "_wall_mask",
+      "signature": "_wall_mask(session: Session, spec: Dict[str, Any]) -> np.ndarray",
+      "kind": "FunctionDef",
+      "line": 17,
+      "end_line": 36,
+      "first_line": 17,
+      "code_name": "_wall_mask",
+      "declaration": false,
+      "visibility": "private",
+      "summary": "Build a 3D boolean mask combining obstacle solids and no-slip domain-face walls.",
+      "fingerprint": "fb82691f2efa5e6c2352f57dbca4b015d1b4f531fc669212630ec84f2e8e30da",
+      "id": "src/hawa/dispatch_v06.py::_wall_mask",
+      "branches": {
+        "hit": 8,
+        "total": 8
+      },
+      "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies"
+      ],
+      "lines": {
+        "hit": 16,
+        "total": 16
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/dispatch_v06.py",
+      "language": "Python",
+      "name": "make_v06_session",
+      "signature": "make_v06_session(spec: Dict[str, Any], device: str='cpu') -> Session",
+      "kind": "FunctionDef",
+      "line": 39,
+      "end_line": 63,
+      "first_line": 39,
+      "code_name": "make_v06_session",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "Create a live Hawa Session supporting standard, mrt-v1, and vandriest-v1 collisions.",
+      "fingerprint": "660f350f03327521b0c79bbb5d22fa2c01059fa1212e519b2b20f1a32e8daed0",
+      "id": "src/hawa/dispatch_v06.py::make_v06_session",
+      "branches": {
+        "hit": 6,
+        "total": 6
+      },
+      "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies"
+      ],
+      "lines": {
+        "hit": 15,
+        "total": 15
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/dispatch_v06.py",
+      "language": "Python",
+      "name": "slice_with_vectors",
+      "signature": "slice_with_vectors(session: Session, request: Dict[str, Any]) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 66,
+      "end_line": 109,
+      "first_line": 66,
+      "code_name": "slice_with_vectors",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "Sample a slice and true 3D velocity vectors from a single atomic session snapshot.",
+      "fingerprint": "354989c5f548c9f10184b24d63f4b52e1f4fdcb8a95343523f05a2c806c8d12c",
+      "id": "src/hawa/dispatch_v06.py::slice_with_vectors",
+      "branches": {
+        "hit": 10,
+        "total": 10
+      },
+      "tests": [
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs"
+      ],
+      "lines": {
+        "hit": 25,
+        "total": 25
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/dispatch_v06.py",
+      "language": "Python",
+      "name": "dispatch_v06",
+      "signature": "dispatch_v06(request: Dict[str, Any]) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 112,
+      "end_line": 138,
+      "first_line": 112,
+      "code_name": "dispatch_v06",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "Dispatch a Hawa request with v0.6 collision creation and slice vector enrichment.",
+      "fingerprint": "22c8396194220d5f5c191c090a16e06263048259f4523bae0dca448f5d035915",
+      "id": "src/hawa/dispatch_v06.py::dispatch_v06",
+      "branches": {
+        "hit": 14,
+        "total": 14
+      },
+      "tests": [
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths"
+      ],
+      "lines": {
+        "hit": 23,
+        "total": 23
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/dispatch_v06.py",
+      "language": "Python",
+      "name": "dispatch_v06_json",
+      "signature": "dispatch_v06_json(payload: str) -> str",
+      "kind": "FunctionDef",
+      "line": 141,
+      "end_line": 147,
+      "first_line": 141,
+      "code_name": "dispatch_v06_json",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "JSON wrapper for dispatch_v06.",
+      "fingerprint": "85f03dbaf3ad4a58092faba19b70ab6a3a48116824f6b547b7f36a1fcbb94bc6",
+      "id": "src/hawa/dispatch_v06.py::dispatch_v06_json",
+      "branches": {
+        "hit": 0,
+        "total": 0
+      },
+      "tests": [
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths"
+      ],
+      "lines": {
+        "hit": 5,
+        "total": 5
       },
       "status": "covered"
     },
@@ -94512,6 +94787,8 @@
         "tests/test_csv_tables.py::test_publication_failures_release_reservation[replace-probes]",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_csv_tables.py::test_two_dimensional_probe_projection_and_chunking",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_domain_relationships.py::test_view_relationships_keep_declared_sample_ownership[0.0-origin0-0.5-point0-2.0]",
         "tests/test_domain_relationships.py::test_view_relationships_keep_declared_sample_ownership[0.0-origin1-0.5-point1-None]",
         "tests/test_domain_relationships.py::test_view_relationships_keep_declared_sample_ownership[0.0-origin2-0.5-point2-2.0]",
@@ -94959,6 +95236,8 @@
         "tests/test_csv_tables.py::test_publication_failures_release_reservation[replace-probes]",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_csv_tables.py::test_two_dimensional_probe_projection_and_chunking",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_domain_relationships.py::test_view_relationships_keep_declared_sample_ownership[0.0-origin0-0.5-point0-2.0]",
         "tests/test_domain_relationships.py::test_view_relationships_keep_declared_sample_ownership[0.0-origin2-0.5-point2-2.0]",
         "tests/test_domain_relationships.py::test_view_relationships_keep_declared_sample_ownership[0.0-origin3-1.0-point3-1.0]",
@@ -105244,6 +105523,10 @@
         "total": 4
       },
       "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_mrt_and_sgs_damped.py::test_d3q19_mrt_matrix_orthogonality_inverse_and_errors",
         "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability"
       ],
@@ -105273,6 +105556,10 @@
         "total": 6
       },
       "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_mrt_and_sgs_damped.py::test_d3q19_relaxation_rates_and_validation",
         "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability"
       ],
@@ -105302,6 +105589,10 @@
         "total": 0
       },
       "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability"
       ],
       "lines": {
@@ -105330,6 +105621,10 @@
         "total": 0
       },
       "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability"
       ],
       "lines": {
@@ -105358,6 +105653,10 @@
         "total": 2
       },
       "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_mrt_and_sgs_damped.py::test_mrt_bgk_equivalence_conservation_and_low_tau_stability"
       ],
       "lines": {
@@ -112294,6 +112593,7 @@
         "total": 6
       },
       "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
         "tests/test_physical_case.py::test_physical_case_validation_and_adapter_rejection_branches",
         "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff"
       ],
@@ -112310,19 +112610,20 @@
       "signature": "adapt_case_to_lbm(case: Any, method: Any='lbm-bgk', mach: Any=0.05) -> Dict[str, Any]",
       "kind": "FunctionDef",
       "line": 25,
-      "end_line": 71,
+      "end_line": 73,
       "first_line": 25,
       "code_name": "adapt_case_to_lbm",
       "declaration": false,
       "visibility": "public/conventional",
       "summary": "",
-      "fingerprint": "3b749aaa1928ec5a640ba600a5716dce08f4e74fc2b7aa6cdd1288ca5555ad9e",
+      "fingerprint": "2a9dc190388a3606e3e904801ba1c9dcac71bf0737863eedab0ffb23e147e0d0",
       "id": "src/hawa/physical_case.py::adapt_case_to_lbm",
       "branches": {
         "hit": 11,
         "total": 12
       },
       "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
         "tests/test_physical_case.py::test_physical_case_validation_and_adapter_rejection_branches",
         "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff"
       ],
@@ -112338,9 +112639,9 @@
       "name": "adapt_case_to_openfoam",
       "signature": "adapt_case_to_openfoam(case: Any) -> Dict[str, Any]",
       "kind": "FunctionDef",
-      "line": 77,
-      "end_line": 101,
-      "first_line": 77,
+      "line": 79,
+      "end_line": 103,
+      "first_line": 79,
       "code_name": "adapt_case_to_openfoam",
       "declaration": false,
       "visibility": "public/conventional",
@@ -112367,9 +112668,9 @@
       "name": "compare_method_probes",
       "signature": "compare_method_probes(velocities_a: Any, velocities_b: Any, pressures_a: Any, pressures_b: Any, velocity_rel_tol: Any=0.05, pressure_abs_tol: Any=1.0) -> Dict[str, Any]",
       "kind": "FunctionDef",
-      "line": 107,
-      "end_line": 137,
-      "first_line": 107,
+      "line": 109,
+      "end_line": 139,
+      "first_line": 109,
       "code_name": "compare_method_probes",
       "declaration": false,
       "visibility": "public/conventional",
@@ -112396,9 +112697,9 @@
       "name": "validate_physical_case",
       "signature": "validate_physical_case(case: Any) -> Dict[str, Any]",
       "kind": "FunctionDef",
-      "line": 143,
-      "end_line": 202,
-      "first_line": 143,
+      "line": 145,
+      "end_line": 204,
+      "first_line": 145,
       "code_name": "validate_physical_case",
       "declaration": false,
       "visibility": "public/conventional",
@@ -112410,6 +112711,7 @@
         "total": 20
       },
       "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
         "tests/test_physical_case.py::test_physical_case_validation_and_adapter_rejection_branches",
         "tests/test_physical_case.py::test_shared_physical_case_runs_across_two_lbm_methods_and_openfoam_handoff"
       ],
@@ -112569,6 +112871,11 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -113332,6 +113639,11 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -113978,6 +114290,7 @@
         "tests/test_compatibility_matrix.py::test_legacy_2d_streamlines_accept_planar_seeds[2]",
         "tests/test_compatibility_matrix.py::test_legacy_2d_streamlines_accept_planar_seeds[3]",
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_export.py::test_export_metadata_describes_capture_before_later_steps",
         "tests/test_export.py::test_export_round_trip_keeps_raw_fields_and_capture_metadata",
         "tests/test_export.py::test_export_supports_long_valid_destination_name[False]",
@@ -114200,6 +114513,11 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -114837,6 +115155,11 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -115489,6 +115812,11 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -116105,6 +116433,11 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle-10.0/speed-1.0/selection-1/cpu]",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_motion.py::test_cycle_evaluation_returns_complete_window[cpu]",
         "tests/test_motion.py::test_cycle_objective_rejects_partial_cycles[cpu]",
@@ -116394,6 +116727,10 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle-10.0/speed-1.0/selection-1/cpu]",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_motion.py::test_cycle_evaluation_returns_complete_window[cpu]",
         "tests/test_motion.py::test_grasshopper_shaped_sdf_case_runs[cpu]",
@@ -116612,6 +116949,11 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle-10.0/speed-1.0/selection-1/cpu]",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_motion.py::test_cycle_evaluation_returns_complete_window[cpu]",
         "tests/test_motion.py::test_cycle_objective_rejects_partial_cycles[cpu]",
@@ -116903,6 +117245,11 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle-10.0/speed-1.0/selection-1/cpu]",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_motion.py::test_cycle_evaluation_returns_complete_window[cpu]",
         "tests/test_motion.py::test_cycle_objective_rejects_partial_cycles[cpu]",
@@ -117306,6 +117653,11 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -117691,6 +118043,10 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_general_boundaries.py::test_composition_mapped_curved_walls",
         "tests/test_jobs.py::test_job_controls_and_completed_identity[cpu]",
         "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
@@ -117995,6 +118351,11 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -118384,6 +118745,11 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -118870,6 +119236,11 @@
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_cuda_tooling.py::test_rotating_sphere_cpu_reports_finite_opposing_torque",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -119324,6 +119695,11 @@
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_cuda_tooling.py::test_rotating_sphere_cpu_reports_finite_opposing_torque",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -119816,6 +120192,11 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -120272,6 +120653,11 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -120858,6 +121244,11 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -121382,6 +121773,11 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -121906,6 +122302,11 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -122494,6 +122895,11 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -123017,6 +123423,11 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -123540,6 +123951,11 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -124062,6 +124478,11 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -124576,6 +124997,10 @@
         "tests/test_concave_walls.py::test_midpoint_rounding_overlapping_boxes_and_live_flow_stability",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_export.py::test_export_metadata_describes_capture_before_later_steps",
         "tests/test_export.py::test_export_round_trip_keeps_raw_fields_and_capture_metadata",
         "tests/test_export.py::test_export_supports_long_valid_destination_name[False]",
@@ -124998,6 +125423,7 @@
         "tests/test_compatibility_matrix.py::test_native_data_product_relative_output_directory[native-data/voxel/valid-resume]",
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
         "tests/test_export.py::test_export_metadata_describes_capture_before_later_steps",
         "tests/test_export.py::test_export_round_trip_keeps_raw_fields_and_capture_metadata",
         "tests/test_export.py::test_export_supports_long_valid_destination_name[False]",
@@ -125240,6 +125666,11 @@
         "tests/test_compatibility_matrix.py::test_native_data_product_relative_output_directory[native-data/voxel/valid-resume]",
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_export.py::test_export_metadata_describes_capture_before_later_steps",
         "tests/test_export.py::test_export_round_trip_keeps_raw_fields_and_capture_metadata",
         "tests/test_export.py::test_export_supports_long_valid_destination_name[False]",
@@ -125483,6 +125914,11 @@
         "tests/test_compatibility_matrix.py::test_native_data_product_relative_output_directory[native-data/voxel/valid-resume]",
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_export.py::test_export_metadata_describes_capture_before_later_steps",
         "tests/test_export.py::test_export_round_trip_keeps_raw_fields_and_capture_metadata",
         "tests/test_export.py::test_export_supports_long_valid_destination_name[False]",
@@ -125777,6 +126213,8 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_export.py::test_export_metadata_describes_capture_before_later_steps",
         "tests/test_export.py::test_export_round_trip_keeps_raw_fields_and_capture_metadata",
         "tests/test_export.py::test_export_supports_long_valid_destination_name[False]",
@@ -125983,6 +126421,8 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_export.py::test_export_metadata_describes_capture_before_later_steps",
         "tests/test_export.py::test_export_round_trip_keeps_raw_fields_and_capture_metadata",
         "tests/test_export.py::test_export_supports_long_valid_destination_name[False]",
@@ -126445,6 +126885,8 @@
         "tests/test_csv_tables.py::test_publication_failures_release_reservation[replace-probes]",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_csv_tables.py::test_two_dimensional_probe_projection_and_chunking",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
         "tests/test_field_collection.py::test_reference_example_frames_use_recorded_physical_spacing",
         "tests/test_fields.py::test_derivative_mask_excludes_wall_stencils",
         "tests/test_fields.py::test_halfway_sampling_drops_exactly_the_solid_cells_and_uses_fluid_nodes_only",
@@ -126672,6 +127114,7 @@
         "tests/test_compatibility_matrix.py::test_native_data_product_relative_output_directory[native-data/voxel/valid-resume]",
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
         "tests/test_export.py::test_export_metadata_describes_capture_before_later_steps",
         "tests/test_export.py::test_export_round_trip_keeps_raw_fields_and_capture_metadata",
         "tests/test_export.py::test_export_supports_long_valid_destination_name[False]",
@@ -127195,6 +127638,7 @@
         "tests/test_compatibility_matrix.py::test_legacy_2d_streamlines_accept_planar_seeds[3]",
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
         "tests/test_export.py::test_export_metadata_describes_capture_before_later_steps",
         "tests/test_export.py::test_export_round_trip_keeps_raw_fields_and_capture_metadata",
         "tests/test_export.py::test_export_supports_long_valid_destination_name[False]",
@@ -127320,6 +127764,7 @@
         "tests/test_csv_export.py::test_npz_query_is_not_routed_to_csv",
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
         "tests/test_export.py::test_export_metadata_describes_capture_before_later_steps",
         "tests/test_export.py::test_export_round_trip_keeps_raw_fields_and_capture_metadata",
         "tests/test_export.py::test_export_supports_long_valid_destination_name[False]",
@@ -127646,6 +128091,11 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -128179,6 +128629,11 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -128712,6 +129167,11 @@
         "tests/test_csv_export.py::test_real_2d_benchmark_and_npz_extension_compatibility",
         "tests/test_csv_tables.py::test_real_cpu_moving_session_round_trips_loads_and_probes",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
@@ -130724,6 +131184,8 @@
         "total": 6
       },
       "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
         "tests/test_mrt_and_sgs_damped.py::test_van_driest_factor_and_damped_smagorinsky_tau",
         "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped"
       ],
@@ -130753,6 +131215,8 @@
         "total": 6
       },
       "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
         "tests/test_mrt_and_sgs_damped.py::test_van_driest_factor_and_damped_smagorinsky_tau",
         "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped"
       ],
@@ -130782,6 +131246,9 @@
         "total": 22
       },
       "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped"
       ],
       "lines": {
@@ -130810,6 +131277,8 @@
         "total": 2
       },
       "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
         "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped"
       ],
       "lines": {
@@ -130894,6 +131363,9 @@
         "total": 20
       },
       "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped",
         "tests/test_mrt_and_sgs_damped.py::test_wall_distance_field_matches_scipy_edt_on_3d_box_and_errors"
       ],
@@ -130923,6 +131395,9 @@
         "total": 8
       },
       "tests": [
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_mrt_and_sgs_damped.py::test_van_driest_smagorinsky_collision_damps_at_walls_and_matches_undamped",
         "tests/test_mrt_and_sgs_damped.py::test_wall_distance_field_matches_scipy_edt_on_3d_box_and_errors"
       ],
@@ -138226,6 +138701,11 @@
         "tests/test_device_smoke.py::test_provenance_records_commit_dirty_state_and_source_digest",
         "tests/test_device_smoke.py::test_real_builders_pass_their_criteria_on_the_cpu_proxy",
         "tests/test_device_smoke.py::test_script_help_runs_without_creating_outputs",
+        "tests/test_dispatch_v06.py::test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session",
+        "tests/test_dispatch_v06.py::test_dispatch_v06_json_end_to_end_and_error_paths",
+        "tests/test_dispatch_v06.py::test_make_v06_session_distinct_case_hashes_and_detached_spec",
+        "tests/test_dispatch_v06.py::test_slice_with_vectors_uses_single_snapshot_and_validates_inputs",
+        "tests/test_dispatch_v06.py::test_vandriest_includes_domain_walls_and_rejects_moving_bodies",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin0-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin1-0.5]",
         "tests/test_domain_relationships.py::test_independent_sessions_do_not_reject_spatial_relationships[origin2-0.5]",
