@@ -26,11 +26,13 @@ def adapt_case_to_lbm(case: Any, method: Any = 'lbm-bgk', mach: Any = 0.05) -> D
     # Validate physical case
     c = validate_physical_case(case)
     
-    # Validate method (only methods wired into Session / make_solver)
+    # Validate method (wired via Session and make_v06_session)
     method_to_collision = {
         'lbm-bgk': 'bgk',
         'lbm-trt': 'trt',
         'lbm-regularized': 'regularized',
+        'lbm-mrt': 'mrt-v1',
+        'lbm-vandriest': 'vandriest-v1',
     }
     if method not in method_to_collision:
         raise ValueError('Unsupported LBM method')

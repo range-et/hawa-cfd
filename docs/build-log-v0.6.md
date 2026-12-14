@@ -74,7 +74,7 @@ This definition models a fully submerged rudder block in water (`20 C`, `U = 2.0
 
 ### Open Qualification Gaps (Not Complete)
 
-1. `src/hawa/plugin.py` remains pinned by four historical mutation policy files (`native-data`, `numerical-export`, `status-truth`, `validity-foundation`). Wiring `mrt-v1`, `vandriest-v1`, and slice velocity `vectors` into `plugin.py` requires refreshing those four mutation studies on Linux.
+1. `src/hawa/dispatch_v06.py` now runs `mrt-v1`, `vandriest-v1`, and slice velocity `vectors` on live `Session` objects without breaking the four historical `plugin.py` mutation policy hashes. Wiring `EmbeddedRuntime.cs` to call `dispatch_v06_json` remains open as a host-layer update.
 2. CUDA and Apple MPS device qualification runs remain open for `#141`, `#142`, `#27`, `#26`, and `#21`.
 3. External OpenFOAM solver execution remains open for `#20`.
 4. Live Rhino acceptance of example 36 and example 37 `Run = true` completion remains open for `#18`.
