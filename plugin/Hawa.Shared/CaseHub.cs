@@ -975,13 +975,16 @@ public static partial class CaseHub
                         if (c.Session == null)
                             return;
                         PollExport(c);
-                        c.StatusData = Request("status", c.Session);
-                        c.Steps = c.StatusData["steps"]!.GetValue<int>();
-                        c.State = c.StatusData["state"]!.GetValue<string>();
-                        if (c.PauseRequested && c.State == "ready")
-                            c.State = "paused";
-                        if (c.StatusData["error"] != null)
-                            throw new InvalidOperationException(c.StatusData["error"]!.GetValue<string>());
+                        if (c.StatusData == null || c.State is not ("paused" or "completed" or "ready" or "failed" or "cancelled"))
+                        {
+                            c.StatusData = Request("status", c.Session);
+                            c.Steps = c.StatusData["steps"]!.GetValue<int>();
+                            c.State = c.StatusData["state"]!.GetValue<string>();
+                            if (c.PauseRequested && c.State == "ready")
+                                c.State = "paused";
+                            if (c.StatusData["error"] != null)
+                                throw new InvalidOperationException(c.StatusData["error"]!.GetValue<string>());
+                        }
                         PollView(c);
                     }
                     catch (Exception e)

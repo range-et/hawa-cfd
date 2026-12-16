@@ -356,6 +356,23 @@ Test("run resumes sessions and does not duplicate pending preparation", () => {
         CaseHub.Pause(1);Assert(c.State=="failed"&&c.Fault?.Area=="control"&&c.Session==null,"Pause failure retained ownership");
     } finally {CaseHub.Transport=transport;}
 });
+Test("settled paused and completed sessions stop status polling until resumed (#76)", () => {
+    var c=Fresh();CaseHub.Run(1);Tick();CaseHub.Pause(1);Tick();
+    Assert(c.State=="paused" && c.StatusData!=null,"Paused session did not settle");
+    c.SliceData=new();c.SliceSteps=c.Steps;
+    int statusCalls=0;var transport=CaseHub.Transport;
+    try {
+        CaseHub.Transport=request=>{if(request["op"]!.GetValue<string>()=="status")statusCalls++;return transport(request);};
+        Tick();Tick();Tick();
+        Assert(statusCalls==0,"Paused session kept polling status on idle ticks");
+        CaseHub.Run(1);Tick();
+        Assert(c.State=="running" && statusCalls==1,"Resumed session did not resume status polling");
+        fake.State="completed";Tick();
+        Assert(c.State=="completed","Completed transition missed");
+        int afterComplete=statusCalls;Tick();Tick();
+        Assert(statusCalls==afterComplete,"Completed session kept polling status on idle ticks");
+    } finally {CaseHub.Transport=transport;}
+});
 Test("preparation pending cancelled faulted and unavailable states remain explicit", () => {
     var c=Fresh();var pending=new TaskCompletionSource<JsonObject>();c.Preparation=pending.Task;
     CaseHub.Run(1);Tick();Assert(c.Preparation==pending.Task&&c.StartWhenReady,"Pending preparation lost");
