@@ -508,6 +508,7 @@ public static partial class CaseHub
                 if (c.Session != null && c.RunRevision == c.Revision)
                 {
                     var status = Transport(new() { ["op"] = "start", ["session"] = c.Session, ["steps"] = c.Target });
+                    c.StatusData = null;
                     c.State = status["state"]?.GetValue<string>() ?? "running";
                     return;
                 }

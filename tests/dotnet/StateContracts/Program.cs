@@ -371,6 +371,21 @@ Test("settled paused and completed sessions stop status polling until resumed (#
         Assert(c.State=="completed","Completed transition missed");
         int afterComplete=statusCalls;Tick();Tick();
         Assert(statusCalls==afterComplete,"Completed session kept polling status on idle ticks");
+        // Resuming a session where start immediately returns completed must still refresh StatusData/Steps once.
+        CaseHub.Pause(1);Tick();
+        int beforeFastResume=statusCalls;
+        CaseHub.Transport=request=>{
+            string op=request["op"]!.GetValue<string>();
+            if(op=="start"){fake.State="completed";return new(){["state"]="completed"};}
+            if(op=="status"){statusCalls++;return new(){["session"]=c.Session,["state"]="completed",["steps"]=90,["case_hash"]="hash"};}
+            return transport(request);
+        };
+        CaseHub.Run(1);
+        Assert(c.State=="completed" && c.StatusData==null,"Fast-completed resume did not clear stale status");
+        Tick();
+        Assert(c.Steps==90 && c.StatusData!=null && statusCalls==beforeFastResume+1,"Fast-completed resume did not refresh final status once");
+        Tick();Tick();
+        Assert(statusCalls==beforeFastResume+1,"Fast-completed resume kept polling status after refresh");
     } finally {CaseHub.Transport=transport;}
 });
 Test("preparation pending cancelled faulted and unavailable states remain explicit", () => {
