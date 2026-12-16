@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-strata="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hawa build log 006 — Auto defaults, Monad Dark UI, MRT/Van Driest &amp; cross-platform qualification</title>
+<meta name="description" content="Hawa 0.6 build log: Auto solver defaults, Monad Dark HawaPanel, viewport vectors, headless STL/OBJ CLI, Bouzidi links, MRT and Van Driest SGS, OpenFOAM 2606 comparison, Windows CUDA and Apple Silicon MPS qualification.">
+<meta name="theme-color" content="#0D0D0C">
+<link rel="icon" href="../assets/hawa.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/monad/monad.css"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="build-log.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hawa-header"><a class="brand" href="../index.html">Hawa</a><nav aria-label="Main navigation"><a href="index.html">Build log</a><a href="#panel">Panel</a><a href="#examples">Examples</a><a href="#verification">Checks</a></nav><button class="strata-toggle" id="theme-toggle" aria-label="Toggle light theme" aria-pressed="false">◑</button></header>
+<main id="main" class="wrap log-wrap">
+<header class="log-hero">
+<div class="log-meta"><span>BUILD LOG / 006</span><time datetime="2026-12-16">16 December 2026</time><span>v0.6.0 BUILD</span></div>
+<h1>Auto defaults.<br>Monad Dark UI.<br>CUDA, MPS &amp; OpenFOAM.</h1>
+<p class="log-deck">Hawa 0.6 brings Auto solver selection, Air and Water presets, a Monad Dark/Light native Rhino panel, viewport velocity vectors, headless STL/OBJ mesh import and CLI execution, orthogonal D3Q19 MRT and Van Driest wall-damped Smagorinsky SGS modules, and cross-platform qualification across Windows CUDA, Apple Silicon MPS and OpenFOAM 2606.</p>
+<p class="note">Hawa remains an experimental embedded CFD plugin for Rhino 8 and Grasshopper. This log records the code, captures and bounded qualification checks merged on <code>main</code> in PRs #144–#151.</p>
+</header>
+
+<section class="log-section" id="panel">
+<div class="log-section-label">01 / NATIVE RHINO PANEL</div>
+<h2>Monad Dark defaults and above-the-fold Auto setup</h2>
+<p>The native Rhino panel (<code>plugin/Hawa.Rhino/HawaPanel.cs</code>) reads upstream Monad design tokens from <code>design-tokens/</code> via <code>MonadTheme.cs</code>. Controls use monochrome neutral ink on Carbon Ground (<code>#0D0D0C</code>) in dark mode or Warm Paper (<code>#F4F2EC</code>) in light mode, reserving signal colours strictly for run status.</p>
+<div class="log-columns">
+<figure><img src="../assets/v06/01-monad-panel-setup.png" alt="Monad Dark HawaPanel Setup tab with Fluid preset, Auto solver summary, and collapsed Advanced expander."><figcaption>Setup tab: Fluid preset (air, water, custom) and plain-language Auto solver summary above the fold; raw viscosity, Mach, domain bounds and six-face boundaries sit inside a collapsed Advanced expander.</figcaption></figure>
+<figure><img src="../assets/v06/02-monad-panel-view.png" loading="lazy" alt="Monad Dark HawaPanel View tab with field display, Vector arrows, Vector projection, and Panel theme controls."><figcaption>View tab: adds Vector arrows, Vector projection (in-plane or 3D), and Panel theme (dark or light) selectors.</figcaption></figure>
+</div>
+</section>
+
+<section class="log-section" id="viewport">
+<div class="log-section-label">02 / LIVE RHINO 8 VIEWPORT</div>
+<h2>Auto solver and curved walls on selected geometry</h2>
+<div class="log-columns comparison">
+<figure><img src="../assets/v06/03-auto-block-cfd.jpg" loading="lazy" alt="Live Rhino 8 viewport displaying 100-step Auto CFD speed slice around the block starter."><figcaption>Block starter with <code>collision = auto</code>, <code>dx = 0.5 m</code>, <code>U = 2.0 m/s</code>: completed 100 of 100 steps on CPU (<code>t = 0.5774 s</code>, <code>within-tested-envelope</code>).</figcaption></figure>
+<figure><img src="../assets/v06/04-curved-sphere-bouzidi.jpg" loading="lazy" alt="Live Rhino 8 viewport displaying 80-step curved-wall sphere CFD speed slice with clipped circular boundary."><figcaption>Selecting closed meshes or solid Breps automatically enables <code>curved_walls = true</code>. A 1.2 m sphere ran 80 of 80 steps on CPU with clipped circular boundary rendering.</figcaption></figure>
+</div>
+</section>
+
+<section class="log-section" id="examples">
+<div class="log-section-label">03 / GRASSHOPPER &amp; ONBOARDING EXAMPLES</div>
+<h2>Live Auto badge and two starter workflows</h2>
+<p><code>CaseComponent</code> resolves <code>collision = auto</code> from domain spacing, inlet speed and fluid viscosity, displaying the resolved model directly under the node (<code>auto → smagorinsky-v1</code> or <code>auto → regularized</code>).</p>
+<figure><img src="../assets/v06/05-gh-auto-case-badge.png" loading="lazy" alt="Grasshopper canvas displaying Hawa Domain, Hawa Physics, and Hawa Case with auto to smagorinsky-v1 badge."><figcaption>Grasshopper canvas showing the live resolved collision badge under Hawa Case.</figcaption></figure>
+<div class="log-columns comparison">
+<figure><img src="../assets/v06/06-gh-example-36-drone-air.png" loading="lazy" alt="Grasshopper onboarding example 36 for a stationary drone body in air."><figcaption><strong>Example 36 — Drone part in air</strong> (<code>36-drone-part-air-auto.gh</code>): air at 20 °C, <code>U = 5.0 m/s</code>, <code>dx = 0.1 m</code>. Ran 200/200 steps on Windows Rhino 8 <code>CUDA:0</code> in <code>2.27 s</code> (<code>within-tested-envelope</code>, relative mass change <code>0.00135</code>). Limits: stationary body only, no spinning rotors or wind-tunnel validation claim.</figcaption></figure>
+<figure><img src="../assets/v06/07-gh-example-37-rudder-water.png" loading="lazy" alt="Grasshopper onboarding example 37 for a submerged rudder in water."><figcaption><strong>Example 37 — Submerged rudder in water</strong> (<code>37-submerged-rudder-water-auto.gh</code>): water at 20 °C, <code>U = 2.0 m/s</code>, <code>dx = 0.2 m</code>. Ran 200/200 steps on Windows Rhino 8 <code>CUDA:0</code> in <code>2.30 s</code> (<code>within-tested-envelope</code>, relative mass change <code>-0.000146</code>). Limits: fully submerged only, no free surface, cavitation or towing-tank validation claim.</figcaption></figure>
+</div>
+</section>
+
+<section class="log-section" id="engine">
+<div class="log-section-label">04 / ENGINE, CLI &amp; RELIABILITY</div>
+<h2>New solver modules, headless CLI and paused-poll fix</h2>
+<div class="log-columns">
+<div>
+<h3>Physics &amp; geometry modules</h3>
+<p>Added headless sub-grid Bouzidi wall link generation from closed triangle meshes (<code>#140</code>, <code>mesh_links.py</code>), STL/OBJ mesh import and the general <code>hawa-case</code> CLI runner (<code>#143</code>, <code>mesh_io.py</code>, <code>case_cli.py</code>), orthogonal D3Q19 MRT collision (<code>#141</code>, <code>mrt_collision.py</code>), Van Driest wall-damped Smagorinsky SGS (<code>#142</code>, <code>sgs_damped.py</code>), a standalone Poiseuille/Ghia/cylinder validation suite (<code>#139</code>, <code>validation.py</code>), and solver-agnostic SI physical case adapters for LBM and OpenFOAM (<code>#20</code>, <code>physical_case.py</code>).</p>
+</div>
+<div>
+<h3>Paused-state RSS &amp; lifecycle (#76)</h3>
+<p>Headless Apple Silicon MPS sampling (<code>64 × 48 × 32</code>, <code>torch 2.8.0</code>) confirmed flat RSS (<code>308.9 MB</code>, <code>0.1–0.2%</code> CPU) while paused and 93% MPS driver memory release (<code>146.7 → 10.7 MB</code>) on <code>close</code>. PR #150 fixed the host polling loop in <code>CaseHub.Tick()</code> so settled <code>paused</code> and <code>completed</code> sessions stop issuing 5 Hz <code>status</code> calls through RhinoCode, while clearing stale <code>StatusData</code> on resume so fast-completed runs still refresh once.</p>
+</div>
+</div>
+</section>
+
+<section class="log-section" id="verification">
+<div class="log-section-label">05 / VERIFICATION EVIDENCE</div>
+<h2>Cross-platform checks and open limits</h2>
+<div class="log-metrics">
+<div><strong>1,402</strong><span>Headless functions (100% line coverage)</span></div>
+<div><strong>165</strong><span>C# StateContracts passed</span></div>
+<div><strong>5 / 5</strong><span>CUDA &amp; MPS device smoke gates</span></div>
+<div><strong>0.79%</strong><span>OpenFOAM 2606 7-probe L2 diff</span></div>
+</div>
+<div class="table-scroll">
+<table class="atomos-table">
+<thead><tr><th>Surface / Hardware</th><th>Suite &amp; Scope</th><th>Observed Result</th></tr></thead>
+<tbody>
+<tr><td>Linux CI (Python 3.9 &amp; 3.12)</td><td>Function &amp; line coverage, 2,936+ tests, Ruff 3.9, CPU smoke, CLI &amp; admission mutations</td><td>All passed (1,402 covered headless functions, 0 failures)</td></tr>
+<tr><td>Windows CUDA (GTX 1050, <code>torch 2.7.1+cu118</code>)</td><td>Official device smoke gate + <code>mrt-v1</code> &amp; <code>vandriest-v1</code> CPU/CUDA parity (<code>12 × 8 × 8</code>, 20 steps, <code>rtol &lt;= 3e-4</code>)</td><td>Smoke 5/5 (<code>1m 33s</code>); <code>mrt-v1</code> <code>rel_u = 2.42e-6</code>; <code>vandriest-v1</code> <code>rel_u = 1.04e-5</code></td></tr>
+<tr><td>Windows Rhino 8 (<code>CUDA:0</code>)</td><td>Monad Dark panel, Auto block (100 steps), curved sphere (80 steps), Examples 36 &amp; 37 (200 steps)</td><td>All completed with zero errors (<code>2.27 s</code> and <code>2.30 s</code> on CUDA)</td></tr>
+<tr><td>OpenFOAM 2606 (<code>simpleFoam</code>, WSL2)</td><td>Shared 3D laminar plane-Poiseuille channel (<code>Re_H = 16</code>, <code>dx = 0.05 m</code>) vs. Hawa LBM CUDA</td><td>Centerline diff <code>0.19%</code>; 7-probe vertical profile L2 diff <code>0.79%</code></td></tr>
+<tr><td>macOS Apple Silicon MPS (M3 Max, <code>torch 2.8.0</code>)</td><td>Official device smoke gate, <code>mrt-v1</code> &amp; <code>vandriest-v1</code> CPU/MPS parity, <code>pytest -k mps</code></td><td>Smoke 5/5 (<code>1m 24s</code>); <code>mrt-v1</code> <code>rel_u = 1.741e-6</code>; <code>vandriest-v1</code> <code>rel_u = 7.470e-6</code>; 114 passed / 1 skipped</td></tr>
+</tbody>
+</table>
+</div>
+<p><a href="https://github.com/range-et/hawa-cfd/blob/main/docs/build-log-v0.6.md">Read the Markdown build log on GitHub ↗</a> · <a href="https://github.com/range-et/hawa-cfd/blob/main/features.md">Feature inventory ↗</a></p>
+<aside class="limits">
+<h3>Open qualification gaps</h3>
+<p>1. <code>src/hawa/dispatch_v06.py</code> runs <code>mrt-v1</code>, <code>vandriest-v1</code> and atomic slice velocity vectors on live <code>Session</code> objects; wiring <code>EmbeddedRuntime.cs</code> to call <code>dispatch_v06_json</code> remains open as a host-layer update.</p>
+<p>2. Live macOS Rhino 8 host checks (including live paused-RSS confirmation for #76 and onboarding examples #18) and atmospheric nesting/turbulence qualification (#21, #26, #27) remain open.</p>
+<p>3. C# and Grasshopper runtime solver-switch lifecycle remains open for #20.</p>
+</aside>
+</section>
+
+<footer><span>Hawa / GPL-3.0-only</span><span>Monad design tokens · Lettuce numerical engine · Butterfly workflow reference</span><a href="index.html">Back to build log ↑</a></footer>
+</main><script src="../theme.js"></script><script src="build-log.js"></script>
+</body></html>
