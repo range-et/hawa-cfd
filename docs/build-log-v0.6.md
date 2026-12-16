@@ -68,13 +68,23 @@ This definition models a fully submerged rudder block in water (`20 C`, `U = 2.0
 
 ## Verification Evidence and Open Limits
 
-- **Headless Python and C# coverage:** `functions` CI passed at 100% headless function and line coverage across 1,397 covered functions (`PR #146`, `PR #147`).
-- **Automated suites:** Python 3.9, Python 3.12 (2,936+ tests), Ruff 3.9 syntax guard, CPU smoke against FP64 reference, `cli mutations`, and `runtime-admission mutations` all passed on `main`.
-- **Live Rhino 8 checks:** Verified Monad Dark `HawaPanel` and a 100-step Auto block run on Windows Rhino 8. Verified an 80-step curved-wall sphere run and Grasshopper loading of examples 36 and 37.
+- **Headless Python and C# coverage:** `functions` CI passed at 100% headless function and line coverage across 1,402 covered functions (`PR #146`, `PR #147`, `PR #148`).
+- **Automated suites:** Python 3.9, Python 3.12 (2,936+ tests), Ruff 3.9 syntax guard, CPU smoke against FP64 reference, `cli mutations`, and `runtime-admission mutations` all passed on `main` (`080fe8a`).
+- **Live Rhino 8 checks (`#18`):** Verified Monad Dark `HawaPanel`, a 100-step Auto block run, and an 80-step curved-wall sphere run on Windows Rhino 8. Verified `Run = true` completion on `CUDA:0` for both onboarding examples:
+  - `36-drone-part-air-auto.gh`: resolved `auto → smagorinsky-v1`, completed 200 of 200 steps in `2.27 s`, `within-tested-envelope`, relative mass change `0.00135`, zero errors.
+  - `37-submerged-rudder-water-auto.gh`: resolved `auto → smagorinsky-v1`, completed 200 of 200 steps in `2.30 s`, `within-tested-envelope`, relative mass change `-0.000146`, zero errors.
+- **Windows CUDA qualification (`#141`, `#142`, `#57`):** Ran on commit `080fe8a` with an NVIDIA GeForce GTX 1050 (4096 MiB, SM 6.1, driver `528.79`, Python 3.9.25, `torch 2.7.1+cu118`):
+  - Official device smoke gate (`scripts/device_smoke.py --device cuda`): 5 of 5 cases passed (`engine-2d`, `kbc-near-equilibrium`, `neutral-shifted-regularized`, `moving-sphere`, `curved-wall-channel`) in `1m 33s`.
+  - `mrt-v1` CPU versus CUDA parity (`12 × 8 × 8`, 20 steps, bounded `rtol <= 3e-4`): `rel_u_diff = 2.42e-6`, `max_abs_u_diff = 2.86e-6`, `max_abs_p_diff = 1.17e-4` (pass).
+  - `vandriest-v1` CPU versus CUDA parity (`12 × 8 × 8`, 20 steps, bounded `rtol <= 3e-4`): `rel_u_diff = 1.04e-5`, `max_abs_u_diff = 1.30e-5`, `max_abs_p_diff = 3.50e-4` (pass).
+- **External OpenFOAM comparison (`#20`):** Ran one shared 3D laminar plane-Poiseuille channel (`2.0 × 0.2 × 0.8 m`, `dx = 0.05 m`, `U_mean = 1.0 m/s`, `U_peak = 1.5 m/s`, `nu = 0.05 m²/s`, `Re_H = 16`):
+  - Hawa LBM (`hawa-nee-v1` and `mrt-v1`, GTX 1050 CUDA, 2,500 steps): centerline `u_x = 1.4907 m/s`, L2 error versus analytic `1.37%`, `within-tested-envelope`.
+  - OpenFOAM 2606 (`simpleFoam` laminar, WSL2 Ubuntu, 500 iterations): centerline `u_x = 1.4879 m/s`, L2 error versus analytic `0.81%`.
+  - Cross-solver agreement (Hawa LBM CUDA versus OpenFOAM 2606): centerline relative difference `0.19%`, 7-probe vertical profile L2 relative difference `0.79%`.
+- **Issue evidence links:** Recorded fresh verification comments on GitHub issues `#18`, `#20`, `#141`, and `#142`.
 
 ### Open Qualification Gaps (Not Complete)
 
-1. `src/hawa/dispatch_v06.py` now runs `mrt-v1`, `vandriest-v1`, and slice velocity `vectors` on live `Session` objects without breaking the four historical `plugin.py` mutation policy hashes. Wiring `EmbeddedRuntime.cs` to call `dispatch_v06_json` remains open as a host-layer update.
-2. CUDA and Apple MPS device qualification runs remain open for `#141`, `#142`, `#27`, `#26`, and `#21`.
-3. External OpenFOAM solver execution remains open for `#20`.
-4. Live Rhino acceptance of example 36 and example 37 `Run = true` completion remains open for `#18`.
+1. `src/hawa/dispatch_v06.py` runs `mrt-v1`, `vandriest-v1`, and atomic slice velocity `vectors` on live `Session` objects without breaking the four historical `plugin.py` mutation policy hashes. Wiring `EmbeddedRuntime.cs` to call `dispatch_v06_json` remains open as a host-layer update.
+2. Apple Silicon macOS MPS device qualification and macOS Rhino 8 host checks remain open for `#141`, `#142`, `#18`, `#27`, `#26`, and `#21`.
+3. C# and Grasshopper runtime solver-switch lifecycle remains open for `#20`.
