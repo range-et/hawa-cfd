@@ -81,10 +81,16 @@ This definition models a fully submerged rudder block in water (`20 C`, `U = 2.0
   - Hawa LBM (`hawa-nee-v1` and `mrt-v1`, GTX 1050 CUDA, 2,500 steps): centerline `u_x = 1.4907 m/s`, L2 error versus analytic `1.37%`, `within-tested-envelope`.
   - OpenFOAM 2606 (`simpleFoam` laminar, WSL2 Ubuntu, 500 iterations): centerline `u_x = 1.4879 m/s`, L2 error versus analytic `0.81%`.
   - Cross-solver agreement (Hawa LBM CUDA versus OpenFOAM 2606): centerline relative difference `0.19%`, 7-probe vertical profile L2 relative difference `0.79%`.
+- **Apple Silicon macOS MPS qualification (`#141`, `#142`, `#76`):** Ran on commit `080fe8a` (macOS Apple Silicon M3 Max, Python 3.9.25, `torch 2.8.0`, `overlapping-jobs=0`):
+  - Official device smoke gate (`scripts/device_smoke.py --device mps`): 5 of 5 cases passed (`engine-2d`, `kbc-near-equilibrium`, `neutral-shifted-regularized`, `moving-sphere`, `curved-wall-channel`) in `1m 24s`.
+  - `mrt-v1` CPU versus MPS parity (`12 × 8 × 8`, 20 steps, bounded `rtol <= 3e-4`): `rel_u_diff = 1.741e-6`, `max_abs_u_diff = 6.322e-6`, `max_abs_p_diff = 4.671e-4` (pass).
+  - `vandriest-v1` CPU versus MPS parity (`12 × 8 × 8`, 20 steps, bounded `rtol <= 3e-4`): `rel_u_diff = 7.470e-6`, `max_abs_u_diff = 2.313e-5`, `max_abs_p_diff = 1.402e-3` (pass).
+  - MPS-filtered pytest suite (`pytest -k mps`): 114 passed, 1 skipped (`test_couette_moving_reflection_matches_analytic_profile[mps]`), 0 failed (`1m 54s`).
+  - Paused RSS / teardown (`#76`, `PR #150`): Headless `64 × 48 × 32` MPS sampling showed flat RSS (`308.9 MB`, `0.1–0.2%` CPU) while paused and 93% driver memory release (`146.7 → 10.7 MB`) on `close`. `PR #150` stopped `CaseHub.Tick()` from issuing 5 Hz `status` calls on settled `paused`/`completed` sessions (165/165 C# `StateContracts` passed).
 - **Issue evidence links:** Recorded fresh verification comments on GitHub issues `#18`, `#20`, `#141`, and `#142`.
 
 ### Open Qualification Gaps (Not Complete)
 
 1. `src/hawa/dispatch_v06.py` runs `mrt-v1`, `vandriest-v1`, and atomic slice velocity `vectors` on live `Session` objects without breaking the four historical `plugin.py` mutation policy hashes. Wiring `EmbeddedRuntime.cs` to call `dispatch_v06_json` remains open as a host-layer update.
-2. Apple Silicon macOS MPS device qualification and macOS Rhino 8 host checks remain open for `#141`, `#142`, `#18`, `#27`, `#26`, and `#21`.
+2. Live macOS Rhino 8 host checks (including live paused-RSS confirmation for `#76` and onboarding examples `#18`) and atmospheric nesting/turbulence qualification (`#27`, `#26`, `#21`) remain open.
 3. C# and Grasshopper runtime solver-switch lifecycle remains open for `#20`.

@@ -16,7 +16,7 @@ def main():
     parser.add_argument("--install", type=Path, help="Optional Grasshopper Libraries destination")
     parser.add_argument("--package-only", action="store_true", help="Refresh the bundle using existing tested Release assemblies; do not compile")
     parser.add_argument("--output", type=Path, default=ROOT / "dist/Hawa", help="Staging bundle directory")
-    parser.add_argument("--archive", type=Path, default=ROOT / "dist/Hawa-0.5.0-rh8.zip", help="ZIP output; use a new name for development builds")
+    parser.add_argument("--archive", type=Path, default=ROOT / "dist/Hawa-0.6.0-rh8.zip", help="ZIP output; use a new name for development builds")
     args = parser.parse_args()
     if args.install and args.install.name.lower() == 'hawa':
         parser.error('--install must name the Grasshopper Libraries directory, not its Hawa subdirectory')
@@ -64,7 +64,7 @@ def main():
         for document in (ROOT / "docs").glob(pattern):
             shutil.copy2(document, docs_output / document.name)
     shutil.copytree(ROOT / "docs/agents", docs_output / "agents", dirs_exist_ok=True)
-    for capture_set in ("v05", "boundary-transfer", "general-boundaries", "neutral-precursor", "neutral-coupling", "compatibility", "atmosphere-nesting"):
+    for capture_set in ("v05", "v06", "boundary-transfer", "general-boundaries", "neutral-precursor", "neutral-coupling", "compatibility", "atmosphere-nesting"):
         if (ROOT / "docs/captures" / capture_set).exists():
             shutil.copytree(ROOT / "docs/captures" / capture_set, docs_output / "captures" / capture_set, dirs_exist_ok=True)
     for guide in (*list((output / "examples").glob("*.md")), *list(docs_output.glob("*.md")), *list((docs_output / "agents").glob("*.md"))):

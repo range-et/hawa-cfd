@@ -987,3 +987,18 @@ and `vandriest-v1` (`rel_u_diff 1.04e-5`) passed CPU-vs-CUDA parity (`#141`,
 Apple Silicon MPS qualification, macOS Rhino 8 host checks, and C#/GH runtime
 wiring to `dispatch_v06_json` remain open.
 [v0.6 build log](docs/build-log-v0.6.md).
+
+### December 16, 2026 — Apple Silicon MPS qualification, paused-poll fix (`#76`), and `0.6.0` packaging (`PR #150`)
+
+Merged `PR #150` (`CaseHub.Tick()` now stops 5 Hz `status` polling once a
+session settles in `paused`/`completed`/`ready`/`failed`/`cancelled`, and
+`CaseHub.Run()` clears stale `StatusData` on resume; 165/165 C#
+`StateContracts` and 1,402/1,402 strict headless covered functions passed).
+Verified headless Apple Silicon MPS on M3 Max (`080fe8a`, Python 3.9.25,
+`torch 2.8.0`, `overlapping-jobs=0`): `scripts/device_smoke.py --device mps`
+passed 5/5 (`1m 24s`), `mrt-v1` (`rel_u_diff 1.741e-6`) and `vandriest-v1`
+(`rel_u_diff 7.470e-6`) passed CPU-vs-MPS parity (`#141`, `#142`), and
+`pytest -k mps` passed 114 tests (1 skipped, 0 failed). Bumped package version
+and build defaults to `0.6.0` (`pyproject.toml`, `plugin/*/*.csproj`,
+`scripts/build_plugin.py`). Live macOS Rhino 8 paused-RSS/onboarding checks and
+`EmbeddedRuntime.cs` wiring to `dispatch_v06_json` remain open.
