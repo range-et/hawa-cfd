@@ -1,0 +1,120 @@
+{
+  "slate": 3,
+  "name": "openfoam_spec_to_case_dir",
+  "inputs": [
+    {
+      "name": "case_id",
+      "annotation": "str"
+    },
+    {
+      "name": "description",
+      "annotation": "str"
+    },
+    {
+      "name": "spec",
+      "annotation": "Any"
+    },
+    {
+      "name": "probes",
+      "annotation": "Any"
+    },
+    {
+      "name": "pressure_pairs",
+      "annotation": "Any"
+    },
+    {
+      "name": "mesh",
+      "annotation": "Any"
+    },
+    {
+      "name": "dimensions",
+      "annotation": "int"
+    },
+    {
+      "name": "domain_origin_m",
+      "annotation": "Any"
+    },
+    {
+      "name": "provenance",
+      "annotation": "Any"
+    },
+    {
+      "name": "destination",
+      "annotation": "Any"
+    },
+    {
+      "name": "overwrite",
+      "annotation": "bool"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "written",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "bundle",
+      "node": "hawa/openfoam/bundle_from_hawa_spec"
+    },
+    {
+      "id": "write",
+      "node": "hawa/openfoam/write_openfoam_case"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:case_id",
+      "to": "bundle.in:case_id"
+    },
+    {
+      "from": "input:description",
+      "to": "bundle.in:description"
+    },
+    {
+      "from": "input:spec",
+      "to": "bundle.in:spec"
+    },
+    {
+      "from": "input:probes",
+      "to": "bundle.in:probes"
+    },
+    {
+      "from": "input:pressure_pairs",
+      "to": "bundle.in:pressure_pairs"
+    },
+    {
+      "from": "input:mesh",
+      "to": "bundle.in:mesh"
+    },
+    {
+      "from": "input:dimensions",
+      "to": "bundle.in:dimensions"
+    },
+    {
+      "from": "input:domain_origin_m",
+      "to": "bundle.in:domain_origin_m"
+    },
+    {
+      "from": "input:provenance",
+      "to": "bundle.in:provenance"
+    },
+    {
+      "from": "bundle.out",
+      "to": "write.in:bundle"
+    },
+    {
+      "from": "input:destination",
+      "to": "write.in:destination"
+    },
+    {
+      "from": "input:overwrite",
+      "to": "write.in:overwrite"
+    },
+    {
+      "from": "write.out",
+      "to": "output:written"
+    }
+  ]
+}

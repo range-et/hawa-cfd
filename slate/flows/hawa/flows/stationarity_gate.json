@@ -1,0 +1,88 @@
+{
+  "slate": 3,
+  "name": "stationarity_gate",
+  "inputs": [
+    {
+      "name": "series",
+      "annotation": "Any"
+    },
+    {
+      "name": "window_fraction",
+      "annotation": "float"
+    },
+    {
+      "name": "limits",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "gate",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "stat",
+      "node": "hawa/atmosphere_stability/assess_long_window_stationarity"
+    },
+    {
+      "id": "gate",
+      "node": "hawa/validation/evaluate_validation_gate"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:series",
+      "to": "stat.in:series"
+    },
+    {
+      "from": "input:window_fraction",
+      "to": "stat.in:window_fraction"
+    },
+    {
+      "from": "stat.out",
+      "to": "gate.in:metrics"
+    },
+    {
+      "from": "input:limits",
+      "to": "gate.in:limits"
+    },
+    {
+      "from": "gate.out",
+      "to": "output:gate"
+    }
+  ],
+  "cases": [
+    {
+      "id": "steady_series_passes",
+      "inputs": {
+        "series": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0],
+        "window_fraction": 0.5,
+        "limits": {"relative_drift": {"max": 0.05}}
+      },
+      "expect": {
+        "gate": {
+          "passed": true,
+          "checks": [{"metric": "relative_drift", "value": 0.0, "bound": {"max": 0.05}, "passed": true}],
+          "failures": []
+        }
+      }
+    },
+    {
+      "id": "drifting_series_fails",
+      "inputs": {
+        "series": [1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0],
+        "window_fraction": 1.0,
+        "limits": {"relative_drift": {"max": 0.05}}
+      },
+      "expect": {
+        "gate": {
+          "passed": false,
+          "checks": [{"metric": "relative_drift", "value": 0.5, "bound": {"max": 0.05}, "passed": false}],
+          "failures": ["relative_drift"]
+        }
+      }
+    }
+  ]
+}

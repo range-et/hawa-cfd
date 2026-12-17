@@ -1,0 +1,96 @@
+{
+  "slate": 3,
+  "name": "cylinder_validation_gate",
+  "inputs": [
+    {
+      "name": "times",
+      "annotation": "Any"
+    },
+    {
+      "name": "drag_force",
+      "annotation": "Any"
+    },
+    {
+      "name": "lift_force",
+      "annotation": "Any"
+    },
+    {
+      "name": "rho",
+      "annotation": "float"
+    },
+    {
+      "name": "u_inf",
+      "annotation": "float"
+    },
+    {
+      "name": "diameter",
+      "annotation": "float"
+    },
+    {
+      "name": "span",
+      "annotation": "float"
+    },
+    {
+      "name": "limits",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "gate",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "metrics",
+      "node": "hawa/validation/strouhal_and_drag"
+    },
+    {
+      "id": "gate",
+      "node": "hawa/validation/evaluate_validation_gate"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:times",
+      "to": "metrics.in:times"
+    },
+    {
+      "from": "input:drag_force",
+      "to": "metrics.in:drag_force"
+    },
+    {
+      "from": "input:lift_force",
+      "to": "metrics.in:lift_force"
+    },
+    {
+      "from": "input:rho",
+      "to": "metrics.in:rho"
+    },
+    {
+      "from": "input:u_inf",
+      "to": "metrics.in:u_inf"
+    },
+    {
+      "from": "input:diameter",
+      "to": "metrics.in:diameter"
+    },
+    {
+      "from": "input:span",
+      "to": "metrics.in:span"
+    },
+    {
+      "from": "metrics.out",
+      "to": "gate.in:metrics"
+    },
+    {
+      "from": "input:limits",
+      "to": "gate.in:limits"
+    },
+    {
+      "from": "gate.out",
+      "to": "output:gate"
+    }
+  ]
+}

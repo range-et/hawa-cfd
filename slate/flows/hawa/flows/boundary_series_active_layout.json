@@ -1,0 +1,44 @@
+{
+  "slate": 3,
+  "name": "boundary_series_active_layout",
+  "inputs": [
+    {
+      "name": "spec",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "layout",
+      "annotation": "Any"
+    }
+  ],
+  "instances": [
+    {
+      "id": "faces",
+      "node": "hawa/boundary_series/active_faces"
+    },
+    {
+      "id": "layout",
+      "node": "hawa/boundary_series/layout"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:spec",
+      "to": "faces.in:spec"
+    },
+    {
+      "from": "input:spec",
+      "to": "layout.in:spec"
+    },
+    {
+      "from": "faces.out",
+      "to": "layout.in:faces"
+    },
+    {
+      "from": "layout.out",
+      "to": "output:layout"
+    }
+  ]
+}

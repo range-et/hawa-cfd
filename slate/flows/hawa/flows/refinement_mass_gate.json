@@ -1,0 +1,80 @@
+{
+  "slate": 3,
+  "name": "refinement_mass_gate",
+  "inputs": [
+    {
+      "name": "coarse_rho",
+      "annotation": "Any"
+    },
+    {
+      "name": "fine_rho",
+      "annotation": "Any"
+    },
+    {
+      "name": "lower",
+      "annotation": "Any"
+    },
+    {
+      "name": "upper",
+      "annotation": "Any"
+    },
+    {
+      "name": "ratio",
+      "annotation": "int"
+    },
+    {
+      "name": "limits",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "gate",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "mass",
+      "node": "hawa/refinement_regions/refinement_mass_conservation"
+    },
+    {
+      "id": "gate",
+      "node": "hawa/validation/evaluate_validation_gate"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:coarse_rho",
+      "to": "mass.in:coarse_rho"
+    },
+    {
+      "from": "input:fine_rho",
+      "to": "mass.in:fine_rho"
+    },
+    {
+      "from": "input:lower",
+      "to": "mass.in:lower"
+    },
+    {
+      "from": "input:upper",
+      "to": "mass.in:upper"
+    },
+    {
+      "from": "input:ratio",
+      "to": "mass.in:ratio"
+    },
+    {
+      "from": "mass.out",
+      "to": "gate.in:metrics"
+    },
+    {
+      "from": "input:limits",
+      "to": "gate.in:limits"
+    },
+    {
+      "from": "gate.out",
+      "to": "output:gate"
+    }
+  ]
+}

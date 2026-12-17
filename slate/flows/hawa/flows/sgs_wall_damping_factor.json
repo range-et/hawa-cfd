@@ -1,0 +1,72 @@
+{
+  "slate": 3,
+  "name": "sgs_wall_damping_factor",
+  "inputs": [
+    {
+      "name": "solid",
+      "annotation": "Any"
+    },
+    {
+      "name": "dx",
+      "annotation": "float"
+    },
+    {
+      "name": "friction_velocity",
+      "annotation": "Any"
+    },
+    {
+      "name": "viscosity",
+      "annotation": "float"
+    },
+    {
+      "name": "a_plus",
+      "annotation": "float"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "damping",
+      "annotation": "Any"
+    }
+  ],
+  "instances": [
+    {
+      "id": "dist",
+      "node": "hawa/sgs_damped/wall_distance_field"
+    },
+    {
+      "id": "vd",
+      "node": "hawa/sgs_damped/van_driest_factor"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:solid",
+      "to": "dist.in:solid"
+    },
+    {
+      "from": "input:dx",
+      "to": "dist.in:dx"
+    },
+    {
+      "from": "dist.out",
+      "to": "vd.in:wall_distance"
+    },
+    {
+      "from": "input:friction_velocity",
+      "to": "vd.in:friction_velocity"
+    },
+    {
+      "from": "input:viscosity",
+      "to": "vd.in:viscosity"
+    },
+    {
+      "from": "input:a_plus",
+      "to": "vd.in:a_plus"
+    },
+    {
+      "from": "vd.out",
+      "to": "output:damping"
+    }
+  ]
+}
