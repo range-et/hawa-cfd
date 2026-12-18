@@ -73,20 +73,36 @@ def test_mesh_and_sgs_flows(tmp_path: pathlib.Path) -> None:
 def test_validation_and_atmosphere_flows() -> None:
     hit_gate = flows.aij_hit_rate_gate([1.0, 2.0, 3.0], [1.0, 2.0, 3.0], 0.05, 0.25, {"hit_rate": {"min": 0.66}})
     assert hit_gate["passed"] is True
+    hit_fail = flows.aij_hit_rate_gate([10.0, 20.0, 30.0], [1.0, 2.0, 3.0], 0.05, 0.25, {"hit_rate": {"min": 0.66}})
+    assert hit_fail["passed"] is False and "hit_rate" in hit_fail["failures"]
+    with pytest.raises(ValueError):
+        flows.aij_hit_rate_gate([1.0, 2.0], [1.0, 2.0], 0.05, 0.25, {})
 
-    stat_gate = flows.stationarity_gate([1.0] * 10, 0.5, 0.05, {"relative_drift": {"max": 0.05}})
+    stat_gate = flows.stationarity_gate([1.0] * 10, 0.5, {"relative_drift": {"max": 0.05}})
     assert stat_gate["passed"] is True
+    stat_fail = flows.stationarity_gate([1.0, 1.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0], 1.0, {"relative_drift": {"max": 0.05}})
+    assert stat_fail["passed"] is False and "relative_drift" in stat_fail["failures"]
+    with pytest.raises(ValueError):
+        flows.stationarity_gate([1.0] * 10, 0.5, {})
 
     t = np.linspace(0.0, 10.0, 200)
     drag = np.full_like(t, 0.6)
     lift = 0.2 * np.sin(2.0 * np.pi * 0.5 * t)
     cyl_gate = flows.cylinder_validation_gate(t, drag, lift, 1.0, 1.0, 1.0, 1.0, {"cd_mean": {"min": 1.0, "max": 1.4}})
     assert cyl_gate["passed"] is True
+    cyl_fail = flows.cylinder_validation_gate(t, drag, lift, 1.0, 1.0, 1.0, 1.0, {"cd_mean": {"max": 0.5}})
+    assert cyl_fail["passed"] is False and "cd_mean" in cyl_fail["failures"]
+    with pytest.raises(ValueError):
+        flows.cylinder_validation_gate(t, drag, lift, 1.0, 1.0, 1.0, 1.0, {})
 
     coarse = np.ones((4, 4, 4), dtype=np.float64)
     fine = np.ones((4, 4, 4), dtype=np.float64)
     mass_gate = flows.refinement_mass_gate(coarse, fine, [1, 1, 1], [3, 3, 3], 2, {"relative_error": {"max": 1e-6}})
     assert mass_gate["passed"] is True
+    mass_fail = flows.refinement_mass_gate(coarse, fine * 2.0, [1, 1, 1], [3, 3, 3], 2, {"relative_error": {"max": 0.05}})
+    assert mass_fail["passed"] is False and "relative_error" in mass_fail["failures"]
+    with pytest.raises(ValueError):
+        flows.refinement_mass_gate(coarse, fine, [1, 1, 1], [3, 3, 3], 2, {})
 
     f = torch.ones((19, 6, 6, 6), dtype=torch.float32)
     feq = torch.zeros((19, 6, 6, 6), dtype=torch.float32)

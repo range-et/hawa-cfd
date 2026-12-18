@@ -53,7 +53,7 @@ def mesh_to_solid(path: str, domain: Dict[str, Any]) -> List[int]:
 
 
 # slate: flows/hawa/flows/mesh_to_wall_links
-def mesh_to_wall_links(path: str, domain: Dict[str, Any]) -> Dict[str, Any]:
+def mesh_to_wall_links(path: str, domain: Dict[str, Any]) -> List[List[Any]]:
     v_load = load_mesh(path=path)
     v_links = wall_links_for_mesh(geometry=v_load, domain=domain)
     return v_links
@@ -131,7 +131,7 @@ def sponge_damping_step(f: Any, feq_target: Any, shape: Any, thickness: int, sig
 
 
 # slate: flows/hawa/flows/stationarity_gate
-def stationarity_gate(series: Any, window_fraction: float, max_drift: float, limits: Dict[str, Any]) -> Dict[str, Any]:
-    v_stat = assess_long_window_stationarity(series=series, window_fraction=window_fraction, max_drift=max_drift)
+def stationarity_gate(series: Any, window_fraction: float, limits: Dict[str, Any]) -> Dict[str, Any]:
+    v_stat = assess_long_window_stationarity(series=series, window_fraction=window_fraction)
     v_gate = evaluate_validation_gate(metrics=v_stat, limits=limits)
     return v_gate
