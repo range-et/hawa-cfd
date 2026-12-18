@@ -145,7 +145,7 @@
     "src/hawa/field_collection.py": "20f539288ebeea0974dd045118f3303ccedeaade83d36ef3291e58888f8daf04",
     "src/hawa/fields.py": "f3c30f8dc445332695928d1b1a01bd94d0657b7fc90947a87858c7d2bd91cd05",
     "src/hawa/flow_statistics.py": "8b98cd2d3e2c39930e3bc882ea929c170f8df593fa62cf70386a7f7dc4e525bd",
-    "src/hawa/flows.py": "3f5e7f77611f3ea69352e3518d5a3e82a95ec23b467f6948764c1c4f5179b8c7",
+    "src/hawa/flows.py": "3932b6ea2a6eb00aee5c0e79e3ee10e3b07643b5c5678d94ac4a6136bcc9ac2c",
     "src/hawa/jobs.py": "b0b0fee702c160e273172fab52513a57ad67c5ac4b0429c9f355cb9c27efd8f0",
     "src/hawa/lbm.py": "59e6f12baff1c5921494bdc334450f23dfb7f00f555f30216e2105a2356e01f5",
     "src/hawa/measurements.py": "9586f5653da0feacb9a6360708a192c235e047a2e3ad9b14a039c31d052f34f2",
@@ -234,7 +234,7 @@
     "tests/test_field_export.py": "0b4c77baed2b1f32f8028f784d39e298aa4ca9e4aea9a2a01802e3abef21919a",
     "tests/test_fields.py": "46c6181d697003a9214f043cbc6945b330063433e03b0d9d287b1897b9582867",
     "tests/test_flow_statistics.py": "23d45a3ebf82b0cdf5a7cfbc3dda684af67019e2eb3a1fe99090667455f41be4",
-    "tests/test_flows.py": "afc1a6f2a60c849631744200743a1434aa8433f69bc27d0ecb8f38e19c2c30c2",
+    "tests/test_flows.py": "426314e94d5769a41d9d1745cdd7a59f7d41581d1bd8ff5c71fc88429dc5592d",
     "tests/test_function_coverage.py": "6a54ddb740881a4482a8f4f0be4481ee58c01ddfff26ed7836fa2a61cbf303fd",
     "tests/test_general_boundaries.py": "807142676376da912ada3ff19804461ec164dfac38a98328d0267732f3c852a2",
     "tests/test_host_acceptance.py": "38292ef35b00dcf9ead1999bb6d7721ad38efe1e67b608ebb7c58acb35b6d906",
@@ -318,7 +318,7 @@
   "python_exit": 0,
   "environment": {
     "python": "3.9.25",
-    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
   },
   "tests": {
     "collected": [
@@ -99621,7 +99621,7 @@
       "path": "src/hawa/flows.py",
       "language": "Python",
       "name": "mesh_to_wall_links",
-      "signature": "mesh_to_wall_links(path: str, domain: Dict[str, Any]) -> Dict[str, Any]",
+      "signature": "mesh_to_wall_links(path: str, domain: Dict[str, Any]) -> List[List[Any]]",
       "kind": "FunctionDef",
       "line": 56,
       "end_line": 59,
@@ -99630,7 +99630,7 @@
       "declaration": false,
       "visibility": "public/conventional",
       "summary": "",
-      "fingerprint": "96b59c3ed83b3429a2e32e32086cbea26bd8852e8cbb6e601ff455f060236b16",
+      "fingerprint": "14fb1549a01208da830a8695c92947747bc103c4c7ab2d4d69b1264dbff48f97",
       "id": "src/hawa/flows.py::mesh_to_wall_links",
       "branches": {
         "hit": 0,
@@ -99929,7 +99929,7 @@
       "path": "src/hawa/flows.py",
       "language": "Python",
       "name": "stationarity_gate",
-      "signature": "stationarity_gate(series: Any, window_fraction: float, max_drift: float, limits: Dict[str, Any]) -> Dict[str, Any]",
+      "signature": "stationarity_gate(series: Any, window_fraction: float, limits: Dict[str, Any]) -> Dict[str, Any]",
       "kind": "FunctionDef",
       "line": 134,
       "end_line": 137,
@@ -99938,7 +99938,7 @@
       "declaration": false,
       "visibility": "public/conventional",
       "summary": "",
-      "fingerprint": "120739d842613969a6c49eb92a922f8a83c2d984ae5886bebee80da66be85787",
+      "fingerprint": "7c9a5d8af978ab74b338659295ac7e477781aed6f2d361ef6fd333237f0bae88",
       "id": "src/hawa/flows.py::stationarity_gate",
       "branches": {
         "hit": 0,
