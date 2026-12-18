@@ -2,7 +2,7 @@
 
 Date: December 13, 2026.
 
-Hawa remains an experimental embedded CFD plugin for Rhino 8 and Grasshopper. This page records the code, interfaces, tests, and example files merged on `main` since v0.5 (`PR #144`, `PR #145`, `PR #146`, and `PR #147`).
+Hawa remains an experimental embedded CFD plugin for Rhino 8 and Grasshopper. This page records the code, interfaces, tests, and example files merged on `main` since v0.5 (`PR #144` through `PR #153`).
 
 ## Summary of Changes
 
@@ -15,6 +15,7 @@ Hawa remains an experimental embedded CFD plugin for Rhino 8 and Grasshopper. Th
 7. Neutral atmosphere sponge damping, long-window stationarity, AIJ hit-rate nesting gate, and fail-closed delivery checklist (`#27`, `#26`, `#21`).
 8. Shared `Auto` solver policy, `Air` and `Water` fluid presets, and Monad Dark and Light panel styling (`#37`).
 9. Auto-enabled curved walls, viewport vector rendering, refinement summaries, and two annotated Grasshopper onboarding examples (`#17`, `#18`, `#19`, `#16`).
+10. Slate v0.2.0 tooling pin (`slate/slate.json`) and 17 reusable compiled Flows (`PR #153`, `slate/flows/hawa/flows/`, `src/hawa/flows.py`).
 
 ## Native Rhino Panel (Monad Theme and Auto Defaults)
 
@@ -68,7 +69,7 @@ This definition models a fully submerged rudder block in water (`20 C`, `U = 2.0
 
 ## Verification Evidence and Open Limits
 
-- **Headless Python and C# coverage:** `functions` CI passed at 100% headless function and line coverage across 1,402 covered functions (`PR #146`, `PR #147`, `PR #148`).
+- **Headless Python and C# coverage:** `functions` CI passed at 100% headless function and line coverage across 1,419 covered functions (`PR #146`, `PR #147`, `PR #148`, `PR #153`).
 - **Automated suites:** Python 3.9, Python 3.12 (2,936+ tests), Ruff 3.9 syntax guard, CPU smoke against FP64 reference, `cli mutations`, and `runtime-admission mutations` all passed on `main` (`080fe8a`).
 - **Live Rhino 8 checks (`#18`):** Verified Monad Dark `HawaPanel`, a 100-step Auto block run, and an 80-step curved-wall sphere run on Windows Rhino 8. Verified `Run = true` completion on `CUDA:0` for both onboarding examples:
   - `36-drone-part-air-auto.gh`: resolved `auto → smagorinsky-v1`, completed 200 of 200 steps in `2.27 s`, `within-tested-envelope`, relative mass change `0.00135`, zero errors.
@@ -86,7 +87,7 @@ This definition models a fully submerged rudder block in water (`20 C`, `U = 2.0
   - `mrt-v1` CPU versus MPS parity (`12 × 8 × 8`, 20 steps, bounded `rtol <= 3e-4`): `rel_u_diff = 1.741e-6`, `max_abs_u_diff = 6.322e-6`, `max_abs_p_diff = 4.671e-4` (pass).
   - `vandriest-v1` CPU versus MPS parity (`12 × 8 × 8`, 20 steps, bounded `rtol <= 3e-4`): `rel_u_diff = 7.470e-6`, `max_abs_u_diff = 2.313e-5`, `max_abs_p_diff = 1.402e-3` (pass).
   - MPS-filtered pytest suite (`pytest -k mps`): 114 passed, 1 skipped (`test_couette_moving_reflection_matches_analytic_profile[mps]`), 0 failed (`1m 54s`).
-  - Paused RSS / teardown (`#76`, `PR #150`): Headless `64 × 48 × 32` MPS sampling showed flat RSS (`308.9 MB`, `0.1–0.2%` CPU) while paused and 93% driver memory release (`146.7 → 10.7 MB`) on `close`. `PR #150` stopped `CaseHub.Tick()` from issuing 5 Hz `status` calls on settled `paused`/`completed` sessions (165/165 C# `StateContracts` passed).
+  - Paused RSS / teardown (`#76`, `PR #150`): Headless `64 × 48 × 32` MPS sampling recorded flat RSS (`308.9 MB`, `0.1–0.2%` CPU) while paused and 93% driver memory release (`146.7 → 10.7 MB`) on `close`. `PR #150` stopped `CaseHub.Tick()` from issuing 5 Hz `status` calls on settled `paused`/`completed` sessions (165/165 C# `StateContracts` passed).
 - **Issue evidence links:** Recorded fresh verification comments on GitHub issues `#18`, `#20`, `#141`, and `#142`.
 
 ### Open Qualification Gaps (Not Complete)

@@ -12,10 +12,10 @@
 <header class="hawa-header"><a class="brand" href="../index.html">Hawa</a><nav aria-label="Main navigation"><a href="index.html">Build log</a><a href="#panel">Panel</a><a href="#examples">Examples</a><a href="#verification">Checks</a></nav><button class="strata-toggle" id="theme-toggle" aria-label="Toggle light theme" aria-pressed="false">◑</button></header>
 <main id="main" class="wrap log-wrap">
 <header class="log-hero">
-<div class="log-meta"><span>BUILD LOG / 006</span><time datetime="2026-12-16">16 December 2026</time><span>v0.6.0 BUILD</span></div>
+<div class="log-meta"><span>BUILD LOG / 006</span><time datetime="2026-12-17">17 December 2026</time><span>v0.6.0 BUILD</span></div>
 <h1>Auto defaults.<br>Monad Dark UI.<br>CUDA, MPS &amp; OpenFOAM.</h1>
 <p class="log-deck">Hawa 0.6 brings Auto solver selection, Air and Water presets, a Monad Dark/Light native Rhino panel, viewport velocity vectors, headless STL/OBJ mesh import and CLI execution, orthogonal D3Q19 MRT and Van Driest wall-damped Smagorinsky SGS modules, and cross-platform qualification across Windows CUDA, Apple Silicon MPS and OpenFOAM 2606.</p>
-<p class="note">Hawa remains an experimental embedded CFD plugin for Rhino 8 and Grasshopper. This log records the code, captures and bounded qualification checks merged on <code>main</code> in PRs #144–#151.</p>
+<p class="note">Hawa remains an experimental embedded CFD plugin for Rhino 8 and Grasshopper. This log records the code, captures and bounded qualification checks merged on <code>main</code> in PRs #144–#153.</p>
 </header>
 
 <section class="log-section" id="panel">
@@ -54,7 +54,7 @@
 <div class="log-columns">
 <div>
 <h3>Physics &amp; geometry modules</h3>
-<p>Added headless sub-grid Bouzidi wall link generation from closed triangle meshes (<code>#140</code>, <code>mesh_links.py</code>), STL/OBJ mesh import and the general <code>hawa-case</code> CLI runner (<code>#143</code>, <code>mesh_io.py</code>, <code>case_cli.py</code>), orthogonal D3Q19 MRT collision (<code>#141</code>, <code>mrt_collision.py</code>), Van Driest wall-damped Smagorinsky SGS (<code>#142</code>, <code>sgs_damped.py</code>), a standalone Poiseuille/Ghia/cylinder validation suite (<code>#139</code>, <code>validation.py</code>), and solver-agnostic SI physical case adapters for LBM and OpenFOAM (<code>#20</code>, <code>physical_case.py</code>).</p>
+<p>Added headless sub-grid Bouzidi wall link generation from closed triangle meshes (<code>#140</code>, <code>mesh_links.py</code>), STL/OBJ mesh import and the general <code>hawa-case</code> CLI runner (<code>#143</code>, <code>mesh_io.py</code>, <code>case_cli.py</code>), orthogonal D3Q19 MRT collision (<code>#141</code>, <code>mrt_collision.py</code>), Van Driest wall-damped Smagorinsky SGS (<code>#142</code>, <code>sgs_damped.py</code>), a standalone Poiseuille/Ghia/cylinder validation suite (<code>#139</code>, <code>validation.py</code>), solver-agnostic SI physical case adapters for LBM and OpenFOAM (<code>#20</code>, <code>physical_case.py</code>), and 17 reusable Slate v0.2.0 Flows compiled into <code>src/hawa/flows.py</code> (PR #153).</p>
 </div>
 <div>
 <h3>Paused-state RSS &amp; lifecycle (#76)</h3>
@@ -67,7 +67,7 @@
 <div class="log-section-label">05 / VERIFICATION EVIDENCE</div>
 <h2>Cross-platform checks and open limits</h2>
 <div class="log-metrics">
-<div><strong>1,402</strong><span>Headless functions (100% line coverage)</span></div>
+<div><strong>1,419</strong><span>Headless functions (100% line coverage)</span></div>
 <div><strong>165</strong><span>C# StateContracts passed</span></div>
 <div><strong>5 / 5</strong><span>CUDA &amp; MPS device smoke gates</span></div>
 <div><strong>0.79%</strong><span>OpenFOAM 2606 7-probe L2 diff</span></div>
@@ -76,7 +76,7 @@
 <table class="atomos-table">
 <thead><tr><th>Surface / Hardware</th><th>Suite &amp; Scope</th><th>Observed Result</th></tr></thead>
 <tbody>
-<tr><td>Linux CI (Python 3.9 &amp; 3.12)</td><td>Function &amp; line coverage, 2,936+ tests, Ruff 3.9, CPU smoke, CLI &amp; admission mutations</td><td>All passed (1,402 covered headless functions, 0 failures)</td></tr>
+<tr><td>Linux CI (Python 3.9 &amp; 3.12)</td><td>Function &amp; line coverage, 2,936+ tests, Ruff 3.9, CPU smoke, CLI &amp; admission mutations</td><td>All passed (1,419 covered headless functions, 0 failures)</td></tr>
 <tr><td>Windows CUDA (GTX 1050, <code>torch 2.7.1+cu118</code>)</td><td>Official device smoke gate + <code>mrt-v1</code> &amp; <code>vandriest-v1</code> CPU/CUDA parity (<code>12 × 8 × 8</code>, 20 steps, <code>rtol &lt;= 3e-4</code>)</td><td>Smoke 5/5 (<code>1m 33s</code>); <code>mrt-v1</code> <code>rel_u = 2.42e-6</code>; <code>vandriest-v1</code> <code>rel_u = 1.04e-5</code></td></tr>
 <tr><td>Windows Rhino 8 (<code>CUDA:0</code>)</td><td>Monad Dark panel, Auto block (100 steps), curved sphere (80 steps), Examples 36 &amp; 37 (200 steps)</td><td>All completed with zero errors (<code>2.27 s</code> and <code>2.30 s</code> on CUDA)</td></tr>
 <tr><td>OpenFOAM 2606 (<code>simpleFoam</code>, WSL2)</td><td>Shared 3D laminar plane-Poiseuille channel (<code>Re_H = 16</code>, <code>dx = 0.05 m</code>) vs. Hawa LBM CUDA</td><td>Centerline diff <code>0.19%</code>; 7-probe vertical profile L2 diff <code>0.79%</code></td></tr>
