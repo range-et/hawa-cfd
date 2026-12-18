@@ -1,0 +1,48 @@
+{
+  "slate": 3,
+  "name": "case_solid_wall_distance",
+  "inputs": [
+    {
+      "name": "spec",
+      "annotation": "Dict[str, Any]"
+    },
+    {
+      "name": "dx",
+      "annotation": "float"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "wall_distance",
+      "annotation": "Any"
+    }
+  ],
+  "instances": [
+    {
+      "id": "mask",
+      "node": "hawa/boundary_series/solid_mask"
+    },
+    {
+      "id": "dist",
+      "node": "hawa/sgs_damped/wall_distance_field"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:spec",
+      "to": "mask.in:spec"
+    },
+    {
+      "from": "mask.out",
+      "to": "dist.in:solid"
+    },
+    {
+      "from": "input:dx",
+      "to": "dist.in:dx"
+    },
+    {
+      "from": "dist.out",
+      "to": "output:wall_distance"
+    }
+  ]
+}

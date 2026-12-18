@@ -1,0 +1,75 @@
+{
+  "slate": 3,
+  "name": "physical_to_lbm_and_budget",
+  "inputs": [
+    {
+      "name": "case",
+      "annotation": "Dict[str, Any]"
+    },
+    {
+      "name": "method",
+      "annotation": "str"
+    },
+    {
+      "name": "mach",
+      "annotation": "float"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "budget",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "validate",
+      "node": "hawa/physical_case/validate_physical_case"
+    },
+    {
+      "id": "adapt",
+      "node": "hawa/physical_case/adapt_case_to_lbm"
+    },
+    {
+      "id": "budget",
+      "node": "hawa/admission/estimate_case_budget"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:case",
+      "to": "validate.in:case"
+    },
+    {
+      "from": "validate.out",
+      "to": "adapt.in:case"
+    },
+    {
+      "from": "input:method",
+      "to": "adapt.in:method"
+    },
+    {
+      "from": "input:mach",
+      "to": "adapt.in:mach"
+    },
+    {
+      "from": "adapt.out",
+      "to": "budget.in:spec"
+    },
+    {
+      "from": "budget.out",
+      "to": "output:budget"
+    }
+  ],
+  "cases": [
+    {
+      "id": "reject_bad_schema_before_budget",
+      "inputs": {
+        "case": {"schema": "bad"},
+        "method": "lbm-mrt",
+        "mach": 0.05
+      },
+      "error": "ValueError"
+    }
+  ]
+}

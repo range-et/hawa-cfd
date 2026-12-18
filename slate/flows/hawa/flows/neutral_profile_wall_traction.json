@@ -1,0 +1,115 @@
+{
+  "slate": 3,
+  "name": "neutral_profile_wall_traction",
+  "inputs": [
+    {
+      "name": "height_m",
+      "annotation": "Any"
+    },
+    {
+      "name": "reference_velocity",
+      "annotation": "Any"
+    },
+    {
+      "name": "reference_height_m",
+      "annotation": "Any"
+    },
+    {
+      "name": "roughness_length_m",
+      "annotation": "Any"
+    },
+    {
+      "name": "density_kg_m3",
+      "annotation": "Any"
+    },
+    {
+      "name": "normal",
+      "annotation": "Any"
+    },
+    {
+      "name": "kappa",
+      "annotation": "Any"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "traction",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "profile",
+      "node": "hawa/atmosphere/neutral_profile"
+    },
+    {
+      "id": "traction",
+      "node": "hawa/atmosphere/neutral_wall_traction"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:height_m",
+      "to": "profile.in:height_m"
+    },
+    {
+      "from": "input:reference_velocity",
+      "to": "profile.in:reference_velocity"
+    },
+    {
+      "from": "input:reference_height_m",
+      "to": "profile.in:reference_height_m"
+    },
+    {
+      "from": "input:roughness_length_m",
+      "to": "profile.in:roughness_length_m"
+    },
+    {
+      "from": "input:normal",
+      "to": "profile.in:normal"
+    },
+    {
+      "from": "profile.out",
+      "to": "traction.in:velocity_m_s"
+    },
+    {
+      "from": "input:height_m",
+      "to": "traction.in:sample_height_m"
+    },
+    {
+      "from": "input:roughness_length_m",
+      "to": "traction.in:roughness_length_m"
+    },
+    {
+      "from": "input:density_kg_m3",
+      "to": "traction.in:density_kg_m3"
+    },
+    {
+      "from": "input:normal",
+      "to": "traction.in:normal"
+    },
+    {
+      "from": "input:kappa",
+      "to": "traction.in:kappa"
+    },
+    {
+      "from": "traction.out",
+      "to": "output:traction"
+    }
+  ],
+  "cases": [
+    {
+      "id": "reject_negative_roughness",
+      "inputs": {
+        "height_m": 2.0,
+        "reference_velocity": [5.0, 0.0, 0.0],
+        "reference_height_m": 10.0,
+        "roughness_length_m": -0.1,
+        "density_kg_m3": 1.225,
+        "normal": [0.0, 0.0, 1.0],
+        "kappa": 0.41
+      },
+      "error": "ValueError"
+    }
+  ]
+}

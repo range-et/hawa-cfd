@@ -1,0 +1,40 @@
+{
+  "slate": 3,
+  "name": "neutral_validate_and_compile_links",
+  "inputs": [
+    {
+      "name": "spec",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "links",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "validate",
+      "node": "hawa/neutral/validate"
+    },
+    {
+      "id": "compile",
+      "node": "hawa/neutral_external/compile_links"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:spec",
+      "to": "validate.in:spec"
+    },
+    {
+      "from": "validate.out",
+      "to": "compile.in:spec"
+    },
+    {
+      "from": "compile.out",
+      "to": "output:links"
+    }
+  ]
+}
