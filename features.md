@@ -988,6 +988,16 @@ Apple Silicon MPS qualification, macOS Rhino 8 host checks, and C#/GH runtime
 wiring to `dispatch_v06_json` remain open.
 [v0.6 build log](docs/build-log-v0.6.md).
 
+### December 17, 2026 — Slate v0.2.0 upgrade and 17 compiled reusable Flows (#153)
+
+Pinned `"slateToolVersion": "0.2.0"` in `slate/slate.json` with Jev
+(`typesafe/jev-1.14`) enabled, authored 17 pure multi-atom Flows under
+`slate/flows/hawa/flows/`, and compiled them into `src/hawa/flows.py` without
+modifying `src/hawa/plugin.py`. Added full positive, failure, and invalid-input
+tests in `tests/test_flows.py` (84/84 statements, 100% coverage; 1,419 covered
+headless functions across the repository; 8/8 CI checks passed and Greptile
+approved). [v0.6 build log](docs/build-log-v0.6.md).
+
 ### December 16, 2026 — Apple Silicon MPS qualification, paused-poll fix (`#76`), and `0.6.0` packaging (`PR #150`)
 
 Merged `PR #150` (`CaseHub.Tick()` now stops 5 Hz `status` polling once a
