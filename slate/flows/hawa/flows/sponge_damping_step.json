@@ -1,0 +1,80 @@
+{
+  "slate": 3,
+  "name": "sponge_damping_step",
+  "inputs": [
+    {
+      "name": "f",
+      "annotation": "Any"
+    },
+    {
+      "name": "feq_target",
+      "annotation": "Any"
+    },
+    {
+      "name": "shape",
+      "annotation": "Any"
+    },
+    {
+      "name": "thickness",
+      "annotation": "int"
+    },
+    {
+      "name": "sigma_max",
+      "annotation": "float"
+    },
+    {
+      "name": "open_faces",
+      "annotation": "Any"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "relaxed",
+      "annotation": "Any"
+    }
+  ],
+  "instances": [
+    {
+      "id": "profile",
+      "node": "hawa/atmosphere_stability/sponge_damping_profile"
+    },
+    {
+      "id": "relax",
+      "node": "hawa/atmosphere_stability/apply_sponge_relaxation"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:shape",
+      "to": "profile.in:shape"
+    },
+    {
+      "from": "input:thickness",
+      "to": "profile.in:thickness"
+    },
+    {
+      "from": "input:sigma_max",
+      "to": "profile.in:sigma_max"
+    },
+    {
+      "from": "input:open_faces",
+      "to": "profile.in:open_faces"
+    },
+    {
+      "from": "input:f",
+      "to": "relax.in:f"
+    },
+    {
+      "from": "input:feq_target",
+      "to": "relax.in:feq_target"
+    },
+    {
+      "from": "profile.out",
+      "to": "relax.in:sigma"
+    },
+    {
+      "from": "relax.out",
+      "to": "output:relaxed"
+    }
+  ]
+}

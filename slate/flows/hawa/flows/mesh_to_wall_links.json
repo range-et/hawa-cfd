@@ -1,0 +1,48 @@
+{
+  "slate": 3,
+  "name": "mesh_to_wall_links",
+  "inputs": [
+    {
+      "name": "path",
+      "annotation": "str"
+    },
+    {
+      "name": "domain",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "wall_links",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "load",
+      "node": "hawa/mesh_io/load_mesh"
+    },
+    {
+      "id": "links",
+      "node": "hawa/mesh_links/wall_links_for_mesh"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:path",
+      "to": "load.in:path"
+    },
+    {
+      "from": "load.out",
+      "to": "links.in:geometry"
+    },
+    {
+      "from": "input:domain",
+      "to": "links.in:domain"
+    },
+    {
+      "from": "links.out",
+      "to": "output:wall_links"
+    }
+  ]
+}

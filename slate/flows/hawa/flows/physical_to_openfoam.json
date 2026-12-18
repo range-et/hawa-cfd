@@ -1,0 +1,49 @@
+{
+  "slate": 3,
+  "name": "physical_to_openfoam",
+  "inputs": [
+    {
+      "name": "case",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "openfoam_spec",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "validate",
+      "node": "hawa/physical_case/validate_physical_case"
+    },
+    {
+      "id": "adapt",
+      "node": "hawa/physical_case/adapt_case_to_openfoam"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:case",
+      "to": "validate.in:case"
+    },
+    {
+      "from": "validate.out",
+      "to": "adapt.in:case"
+    },
+    {
+      "from": "adapt.out",
+      "to": "output:openfoam_spec"
+    }
+  ],
+  "cases": [
+    {
+      "id": "reject_bad_schema",
+      "inputs": {
+        "case": {"schema": "invalid"}
+      },
+      "error": "ValueError"
+    }
+  ]
+}

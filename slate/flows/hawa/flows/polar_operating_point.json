@@ -1,0 +1,64 @@
+{
+  "slate": 3,
+  "name": "polar_operating_point",
+  "inputs": [
+    {
+      "name": "path",
+      "annotation": "str"
+    },
+    {
+      "name": "reynolds",
+      "annotation": "Optional[float]"
+    },
+    {
+      "name": "mach",
+      "annotation": "Optional[float]"
+    },
+    {
+      "name": "alpha",
+      "annotation": "float"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "point",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "polar",
+      "node": "hawa/airfoils/read_polar"
+    },
+    {
+      "id": "op",
+      "node": "hawa/airfoils/operating_point"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:path",
+      "to": "polar.in:path"
+    },
+    {
+      "from": "input:reynolds",
+      "to": "polar.in:reynolds"
+    },
+    {
+      "from": "input:mach",
+      "to": "polar.in:mach"
+    },
+    {
+      "from": "polar.out",
+      "to": "op.in:polar"
+    },
+    {
+      "from": "input:alpha",
+      "to": "op.in:alpha"
+    },
+    {
+      "from": "op.out",
+      "to": "output:point"
+    }
+  ]
+}

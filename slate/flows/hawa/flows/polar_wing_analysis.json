@@ -1,0 +1,112 @@
+{
+  "slate": 3,
+  "name": "polar_wing_analysis",
+  "inputs": [
+    {
+      "name": "path",
+      "annotation": "str"
+    },
+    {
+      "name": "reynolds",
+      "annotation": "Optional[float]"
+    },
+    {
+      "name": "mach",
+      "annotation": "Optional[float]"
+    },
+    {
+      "name": "span",
+      "annotation": "float"
+    },
+    {
+      "name": "root_chord",
+      "annotation": "float"
+    },
+    {
+      "name": "tip_chord",
+      "annotation": "float"
+    },
+    {
+      "name": "alpha",
+      "annotation": "float"
+    },
+    {
+      "name": "twist",
+      "annotation": "float"
+    },
+    {
+      "name": "alpha_zero",
+      "annotation": "float"
+    },
+    {
+      "name": "stations",
+      "annotation": "int"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "analysis",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "polar",
+      "node": "hawa/airfoils/read_polar"
+    },
+    {
+      "id": "wing",
+      "node": "hawa/airfoils/wing_analysis"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:path",
+      "to": "polar.in:path"
+    },
+    {
+      "from": "input:reynolds",
+      "to": "polar.in:reynolds"
+    },
+    {
+      "from": "input:mach",
+      "to": "polar.in:mach"
+    },
+    {
+      "from": "input:span",
+      "to": "wing.in:span"
+    },
+    {
+      "from": "input:root_chord",
+      "to": "wing.in:root_chord"
+    },
+    {
+      "from": "input:tip_chord",
+      "to": "wing.in:tip_chord"
+    },
+    {
+      "from": "input:alpha",
+      "to": "wing.in:alpha"
+    },
+    {
+      "from": "input:twist",
+      "to": "wing.in:twist"
+    },
+    {
+      "from": "input:alpha_zero",
+      "to": "wing.in:alpha_zero"
+    },
+    {
+      "from": "input:stations",
+      "to": "wing.in:stations"
+    },
+    {
+      "from": "polar.out",
+      "to": "wing.in:polar"
+    },
+    {
+      "from": "wing.out",
+      "to": "output:analysis"
+    }
+  ]
+}

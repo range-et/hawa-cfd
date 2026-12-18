@@ -1,0 +1,91 @@
+{
+  "slate": 3,
+  "name": "aij_hit_rate_gate",
+  "inputs": [
+    {
+      "name": "predicted",
+      "annotation": "Any"
+    },
+    {
+      "name": "reference",
+      "annotation": "Any"
+    },
+    {
+      "name": "abs_tol",
+      "annotation": "float"
+    },
+    {
+      "name": "rel_tol",
+      "annotation": "float"
+    },
+    {
+      "name": "limits",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "gate",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "hit",
+      "node": "hawa/atmosphere_nesting/evaluate_aij_hit_rate"
+    },
+    {
+      "id": "gate",
+      "node": "hawa/validation/evaluate_validation_gate"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:predicted",
+      "to": "hit.in:predicted"
+    },
+    {
+      "from": "input:reference",
+      "to": "hit.in:reference"
+    },
+    {
+      "from": "input:abs_tol",
+      "to": "hit.in:abs_tol"
+    },
+    {
+      "from": "input:rel_tol",
+      "to": "hit.in:rel_tol"
+    },
+    {
+      "from": "hit.out",
+      "to": "gate.in:metrics"
+    },
+    {
+      "from": "input:limits",
+      "to": "gate.in:limits"
+    },
+    {
+      "from": "gate.out",
+      "to": "output:gate"
+    }
+  ],
+  "cases": [
+    {
+      "id": "perfect_hit_rate",
+      "inputs": {
+        "predicted": [1.0, 2.0, 3.0, 4.0],
+        "reference": [1.0, 2.0, 3.0, 4.0],
+        "abs_tol": 0.05,
+        "rel_tol": 0.25,
+        "limits": {"hit_rate": {"min": 0.66}}
+      },
+      "expect": {
+        "gate": {
+          "passed": true,
+          "checks": [{"metric": "hit_rate", "value": 1.0, "bound": {"min": 0.66}, "passed": true}],
+          "failures": []
+        }
+      }
+    }
+  ]
+}

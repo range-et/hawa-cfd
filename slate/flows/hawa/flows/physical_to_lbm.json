@@ -1,0 +1,96 @@
+{
+  "slate": 3,
+  "name": "physical_to_lbm",
+  "inputs": [
+    {
+      "name": "case",
+      "annotation": "Dict[str, Any]"
+    },
+    {
+      "name": "method",
+      "annotation": "str"
+    },
+    {
+      "name": "mach",
+      "annotation": "float"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "spec",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "validate",
+      "node": "hawa/physical_case/validate_physical_case"
+    },
+    {
+      "id": "adapt",
+      "node": "hawa/physical_case/adapt_case_to_lbm"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:case",
+      "to": "validate.in:case"
+    },
+    {
+      "from": "validate.out",
+      "to": "adapt.in:case"
+    },
+    {
+      "from": "input:method",
+      "to": "adapt.in:method"
+    },
+    {
+      "from": "input:mach",
+      "to": "adapt.in:mach"
+    },
+    {
+      "from": "adapt.out",
+      "to": "output:spec"
+    }
+  ],
+  "cases": [
+    {
+      "id": "mrt_channel",
+      "inputs": {
+        "case": {
+          "schema": "hawa-physical-case-1",
+          "name": "duct",
+          "domain": {"origin_m": [0.0, 0.0, 0.0], "size_m": [2.0, 0.4, 0.8], "dx_m": 0.1},
+          "fluid": {"density_kg_m3": 1.225, "viscosity_m2_s": 0.05, "speed_m_s": 1.0},
+          "boundaries": ["inlet", "outlet", "periodic", "periodic", "wall", "wall"]
+        },
+        "method": "lbm-mrt",
+        "mach": 0.05
+      },
+      "expect": {
+        "spec": {
+          "method": "lbm-mrt",
+          "collision": "mrt-v1",
+          "shape": [21, 5, 9],
+          "dx": 0.1,
+          "origin_world_m": [0.0, 0.0, 0.0],
+          "speed": 1.0,
+          "viscosity": 0.05,
+          "density": 1.225,
+          "mach": 0.05,
+          "boundaries": ["inlet", "outlet", "periodic", "periodic", "wall", "wall"],
+          "probes_m": []
+        }
+      }
+    },
+    {
+      "id": "reject_bad_schema",
+      "inputs": {
+        "case": {"schema": "invalid"},
+        "method": "lbm-mrt",
+        "mach": 0.05
+      },
+      "error": "ValueError"
+    }
+  ]
+}

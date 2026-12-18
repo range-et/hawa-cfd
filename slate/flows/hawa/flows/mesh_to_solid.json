@@ -1,0 +1,48 @@
+{
+  "slate": 3,
+  "name": "mesh_to_solid",
+  "inputs": [
+    {
+      "name": "path",
+      "annotation": "str"
+    },
+    {
+      "name": "domain",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "solid",
+      "annotation": "List[int]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "load",
+      "node": "hawa/mesh_io/load_mesh"
+    },
+    {
+      "id": "voxelize",
+      "node": "hawa/mesh_voxel/voxelize_mesh"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:path",
+      "to": "load.in:path"
+    },
+    {
+      "from": "load.out",
+      "to": "voxelize.in:geometry"
+    },
+    {
+      "from": "input:domain",
+      "to": "voxelize.in:domain"
+    },
+    {
+      "from": "voxelize.out",
+      "to": "output:solid"
+    }
+  ]
+}
