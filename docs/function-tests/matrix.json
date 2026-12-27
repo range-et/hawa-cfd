@@ -146,7 +146,7 @@
     "src/hawa/fields.py": "f3c30f8dc445332695928d1b1a01bd94d0657b7fc90947a87858c7d2bd91cd05",
     "src/hawa/flow_statistics.py": "8b98cd2d3e2c39930e3bc882ea929c170f8df593fa62cf70386a7f7dc4e525bd",
     "src/hawa/flows.py": "b377e7cc8cbac5ed07deacaa5b2f38374c14695c2a2fb3508e674764698949a1",
-    "src/hawa/geometry_diagnostics.py": "a5269948ecf030fa732d18ac5528b2d288dd32d0931fc4027adde108dc98b45c",
+    "src/hawa/geometry_diagnostics.py": "4b07baf9d6edd077a4bea5e0459a0a5e74aae34f104b5a3b75072cdebd50b25f",
     "src/hawa/jobs.py": "377ec0af02cc0a0426b67c508ce09de3ddf5f821b2a1d454e5002f1284af75dc",
     "src/hawa/lbm.py": "59e6f12baff1c5921494bdc334450f23dfb7f00f555f30216e2105a2356e01f5",
     "src/hawa/measurements.py": "9586f5653da0feacb9a6360708a192c235e047a2e3ad9b14a039c31d052f34f2",
@@ -239,7 +239,7 @@
     "tests/test_flows.py": "6e63a46cc1fbe83652db332e0a4e5ebe9507e6f4ecc65b76b0f54b58adb6eb99",
     "tests/test_function_coverage.py": "5e2b4c2c2b2514ad240777ed0d689d5422f96c0846f55abdafb4292909e879d5",
     "tests/test_general_boundaries.py": "807142676376da912ada3ff19804461ec164dfac38a98328d0267732f3c852a2",
-    "tests/test_geometry_diagnostics.py": "075a23fc59e37eb9b80f84d342f802f474f5ccaa1918f7f67858baed21dc9747",
+    "tests/test_geometry_diagnostics.py": "897f70b14797dcf37079b37ce938f752b5f407ce6a6e432d4710bf5ad60996cb",
     "tests/test_host_acceptance.py": "38292ef35b00dcf9ead1999bb6d7721ad38efe1e67b608ebb7c58acb35b6d906",
     "tests/test_integration_review.py": "78acff8aa50fd0c75c2f0a7c88a0f545c44bde91e66e36369efd8487aafb36f6",
     "tests/test_jobs.py": "06dab97555639f6bd2e828d02f5a1041c2eb499ff6564ca4a724214f45fef105",
@@ -271,7 +271,7 @@
     "tests/test_outflow.py": "6be72f0ab31ce4eacb61eea778126d63a2cc13790ee1c8c8f8a8add0c3355e70",
     "tests/test_payload_schemas.py": "841435c2f5e933c7c1f4dcdff799dc4e8ee65443946b02461aab79421807b836",
     "tests/test_physical_case.py": "dbbcba745a7485be82523b8d298d02186e92f7485ab7db9bcb9ee0f8d2906169",
-    "tests/test_pii_scan.py": "1f8229ba62baa01b1c5e98f455e6d4cb684c5234c52d8db5b523819dbe975556",
+    "tests/test_pii_scan.py": "f0aab2d09c5a315ba7d98c220e50da854de826992eae1c4c88d3e0cb61119463",
     "tests/test_plugin_quality_completion.py": "2c25311ca0be14f52a260c2441e198b88b2ce288e0ddb3961e92cb51242c32b9",
     "tests/test_plugin_quality_edges.py": "6aa685f36ceb03f2d9f84c0c52c38788467aa6d1e2e637cea4a92a7d77da1e66",
     "tests/test_plugin_service.py": "a51ba4909e2cc0bc391b2a5e5a08f292b95cd6f7209092a052fcb6ddd67a5cc2",
@@ -323,7 +323,7 @@
   "python_exit": 0,
   "environment": {
     "python": "3.9.25",
-    "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+    "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
   },
   "tests": {
     "collected": [
@@ -100556,17 +100556,17 @@
       "signature": "_segment_triangle_crossings(p0: np.ndarray, direction: np.ndarray, v0: np.ndarray, v1: np.ndarray, v2: np.ndarray, eps: float=1e-12) -> Tuple[np.ndarray, np.ndarray, np.ndarray]",
       "kind": "FunctionDef",
       "line": 20,
-      "end_line": 38,
+      "end_line": 42,
       "first_line": 20,
       "code_name": "_segment_triangle_crossings",
       "declaration": false,
       "visibility": "private",
       "summary": "",
-      "fingerprint": "854c9ed2e870a5dc35cecb064d2c30841e5f9764833caab63fe3b53169fc2455",
+      "fingerprint": "1cd239897a01d95415c6519b45ea25da2b6e793840886995b4db43e288b81420",
       "id": "src/hawa/geometry_diagnostics.py::_segment_triangle_crossings",
       "branches": {
-        "hit": 2,
-        "total": 2
+        "hit": 4,
+        "total": 4
       },
       "tests": [
         "tests/test_geometry_diagnostics.py::test_edge_grazing_box_and_scale_invariance",
@@ -100585,8 +100585,8 @@
         "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]"
       ],
       "lines": {
-        "hit": 18,
-        "total": 18
+        "hit": 22,
+        "total": 22
       },
       "status": "covered"
     },
@@ -100596,9 +100596,9 @@
       "name": "_segment_hits_triangle",
       "signature": "_segment_hits_triangle(p0: np.ndarray, direction: np.ndarray, v0: np.ndarray, v1: np.ndarray, v2: np.ndarray, eps: float=1e-12) -> np.ndarray",
       "kind": "FunctionDef",
-      "line": 44,
-      "end_line": 45,
-      "first_line": 44,
+      "line": 48,
+      "end_line": 49,
+      "first_line": 48,
       "code_name": "_segment_hits_triangle",
       "declaration": false,
       "visibility": "private",
@@ -100623,20 +100623,20 @@
       "path": "src/hawa/geometry_diagnostics.py",
       "language": "Python",
       "name": "_link_has_interior_crossing",
-      "signature": "_link_has_interior_crossing(hits: List[Tuple[float, int]], tol: float=1e-09) -> bool",
+      "signature": "_link_has_interior_crossing(min_t: float, max_t: float, sign_mask: int, tol: float=1e-09) -> bool",
       "kind": "FunctionDef",
-      "line": 51,
-      "end_line": 64,
-      "first_line": 51,
+      "line": 55,
+      "end_line": 58,
+      "first_line": 55,
       "code_name": "_link_has_interior_crossing",
       "declaration": false,
       "visibility": "private",
       "summary": "",
-      "fingerprint": "f07787251341718fe49392f7649f7fa3a64485e598f93285740f83ca06748147",
+      "fingerprint": "e4595005339f60828fe643661febfc00961db31c7db8ed2459a76f71d26520e3",
       "id": "src/hawa/geometry_diagnostics.py::_link_has_interior_crossing",
       "branches": {
-        "hit": 8,
-        "total": 8
+        "hit": 2,
+        "total": 2
       },
       "tests": [
         "tests/test_geometry_diagnostics.py::test_edge_grazing_box_and_scale_invariance",
@@ -100651,45 +100651,8 @@
         "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]"
       ],
       "lines": {
-        "hit": 11,
-        "total": 11
-      },
-      "status": "covered"
-    },
-    {
-      "path": "src/hawa/geometry_diagnostics.py",
-      "language": "Python",
-      "name": "_link_has_interior_crossing.<lambda>#1",
-      "signature": "<lambda>(item) -> unannotated",
-      "kind": "Lambda",
-      "line": 54,
-      "end_line": 54,
-      "first_line": 54,
-      "code_name": "<lambda>",
-      "declaration": false,
-      "visibility": "public/conventional",
-      "summary": "",
-      "fingerprint": "f172784065b32c34d331fc13df8132d448efb04183eab8af613ecb470a25beae",
-      "id": "src/hawa/geometry_diagnostics.py::_link_has_interior_crossing.<lambda>#1",
-      "branches": {
-        "hit": 0,
-        "total": 0
-      },
-      "tests": [
-        "tests/test_geometry_diagnostics.py::test_edge_grazing_box_and_scale_invariance",
-        "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
-        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
-        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
-        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
-        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
-        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
-        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
-        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
-        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]"
-      ],
-      "lines": {
-        "hit": 1,
-        "total": 1
+        "hit": 3,
+        "total": 3
       },
       "status": "covered"
     },
@@ -100699,9 +100662,9 @@
       "name": "_resolve_solid_mask",
       "signature": "_resolve_solid_mask(solid_mask: Any, shape: List[int]) -> np.ndarray",
       "kind": "FunctionDef",
-      "line": 70,
-      "end_line": 84,
-      "first_line": 70,
+      "line": 64,
+      "end_line": 78,
+      "first_line": 64,
       "code_name": "_resolve_solid_mask",
       "declaration": false,
       "visibility": "private",
@@ -100740,18 +100703,18 @@
       "name": "count_fluid_crossing_links",
       "signature": "count_fluid_crossing_links(geometry: Any, domain: Any, solid_mask: Any=None) -> int",
       "kind": "FunctionDef",
-      "line": 90,
-      "end_line": 120,
-      "first_line": 90,
+      "line": 84,
+      "end_line": 119,
+      "first_line": 84,
       "code_name": "count_fluid_crossing_links",
       "declaration": false,
       "visibility": "public/conventional",
       "summary": "",
-      "fingerprint": "454494146a0e8e4d9657601b0eabe059dabad4b0c4695fd5bc49de5c3aba4aae",
+      "fingerprint": "4505927bead922e4a5330bdb6eb26a6112ed2a4b3e33e099fbb55840190fb0b6",
       "id": "src/hawa/geometry_diagnostics.py::count_fluid_crossing_links",
       "branches": {
-        "hit": 10,
-        "total": 10
+        "hit": 12,
+        "total": 12
       },
       "tests": [
         "tests/test_geometry_diagnostics.py::test_edge_grazing_box_and_scale_invariance",
@@ -100770,8 +100733,8 @@
         "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]"
       ],
       "lines": {
-        "hit": 30,
-        "total": 30
+        "hit": 34,
+        "total": 34
       },
       "status": "covered"
     },
@@ -100781,9 +100744,9 @@
       "name": "min_solid_thickness_cells",
       "signature": "min_solid_thickness_cells(solid: np.ndarray) -> int",
       "kind": "FunctionDef",
-      "line": 126,
-      "end_line": 138,
-      "first_line": 126,
+      "line": 125,
+      "end_line": 137,
+      "first_line": 125,
       "code_name": "min_solid_thickness_cells",
       "declaration": false,
       "visibility": "public/conventional",
@@ -100822,9 +100785,9 @@
       "name": "diagnose_body_resolution",
       "signature": "diagnose_body_resolution(geometry: Any, domain: Any, solid_mask: Any=None) -> Dict[str, Any]",
       "kind": "FunctionDef",
-      "line": 144,
-      "end_line": 164,
-      "first_line": 144,
+      "line": 143,
+      "end_line": 163,
+      "first_line": 143,
       "code_name": "diagnose_body_resolution",
       "declaration": false,
       "visibility": "public/conventional",
