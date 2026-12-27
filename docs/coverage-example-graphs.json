@@ -3879,7 +3879,7 @@
     {
       "file": "examples/grasshopper/10-responsive-hull-search.gh",
       "archive_errors": 0,
-      "sha256": "8e40830da5b98f5aef4e8bdd2b2572371c05cc4133f92fbfafaa6feb0d0bf4d4",
+      "sha256": "89f92f63d2aec95e58f72ac340f792a43c6435b6a22e56f8b47455e517c61af9",
       "nodes": [
         "BoundariesComponent",
         "CaseComponent",
@@ -4182,19 +4182,13 @@
           "to_port": 1
         },
         {
-          "from_type": "Component_Mesh",
-          "from_port": 0,
-          "to_type": "GH_Component_MeshVolume",
-          "to_port": 0
-        },
-        {
           "from_type": "GH_NumberSlider",
           "from_port": 0,
           "to_type": "Component_Expression",
           "to_port": 0
         },
         {
-          "from_type": "GH_Component_MeshVolume",
+          "from_type": "Component_VolumeProperties",
           "from_port": 0,
           "to_type": "Component_Expression",
           "to_port": 1
@@ -4230,9 +4224,15 @@
           "to_port": 1
         },
         {
+          "from_type": "Component_Mesh",
+          "from_port": 0,
+          "to_type": "Component_VolumeProperties",
+          "to_port": 0
+        },
+        {
           "from_type": "Component_Move",
           "from_port": 0,
-          "to_type": "GH_Component_MeshVolume",
+          "to_type": "Component_VolumeProperties",
           "to_port": 0
         }
       ],
@@ -7867,7 +7867,7 @@
     {
       "file": "examples/grasshopper/35-parametric-wing-study.gh",
       "archive_errors": 0,
-      "sha256": "bb293360a6406a93d7fc545996dd9b0e3be5a7445a6b3981e1525da9b35d5580",
+      "sha256": "ba7aae37bbf62bd923d244f13e37decad73cb8ee1d5e487f40f32887ad335bb9",
       "nodes": [
         "AirfoilComponent",
         "BoundariesComponent",
@@ -8025,12 +8025,6 @@
           "from_type": "Component_MeshJoin",
           "from_port": 0,
           "to_type": "Component_MeshWeld",
-          "to_port": 0
-        },
-        {
-          "from_type": "Component_MeshWeld",
-          "from_port": 0,
-          "to_type": "GH_Component_UnifyMeshNormals",
           "to_port": 0
         },
         {
@@ -8620,6 +8614,12 @@
           "from_port": 0,
           "to_type": "Component_CullPattern",
           "to_port": 1
+        },
+        {
+          "from_type": "Component_MeshWeld",
+          "from_port": 0,
+          "to_type": "GH_MeshUnify",
+          "to_port": 0
         }
       ],
       "guide_panels": 3,
