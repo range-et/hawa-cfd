@@ -30,7 +30,7 @@ public static void Tick()
 
             if (Find(c.Document) != c)
                 continue;
-            var before = (c.State, c.Steps, c.ResultVersion, c.ViewError, c.ExportState, c.ExportError, c.DataState, c.DataError);
+            var before = (c.State, c.Steps, c.Session, c.Job, c.ResultVersion, c.ViewError, c.ExportState, c.ExportError, c.DataState, c.DataError);
             Change(c, () =>
             {
                 try
@@ -98,7 +98,7 @@ public static void Tick()
                     Failure(c, "solver", e);
                 }
             });
-            if (before != (c.State, c.Steps, c.ResultVersion, c.ViewError, c.ExportState, c.ExportError, c.DataState, c.DataError))
+            if (before != (c.State, c.Steps, c.Session, c.Job, c.ResultVersion, c.ViewError, c.ExportState, c.ExportError, c.DataState, c.DataError))
                 Notify(c, "progress");
         }
     }

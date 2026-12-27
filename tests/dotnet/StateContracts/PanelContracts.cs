@@ -279,10 +279,12 @@ static class PanelContracts {
                 assert(c.State == "preparing" && !Btn("Run / Resume").Enabled && Btn("Pause").Enabled, "Resuming paused preparing job did not restore preparing controls");
                 Btn("Pause").PerformClick();
                 CaseHub.Tick();
-                assert(c.State == "paused", "Tick overwrote paused state during create poll");
+                assert(c.State == "paused" && !Btn("Refresh field").Enabled, "Tick overwrote paused state during create poll");
+                c.SliceSteps = 0; // Suppress step-0 view capture so Notify depends on c.Session attachment.
+                long rvBefore = c.ResultVersion;
                 jobState = "completed";
                 CaseHub.Tick();
-                assert(c.Session == "q-sess-1" && starts == 0 && c.State == "paused", "Paused queued job auto-started");
+                assert(c.Session == "q-sess-1" && starts == 0 && c.State == "paused" && c.ResultVersion == rvBefore && Btn("Refresh field").Enabled, "Paused queued job auto-started or left session controls disabled");
                 // 4. Selected geometry voxelizing -> pause/resume -> queued transition without getting stuck in pausing.
                 CaseHub.Cancel(3210);
                 var setup = c.Setup; setup["mode"] = "selected"; CaseHub.Edit(3210, new() { ["setup"] = setup }, c.Version);
