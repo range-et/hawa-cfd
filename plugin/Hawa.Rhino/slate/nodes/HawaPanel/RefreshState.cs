@@ -80,7 +80,8 @@ private void RefreshState(bool force = false)
         // Ownership changes do not require a settings version change.
         foreach (var p in CaseHub.Parameters)
             numbers[p.Key].Enabled = !c.Imported && !c.Driven.Contains(p.Key) && (!c.SelectedGeometry || p.Key != "width");
-        state.Text = c.DataPlaceholder ? "NO ACCEPTED CASE · import data or choose Block preset" : $"{c.State.ToUpperInvariant()} · {c.Steps:N0} / {c.Target:N0} steps\nQuality: {c.Status?["quality"]?["status"]?.GetValue<string>() ?? "unchecked"}";
+        string stateLabel = c.State == "queued" ? LifecycleText.Pending("queued").ToUpperInvariant() : c.State.ToUpperInvariant();
+        state.Text = c.DataPlaceholder ? "NO ACCEPTED CASE · import data or choose Block preset" : $"{stateLabel} · {c.Steps:N0} / {c.Target:N0} steps\nQuality: {c.Status?["quality"]?["status"]?.GetValue<string>() ?? "unchecked"}";
         state.TextColor = ToColor(MonadTheme.SignalColor(theme, MonadTheme.SignalForCaseState(c.State, c.Outdated)));
         var decision = SolverPolicy.Resolve(
             c.Cell,
@@ -101,9 +102,9 @@ private void RefreshState(bool force = false)
         grid.Text = c.DataPlaceholder ? "No accepted grid" : $"{shape[0]} × {shape[1]} × {shape[2]} · {cells:N0} cells\nD3Q19 FP32 populations alone: {cells * 19 * 4 / 1048576d:F1} MiB; solver needs additional memory.";
         link.Text = c.BindingOwner == null ? "Grasshopper: unlinked" : c.Driven.Count == 0 ? "Grasshopper: linked sliders" : "Grasshopper drives: " + string.Join(", ", c.Driven);
         captured.Text = c.Result == null ? "No field captured" : $"Field {c.Result.Field} · {CaseGeometry.FieldUnits(c.Result.Field)}\nCaptured step {c.Result.Steps}, t={c.Result.PhysicalTime:g5} s" + (c.Outdated ? "\nOUTDATED · run the changed case" : "");
-        bool working = c.State is "running" or "preparing" or "voxelizing" or "pausing";
+        bool working = c.State is "running" or "preparing" or "queued" or "voxelizing" or "pausing";
         run.Enabled = !working && (!c.Imported || c.Session != null);
-        pause.Enabled = c.State is "running" or "preparing" or "voxelizing";
+        pause.Enabled = c.State is "running" or "preparing" or "queued" or "voxelizing";
         cancel.Enabled = working || c.Session != null;
         reset.Enabled = true;
         refresh.Enabled = c.Session != null;

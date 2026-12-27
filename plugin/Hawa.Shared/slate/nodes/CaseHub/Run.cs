@@ -56,7 +56,7 @@ public static void Run(uint doc)
             c.Job = response["job"]!.GetValue<string>();
             c.RunRevision = c.Revision;
             c.StartWhenReady = true;
-            c.State = "preparing";
+            c.State = response["state"]?.GetValue<string>() == "queued" ? "queued" : "preparing";
         }
         catch (Exception e)
         {
