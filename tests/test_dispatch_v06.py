@@ -190,3 +190,19 @@ def test_adapt_case_to_lbm_mrt_and_vandriest_compose_with_v06_session() -> None:
             assert sess.flow.i == 2
         finally:
             sess.release()
+
+
+def test_slice_session_or_release_cleans_up_on_error() -> None:
+    from hawa.dispatch_v06 import slice_session_or_release
+
+    ok_sess = make_v06_session(_sample_spec("mrt-v1"), "cpu")
+    try:
+        sl = slice_session_or_release(ok_sess, {"axis": 2, "index": 2, "field": "speed"})
+        assert sl["field"] == "speed" and ok_sess.flow is not None
+    finally:
+        ok_sess.release()
+
+    bad_sess = make_v06_session(_sample_spec("mrt-v1"), "cpu")
+    with pytest.raises(ValueError, match="Slice index outside domain"):
+        slice_session_or_release(bad_sess, {"axis": 2, "index": 999, "field": "speed"})
+    assert bad_sess.flow is None and bad_sess.solver is None

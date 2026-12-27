@@ -165,3 +165,15 @@ def dispatch_v06_json(payload: str) -> str:
         return json.dumps({"ok": True, "result": dispatch_v06(data)}, allow_nan=False)
     except Exception as exc:
         return json.dumps({"ok": False, "error": str(exc)})
+
+
+# slate: nodes/hawa/dispatch_v06/slice_session_or_release
+# intent: Sample a slice with 3D vectors and release the session if slicing raises, preventing orphaned tensor cycles.
+# contract: Accept (session: Session, request: Dict[str, Any]) -> Dict[str, Any]. Delegate to slice_with_vectors(session, request); on any Exception call session.release() before re-raising.
+def slice_session_or_release(session: Session, request: Dict[str, Any]) -> Dict[str, Any]:
+    """Sample a slice with vectors, releasing session if sampling fails."""
+    try:
+        return slice_with_vectors(session, request)
+    except Exception:
+        session.release()
+        raise

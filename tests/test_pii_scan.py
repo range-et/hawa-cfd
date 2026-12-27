@@ -69,8 +69,10 @@ def test_scan_line_detects_all_rules_and_skips_scientific_false_positives():
 
     card_line = "card=" + "4532 " + "0151 " + "1283 " + "0366"
     assert [h["rule"] for h in check_pii.scan_line(card_line, 4)] == ["credit_card"]
-    # Scientific float64 fractions and SHA-256 hex digests must not false-positive.
+    assert [h["rule"] for h in check_pii.scan_line("Card: " + "4532 " + "0151 " + "1283 " + "0366.", 4)] == ["credit_card"]
+    # Scientific float64 fractions, decimal-suffixed floats, and SHA-256 hex digests must not false-positive.
     assert check_pii.scan_line("physical time 0.43301270189221935 s", 5) == []
+    assert check_pii.scan_line("value = " + "4532" + "0151" + "1283" + "0366.5", 5) == []
     assert check_pii.scan_line('"sha256": "abcdf474519823745123456754def"', 6) == []
 
     win_path = "C:\\Users\\" + "jdoe\\project"
@@ -158,8 +160,15 @@ def test_ignore_rules_and_workspace_scan_and_cli(tmp_path, monkeypatch, capsys):
 
     clean_report = check_pii.scan_workspace(ws, use_git_ls_files=False, max_text_bytes=100)
     assert clean_report["ok"] is True
-    assert clean_report["files_scanned"] == 2  # .pii-ignore and clean.py
+    assert clean_report["files_scanned"] == 4  # .pii-ignore, clean.py, ignored_dir/secret.txt, skip.bak (secrets_only)
     assert "PASSED" in check_pii.format_report_text(clean_report)
+
+    # Secrets inside .pii-ignore paths MUST still fail the gate.
+    (ws / "ignored_dir" / "leaked_token.txt").write_text("ghp_" + "B" * 24 + "\n", encoding="utf-8")
+    secret_in_ignored = check_pii.scan_workspace(ws, use_git_ls_files=False, max_text_bytes=100)
+    assert secret_in_ignored["ok"] is False
+    assert [f["rule"] for f in secret_in_ignored["findings"]] == ["secret_token"]
+    (ws / "ignored_dir" / "leaked_token.txt").unlink()
 
     # Add a huge PNG (skipped) and a PNG with metadata leak plus a text leak.
     (ws / "big.png").write_bytes(check_pii.PNG_SIGNATURE)

@@ -1,0 +1,20 @@
+{
+  "slate": 3,
+  "name": "slice_session_or_release",
+  "language": "python",
+  "intent": "Sample a slice with 3D vectors and release the session if slicing raises, preventing orphaned tensor cycles.",
+  "contract": "Accept (session: Session, request: Dict[str, Any]) -> Dict[str, Any]. Delegate to slice_with_vectors(session, request); on any Exception call session.release() before re-raising.",
+  "context": [
+    "hawa/dispatch_v06/_prelude",
+    "hawa/dispatch_v06/slice_with_vectors"
+  ],
+  "describedBy": "human",
+  "locked": false,
+  "order": 6,
+  "uses": [
+    "hawa/dispatch_v06/_prelude",
+    "hawa/dispatch_v06/slice_with_vectors"
+  ],
+  "codeFile": "slice_session_or_release.py",
+  "codeHash": "sha256:76791d2149cf400913c09f548407c917bd3bd792c245053cf680ccdea62a7a8d"
+}

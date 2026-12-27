@@ -100,10 +100,11 @@ _PHONE_RE = re.compile(
 _SSN_RE = re.compile(
     r"(?<![A-Za-z0-9-])(?!000|666|9\d{2})\d{3}-(?!00)\d{2}-(?!0000)\d{4}(?![A-Za-z0-9-])"
 )
-# Exclude '.' and hex digits 'a-f'/'A-F' on boundaries so float64 fractions
-# (e.g. 0.43301270189221935) and SHA-256 hex digests do not false-positive.
+# Exclude '.' before the number, '.\d' after it, and hex digits 'a-f'/'A-F' on
+# boundaries so float64 fractions (0.43301270189221935, 4532015112830366.5) and
+# SHA-256 hex digests do not false-positive while sentence-ending periods still match.
 _CARD_RE = re.compile(
-    r"(?<![\dA-Fa-f.-])(?:\d[- ]?){12,18}\d(?![\dA-Fa-f.-])"
+    r"(?<![\dA-Fa-f.-])(?:\d[- ]?){12,18}\d(?![\dA-Fa-f-]|\.\d)"
 )
 _WIN_PATH_RE = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]+[^/\\\s\"'<>|`]+", re.IGNORECASE)
 _UNIX_PATH_RE = re.compile(
@@ -210,33 +211,34 @@ def _has_inline_ignore(line: str) -> bool:
     return any(marker in line for marker in INLINE_IGNORE_MARKERS)
 
 
-def scan_line(line: str, line_number: int) -> List[Dict[str, Any]]:
-    """Scan a single line for contact PII, financial PII, local paths, and secrets."""
+def scan_line(line: str, line_number: int, secrets_only: bool = False) -> List[Dict[str, Any]]:
+    """Scan a single line for secrets and (unless secrets_only) contact/financial/path PII."""
     if _has_inline_ignore(line):
         return []
     hits: List[Dict[str, Any]] = []
-    for match in _EMAIL_RE.finditer(line):
-        email = match.group(0)
-        if not is_allowlisted_email(email):
-            hits.append({"rule": "email", "match": email, "line": line_number, "column": match.start() + 1})
-    for match in _PHONE_RE.finditer(line):
-        digits = re.sub(r"\D", "", match.group(0))
-        if not digits[-7:].startswith("55501"):
-            hits.append({"rule": "phone", "match": match.group(0), "line": line_number, "column": match.start() + 1})
-    for match in _SSN_RE.finditer(line):
-        hits.append({"rule": "ssn", "match": match.group(0), "line": line_number, "column": match.start() + 1})
-    for match in _CARD_RE.finditer(line):
-        raw = re.sub(r"[- ]", "", match.group(0))
-        if is_card_brand_prefix(raw) and passes_luhn_check(raw):
-            hits.append({"rule": "credit_card", "match": match.group(0), "line": line_number, "column": match.start() + 1})
-    for match in _WIN_PATH_RE.finditer(line):
-        path_text = match.group(0)
-        if not is_allowlisted_local_path(path_text):
-            hits.append({"rule": "local_user_path", "match": path_text, "line": line_number, "column": match.start() + 1})
-    for match in _UNIX_PATH_RE.finditer(line):
-        path_text = match.group(1)
-        if not is_allowlisted_local_path(path_text):
-            hits.append({"rule": "local_user_path", "match": path_text, "line": line_number, "column": match.start(1) + 1})
+    if not secrets_only:
+        for match in _EMAIL_RE.finditer(line):
+            email = match.group(0)
+            if not is_allowlisted_email(email):
+                hits.append({"rule": "email", "match": email, "line": line_number, "column": match.start() + 1})
+        for match in _PHONE_RE.finditer(line):
+            digits = re.sub(r"\D", "", match.group(0))
+            if not digits[-7:].startswith("55501"):
+                hits.append({"rule": "phone", "match": match.group(0), "line": line_number, "column": match.start() + 1})
+        for match in _SSN_RE.finditer(line):
+            hits.append({"rule": "ssn", "match": match.group(0), "line": line_number, "column": match.start() + 1})
+        for match in _CARD_RE.finditer(line):
+            raw = re.sub(r"[- ]", "", match.group(0))
+            if is_card_brand_prefix(raw) and passes_luhn_check(raw):
+                hits.append({"rule": "credit_card", "match": match.group(0), "line": line_number, "column": match.start() + 1})
+        for match in _WIN_PATH_RE.finditer(line):
+            path_text = match.group(0)
+            if not is_allowlisted_local_path(path_text):
+                hits.append({"rule": "local_user_path", "match": path_text, "line": line_number, "column": match.start() + 1})
+        for match in _UNIX_PATH_RE.finditer(line):
+            path_text = match.group(1)
+            if not is_allowlisted_local_path(path_text):
+                hits.append({"rule": "local_user_path", "match": path_text, "line": line_number, "column": match.start(1) + 1})
     for rule, pattern in _SECRET_PATTERNS:
         for match in pattern.finditer(line):
             hits.append({"rule": rule, "match": match.group(0), "line": line_number, "column": match.start() + 1})
@@ -284,7 +286,7 @@ def _decode_png_chunk(chunk_type: str, data: bytes) -> str:
     return f"{keyword}: {payload.decode('utf-8', errors='replace')}"
 
 
-def scan_png_metadata(buf: bytes, rel_path: str) -> List[Dict[str, Any]]:
+def scan_png_metadata(buf: bytes, rel_path: str, secrets_only: bool = False) -> List[Dict[str, Any]]:
     """Inspect PNG text/EXIF chunks for embedded PII or local user paths."""
     if len(buf) < 8 or buf[:8] != PNG_SIGNATURE:
         return []
@@ -301,7 +303,7 @@ def scan_png_metadata(buf: bytes, rel_path: str) -> List[Dict[str, Any]]:
         if chunk_type in PNG_TEXT_CHUNKS and length > 0:
             decoded = _decode_png_chunk(chunk_type, buf[data_start:data_end])
             for line in decoded.splitlines():
-                for hit in scan_line(line, 0):
+                for hit in scan_line(line, 0, secrets_only=secrets_only):
                     findings.append({
                         "file": norm_path,
                         "rule": hit["rule"],
@@ -417,9 +419,10 @@ def scan_workspace(
     files_skipped = 0
     for rel_path in candidates:
         norm_rel = normalize_rel_path(rel_path)
-        if os.path.basename(norm_rel) in DEFAULT_IGNORED_BASENAMES or is_path_ignored(norm_rel, rules):
+        if os.path.basename(norm_rel) in DEFAULT_IGNORED_BASENAMES:
             files_skipped += 1
             continue
+        secrets_only = is_path_ignored(norm_rel, rules)
         abs_file = abs_root / norm_rel
         if not abs_file.exists() or abs_file.is_symlink() or not abs_file.is_file():
             files_skipped += 1
@@ -430,7 +433,7 @@ def scan_workspace(
                 files_skipped += 1
                 continue
             files_scanned += 1
-            findings.extend(scan_png_metadata(abs_file.read_bytes(), norm_rel))
+            findings.extend(scan_png_metadata(abs_file.read_bytes(), norm_rel, secrets_only=secrets_only))
             continue
         if size > max_text_bytes:
             files_skipped += 1
@@ -441,7 +444,7 @@ def scan_workspace(
             continue
         files_scanned += 1
         for idx, line in enumerate(buf.decode("utf-8", errors="replace").splitlines(), 1):
-            for hit in scan_line(line, idx):
+            for hit in scan_line(line, idx, secrets_only=secrets_only):
                 findings.append({
                     "file": norm_rel,
                     "rule": hit["rule"],
@@ -479,7 +482,7 @@ def format_report_text(report: Dict[str, Any]) -> str:
             loc = f"{finding['file']}{ctx}"
         lines.append(f"  - [{finding['rule']}] {loc} -> {finding['redacted']}")
     lines.append(
-        "Sanitize the finding(s) above, or add an inline `pii-ignore` comment / `.pii-ignore` entry for vetted fixtures."
+        "Sanitize the finding(s) above, or add an inline `pii-ignore` comment / `.pii-ignore` entry for vetted non-secret fixtures."
     )
     return "\n".join(lines)
 

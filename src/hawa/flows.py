@@ -15,7 +15,7 @@ from hawa.admission import estimate_case_budget
 from hawa.airfoils import operating_point, read_polar, wing_analysis
 from hawa.refinement_regions import refinement_mass_conservation
 from hawa.atmosphere_stability import apply_sponge_relaxation, sponge_damping_profile, assess_long_window_stationarity
-from hawa.dispatch_v06 import make_v06_session, slice_with_vectors
+from hawa.dispatch_v06 import make_v06_session, slice_session_or_release
 
 
 # slate: flows/hawa/flows/aij_hit_rate_gate
@@ -62,7 +62,7 @@ class MeshToSolidAndLinksResult(NamedTuple):
 def mesh_to_solid_and_links(path: str, domain: Dict[str, Any]) -> MeshToSolidAndLinksResult:
     v_load = load_mesh(path=path)
     v_voxelize = voxelize_mesh(geometry=v_load, domain=domain)
-    v_links = wall_links_for_mesh(geometry=v_load, domain=domain)
+    v_links = wall_links_for_mesh(geometry=v_load, domain=domain, solid=v_voxelize)
     return MeshToSolidAndLinksResult(solid=v_voxelize, wall_links=v_links)
 
 
@@ -172,5 +172,5 @@ class V06SessionAndSliceResult(NamedTuple):
 
 def v06_session_and_slice(spec: Dict[str, Any], device: str, request: Dict[str, Any]) -> V06SessionAndSliceResult:
     v_make = make_v06_session(spec=spec, device=device)
-    v_slice = slice_with_vectors(session=v_make, request=request)
+    v_slice = slice_session_or_release(session=v_make, request=request)
     return V06SessionAndSliceResult(session=v_make, slice_data=v_slice)
