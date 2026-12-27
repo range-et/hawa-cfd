@@ -1,0 +1,30 @@
+{
+  "slate": 3,
+  "name": "Export",
+  "language": "csharp",
+  "intent": "Points are captured document coordinates, never live references to geometry.",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "CaseExports/CloseExport",
+    "CaseExports/ExportPoints",
+    "CaseGeometry/SpecInModelUnits",
+    "CaseHub/Change",
+    "CaseHub/Find",
+    "CaseHub/Notify",
+    "CaseHub/UI",
+    "JsonCompatibility/DeepClone"
+  ],
+  "modulePath": "CaseExports.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Export.cs",
+  "codeHash": "sha256:1d9b593ed4765be764803e6a37e3d841256363f43cb02d3ff513f53b25481782"
+}

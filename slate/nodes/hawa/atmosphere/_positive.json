@@ -98,18 +98,6 @@
     "import math",
     "from typing import Any"
   ],
-  "code": [
-    "def _positive(value: Any, name: str) -> float:",
-    "    if isinstance(value, bool):",
-    "        raise ValueError(name + ' must be a finite positive number')",
-    "    if isinstance(value, str):",
-    "        raise ValueError(name + ' must be a finite positive number')",
-    "    try:",
-    "        f = float(value)",
-    "    except (TypeError, ValueError):",
-    "        raise ValueError(name + ' must be a finite positive number')",
-    "    if not math.isfinite(f) or f <= 0:",
-    "        raise ValueError(name + ' must be a finite positive number')",
-    "    return f"
-  ]
+  "codeFile": "_positive.py",
+  "codeHash": "sha256:80810b3128679fd8b69c43b054828f6333878b540c54c7ea87ed5fa488cd2a35"
 }

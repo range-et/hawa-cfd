@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "DocumentContextChanged",
+  "language": "csharp",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "OptimizationComponents/Close"
+  ],
+  "modulePath": "OptimizationComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "EvaluateComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class EvaluateComponent : HawaComponent",
+  "codeFile": "DocumentContextChanged.cs",
+  "codeHash": "sha256:0b5a890de125854eea88cb691b0e6d3bbe0b044768f75a8e08fd5083c080af37"
+}

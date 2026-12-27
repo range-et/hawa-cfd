@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "DocumentContextChanged",
+  "language": "csharp",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "OptimizationComponents/Close"
+  ],
+  "modulePath": "AnimationComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "RecordComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class RecordComponent:HawaComponent",
+  "codeFile": "DocumentContextChanged.cs",
+  "codeHash": "sha256:0dca896763e375c90d5aee0ecfda5b16addea32f8a5cb90c1f2626728d834278"
+}

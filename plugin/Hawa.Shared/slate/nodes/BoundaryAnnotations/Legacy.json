@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "Legacy",
+  "language": "csharp",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Runtime.CompilerServices;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/Arrow",
+    "BoundaryAnnotations/BoundaryMark",
+    "BoundaryAnnotations/Label",
+    "BoundaryAnnotations/Tick",
+    "BoundaryAnnotations/_prelude"
+  ],
+  "modulePath": "BoundaryAnnotations.cs",
+  "namespace": "Hawa.Shared",
+  "className": "BoundaryAnnotations",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class BoundaryAnnotations",
+  "codeFile": "Legacy.cs",
+  "codeHash": "sha256:23abfcc14fd3b16641a058685498a97e3b0781240353c82d12de272699f7f158"
+}

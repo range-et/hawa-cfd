@@ -10,8 +10,6 @@
     "hawa/mesh_voxel/_domain",
     "hawa/mesh_voxel/voxelize_mesh"
   ],
-  "cases": [],
-  "check": [],
   "describedBy": "human",
   "locked": false,
   "order": 6,
@@ -19,9 +17,7 @@
     "from __future__ import annotations",
     "from pathlib import Path",
     "from typing import Any, Dict",
-    "import numpy as np",
-    "from hawa.mesh_links import wall_links_for_mesh",
-    "from hawa.mesh_voxel import _domain, voxelize_mesh"
+    "import numpy as np"
   ],
   "uses": [
     "hawa/mesh_io/load_mesh",
@@ -29,30 +25,6 @@
     "hawa/mesh_voxel/_domain",
     "hawa/mesh_voxel/voxelize_mesh"
   ],
-  "code": [
-    "def mesh_to_tensors(",
-    "    source: Any,",
-    "    domain: Any,",
-    "    curved_walls: bool = False,",
-    "    checkpoint: Any = None,",
-    ") -> Dict[str, Any]:",
-    "    geometry = load_mesh(source) if isinstance(source, (str, Path)) else source",
-    "    shape, dx, origin = _domain(domain)",
-    "    solid = voxelize_mesh(geometry, domain, checkpoint=checkpoint)",
-    "    mask = np.zeros(tuple(shape), dtype=bool)",
-    "    mask.ravel()[solid] = True",
-    "    wall_links = (",
-    "        wall_links_for_mesh(geometry, domain, solid=solid, checkpoint=checkpoint)",
-    "        if curved_walls",
-    "        else None",
-    "    )",
-    "    return {",
-    "        'shape': list(shape),",
-    "        'dx': float(dx),",
-    "        'origin_world_m': origin.tolist(),",
-    "        'solid': solid,",
-    "        'solid_mask': mask,",
-    "        'wall_links': wall_links,",
-    "    }"
-  ]
+  "codeFile": "mesh_to_tensors.py",
+  "codeHash": "sha256:84bca8f80657af9bb0b9da1e75b1acd1692b2cd5ee8df3ff1ff974ce76860904"
 }

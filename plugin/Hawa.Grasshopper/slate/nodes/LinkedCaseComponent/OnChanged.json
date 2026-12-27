@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "OnChanged",
+  "language": "csharp",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Special;",
+    "using GH_IO.Serialization;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "LinkedCaseComponent/Detach",
+    "LinkedCaseComponent/Schedule",
+    "Runtime/ToString"
+  ],
+  "modulePath": "LinkedCaseComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "LinkedCaseComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class LinkedCaseComponent : HawaComponent",
+  "codeFile": "OnChanged.cs",
+  "codeHash": "sha256:78f8f18594d89a51c81a7fd223c7736c3fc2c97965c766178aab607433cdbea4"
+}

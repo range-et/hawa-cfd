@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "RequestCandidate",
+  "language": "csharp",
+  "locked": false,
+  "order": 15,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "MotionComponents/InputsMissing"
+  ],
+  "modulePath": "MotionComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "MotionEvaluateComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class MotionEvaluateComponent:HawaComponent",
+  "codeFile": "RequestCandidate.cs",
+  "codeHash": "sha256:cba7354391517e2f18f599e2ab3e93434153b78a5f573ac9b45b648a26840601"
+}

@@ -40,14 +40,6 @@
     "from __future__ import annotations",
     "import threading"
   ],
-  "code": [
-    "def release(self) -> None:",
-    "    with self.condition:",
-    "        if self.owner != threading.get_ident():",
-    "            raise RuntimeError('Device lock released by a thread that does not hold it')",
-    "        self.depth -= 1",
-    "        if not self.depth:",
-    "            self.owner = None",
-    "            self.condition.notify_all()"
-  ]
+  "codeFile": "release.py",
+  "codeHash": "sha256:40acea9c083a423e78e42f18f9bf954a8d79cf6eec93ed56ba7b5f39399b6752"
 }

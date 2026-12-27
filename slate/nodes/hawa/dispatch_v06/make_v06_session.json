@@ -1,0 +1,20 @@
+{
+  "slate": 3,
+  "name": "make_v06_session",
+  "language": "python",
+  "intent": "Create a live Hawa Session supporting standard, mrt-v1, and vandriest-v1 collisions.",
+  "contract": "Accept (spec: Dict[str, Any], device: str = 'cpu') -> Session. Delegate standard collisions directly to Session; for mrt-v1 and vandriest-v1, construct via regularized proxy and swap session.solver.collision, updating canonical spec and case_key. Reject vandriest-v1 with moving_bodies.",
+  "context": [
+    "hawa/dispatch_v06/_prelude",
+    "hawa/dispatch_v06/_wall_mask"
+  ],
+  "describedBy": "human",
+  "locked": false,
+  "order": 2,
+  "uses": [
+    "hawa/dispatch_v06/_prelude",
+    "hawa/dispatch_v06/_wall_mask"
+  ],
+  "codeFile": "make_v06_session.py",
+  "codeHash": "sha256:838e03cc3008183d05058ca9c1e8963035542bc7f2ecbc33a79c3bb6c42f83e5"
+}

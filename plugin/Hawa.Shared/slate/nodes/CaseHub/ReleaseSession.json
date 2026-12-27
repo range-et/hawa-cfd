@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "ReleaseSession",
+  "language": "csharp",
+  "intent": "Close cooperatively; acknowledgement does not imply worker exit.",
+  "locked": false,
+  "order": 28,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/Release",
+    "CaseHub/UI"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "ReleaseSession.cs",
+  "codeHash": "sha256:d5938334308727cd7c5db928e90ac44d431db69957e37844990eee212ca84bcb"
+}

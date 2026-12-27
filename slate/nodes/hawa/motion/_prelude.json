@@ -5,18 +5,13 @@
   "kind": "prelude",
   "intent": "Pydantic strict scalar and 3-vector type aliases for motion schemas.",
   "contract": "Defines Vector, NonNegative, and Positive Annotated types.",
-  "context": [],
   "locked": true,
+  "order": 0,
   "imports": [
     "from __future__ import annotations",
     "from typing import Annotated, List",
     "from pydantic import Field, StrictFloat"
   ],
-  "uses": [],
-  "code": [
-    "Vector = Annotated[List[StrictFloat], Field(min_length=3, max_length=3)]",
-    "NonNegative = Annotated[StrictFloat, Field(ge=0)]",
-    "Positive = Annotated[StrictFloat, Field(gt=0)]"
-  ],
-  "order": 0
+  "codeFile": "_prelude.py",
+  "codeHash": "sha256:3be9ed88598cedcdfa6b81fd4c545e4bd0d89520d74696b725da957c4ea4ab63"
 }

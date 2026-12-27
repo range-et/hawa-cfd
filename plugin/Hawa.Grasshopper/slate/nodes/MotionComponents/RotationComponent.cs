@@ -1,0 +1,1 @@
+public sealed class RotationComponent:MotionComponent{public RotationComponent():base("Hawa Rotation","Rotate","rotation"){}public override Guid ComponentGuid=>new("a7bb3b0a-ae4f-42ae-9301-a3c55f077140");}

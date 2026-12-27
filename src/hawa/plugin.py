@@ -19,21 +19,7 @@ import lettuce as lt
 from hawa.backends import select_backend
 from hawa.cases import make_case
 import sys
-from hawa.cases import example_size, make_case
-from hawa.admission import check_example_budget, estimate_case_budget
-from hawa.boundary_data import grid_key, FieldInlet
-from hawa.motion import validate_bodies
-from hawa.atmosphere import scaling_report
-from hawa.neutral_external import compile_links
-from hawa.boundaries import compile_plan, NEEBoundary
 from hawa.backends import select_backend
-from hawa.collision import SmagorinskyV1
-from hawa.step import coordinator
-from hawa.walls import install_interpolated_walls
-from hawa.moving_boundaries import MovingBoundaries
-from hawa.fields import display_solid, lattice_weights
-from hawa.quality import validate_provenance, assess
-from hawa.exports import export_csv
 
 
 # slate: nodes/hawa/plugin/_prelude

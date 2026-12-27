@@ -2,7 +2,7 @@ using System.Drawing;
 using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Parameters;
-var root="/Users/r2d2/Desktop/hawa-cfd/examples/grasshopper";var io=new GH_DocumentIO();io.Open(root+"/17-oscillating-cylinder.gh");var d=io.Document;var assembly=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Grasshopper");
+var root="/Users/user/Desktop/hawa-cfd/examples/grasshopper";var io=new GH_DocumentIO();io.Open(root+"/17-oscillating-cylinder.gh");var d=io.Document;var assembly=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Grasshopper");
 GH_Component Add(string name,float x,float y){var c=(GH_Component)Activator.CreateInstance(assembly.GetType("Hawa.Grasshopper."+name+"Component"));c.CreateAttributes();c.Attributes.Pivot=new PointF(x,y);d.AddObject(c,false);return c;}
 var solve=d.Objects.OfType<GH_Component>().First(c=>c.Name=="Hawa Solve");var snapshot=d.Objects.OfType<GH_Component>().First(c=>c.Name=="Hawa Field Snapshot");var spec=d.Objects.OfType<GH_Component>().First(c=>c.Name=="Hawa Motion Case");var motion=d.Objects.OfType<GH_Component>().First(c=>c.Name=="Hawa Oscillation");var amplitude=d.Objects.OfType<GH_NumberSlider>().First(s=>s.NickName=="Travel amplitude (m)");amplitude.SetSliderValue(.1m);
 var freq=(Param_Number)motion.Params.Input[3];freq.PersistentData.Clear();freq.SetPersistentData(1d);

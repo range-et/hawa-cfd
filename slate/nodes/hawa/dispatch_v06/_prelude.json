@@ -1,0 +1,19 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "python",
+  "kind": "prelude",
+  "intent": "v0.6 dispatch constants and cross-module imports.",
+  "contract": "Expose EXTENDED_COLLISIONS, _NON_WALL_BOUNDARIES, json, Any, Dict, np, conditions, MRTCollisionV1, REGISTRY_LOCK, SESSIONS, Session, canonical, case_key, dispatch, sample_arrays, VanDriestSmagorinskyV1.",
+  "locked": true,
+  "order": 0,
+  "imports": [
+    "from __future__ import annotations",
+    "import json",
+    "from typing import Any, Dict",
+    "import numpy as np",
+    "from hawa.plugin import REGISTRY_LOCK, SESSIONS, case_key, sample_arrays"
+  ],
+  "codeFile": "_prelude.py",
+  "codeHash": "sha256:d5ef5f4ea7318e4f245a6c2fa07e69da0d7955077a977350ac825e6d8e37cb21"
+}

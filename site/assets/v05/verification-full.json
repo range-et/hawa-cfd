@@ -88,7 +88,7 @@
         {
           "source": "00_simplest_TGV.py",
           "source_sha256": "4180abfacf8a36e12406e7867225a4bace2daa81872e75367918f591c3ce3596",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -117,7 +117,7 @@
         {
           "source": "01a_first_example_TGV.ipynb",
           "source_sha256": "99d7f67f51c23da5316f9d51086214227dc13a4f2b42e7d95e6acac854aa6da7",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -146,7 +146,7 @@
         {
           "source": "01b_first_example_obstacle.py",
           "source_sha256": "2468d6baf15cb48afb311ac66db5d7cc374092e0761c07f3122b796d3ba5e229",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -175,7 +175,7 @@
         {
           "source": "02_converging_obstacle_flow.py",
           "source_sha256": "99c677d5dd740d80c7d7f4eb8c6f0112dcbfe06fb935ed61cad3a0e5680b6aaa",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -204,7 +204,7 @@
         {
           "source": "advanced_flows/FailingTGVandObstacle.py",
           "source_sha256": "79ef642d86d77dcf1c11cdd1cf98cb55dbeb4b8aeb3e8e6fc8614cebec957e57",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -249,7 +249,7 @@
         {
           "source": "advanced_flows/LidDrivenCavity.ipynb",
           "source_sha256": "92b48c267a657e9d29e85d9486048a66e5c8fba90fd05b89e3574521a438207a",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -260,12 +260,12 @@
           "simulations": [],
           "status": "failed",
           "error": "TypeError: EquilibriumBoundaryPU.__init__() missing 1 required positional argument: 'velocity'",
-          "traceback": "Traceback (most recent call last):\n  File \"/Users/r2d2/Desktop/hawa-cfd/scripts/example_worker.py\", line 136, in main\n    exec(compile(source, str(path), \"exec\"), namespace)\n  File \"/Users/r2d2/Desktop/hawa-cfd/.reference/lettuce-upstream/examples/advanced_flows/LidDrivenCavity.ipynb\", line 14, in <module>\n    \"metadata\": {\n              ^^^^\n  File \"/Users/r2d2/Desktop/hawa-cfd/scripts/example_worker.py\", line 97, in simulation_init\n    original_init(self, *a, **kw)\n  File \"/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/_simulation.py\", line 70, in __init__\n    self.transformer = (flow.pre_boundaries or []) + [collision] + (flow.post_boundaries or [])\n                                                                    ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/ext/_flows/liddrivencavity.py\", line 65, in post_boundaries\n    EquilibriumBoundaryPU(\nTypeError: EquilibriumBoundaryPU.__init__() missing 1 required positional argument: 'velocity'\n"
+          "traceback": "Traceback (most recent call last):\n  File \"/Users/user/Desktop/hawa-cfd/scripts/example_worker.py\", line 136, in main\n    exec(compile(source, str(path), \"exec\"), namespace)\n  File \"/Users/user/Desktop/hawa-cfd/.reference/lettuce-upstream/examples/advanced_flows/LidDrivenCavity.ipynb\", line 14, in <module>\n    \"metadata\": {\n              ^^^^\n  File \"/Users/user/Desktop/hawa-cfd/scripts/example_worker.py\", line 97, in simulation_init\n    original_init(self, *a, **kw)\n  File \"/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/_simulation.py\", line 70, in __init__\n    self.transformer = (flow.pre_boundaries or []) + [collision] + (flow.post_boundaries or [])\n                                                                    ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/ext/_flows/liddrivencavity.py\", line 65, in post_boundaries\n    EquilibriumBoundaryPU(\nTypeError: EquilibriumBoundaryPU.__init__() missing 1 required positional argument: 'velocity'\n"
         },
         {
           "source": "advanced_flows/MixingLayer.ipynb",
           "source_sha256": "064af78ab2a1ff66dd8f1eb58809b75776b460ce85a5eb901efdf6c97ec21743",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -276,12 +276,12 @@
           "simulations": [],
           "status": "failed",
           "error": "TypeError: EquilibriumBoundaryPU.__init__() missing 1 required positional argument: 'velocity'",
-          "traceback": "Traceback (most recent call last):\n  File \"/Users/r2d2/Desktop/hawa-cfd/scripts/example_worker.py\", line 136, in main\n    exec(compile(source, str(path), \"exec\"), namespace)\n  File \"/Users/r2d2/Desktop/hawa-cfd/.reference/lettuce-upstream/examples/advanced_flows/MixingLayer.ipynb\", line 89, in <module>\n    \"        ) * amplitude)\\n\",\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/Users/r2d2/Desktop/hawa-cfd/scripts/example_worker.py\", line 97, in simulation_init\n    original_init(self, *a, **kw)\n  File \"/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/_simulation.py\", line 70, in __init__\n    self.transformer = (flow.pre_boundaries or []) + [collision] + (flow.post_boundaries or [])\n                                                                    ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/_flow.py\", line 114, in post_boundaries\n    return self.boundaries\n           ^^^^^^^^^^^^^^^\n  File \"/Users/r2d2/Desktop/hawa-cfd/.reference/lettuce-upstream/examples/advanced_flows/MixingLayer.ipynb\", line 81, in boundaries\n    \"        nx, ny, *nz = self.resolution\\n\",\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: EquilibriumBoundaryPU.__init__() missing 1 required positional argument: 'velocity'\n"
+          "traceback": "Traceback (most recent call last):\n  File \"/Users/user/Desktop/hawa-cfd/scripts/example_worker.py\", line 136, in main\n    exec(compile(source, str(path), \"exec\"), namespace)\n  File \"/Users/user/Desktop/hawa-cfd/.reference/lettuce-upstream/examples/advanced_flows/MixingLayer.ipynb\", line 89, in <module>\n    \"        ) * amplitude)\\n\",\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/Desktop/hawa-cfd/scripts/example_worker.py\", line 97, in simulation_init\n    original_init(self, *a, **kw)\n  File \"/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/_simulation.py\", line 70, in __init__\n    self.transformer = (flow.pre_boundaries or []) + [collision] + (flow.post_boundaries or [])\n                                                                    ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/_flow.py\", line 114, in post_boundaries\n    return self.boundaries\n           ^^^^^^^^^^^^^^^\n  File \"/Users/user/Desktop/hawa-cfd/.reference/lettuce-upstream/examples/advanced_flows/MixingLayer.ipynb\", line 81, in boundaries\n    \"        nx, ny, *nz = self.resolution\\n\",\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: EquilibriumBoundaryPU.__init__() missing 1 required positional argument: 'velocity'\n"
         },
         {
           "source": "advanced_flows/PartiallySaturatedObstacle.py",
           "source_sha256": "6ebe53b5dcc79e6ce8de185b0dbab2804bc445d2076f3d924457fb860dded1d9",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -292,12 +292,12 @@
           "simulations": [],
           "status": "failed",
           "error": "TypeError: EquilibriumBoundaryPU.__init__() missing 1 required positional argument: 'velocity'",
-          "traceback": "Traceback (most recent call last):\n  File \"/Users/r2d2/Desktop/hawa-cfd/scripts/example_worker.py\", line 136, in main\n    exec(compile(source, str(path), \"exec\"), namespace)\n  File \"/Users/r2d2/Desktop/hawa-cfd/.reference/lettuce-upstream/examples/advanced_flows/PartiallySaturatedObstacle.py\", line 118, in <module>\n    simulation = lt.Simulation(flow=flow, collision=collision, reporter=[])\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/r2d2/Desktop/hawa-cfd/scripts/example_worker.py\", line 97, in simulation_init\n    original_init(self, *a, **kw)\n  File \"/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/_simulation.py\", line 70, in __init__\n    self.transformer = (flow.pre_boundaries or []) + [collision] + (flow.post_boundaries or [])\n                                                                    ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/r2d2/Desktop/hawa-cfd/.reference/lettuce-upstream/examples/advanced_flows/PartiallySaturatedObstacle.py\", line 32, in post_boundaries\n    lt.EquilibriumBoundaryPU(\nTypeError: EquilibriumBoundaryPU.__init__() missing 1 required positional argument: 'velocity'\n"
+          "traceback": "Traceback (most recent call last):\n  File \"/Users/user/Desktop/hawa-cfd/scripts/example_worker.py\", line 136, in main\n    exec(compile(source, str(path), \"exec\"), namespace)\n  File \"/Users/user/Desktop/hawa-cfd/.reference/lettuce-upstream/examples/advanced_flows/PartiallySaturatedObstacle.py\", line 118, in <module>\n    simulation = lt.Simulation(flow=flow, collision=collision, reporter=[])\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/Desktop/hawa-cfd/scripts/example_worker.py\", line 97, in simulation_init\n    original_init(self, *a, **kw)\n  File \"/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/_simulation.py\", line 70, in __init__\n    self.transformer = (flow.pre_boundaries or []) + [collision] + (flow.post_boundaries or [])\n                                                                    ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/Desktop/hawa-cfd/.reference/lettuce-upstream/examples/advanced_flows/PartiallySaturatedObstacle.py\", line 32, in post_boundaries\n    lt.EquilibriumBoundaryPU(\nTypeError: EquilibriumBoundaryPU.__init__() missing 1 required positional argument: 'velocity'\n"
         },
         {
           "source": "03_outputs_TGV.py",
           "source_sha256": "e30339d9f2b040f331ee21d8e1068a5bd209aa96fdb879b59c75ea9600c27183",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -327,7 +327,7 @@
         {
           "source": "advanced_flows/PorousMedium.ipynb",
           "source_sha256": "584f38ff06e2d933dcf6c9a6271150ba6dfbeb4545443a4babae608060dd133b",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -356,7 +356,7 @@
         {
           "source": "advanced_projects/efficient_bounce_back_obstacle/01_script_cylinder_simulation.py",
           "source_sha256": "ae69d5432639146ad42b862d18acc8f5f1d647ccdff31832dcef9ca2eb93f6a8",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -385,7 +385,7 @@
         {
           "source": "simple_flows/Couette.ipynb",
           "source_sha256": "a8be88b75f4cc4a31638387c7e87edfadccaeff7d1cb60ac139937b61547b745",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -410,12 +410,12 @@
           ],
           "status": "failed",
           "error": "Nonfinite populations",
-          "traceback": "Traceback (most recent call last):\n  File \"/Users/r2d2/Desktop/hawa-cfd/scripts/example_worker.py\", line 136, in main\n    exec(compile(source, str(path), \"exec\"), namespace)\n  File \"/Users/r2d2/Desktop/hawa-cfd/.reference/lettuce-upstream/examples/simple_flows/Couette.ipynb\", line 28, in <module>\n    {\n      \n  File \"/Users/r2d2/Desktop/hawa-cfd/scripts/example_worker.py\", line 89, in bounded\n    result = _method(self, count)\n             ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/_simulation.py\", line 315, in __call__\n    self._report()\n  File \"/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/_simulation.py\", line 309, in _report\n    reporter(self)\n  File \"/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/ext/_reporter/observable_reporter.py\", line 195, in __call__\n    simulation.units.convert_time_to_pu(simulation.flow.i)]\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/_unit.py\", line 86, in convert_time_to_pu\n    y = self.characteristic_length_pu / self.characteristic_velocity_pu\n        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nZeroDivisionError: division by zero\n"
+          "traceback": "Traceback (most recent call last):\n  File \"/Users/user/Desktop/hawa-cfd/scripts/example_worker.py\", line 136, in main\n    exec(compile(source, str(path), \"exec\"), namespace)\n  File \"/Users/user/Desktop/hawa-cfd/.reference/lettuce-upstream/examples/simple_flows/Couette.ipynb\", line 28, in <module>\n    {\n      \n  File \"/Users/user/Desktop/hawa-cfd/scripts/example_worker.py\", line 89, in bounded\n    result = _method(self, count)\n             ^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/_simulation.py\", line 315, in __call__\n    self._report()\n  File \"/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/_simulation.py\", line 309, in _report\n    reporter(self)\n  File \"/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/ext/_reporter/observable_reporter.py\", line 195, in __call__\n    simulation.units.convert_time_to_pu(simulation.flow.i)]\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/_unit.py\", line 86, in convert_time_to_pu\n    y = self.characteristic_length_pu / self.characteristic_velocity_pu\n        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\nZeroDivisionError: division by zero\n"
         },
         {
           "source": "advanced_projects/efficient_bounce_back_obstacle/00_run_parametrized_project.ipynb",
           "source_sha256": "bc35fad224083e727dbc07a4205d2d5e53ccaead0f8957bcfdd90cf0ee574bae",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -461,7 +461,7 @@
         {
           "source": "simple_flows/Obstacle.ipynb",
           "source_sha256": "a00e13cba1946f5a9d76e7792ef4ec225291c132748b06f79db0867ad7063fe3",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -490,7 +490,7 @@
         {
           "source": "simple_flows/Poiseuille.ipynb",
           "source_sha256": "4d4091060c86d36dd48dfae647ea484d33738d11412525e4f5c3065c77a3b3a6",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -501,12 +501,12 @@
           "simulations": [],
           "status": "failed",
           "error": "TypeError: ShanChen.__init__() got an unexpected keyword argument 'context'",
-          "traceback": "Traceback (most recent call last):\n  File \"/Users/r2d2/Desktop/hawa-cfd/scripts/example_worker.py\", line 136, in main\n    exec(compile(source, str(path), \"exec\"), namespace)\n  File \"/Users/r2d2/Desktop/hawa-cfd/.reference/lettuce-upstream/examples/simple_flows/Poiseuille.ipynb\", line 14, in <module>\n    \"metadata\": {\n         ^^^^^^^^\nTypeError: ShanChen.__init__() got an unexpected keyword argument 'context'\n"
+          "traceback": "Traceback (most recent call last):\n  File \"/Users/user/Desktop/hawa-cfd/scripts/example_worker.py\", line 136, in main\n    exec(compile(source, str(path), \"exec\"), namespace)\n  File \"/Users/user/Desktop/hawa-cfd/.reference/lettuce-upstream/examples/simple_flows/Poiseuille.ipynb\", line 14, in <module>\n    \"metadata\": {\n         ^^^^^^^^\nTypeError: ShanChen.__init__() got an unexpected keyword argument 'context'\n"
         },
         {
           "source": "simple_flows/DecayingTurbulence.ipynb",
           "source_sha256": "8c151e3a4271e69336a8b34578d4fcfe71c83bb664c5fac59d417b7cdd6e9f00",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/.venv-reference/lib/python3.12/site-packages/lettuce/__init__.py",
           "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
           "torch": "2.8.0",
           "numpy": "2.1.3",
@@ -542,7 +542,7 @@
         {
           "source": "00_simplest_TGV.py",
           "source_sha256": "4180abfacf8a36e12406e7867225a4bace2daa81872e75367918f591c3ce3596",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -571,7 +571,7 @@
         {
           "source": "01a_first_example_TGV.ipynb",
           "source_sha256": "99d7f67f51c23da5316f9d51086214227dc13a4f2b42e7d95e6acac854aa6da7",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -600,7 +600,7 @@
         {
           "source": "01b_first_example_obstacle.py",
           "source_sha256": "2468d6baf15cb48afb311ac66db5d7cc374092e0761c07f3122b796d3ba5e229",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -629,7 +629,7 @@
         {
           "source": "02_converging_obstacle_flow.py",
           "source_sha256": "99c677d5dd740d80c7d7f4eb8c6f0112dcbfe06fb935ed61cad3a0e5680b6aaa",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -658,7 +658,7 @@
         {
           "source": "advanced_flows/FailingTGVandObstacle.py",
           "source_sha256": "79ef642d86d77dcf1c11cdd1cf98cb55dbeb4b8aeb3e8e6fc8614cebec957e57",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -703,7 +703,7 @@
         {
           "source": "advanced_flows/LidDrivenCavity.ipynb",
           "source_sha256": "92b48c267a657e9d29e85d9486048a66e5c8fba90fd05b89e3574521a438207a",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -732,7 +732,7 @@
         {
           "source": "advanced_flows/MixingLayer.ipynb",
           "source_sha256": "064af78ab2a1ff66dd8f1eb58809b75776b460ce85a5eb901efdf6c97ec21743",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -761,7 +761,7 @@
         {
           "source": "advanced_flows/PartiallySaturatedObstacle.py",
           "source_sha256": "6ebe53b5dcc79e6ce8de185b0dbab2804bc445d2076f3d924457fb860dded1d9",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -790,7 +790,7 @@
         {
           "source": "03_outputs_TGV.py",
           "source_sha256": "e30339d9f2b040f331ee21d8e1068a5bd209aa96fdb879b59c75ea9600c27183",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -820,7 +820,7 @@
         {
           "source": "advanced_flows/PorousMedium.ipynb",
           "source_sha256": "584f38ff06e2d933dcf6c9a6271150ba6dfbeb4545443a4babae608060dd133b",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -849,7 +849,7 @@
         {
           "source": "advanced_projects/efficient_bounce_back_obstacle/01_script_cylinder_simulation.py",
           "source_sha256": "0e3074f9028b6ac8c9302e605923d654dc75e32f1ad894acc1f944925bab0bb0",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -878,7 +878,7 @@
         {
           "source": "simple_flows/Couette.ipynb",
           "source_sha256": "a8be88b75f4cc4a31638387c7e87edfadccaeff7d1cb60ac139937b61547b745",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -907,7 +907,7 @@
         {
           "source": "advanced_projects/efficient_bounce_back_obstacle/00_run_parametrized_project.ipynb",
           "source_sha256": "bc35fad224083e727dbc07a4205d2d5e53ccaead0f8957bcfdd90cf0ee574bae",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -953,7 +953,7 @@
         {
           "source": "simple_flows/Obstacle.ipynb",
           "source_sha256": "a00e13cba1946f5a9d76e7792ef4ec225291c132748b06f79db0867ad7063fe3",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -982,7 +982,7 @@
         {
           "source": "simple_flows/Poiseuille.ipynb",
           "source_sha256": "011d49123c0b4fabaaccb08886cbe0af48cae22834584f91b0c85b389dd06220",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1011,7 +1011,7 @@
         {
           "source": "simple_flows/DecayingTurbulence.ipynb",
           "source_sha256": "8c151e3a4271e69336a8b34578d4fcfe71c83bb664c5fac59d417b7cdd6e9f00",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1047,7 +1047,7 @@
         {
           "source": "00_simplest_TGV.py",
           "source_sha256": "4180abfacf8a36e12406e7867225a4bace2daa81872e75367918f591c3ce3596",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1076,7 +1076,7 @@
         {
           "source": "01a_first_example_TGV.ipynb",
           "source_sha256": "99d7f67f51c23da5316f9d51086214227dc13a4f2b42e7d95e6acac854aa6da7",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1105,7 +1105,7 @@
         {
           "source": "02_converging_obstacle_flow.py",
           "source_sha256": "99c677d5dd740d80c7d7f4eb8c6f0112dcbfe06fb935ed61cad3a0e5680b6aaa",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1134,7 +1134,7 @@
         {
           "source": "01b_first_example_obstacle.py",
           "source_sha256": "2468d6baf15cb48afb311ac66db5d7cc374092e0761c07f3122b796d3ba5e229",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1163,7 +1163,7 @@
         {
           "source": "advanced_flows/FailingTGVandObstacle.py",
           "source_sha256": "79ef642d86d77dcf1c11cdd1cf98cb55dbeb4b8aeb3e8e6fc8614cebec957e57",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1208,7 +1208,7 @@
         {
           "source": "advanced_flows/LidDrivenCavity.ipynb",
           "source_sha256": "92b48c267a657e9d29e85d9486048a66e5c8fba90fd05b89e3574521a438207a",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1237,7 +1237,7 @@
         {
           "source": "03_outputs_TGV.py",
           "source_sha256": "e30339d9f2b040f331ee21d8e1068a5bd209aa96fdb879b59c75ea9600c27183",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1267,7 +1267,7 @@
         {
           "source": "advanced_flows/MixingLayer.ipynb",
           "source_sha256": "064af78ab2a1ff66dd8f1eb58809b75776b460ce85a5eb901efdf6c97ec21743",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1296,7 +1296,7 @@
         {
           "source": "advanced_flows/PartiallySaturatedObstacle.py",
           "source_sha256": "6ebe53b5dcc79e6ce8de185b0dbab2804bc445d2076f3d924457fb860dded1d9",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1325,7 +1325,7 @@
         {
           "source": "advanced_flows/PorousMedium.ipynb",
           "source_sha256": "584f38ff06e2d933dcf6c9a6271150ba6dfbeb4545443a4babae608060dd133b",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1354,7 +1354,7 @@
         {
           "source": "advanced_projects/efficient_bounce_back_obstacle/01_script_cylinder_simulation.py",
           "source_sha256": "0e3074f9028b6ac8c9302e605923d654dc75e32f1ad894acc1f944925bab0bb0",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1383,7 +1383,7 @@
         {
           "source": "simple_flows/Couette.ipynb",
           "source_sha256": "a8be88b75f4cc4a31638387c7e87edfadccaeff7d1cb60ac139937b61547b745",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1412,7 +1412,7 @@
         {
           "source": "advanced_projects/efficient_bounce_back_obstacle/00_run_parametrized_project.ipynb",
           "source_sha256": "bc35fad224083e727dbc07a4205d2d5e53ccaead0f8957bcfdd90cf0ee574bae",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1458,7 +1458,7 @@
         {
           "source": "simple_flows/Obstacle.ipynb",
           "source_sha256": "a00e13cba1946f5a9d76e7792ef4ec225291c132748b06f79db0867ad7063fe3",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1487,7 +1487,7 @@
         {
           "source": "simple_flows/Poiseuille.ipynb",
           "source_sha256": "011d49123c0b4fabaaccb08886cbe0af48cae22834584f91b0c85b389dd06220",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",
@@ -1516,7 +1516,7 @@
         {
           "source": "simple_flows/DecayingTurbulence.ipynb",
           "source_sha256": "8c151e3a4271e69336a8b34578d4fcfe71c83bb664c5fac59d417b7cdd6e9f00",
-          "engine_file": "/Users/r2d2/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
+          "engine_file": "/Users/user/Desktop/hawa-cfd/vendor/lettuce/lettuce/__init__.py",
           "python": "3.9.25 (main, Oct 31 2025, 23:01:59) \n[Clang 21.1.4 ]",
           "torch": "2.8.0",
           "numpy": "2.0.2",

@@ -56,16 +56,6 @@
     "hawa/boundary_series/_prelude",
     "hawa/boundary_series/solid_mask"
   ],
-  "code": [
-    "def layout(spec: Dict[str, Any], faces: List[str]) -> Tuple[np.ndarray, np.ndarray]:",
-    "    n = np.asarray(spec['shape'])",
-    "    mask = np.zeros(tuple(n), bool)",
-    "    for face in faces:",
-    "        i = FACES.index(face)",
-    "        index = [slice(None)] * 3",
-    "        index[i // 2] = -1 if i % 2 else 0",
-    "        mask[tuple(index)] = True",
-    "    indices = np.column_stack(np.nonzero(mask))",
-    "    return indices, solid_mask(spec)[tuple(indices.T)]"
-  ]
+  "codeFile": "layout.py",
+  "codeHash": "sha256:97ba51e4f9e5d60238605064a2da7338d403f5a4275727e900d49d6312284468"
 }

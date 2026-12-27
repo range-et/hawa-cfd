@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddMeshParameter("Wing","W","Closed wing mesh",GH_ParamAccess.item);p.AddCurveParameter("Sections","S","Spanwise airfoil sections",GH_ParamAccess.list);}

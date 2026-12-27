@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "Closed",
+  "language": "csharp",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "using System.Runtime.InteropServices;",
+    "using Eto.Forms;",
+    "using Rhino;",
+    "using Rhino.Commands;",
+    "using Rhino.FileIO;",
+    "using Rhino.PlugIns;",
+    "using Hawa.Shared;"
+  ],
+  "modulePath": "HawaPlugin.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPlugin",
+  "classModifiers": "public sealed",
+  "classDeclaration": "[Guid(\"8a52c518-ad40-459c-8fb4-a745c5db0500\")]\npublic sealed class HawaPlugin : PlugIn",
+  "codeFile": "Closed.cs",
+  "codeHash": "sha256:4d88e0fd7dc03adcd4684369be9b686a278e26142cdb72522fe1a4dbe155eb21"
+}

@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "LinkFraction",
+  "language": "csharp",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "FieldTools/Mesh"
+  ],
+  "modulePath": "GeometryComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "GeometryComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class GeometryComponent : HawaComponent",
+  "codeFile": "LinkFraction.cs",
+  "codeHash": "sha256:2fe472c446fbe84117b6e24bafe99979a6a638729f7c4c3c74b41413eccfb66e"
+}

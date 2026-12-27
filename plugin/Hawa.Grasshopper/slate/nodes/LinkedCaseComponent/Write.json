@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "Write",
+  "language": "csharp",
+  "locked": false,
+  "order": 10,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Special;",
+    "using GH_IO.Serialization;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "Runtime/ToString"
+  ],
+  "modulePath": "LinkedCaseComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "LinkedCaseComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class LinkedCaseComponent : HawaComponent",
+  "codeFile": "Write.cs",
+  "codeHash": "sha256:6bbda6cd4ecb58263d3aca15d02e8cf9b69144589a6c02f30d48de573c39b984"
+}

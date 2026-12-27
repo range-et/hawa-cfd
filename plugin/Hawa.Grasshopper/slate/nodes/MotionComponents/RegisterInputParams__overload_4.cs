@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p){p.AddMeshParameter("Reference mesh","M","Original body mesh",GH_ParamAccess.item);p.AddGenericParameter("Motion state","S","Body Loads motion state",GH_ParamAccess.item);p.AddTextParameter("Body ID","ID","Body to display",GH_ParamAccess.item,"body");}

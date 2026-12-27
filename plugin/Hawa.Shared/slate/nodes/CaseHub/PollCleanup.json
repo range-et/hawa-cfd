@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "PollCleanup",
+  "language": "csharp",
+  "locked": false,
+  "order": 33,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/RetryCleanup",
+    "CaseHub/_prelude"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "PollCleanup.cs",
+  "codeHash": "sha256:eccf26b6a182286e915a07048e946de474b9d3f166c4b38dcfe439e78427fb81"
+}

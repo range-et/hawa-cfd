@@ -60,14 +60,6 @@
     "from __future__ import annotations",
     "import math"
   ],
-  "code": [
-    "def __init__(self, tau: float, smagorinsky_constant: float = 0.17) -> None:",
-    "    if not math.isfinite(tau) or tau <= 0.5:",
-    "        raise ValueError('Smagorinsky requires tau > 0.5')",
-    "    if not math.isfinite(smagorinsky_constant) or smagorinsky_constant < 0:",
-    "        raise ValueError('Smagorinsky constant must be finite and nonnegative')",
-    "    self.tau = tau",
-    "    self.constant = smagorinsky_constant",
-    "    self.tau_eff = tau"
-  ]
+  "codeFile": "__init__.py",
+  "codeHash": "sha256:0a71386fa7f9d20947aaaaf2aced476a2a4a777df96cc856040df459cf8fa745"
 }

@@ -1,0 +1,17 @@
+{
+  "slate": 3,
+  "name": "CaseFault",
+  "language": "csharp",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "using System.Text.Json.Nodes;"
+  ],
+  "modulePath": "CaseState.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseFault",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed record CaseFault(string Area, string Message, bool Retryable)",
+  "codeFile": "CaseFault.cs",
+  "codeHash": "sha256:74e425f6f2d87ade8da09464efb9597c9a3f8f6452e6a2c3bdd832df311a3369"
+}

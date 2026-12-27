@@ -47,11 +47,6 @@
   "uses": [
     "hawa/step/StepCoordinator"
   ],
-  "code": [
-    "def coordinator(simulation: Any) -> StepCoordinator:",
-    "    if not hasattr(simulation, 'boundary_step'):",
-    "        simulation.boundary_step = StepCoordinator(simulation)",
-    "        simulation._collide_and_stream = simulation.boundary_step",
-    "    return simulation.boundary_step"
-  ]
+  "codeFile": "coordinator.py",
+  "codeHash": "sha256:7f3f7de4220e2246cf551b76dd163172670565edaf3ddb5d5ab3dbbba655e1b0"
 }

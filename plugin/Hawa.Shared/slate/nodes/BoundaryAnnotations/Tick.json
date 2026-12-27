@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "Tick",
+  "language": "csharp",
+  "intent": "Inward normal tick: marks the face type without implying a flow direction.",
+  "locked": false,
+  "order": 11,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Runtime.CompilerServices;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/Anchor",
+    "BoundaryAnnotations/Normal"
+  ],
+  "modulePath": "BoundaryAnnotations.cs",
+  "namespace": "Hawa.Shared",
+  "className": "BoundaryAnnotations",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class BoundaryAnnotations",
+  "codeFile": "Tick.cs",
+  "codeHash": "sha256:c0ef93e17de2e4d6eec38e42117184ddf3716909fc2ed2593956e7bf2a435b22"
+}

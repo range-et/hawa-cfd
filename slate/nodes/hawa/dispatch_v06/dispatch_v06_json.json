@@ -1,0 +1,20 @@
+{
+  "slate": 3,
+  "name": "dispatch_v06_json",
+  "language": "python",
+  "intent": "JSON string wrapper around dispatch_v06.",
+  "contract": "Accept (payload: str) -> str. Parse JSON, call dispatch_v06, return JSON with ok=True/result or ok=False/error.",
+  "context": [
+    "hawa/dispatch_v06/_prelude",
+    "hawa/dispatch_v06/dispatch_v06"
+  ],
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "uses": [
+    "hawa/dispatch_v06/_prelude",
+    "hawa/dispatch_v06/dispatch_v06"
+  ],
+  "codeFile": "dispatch_v06_json.py",
+  "codeHash": "sha256:a68110bd99b76ae3fbda4f891ab164f61be73f0554b5f93ca53f9dbba8cc041f"
+}

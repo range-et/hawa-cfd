@@ -46,9 +46,6 @@
   "uses": [
     "hawa/plugin/_prelude"
   ],
-  "code": [
-    "@property",
-    "def grid(self) -> Any:",
-    "    return torch.meshgrid(*(torch.arange(n, device=self.context.device, dtype=self.context.dtype) * self.spec['dx'] for n in self.resolution), indexing='ij')"
-  ]
+  "codeFile": "grid.py",
+  "codeHash": "sha256:1cb39581320bb37f39f68f18324a5b76a7f61fc8b34a873cdf1f8b7f79c43876"
 }

@@ -55,11 +55,6 @@
     "from typing import Any",
     "import json"
   ],
-  "code": [
-    "def _freeze_json(value: Any) -> Any:",
-    "    try:",
-    "        return json.loads(json.dumps(value, allow_nan=False))",
-    "    except (ValueError, TypeError) as e:",
-    "        raise ValueError(\"Non-JSON or non-finite value\") from e"
-  ]
+  "codeFile": "_freeze_json.py",
+  "codeHash": "sha256:b2bb39d115a1168cea1271f1336e900ebb136e463f032df92fcc5f7332374746"
 }

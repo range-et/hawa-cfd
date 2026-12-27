@@ -47,22 +47,6 @@
   "uses": [
     "hawa/sweep_executor/_prelude"
   ],
-  "code": [
-    "def __init__(self, session: Any, entry: Dict[str, Any]) -> None:",
-    "    super().__init__(",
-    "        session.flow,",
-    "        entry['spec'],",
-    "        entry['body_indices'],",
-    "        entry['request']['bodies'],",
-    "        entry['origin_world_m'],",
-    "        entry['basis'],",
-    "        capacity=entry['steps']",
-    "    )",
-    "    self.session = session",
-    "    self.entry = entry",
-    "    self.load_samples = []",
-    "    self.probe_samples = []",
-    "    self.last_field = None",
-    "    self.last_quality = None"
-  ]
+  "codeFile": "__init__.py",
+  "codeHash": "sha256:c336d8b89d3dc6337f1c5ad20454605b8fd15c632127c0af53347de801a5fe92"
 }

@@ -1,0 +1,1 @@
+private static bool Matches(CaseState c, ResultStamp stamp) => Find(c.Document) == c && c.Id == stamp.CaseId && c.Generation == stamp.Generation && c.Revision == stamp.Revision && c.Session == stamp.Session && c.Field == stamp.Field;

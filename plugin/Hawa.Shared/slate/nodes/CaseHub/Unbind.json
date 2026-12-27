@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "Unbind",
+  "language": "csharp",
+  "locked": false,
+  "order": 9,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/Change",
+    "CaseHub/Find",
+    "CaseHub/Notify"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Unbind.cs",
+  "codeHash": "sha256:086f64a109a4f1663a3b802872c9645b54b9afba2cdf830bbf969052185eab55"
+}

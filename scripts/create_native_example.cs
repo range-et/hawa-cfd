@@ -1,7 +1,7 @@
 using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
 using System.Drawing;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 var d=new GH_Document();
 var a=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Grasshopper");
 var c=(GH_Component)Activator.CreateInstance(a.GetType("Hawa.Grasshopper.LinkedCaseComponent"));c.CreateAttributes();c.Attributes.Pivot=new PointF(610,400);d.AddObject(c,false);

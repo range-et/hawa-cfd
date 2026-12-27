@@ -35,15 +35,6 @@
     "from __future__ import annotations",
     "from typing import Any, Dict"
   ],
-  "code": [
-    "def _foam_patch_type(face: str, cond: Dict[str, Any], dimensions: int) -> str:",
-    "    ctype = cond['type']",
-    "    if dimensions == 2 and face in ('z-', 'z+'):",
-    "        return 'empty'",
-    "    if ctype == 'wall':",
-    "        return 'wall'",
-    "    if ctype == 'periodic':",
-    "        return 'cyclic'",
-    "    return 'patch'"
-  ]
+  "codeFile": "_foam_patch_type.py",
+  "codeHash": "sha256:ebb52eea955f9a11a15f4e8f887f8a72beeb100692de28766f268f0f8f34526e"
 }

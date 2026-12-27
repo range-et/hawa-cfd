@@ -5,19 +5,12 @@
   "kind": "class",
   "intent": "Single owner of LBM collide/stream stepping and ordered boundary callbacks.",
   "contract": "Class managing ordered after_collision and after_stream callbacks around simulation._collide() and simulation._stream().",
-  "context": [],
   "locked": true,
+  "order": 1,
   "imports": [
     "from __future__ import annotations",
     "from typing import Any, Callable, List, Optional, Set"
   ],
-  "uses": [],
-  "code": [
-    "class StepCoordinator:",
-    "    simulation: Any",
-    "    after_collision: List[Any]",
-    "    after_stream: List[Any]",
-    "    names: Set[str]"
-  ],
-  "order": 1
+  "codeFile": "StepCoordinator.py",
+  "codeHash": "sha256:46d52ae224a537cf66ad306648335649296ce5e31368d136513b016188d9d6d2"
 }

@@ -13,7 +13,7 @@ def test_monad_theme_cs_matches_upstream_design_tokens() -> None:
         # Submodule not initialized in shallow checkouts; skip only if absent
         return
     tokens = json.loads(tokens_path.read_text(encoding="utf-8"))
-    cs_text = (ROOT / "plugin" / "Hawa.Shared" / "MonadTheme.cs").read_text(encoding="utf-8")
+    cs_text = (ROOT / "plugin" / "Hawa.Shared" / "src" / "MonadTheme.cs").read_text(encoding="utf-8")
 
     expected_rgbs = {
         "Light Background": tokens["Light_Mode"]["General_UI_Colors"]["Background"]["rgb"],

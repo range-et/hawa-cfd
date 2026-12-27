@@ -1,0 +1,29 @@
+{
+  "slate": 3,
+  "name": "View",
+  "language": "csharp",
+  "locked": false,
+  "order": 17,
+  "imports": [
+    "using System.Reflection;",
+    "using System.Text;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using GH_IO.Serialization;"
+  ],
+  "uses": [
+    "PollScheduler/Request",
+    "Runtime/Call",
+    "Runtime/DeepClone",
+    "Runtime/InputsMissing__overload_2",
+    "Runtime/Request"
+  ],
+  "modulePath": "Runtime.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "HawaQueryComponent",
+  "classModifiers": "public abstract",
+  "classDeclaration": "public abstract class HawaQueryComponent : HawaComponent",
+  "codeFile": "View.cs",
+  "codeHash": "sha256:9867fd40231fe74598cbd95193df12d738e4482903cd41198ff96076a2c2872f"
+}

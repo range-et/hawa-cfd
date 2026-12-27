@@ -7,7 +7,7 @@ using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Types;
 using Rhino.Geometry;
 
-var root = "/Users/r2d2/Desktop/hawa-cfd/examples/grasshopper";
+var root = "/Users/user/Desktop/hawa-cfd/examples/grasshopper";
 System.IO.Directory.CreateDirectory(root);
 var assembly = AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Grasshopper");
 GH_Document doc = null;

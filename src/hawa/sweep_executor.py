@@ -17,9 +17,8 @@ from hawa.stationary_loads import StationaryLoads, validate_case, world_basis
 from hawa.boundary_data import geometry as domain_geometry
 from hawa.sweeps import validate_candidates
 from typing import Any, Dict, List
-from hawa.boundary_data import geometry
-from hawa.measurements import Probe, sample_probes, validate_request, summarize, coefficients
 from hawa.stationary_loads import validate_case, world_basis
+from hawa.measurements import validate_request, sample_probes, summarize
 from hawa.sweeps import validate_candidates
 from hawa.quality import assess
 from hawa.plugin import Session

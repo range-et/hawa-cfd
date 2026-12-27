@@ -1,7 +1,7 @@
 // Render all supported example canvases without starting their solvers.
 using System.Drawing;
 using Grasshopper.Kernel;
-var root="/Users/r2d2/Desktop/hawa-cfd";var output=root+"/results/motion/example-layouts";System.IO.Directory.CreateDirectory(output);
+var root="/Users/user/Desktop/hawa-cfd";var output=root+"/results/motion/example-layouts";System.IO.Directory.CreateDirectory(output);
 foreach(var file in System.IO.Directory.GetFiles(root+"/examples/grasshopper","*.gh").OrderBy(x=>x)){
  if(System.IO.Path.GetFileName(file).StartsWith("09-"))continue;
  var io=new GH_DocumentIO();if(!io.Open(file))throw new Exception("Open failed");var d=io.Document;

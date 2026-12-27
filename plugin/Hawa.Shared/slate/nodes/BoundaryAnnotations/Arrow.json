@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "Arrow",
+  "language": "csharp",
+  "intent": "The arrow shows direction only; an outward vector ends at the face instead of leaving the box.",
+  "locked": false,
+  "order": 10,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Runtime.CompilerServices;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/Anchor",
+    "BoundaryAnnotations/Normal"
+  ],
+  "modulePath": "BoundaryAnnotations.cs",
+  "namespace": "Hawa.Shared",
+  "className": "BoundaryAnnotations",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class BoundaryAnnotations",
+  "codeFile": "Arrow.cs",
+  "codeHash": "sha256:2a9aa2b6997399e6f880572b41fbf5b9f9ef84f95599c930daa5822789dca7a1"
+}

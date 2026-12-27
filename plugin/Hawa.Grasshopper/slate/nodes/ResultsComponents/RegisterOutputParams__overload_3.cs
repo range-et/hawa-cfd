@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p) { p.AddLineParameter("Lines", "L", "Velocity segments, index-aligned with Points; null where the sample is not simulated", GH_ParamAccess.list); }

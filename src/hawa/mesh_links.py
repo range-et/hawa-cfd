@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from collections import defaultdict
-from typing import Any, Dict, List, Tuple
 import numpy as np
+from collections import defaultdict
+from typing import Dict, List, Tuple, Any
 from hawa.mesh_voxel import _domain, _validate_mesh, voxelize_mesh
 
 
@@ -24,16 +24,13 @@ _D3Q19_DIRECTIONS = np.array([
 ], dtype=int)
 
 
-# slate: nodes/hawa/mesh_links/_link_fractions
-# intent: Compute nearest ray-triangle Bouzidi link fractions q in [0, 1] using spatial cell binning and vectorized Moller-Trumbore.
-# contract: Bin link segment AABBs into a uniform grid of cell size max(||segment||) so each triangle queries only overlapping cells; returns 1D float array of length len(starts).
-def _link_fractions(
-    vertices: np.ndarray,
-    faces: np.ndarray,
+# slate: nodes/hawa/mesh_links/_bin_segments
+# intent: Bin link segment AABBs into a uniform spatial hash grid for fast triangle intersection queries.
+# contract: Accept (starts: np.ndarray, segments: np.ndarray) and return (bins, grid_origin, inv_cell, pad, max_cell, seg_len) where cell_size is max(||segment||).
+def _bin_segments(
     starts: np.ndarray,
     segments: np.ndarray,
-    checkpoint: Any = None,
-) -> np.ndarray:
+) -> Tuple[Dict[Tuple[int, int, int], List[int]], np.ndarray, float, float, np.ndarray, np.ndarray]:
     ends = starts + segments
     seg_min = np.minimum(starts, ends)
     seg_max = np.maximum(starts, ends)
@@ -53,6 +50,20 @@ def _link_fractions(
             for iy in range(ly, hy + 1):
                 for iz in range(lz, hz + 1):
                     bins[(ix, iy, iz)].append(i)
+    return bins, grid_origin, inv_cell, pad, max_cell, seg_len
+
+
+# slate: nodes/hawa/mesh_links/_link_fractions
+# intent: Compute nearest ray-triangle Bouzidi link fractions q in [0, 1] using spatial cell binning and vectorized Moller-Trumbore.
+# contract: Bin link segment AABBs into a uniform grid of cell size max(||segment||) so each triangle queries only overlapping cells; returns 1D float array of length len(starts).
+def _link_fractions(
+    vertices: np.ndarray,
+    faces: np.ndarray,
+    starts: np.ndarray,
+    segments: np.ndarray,
+    checkpoint: Any = None,
+) -> np.ndarray:
+    bins, grid_origin, inv_cell, pad, max_cell, seg_len = _bin_segments(starts, segments)
     nearest = np.full(len(starts), np.inf, dtype=float)
     for face in faces:
         if checkpoint is not None:
@@ -92,13 +103,7 @@ def _link_fractions(
         q_vec = np.cross(s, e1)
         v = inv * np.einsum('ij,ij->i', seg[valid], q_vec)
         t = inv * np.einsum('ij,j->i', q_vec, e2)
-        hit = (
-            (u >= -1e-8)
-            & (v >= -1e-8)
-            & (u + v <= 1.0 + 1e-8)
-            & (t >= -1e-8)
-            & (t <= 1.0 + 1e-8)
-        )
+        hit = (u >= -1e-8) & (v >= -1e-8) & (u + v <= 1.0 + 1e-8) & (t >= -1e-8) & (t <= 1.0 + 1e-8)
         if np.any(hit):
             idx = cand_v[hit]
             nearest[idx] = np.minimum(nearest[idx], np.clip(t[hit], 0.0, 1.0))

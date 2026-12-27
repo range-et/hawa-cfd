@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p) { var names = new[] { "X-", "X+", "Y-", "Y+", "Z-", "Z+" }; var defaults = new[] { "inlet", "outlet", "periodic", "periodic", "wall", "slip" }; for (int i = 0; i < 6; i++) p.AddTextParameter(names[i], names[i], "inlet, outlet, wall, slip or periodic", GH_ParamAccess.item, defaults[i]); }

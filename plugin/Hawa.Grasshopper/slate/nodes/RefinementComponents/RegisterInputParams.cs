@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p){p.AddGenericParameter("Parent","D","Coarse domain",GH_ParamAccess.item);p.AddBoxParameter("Region","B","Region snapped outward to parent grid axes",GH_ParamAccess.item);}

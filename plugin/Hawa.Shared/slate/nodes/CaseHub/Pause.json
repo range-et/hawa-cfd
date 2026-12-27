@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "Pause",
+  "language": "csharp",
+  "locked": false,
+  "order": 23,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/Change",
+    "CaseHub/Failure",
+    "CaseHub/Get",
+    "CaseHub/Notify",
+    "CaseHub/Request"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Pause.cs",
+  "codeHash": "sha256:296256b52089a94ecd9eac0bb715e73bc935c0246a64661a33f0fd91b79123cc"
+}

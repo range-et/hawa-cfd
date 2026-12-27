@@ -1,0 +1,30 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "FieldTools/ColorAt",
+    "FieldTools/Mesh",
+    "FieldTools/Request",
+    "FieldTools/World",
+    "ResultsComponents/World",
+    "Runtime/DeepClone",
+    "Runtime/ReadObject",
+    "Runtime/View"
+  ],
+  "modulePath": "ResultsComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "SliceComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class SliceComponent : HawaQueryComponent",
+  "codeFile": "SolveHawa.cs",
+  "codeHash": "sha256:245653ec22acee89b28a38c243660a4b52400fc2b9c9861c2ab45df747af3a6a"
+}

@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "Call",
+  "language": "csharp",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "using System.Reflection;",
+    "using System.Text;",
+    "using System.Text.Json.Nodes;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/Parse",
+    "EmbeddedRuntime/_prelude"
+  ],
+  "modulePath": "EmbeddedRuntime.cs",
+  "namespace": "Hawa.Shared",
+  "className": "EmbeddedRuntime",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class EmbeddedRuntime",
+  "codeFile": "Call.cs",
+  "codeHash": "sha256:41f4e166a4f766c36d17885ab24610a8761eaf2908542aa55a1a4e722003d195"
+}

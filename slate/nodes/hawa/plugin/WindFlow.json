@@ -11,6 +11,7 @@
     "hawa/plugin/ExtrapolationOutlet"
   ],
   "locked": true,
+  "order": 8,
   "imports": [
     "import lettuce as lt"
   ],
@@ -19,9 +20,6 @@
     "hawa/plugin/SlipBoundary",
     "hawa/plugin/ExtrapolationOutlet"
   ],
-  "code": [
-    "class WindFlow(lt.Flow):",
-    "    \"\"\"3D D3Q19 Lettuce Flow initialized from a physical Hawa case spec.\"\"\""
-  ],
-  "order": 8
+  "codeFile": "WindFlow.py",
+  "codeHash": "sha256:0c3df89f407ec1e0f14b37f760196c8b2a2ca4abef55b13e00507ba1e04055ba"
 }

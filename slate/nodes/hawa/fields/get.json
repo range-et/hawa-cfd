@@ -40,11 +40,6 @@
   "uses": [
     "hawa/fields/_prelude"
   ],
-  "code": [
-    "def get(key: str) -> Tuple[Dict[str, Any], Dict[str, Any]]:",
-    "    with LOCK:",
-    "        if key not in FRAMES:",
-    "            raise ValueError('Frame expired. Capture or load the frame again.')",
-    "        return FRAMES[key][:2]"
-  ]
+  "codeFile": "get.py",
+  "codeHash": "sha256:82013979e8a7c2f66674058cac04687274035afa74fee737f14c8e441ebadf2c"
 }

@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddGenericParameter("Fine domain","D","Voxelize the original geometry on this domain and use the same physics",GH_ParamAccess.item);p.AddBoxParameter("Bounds","B","Snapped patch",GH_ParamAccess.item);}

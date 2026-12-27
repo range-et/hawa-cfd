@@ -1,0 +1,1 @@
+public sealed class TranslationComponent:MotionComponent{public TranslationComponent():base("Hawa Translation","Translate","translation"){}public override Guid ComponentGuid=>new("a7bb3b0a-ae4f-42ae-9301-a3c55f077139");}

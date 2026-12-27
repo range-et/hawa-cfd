@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p) { p.AddTextParameter("Runtime", "R", "Runtime report", GH_ParamAccess.item); p.AddTextParameter("Credits", "C", "Third-party attribution", GH_ParamAccess.item); }

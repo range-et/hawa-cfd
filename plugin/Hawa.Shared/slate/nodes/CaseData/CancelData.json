@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "CancelData",
+  "language": "csharp",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseData/CloseData",
+    "CaseHub/Change",
+    "CaseHub/Find",
+    "CaseHub/Notify",
+    "CaseHub/UI"
+  ],
+  "modulePath": "CaseData.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "CancelData.cs",
+  "codeHash": "sha256:12a1c5c567a04929fc28028090b3834b9b57fbe600da18b56af9920a3a8c2f33"
+}

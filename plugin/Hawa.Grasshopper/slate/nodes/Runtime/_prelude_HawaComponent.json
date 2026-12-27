@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "_prelude_HawaComponent",
+  "language": "csharp",
+  "kind": "prelude",
+  "locked": false,
+  "imports": [
+    "using System.Reflection;",
+    "using System.Text;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using GH_IO.Serialization;"
+  ],
+  "uses": [
+    "Icons/Get"
+  ],
+  "modulePath": "Runtime.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "HawaComponent",
+  "classModifiers": "public abstract",
+  "classDeclaration": "public abstract class HawaComponent : GH_Component",
+  "codeFile": "_prelude_HawaComponent.cs",
+  "codeHash": "sha256:87439d13bdeb76823ba248483b70efd52ca0d102d955a32430324b97b6df663c"
+}

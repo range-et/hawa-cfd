@@ -41,15 +41,6 @@
   "uses": [
     "hawa/sweep_executor/_Run/__init__"
   ],
-  "code": [
-    "def checkpoint(self) -> bool:",
-    "    with self.condition:",
-    "        while self.paused and not self.cancelled:",
-    "            self.state = 'paused'",
-    "            self.condition.wait()",
-    "        if self.cancelled:",
-    "            return False",
-    "        self.state = 'running'",
-    "        return True"
-  ]
+  "codeFile": "checkpoint.py",
+  "codeHash": "sha256:53903bf91d239c21cf78eaeaec7a524f8393be9ccae7ca376dea45941f30861d"
 }

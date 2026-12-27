@@ -49,12 +49,6 @@
   "uses": [
     "hawa/plugin/_prelude"
   ],
-  "code": [
-    "def __init__(self, flow: Any, mask: Any, axis: int) -> None:",
-    "    self.mask = mask",
-    "    velocities = np.asarray(flow.stencil.e)",
-    "    reflection = velocities.copy()",
-    "    reflection[:, axis] *= -1",
-    "    self.indices = [int(np.where(np.all(velocities == v, axis=1))[0][0]) for v in reflection]"
-  ]
+  "codeFile": "__init__.py",
+  "codeHash": "sha256:28a6fae36fe0070c5f0a238aaeb536f95a746ed9f813389d6a6376c41be7c101"
 }

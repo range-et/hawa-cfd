@@ -46,13 +46,6 @@
   "uses": [
     "hawa/stationary_study/_prelude"
   ],
-  "code": [
-    "def _release_frames(self) -> None:",
-    "    from hawa.fields import FRAMES, LOCK",
-    "    with LOCK:",
-    "        for key in self.frames:",
-    "            FRAMES.pop(key, None)",
-    "    self.frames.clear()",
-    "    self.details.clear()"
-  ]
+  "codeFile": "_release_frames.py",
+  "codeHash": "sha256:65d7056f442f41b1c4aa3525e5391b29159e2d34b1a53ab757e1d6298eea1d7d"
 }

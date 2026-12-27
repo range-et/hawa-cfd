@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "Build",
+  "language": "csharp",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino.Geometry;",
+    "using Rhino.Geometry.Intersect;"
+  ],
+  "uses": [
+    "CaseGeometry/Range",
+    "MeshContainment/Contains",
+    "WallLinks/Fraction",
+    "WallLinks/_prelude"
+  ],
+  "modulePath": "WallLinks.cs",
+  "namespace": "Hawa.Shared",
+  "className": "WallLinks",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class WallLinks",
+  "codeFile": "Build.cs",
+  "codeHash": "sha256:40aaf29a1960b0c54d451d8b048e61aedd3f87f3d38c0ff3c315e270bec431e6"
+}

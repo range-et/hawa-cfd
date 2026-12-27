@@ -1,0 +1,31 @@
+{
+  "slate": 3,
+  "name": "AdoptData",
+  "language": "csharp",
+  "locked": false,
+  "order": 10,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseData/CheckDataContext",
+    "CaseData/ImportedGeometry",
+    "CaseHub/Apply",
+    "CaseHub/ClearResult",
+    "CaseHub/Stop",
+    "CaseState/Settings",
+    "JsonCompatibility/DeepClone",
+    "NativeSettings/DefaultSetup",
+    "NativeSettings/Validate",
+    "ObstaclePreflight/Error",
+    "SurfaceMeshing/Create"
+  ],
+  "modulePath": "CaseData.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "AdoptData.cs",
+  "codeHash": "sha256:e3f7b31dc80287bcf0df2c87995c735efa72f6a04cd0ef4d7c01c08416e09f79"
+}

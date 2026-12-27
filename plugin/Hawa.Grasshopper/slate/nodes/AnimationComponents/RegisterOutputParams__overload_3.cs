@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddCurveParameter("Trails","C","Removed",GH_ParamAccess.list);p.AddPointParameter("Particles","P","Removed",GH_ParamAccess.list);}

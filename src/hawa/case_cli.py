@@ -5,13 +5,13 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
-import platform
-import sys
 from typing import Any, Dict, Optional, Sequence
 import numpy as np
 from hawa import __version__
-from hawa.mesh_io import mesh_to_tensors
+import platform
+import sys
 from hawa.plugin import Session
+from hawa.mesh_io import mesh_to_tensors
 
 
 # slate: nodes/hawa/case_cli/_prelude

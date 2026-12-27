@@ -43,7 +43,7 @@ alias = lambda x: x + 1
 
 def test_source_inventory_excludes_generated_vendor_tests_and_snapshot_sees_additions(tmp_path):
     root = fixture_root(tmp_path)
-    for name in ['plugin/One.cs', 'plugin/obj/Generated.cs', 'vendor/other.py', 'tools/helper.py']:
+    for name in ['plugin/One.cs', 'plugin/obj/Generated.cs', 'plugin/slate/Node.cs', 'vendor/other.py', 'tools/helper.py']:
         p = root / name; p.parent.mkdir(parents=True, exist_ok=True); p.write_text('')
     assert fc.sources(root) == ['plugin/One.cs', 'src/hawa/sample.py', 'tools/helper.py']
     before = fc.snapshot(root)
@@ -121,13 +121,22 @@ def test_csharp_coverage_merges_hits_and_ignores_external_files(tmp_path):
 
 
 def test_ratchet_rejects_new_changed_and_lost_coverage_without_hiding_old_debt():
-    baseline = dict(schema=1,functions={'old':dict(status='uncovered',fingerprint='a'), 'good':dict(status='covered',fingerprint='b')})
+    baseline = dict(schema=1,functions={
+        'old':dict(status='uncovered',fingerprint='a'),
+        'good':dict(status='covered',fingerprint='b'),
+        'plugin/Hawa.Shared/Foo.cs::M':dict(status='unmeasured',fingerprint='fp1'),
+        'plugin/Hawa.Shared/Foo.cs::Cov':dict(status='covered',fingerprint='fp2'),
+    })
     row = dict(id='old',status='uncovered',fingerprint='a')
     assert fc.gate([row],baseline) == []
     assert fc.gate([dict(row,id='new')],baseline)[0].startswith('NEW')
     assert fc.gate([dict(row,fingerprint='changed')],baseline)[0].startswith('CHANGED')
     assert fc.gate([dict(row,id='good')],baseline)[0].startswith('LOST')
     assert fc.gate([dict(row,id='new',status='covered')],baseline) == []
+    assert fc.gate([dict(id='plugin/Hawa.Shared/src/Foo.cs::M',status='unmeasured',fingerprint='fp1')],baseline) == []
+    assert fc.gate([dict(id='plugin/Hawa.Shared/src/Foo.cs::M',status='unmeasured',fingerprint='fp_diff')],baseline)[0].startswith('CHANGED')
+    assert fc.gate([dict(id='plugin/Hawa.Shared/src/Foo.cs::Cov',status='unmeasured',fingerprint='fp2')],baseline)[0].startswith('LOST')
+    assert fc.gate([dict(id='plugin/Hawa.Shared/src/Foo.cs::BrandNew',status='unmeasured',fingerprint='fp3')],baseline)[0].startswith('NEW')
     with pytest.raises(ValueError): fc.gate([],dict(schema=999))
 
 

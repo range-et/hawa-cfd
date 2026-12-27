@@ -7,8 +7,11 @@
   "context": [
     "hawa/mesh_io/mesh_to_tensors"
   ],
-  "cases": [],
-  "check": [],
+  "cases": [
+    {
+      "code": "import argparse, tempfile\nfrom pathlib import Path\nwith tempfile.TemporaryDirectory() as td:\n    obj = Path(td) / 'cube.obj'\n    obj.write_text('v 1 1 1\\nv 3 1 1\\nv 3 3 1\\nv 1 3 1\\nv 1 1 3\\nv 3 1 3\\nv 3 3 3\\nv 1 3 3\\nf 1 4 3\\nf 1 3 2\\nf 5 6 7\\nf 5 7 8\\nf 1 2 6\\nf 1 6 5\\nf 3 4 8\\nf 3 8 7\\nf 1 5 8\\nf 1 8 4\\nf 2 3 7\\nf 2 7 6\\n')\n    out_d = Path(td) / 'out'\n    args = argparse.Namespace(mesh=obj, shape=[6, 6, 6], dx=0.5, origin=[0.0, 0.0, 0.0], wall_links=False, output=out_d)\n    rc = voxelize_command(args)\n    assert rc == 0 and (out_d / 'tensors.npz').exists() and (out_d / 'metadata.json').exists()"
+    }
+  ],
   "describedBy": "human",
   "locked": false,
   "order": 2,
@@ -19,41 +22,11 @@
     "from pathlib import Path",
     "from typing import Any, Dict",
     "import numpy as np",
-    "from hawa import __version__",
-    "from hawa.mesh_io import mesh_to_tensors"
+    "from hawa import __version__"
   ],
   "uses": [
     "hawa/mesh_io/mesh_to_tensors"
   ],
-  "code": [
-    "def voxelize_command(args: argparse.Namespace) -> int:",
-    "    domain = {",
-    "        'shape': list(args.shape),",
-    "        'dx': float(args.dx),",
-    "        'origin_world_m': list(args.origin),",
-    "    }",
-    "    result = mesh_to_tensors(args.mesh, domain, curved_walls=bool(args.curved_walls))",
-    "    output = Path(args.output)",
-    "    output.mkdir(parents=True, exist_ok=True)",
-    "    arrays: Dict[str, Any] = {",
-    "        'solid_mask': result['solid_mask'],",
-    "        'solid_indices': np.asarray(result['solid'], dtype=np.int64),",
-    "    }",
-    "    if result['wall_links'] is not None:",
-    "        arrays['wall_links'] = np.asarray(result['wall_links'], dtype=np.float64)",
-    "    np.savez_compressed(output / 'tensors.npz', **arrays)",
-    "    meta = {",
-    "        'hawa_version': __version__,",
-    "        'mesh': str(args.mesh),",
-    "        'shape': result['shape'],",
-    "        'dx': result['dx'],",
-    "        'origin_world_m': result['origin_world_m'],",
-    "        'solid_count': len(result['solid']),",
-    "        'curved_walls': bool(args.curved_walls),",
-    "        'wall_link_count': len(result['wall_links']) if result['wall_links'] is not None else 0,",
-    "    }",
-    "    (output / 'metadata.json').write_text(json.dumps(meta, indent=2) + '\\n', encoding='utf-8')",
-    "    print(json.dumps(meta, indent=2))",
-    "    return 0"
-  ]
+  "codeFile": "voxelize_command.py",
+  "codeHash": "sha256:b4eddc2d29a9d99515099321aa9aa7de509b172b9a312da191cfc7c35fdb5409"
 }

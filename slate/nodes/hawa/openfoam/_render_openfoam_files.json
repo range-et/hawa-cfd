@@ -58,9 +58,6 @@
     "hawa/openfoam/_render_mesh_and_fields",
     "hawa/openfoam/_render_solver_dicts"
   ],
-  "code": [
-    "def _render_openfoam_files(bundle: Dict[str, Any]) -> Dict[str, str]:",
-    "    bm, ub, pb = _render_boundary_blocks(bundle)",
-    "    return {**_render_mesh_and_fields(bundle, bm, ub, pb), **_render_solver_dicts(bundle)}"
-  ]
+  "codeFile": "_render_openfoam_files.py",
+  "codeHash": "sha256:c8d968cb4f3a811b1aca3db03b0c47ee9cf86510ae812ba9b7879fb0da22bb59"
 }

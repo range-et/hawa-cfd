@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p) { p.AddGenericParameter("Domain", "D", "Wind-oriented domain; connect to Geometry and Case", GH_ParamAccess.item); p.AddBoxParameter("Bounds", "B", "Suggested wind tunnel", GH_ParamAccess.item); p.AddNumberParameter("Speed", "U", "Connect to Hawa Physics", GH_ParamAccess.item); }

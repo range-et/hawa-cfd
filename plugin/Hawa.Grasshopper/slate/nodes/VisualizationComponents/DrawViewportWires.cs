@@ -1,0 +1,1 @@
+public override void DrawViewportWires(IGH_PreviewArgs args){foreach(var edge in Params.Output[0].VolatileData.AllData(true).OfType<global::Grasshopper.Kernel.Types.GH_Line>().Select(v=>v.Value))args.Display.DrawLine(edge,Color.FromArgb(65,85,95),1);}

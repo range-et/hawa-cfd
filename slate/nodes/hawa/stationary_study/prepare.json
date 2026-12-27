@@ -62,17 +62,6 @@
     "hawa/stationary_study/_prelude",
     "hawa/stationary_study/_prepare_candidate"
   ],
-  "code": [
-    "def prepare(request: Any, checkpoint: Any) -> Dict[str, Any]:",
-    "    entries = {}",
-    "    base = request['case']",
-    "    domain = dict(shape=base['shape'], dx=base['dx'], origin_world_m=base.get('origin', [0.0, 0.0, 0.0]))",
-    "    pivot = np.asarray(request['pivot_world_m'])",
-    "    vertices = np.asarray(request['geometry']['vertices_m'])",
-    "    for index, point in enumerate(request['operating_points']):",
-    "        checkpoint(0)",
-    "        cid, entry = _prepare_candidate(index, point, request, domain, pivot, vertices, checkpoint)",
-    "        entries[cid] = entry",
-    "    return entries"
-  ]
+  "codeFile": "prepare.py",
+  "codeHash": "sha256:7eb098dcc5d4f0dc40b9d852046501ee940c137b46e068cc44f196dd6958ec81"
 }

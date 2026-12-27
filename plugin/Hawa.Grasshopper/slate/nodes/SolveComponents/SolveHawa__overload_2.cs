@@ -1,0 +1,1 @@
+protected override void SolveHawa(IGH_DataAccess da) { var r = View(new JsonObject { ["op"] = "check", ["case"] = ReadObject(da, 0) }); if(r==null)return; da.SetData(0, true); da.SetData(1, r.ToJsonString()); }

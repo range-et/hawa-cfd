@@ -1,0 +1,29 @@
+{
+  "slate": 3,
+  "name": "Run",
+  "language": "csharp",
+  "locked": false,
+  "order": 22,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/BuildSpec",
+    "CaseHub/Change",
+    "CaseHub/Failure",
+    "CaseHub/Get",
+    "CaseHub/Notify",
+    "CaseHub/Stop",
+    "CaseHub/_prelude",
+    "JsonCompatibility/DeepClone",
+    "ObstaclePreflight/Error"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Run.cs",
+  "codeHash": "sha256:efb4584677c12055c5ca43186e897d04481da1244880ad7c72c24424d86a8aed"
+}

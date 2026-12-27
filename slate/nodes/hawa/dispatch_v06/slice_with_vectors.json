@@ -1,0 +1,18 @@
+{
+  "slate": 3,
+  "name": "slice_with_vectors",
+  "language": "python",
+  "intent": "Sample a slice and true 3D velocity vectors from a single atomic session snapshot.",
+  "contract": "Accept (session: Session, request: Dict[str, Any]) -> Dict[str, Any]. Validate axis, index, and field ('speed', 'pressure', 'density'), sample arrays atomically, and return shape, padded 3D coordinates, values, validity mask, padded 3D velocity vectors, field name, steps, session, and physical_time.",
+  "context": [
+    "hawa/dispatch_v06/_prelude"
+  ],
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "uses": [
+    "hawa/dispatch_v06/_prelude"
+  ],
+  "codeFile": "slice_with_vectors.py",
+  "codeHash": "sha256:16985950a3ee4cfa9a5702e8e230e967d9902afaa487f1184ebe64d7b54c45f7"
+}

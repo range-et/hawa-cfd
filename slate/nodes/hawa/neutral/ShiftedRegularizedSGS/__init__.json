@@ -47,13 +47,6 @@
   "uses": [
     "hawa/neutral/_prelude"
   ],
-  "code": [
-    "def __init__(self, margin: Any, cs: Any = 0.17, acceleration: Any = (0.0, 0.0, 0.0)) -> None:",
-    "    self.margin = _positive(margin, 'relaxation margin')",
-    "    self.cs = float(cs)",
-    "    if not math.isfinite(self.cs) or not 0 <= self.cs <= 0.3:",
-    "        raise ValueError('Invalid Cs')",
-    "    self.acceleration = acceleration",
-    "    self.Q = None"
-  ]
+  "codeFile": "__init__.py",
+  "codeHash": "sha256:512bc6c2a63745c65b0f1bb3a49f19769c20e233b2669654193ca05cb052a97f"
 }

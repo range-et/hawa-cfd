@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 14,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "MotionComponents/InputsMissing",
+    "PollScheduler/Request",
+    "Runtime/Call",
+    "Runtime/DeepClone",
+    "Runtime/ReadObject"
+  ],
+  "modulePath": "MotionComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "MotionEvaluateComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class MotionEvaluateComponent:HawaComponent",
+  "overloadIndex": 5,
+  "codeFile": "SolveHawa__overload_5.cs",
+  "codeHash": "sha256:857ec09236d728c085cb92777d4bf98f4611d76551910bb2ecaab300e8834900"
+}

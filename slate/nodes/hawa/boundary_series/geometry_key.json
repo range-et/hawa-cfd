@@ -50,19 +50,6 @@
   "uses": [
     "hawa/boundary_series/_prelude"
   ],
-  "code": [
-    "def geometry_key(spec: Dict[str, Any]) -> str:",
-    "    grid_key_spec = grid_key(spec)  # type: ignore[name-defined]",
-    "    return hashlib.sha256(",
-    "        json.dumps(",
-    "            dict(",
-    "                grid=grid_key_spec,",
-    "                solid=sorted(spec.get('solid', [])),",
-    "                halo=sorted(spec.get('solid_halo', []))",
-    "            ),",
-    "            sort_keys=True,",
-    "            separators=(',', ':')",
-    "        ).encode()",
-    "    ).hexdigest()"
-  ]
+  "codeFile": "geometry_key.py",
+  "codeHash": "sha256:f6ed155ad2e1a8187717073be70c1aa7ac4cfd59738ad65153d4f771c899be2d"
 }

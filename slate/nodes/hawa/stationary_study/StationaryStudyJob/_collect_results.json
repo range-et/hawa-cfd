@@ -50,21 +50,6 @@
     "hawa/stationary_study/_prelude",
     "hawa/stationary_study/retain_frame"
   ],
-  "code": [
-    "def _collect_results(self, entries: Any, executor: Any) -> None:",
-    "    self.checkpoint(self.steps)",
-    "    for key, entry in entries.items():",
-    "        self.checkpoint(self.steps)",
-    "        detail = executor.results(key, self.request['generation'])",
-    "        if detail is not None:",
-    "            frame = retain_frame(detail, entry)",
-    "            with self.condition:",
-    "                if frame is not None:",
-    "                    self.frames.add(frame['frame'])",
-    "                detail.update(frame=frame, geometry=entry['geometry'])",
-    "                self.details[key] = detail",
-    "                record = next(r for r in self.progress['records'] if r['candidate']['candidate_id'] == key)",
-    "                if record['state'] == 'completed':",
-    "                    record['CM'] = detail['summary']['bodies'][0]['mean']['Cm']"
-  ]
+  "codeFile": "_collect_results.py",
+  "codeHash": "sha256:ab6969bc481e15b34d2634e8ef982046e809f87ff9e8a79a33a7f72af3ff3ab6"
 }

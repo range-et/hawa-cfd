@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "csharp",
+  "kind": "prelude",
+  "locked": false,
+  "imports": [
+    "using System.Text.Json.Nodes;"
+  ],
+  "uses": [
+    "CaseState/CaseFault",
+    "CaseState/Copy",
+    "CaseState/ResultStamp",
+    "NativeSettings/DefaultSetup",
+    "NativeSettings/DefaultView",
+    "ObstaclePreflight/Error"
+  ],
+  "modulePath": "CaseState.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseState",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class CaseState",
+  "codeFile": "_prelude.cs",
+  "codeHash": "sha256:fad1b039d7755d15b23d738ae672daa2686e7430cc102029a8f077b347234c14"
+}

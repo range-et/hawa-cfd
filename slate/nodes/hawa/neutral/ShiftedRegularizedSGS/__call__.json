@@ -62,13 +62,6 @@
     "hawa/neutral/ShiftedRegularizedSGS/__init__",
     "hawa/neutral/ShiftedRegularizedSGS/_relaxation_state"
   ],
-  "code": [
-    "def __call__(self, flow: Any) -> torch.Tensor:",
-    "    u, eq, pi, delta, neq = self._relaxation_state(flow)",
-    "    self.relaxation_margin = delta",
-    "    result = (eq - neq) + _relaxed_fraction(delta) * neq",
-    "    a = flow.context.convert_to_tensor(self.acceleration)[:, None, None, None]",
-    "    result += flow.equilibrium(flow, u=u + a) - eq",
-    "    return result"
-  ]
+  "codeFile": "__call__.py",
+  "codeHash": "sha256:12c78501684c4b6de25aa020dd819e75d1af4edac60a34589698069064dcdbbe"
 }

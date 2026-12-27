@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "Drain",
+  "language": "csharp",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "using Grasshopper.Kernel;",
+    "using Eto.Forms;"
+  ],
+  "uses": [
+    "GeometryComponent/Contains",
+    "PollScheduler/UnsubscribeIfEmpty",
+    "PollScheduler/_prelude"
+  ],
+  "modulePath": "PollScheduler.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "HawaPollScheduler",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class HawaPollScheduler",
+  "codeFile": "Drain.cs",
+  "codeHash": "sha256:e1dc89bdda1251bbb1c50e16971fd68dcad61927f7d03f902391e4e67359b41d"
+}

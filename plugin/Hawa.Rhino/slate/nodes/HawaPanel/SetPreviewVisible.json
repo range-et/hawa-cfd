@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "SetPreviewVisible",
+  "language": "csharp",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "using System.Runtime.InteropServices;",
+    "using System.Text.Json.Nodes;",
+    "using Eto.Forms;",
+    "using Eto.Drawing;",
+    "using Rhino;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "HawaPanel/EditView"
+  ],
+  "modulePath": "HawaPanel.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPanel",
+  "classModifiers": "public sealed partial",
+  "classDeclaration": "[Guid(\"34472112-31d7-4d1e-98f9-fb6130a50501\")]\npublic sealed partial class HawaPanel : Panel",
+  "codeFile": "SetPreviewVisible.cs",
+  "codeHash": "sha256:51078f14f44ec42248d33eb018f458b0b3a17fdc3abac805f2419da66b988989"
+}

@@ -8,7 +8,7 @@ using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Types;
-var root="/Users/r2d2/Desktop/hawa-parametric-wing-example";
+var root="/Users/user/Desktop/hawa-parametric-wing-example";
 var path=Path.Combine(root,"examples/grasshopper/35-parametric-wing-study.gh");
 if(Grasshopper.Instances.DocumentServer.Any(d=>string.Equals(d.FilePath,path,StringComparison.OrdinalIgnoreCase)))throw new Exception("Close the source example before patching its archive.");
 var output=Path.Combine(root,"results","wing-scatter-patch",DateTime.UtcNow.ToString("yyyyMMdd-HHmmss")+"-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(output);

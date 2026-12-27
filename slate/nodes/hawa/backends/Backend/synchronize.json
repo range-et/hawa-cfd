@@ -35,12 +35,6 @@
     "from __future__ import annotations",
     "import torch"
   ],
-  "code": [
-    "def synchronize(self) -> None:",
-    "    if self.device.type == 'cuda':",
-    "        torch.cuda.synchronize(self.device)",
-    "    elif self.device.type == 'mps':",
-    "        torch.mps.synchronize()",
-    "    return None"
-  ]
+  "codeFile": "synchronize.py",
+  "codeHash": "sha256:841838809d37a50778fa8961b851ab6adcf2cdeaba12fa8bd9adb603b89d0e56"
 }

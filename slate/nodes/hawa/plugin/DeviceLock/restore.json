@@ -44,11 +44,6 @@
   "imports": [
     "from __future__ import annotations"
   ],
-  "code": [
-    "def restore(self, depth: int) -> None:",
-    "    if depth:",
-    "        self.acquire()",
-    "        with self.condition:",
-    "            self.depth = depth"
-  ]
+  "codeFile": "restore.py",
+  "codeHash": "sha256:b727bccfe086ad2a639048c04614c2d3edd69cb27cac7337bd122af33de6e78c"
 }

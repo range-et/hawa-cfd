@@ -4,7 +4,7 @@ using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Parameters;
 using Rhino.Geometry;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 var asm=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Grasshopper");
 foreach(int number in new[]{28,29}){
  string name=number==28?"28-neutral-rough-floor":"29-neutral-roughness-sensitivity";

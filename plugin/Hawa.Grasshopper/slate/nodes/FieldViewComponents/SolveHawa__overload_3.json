@@ -1,0 +1,32 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 9,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "FieldTools/ColorAt",
+    "FieldTools/Frames",
+    "FieldTools/Mesh",
+    "FieldTools/Request",
+    "FieldTools/World",
+    "ResultsComponents/Grid",
+    "ResultsComponents/World",
+    "Runtime/ReadObject",
+    "Runtime/View"
+  ],
+  "modulePath": "FieldViewComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "SurfaceFieldComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class SurfaceFieldComponent:HawaQueryComponent",
+  "overloadIndex": 3,
+  "codeFile": "SolveHawa__overload_3.cs",
+  "codeHash": "sha256:698f9c71b16fa61377060851338457e63d9817ea659501ab49eb8a761e76e081"
+}

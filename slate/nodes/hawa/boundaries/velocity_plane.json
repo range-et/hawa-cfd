@@ -46,21 +46,6 @@
     "from typing import Any, Dict",
     "import numpy as np"
   ],
-  "code": [
-    "def velocity_plane(spec: Dict[str, Any], face: int, c: Dict[str, Any]) -> np.ndarray:",
-    "    shape = spec['shape']",
-    "    axis = face // 2",
-    "    v = np.broadcast_to(",
-    "        np.asarray(c.get('velocity', [0.0, 0.0, 0.0]))[:, None, None],",
-    "        (3, *[n for a, n in enumerate(shape) if a != axis])",
-    "    ).copy()",
-    "    if c.get('profile') == 'parabolic':",
-    "        a = [i for i in range(3) if i != axis].index(c['profile_axis'])",
-    "        coordinate = np.linspace(0, 1, v.shape[a + 1])",
-    "        weights = 4 * coordinate * (1 - coordinate)",
-    "        sizes = [1, 1, 1]",
-    "        sizes[a + 1] = len(weights)",
-    "        v *= weights.reshape(sizes)",
-    "    return v"
-  ]
+  "codeFile": "velocity_plane.py",
+  "codeHash": "sha256:06b434e9f1dca400c845660cb4bcec1465b722a078cfebef6a0975031f34b76b"
 }

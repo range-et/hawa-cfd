@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "dispatch_v06",
+  "language": "python",
+  "intent": "Dispatch a Hawa request with v0.6 collision creation and slice vector enrichment.",
+  "contract": "Accept (request: Dict[str, Any]) -> Dict[str, Any]. Handle create_v06 / extended-collision create and slice_v06 (via session_obj or registered session ID), delegating all other ops to hawa.plugin.dispatch.",
+  "context": [
+    "hawa/dispatch_v06/_prelude",
+    "hawa/dispatch_v06/make_v06_session",
+    "hawa/dispatch_v06/slice_with_vectors"
+  ],
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "uses": [
+    "hawa/dispatch_v06/_prelude",
+    "hawa/dispatch_v06/make_v06_session",
+    "hawa/dispatch_v06/slice_with_vectors"
+  ],
+  "codeFile": "dispatch_v06.py",
+  "codeHash": "sha256:80f4050a6c08672dc1c1a611db0d286a20285aba54b1bd9e4966580da969e91c"
+}

@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "ReadObject",
+  "language": "csharp",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "using System.Reflection;",
+    "using System.Text;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using GH_IO.Serialization;"
+  ],
+  "modulePath": "Runtime.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "HawaComponent",
+  "classModifiers": "public abstract",
+  "classDeclaration": "public abstract class HawaComponent : GH_Component",
+  "codeFile": "ReadObject.cs",
+  "codeHash": "sha256:7b6726f3551e1ce64e69a56e1af2c4b0dcbc473179bd786b126679f33e9e43f4"
+}

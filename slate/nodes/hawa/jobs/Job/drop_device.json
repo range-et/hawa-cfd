@@ -39,11 +39,6 @@
   "uses": [
     "hawa/jobs/_prelude"
   ],
-  "code": [
-    "def drop_device(self) -> bool:",
-    "    held, self.holds_device = self.holds_device, False",
-    "    if held:",
-    "        MPS_LOCK.release()",
-    "    return held"
-  ]
+  "codeFile": "drop_device.py",
+  "codeHash": "sha256:34a61339ea29412882d80a7fa420b46dbccac1a1453954b150f88c7dfb1c7994"
 }

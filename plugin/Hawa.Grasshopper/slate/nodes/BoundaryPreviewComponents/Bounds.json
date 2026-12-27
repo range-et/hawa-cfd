@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "Bounds",
+  "language": "csharp",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "BoundaryPreviewComponents/Accepted"
+  ],
+  "modulePath": "BoundaryPreviewComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "BoundaryPreview",
+  "classModifiers": "internal static",
+  "classDeclaration": "internal static class BoundaryPreview",
+  "codeFile": "Bounds.cs",
+  "codeHash": "sha256:67f2d477f99b559c130a885239f3f4c0091c4aeee32260d13851f7d497db872e"
+}

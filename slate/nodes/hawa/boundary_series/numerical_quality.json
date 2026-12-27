@@ -36,11 +36,6 @@
     "from __future__ import annotations",
     "from typing import Any, Dict"
   ],
-  "code": [
-    "def numerical_quality(q: Dict[str, Any]) -> bool:",
-    "    return (q.get('policy') == 'hawa-low-mach-v1' and",
-    "            q.get('status') == 'within-tested-envelope' and",
-    "            q.get('finite', True) and",
-    "            q.get('positive_density', True))"
-  ]
+  "codeFile": "numerical_quality.py",
+  "codeHash": "sha256:8f7fdf258adbd682b42ca497b48943bbb833a5fd84515e06db608ba62f17c6a5"
 }

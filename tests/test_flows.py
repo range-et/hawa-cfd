@@ -175,3 +175,55 @@ def test_airfoil_openfoam_and_boundary_flows(tmp_path: pathlib.Path) -> None:
     )
     layout = flows.boundary_series_active_layout(ext)
     assert isinstance(layout, tuple)
+
+
+def test_namedtuple_multi_output_flows(tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    case = _sample_physical_case()
+    checked = flows.physical_to_lbm_checked(case, "lbm-mrt", 0.05)
+    spec_out, budget_out = checked
+    assert checked.spec == spec_out and checked.budget == budget_out
+    assert checked.spec["collision"] == "mrt-v1" and checked.budget["valid"] is True
+    with pytest.raises(ValueError):
+        flows.physical_to_lbm_checked({"schema": "bad"}, "lbm-mrt", 0.05)
+
+    obj_path = _unit_cube_obj(tmp_path / "cube_multi.obj")
+    domain = {"shape": [10, 10, 10], "dx": 0.5, "origin_world_m": [0.0, 0.0, 0.0]}
+    vox_calls = {"count": 0}
+    orig_vox = flows.voxelize_mesh
+
+    def counted_vox(geometry, domain):
+        vox_calls["count"] += 1
+        return orig_vox(geometry=geometry, domain=domain)
+
+    import hawa.mesh_links as mesh_links_mod
+    monkeypatch.setattr(flows, "voxelize_mesh", counted_vox)
+    monkeypatch.setattr(mesh_links_mod, "voxelize_mesh", counted_vox)
+    mesh_out = flows.mesh_to_solid_and_links(obj_path, domain)
+    assert vox_calls["count"] == 1
+    solid_out, links_out = mesh_out
+    assert mesh_out.solid == solid_out and mesh_out.wall_links == links_out
+    assert len(mesh_out.solid) > 0 and len(mesh_out.wall_links) > 0
+
+    spec = {"shape": [6, 6, 6], "dx": 0.5, "speed": 1.0, "viscosity": 0.1, "collision": "mrt-v1"}
+    v06_out = flows.v06_session_and_slice(spec, "cpu", {"axis": 2, "index": 3, "field": "speed"})
+    try:
+        sess, sl = v06_out
+        assert v06_out.session is sess and v06_out.slice_data is sl
+        assert sl["field"] == "speed" and len(sl["vectors"]) == len(sl["values"])
+    finally:
+        v06_out.session.release()
+
+    # Slicing failure after successful session creation must release the session before re-raising.
+    created_sessions = []
+    orig_make = flows.make_v06_session
+
+    def tracked_make(spec, device):
+        s = orig_make(spec=spec, device=device)
+        created_sessions.append(s)
+        return s
+
+    monkeypatch.setattr(flows, "make_v06_session", tracked_make)
+    with pytest.raises(ValueError, match="Slice index outside domain"):
+        flows.v06_session_and_slice(spec, "cpu", {"axis": 2, "index": 999, "field": "speed"})
+    assert len(created_sessions) == 1
+    assert created_sessions[0].flow is None and created_sessions[0].solver is None

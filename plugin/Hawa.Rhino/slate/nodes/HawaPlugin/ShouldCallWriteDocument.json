@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "ShouldCallWriteDocument",
+  "language": "csharp",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "using System.Runtime.InteropServices;",
+    "using Eto.Forms;",
+    "using Rhino;",
+    "using Rhino.Commands;",
+    "using Rhino.FileIO;",
+    "using Rhino.PlugIns;",
+    "using Hawa.Shared;"
+  ],
+  "modulePath": "HawaPlugin.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPlugin",
+  "classModifiers": "public sealed",
+  "classDeclaration": "[Guid(\"8a52c518-ad40-459c-8fb4-a745c5db0500\")]\npublic sealed class HawaPlugin : PlugIn",
+  "codeFile": "ShouldCallWriteDocument.cs",
+  "codeHash": "sha256:8db3ba60691f1fe7dbd2143daeaa9f3be32b3504dbf65c8191bba54b610e6e72"
+}

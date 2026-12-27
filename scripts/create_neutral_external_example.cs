@@ -4,7 +4,7 @@ using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Parameters;
 using Rhino.Geometry;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 var path=root+"/examples/grasshopper/30-neutral-cropped-buildings.gh";
 if(System.IO.File.Exists(path))throw new Exception("Preserve existing example");
 var asm=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Grasshopper");

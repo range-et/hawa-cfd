@@ -5,8 +5,8 @@
   "kind": "prelude",
   "intent": "In-process Rhino/Grasshopper CFD service globals and standard imports.",
   "contract": "Expose gc, hashlib, json, math, os, tempfile, Path, threading, time, uuid, np, torch, lt, select_backend, make_case, SESSIONS, REGISTRY_LOCK.",
-  "context": [],
   "locked": true,
+  "order": 0,
   "imports": [
     "from typing import Any, Dict",
     "import gc",
@@ -25,10 +25,6 @@
     "from hawa.backends import select_backend",
     "from hawa.cases import make_case"
   ],
-  "uses": [],
-  "code": [
-    "SESSIONS: Dict[str, Any] = {}",
-    "REGISTRY_LOCK = threading.Lock()"
-  ],
-  "order": 0
+  "codeFile": "_prelude.py",
+  "codeHash": "sha256:d83c35f9135d46891f929f24ad54af110cc1ab9d268b38bae76cf65e70269a67"
 }

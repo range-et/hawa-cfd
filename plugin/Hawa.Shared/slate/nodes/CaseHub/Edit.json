@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "Edit",
+  "language": "csharp",
+  "intent": "Version covers every setting edit; Revision covers only physical changes.",
+  "locked": false,
+  "order": 10,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/EditCore",
+    "CaseHub/Get"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Edit.cs",
+  "codeHash": "sha256:f5b902f2e232bc4ae85039aa8cbddefd5b6ecff5b8606cd3af181d19a6eca0ea"
+}

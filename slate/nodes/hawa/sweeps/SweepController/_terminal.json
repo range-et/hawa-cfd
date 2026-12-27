@@ -44,15 +44,6 @@
     "from copy import deepcopy",
     "from typing import Any"
   ],
-  "code": [
-    "def _terminal(self, state: str, reason: str, result: Any = None, cancel: bool = False) -> None:",
-    "    self._pending = {",
-    "        'candidate': deepcopy(self._candidates[self._active]),",
-    "        'generation': self.generation,",
-    "        'state': state,",
-    "        'reason': reason,",
-    "        'result': deepcopy(result)",
-    "    }",
-    "    self._needs_cancel = cancel"
-  ]
+  "codeFile": "_terminal.py",
+  "codeHash": "sha256:995bce51f57e49ac763efa62d47134cc3069017a12d0fd87a4ff53d2f39b0255"
 }

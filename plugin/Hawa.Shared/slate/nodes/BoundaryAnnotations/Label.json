@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "Label",
+  "language": "csharp",
+  "intent": "Label dots sit a quarter-extent above the face centre (beside it on Z faces), so a wide screen-space dot does not cover the arrow or tick at that centre.",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Runtime.CompilerServices;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/Anchor"
+  ],
+  "modulePath": "BoundaryAnnotations.cs",
+  "namespace": "Hawa.Shared",
+  "className": "BoundaryAnnotations",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class BoundaryAnnotations",
+  "codeFile": "Label.cs",
+  "codeHash": "sha256:404beae1b016ed1195274e62a568302e8014deb981b4024f35a661cbaaf9a8cc"
+}

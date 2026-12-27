@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "Numbers",
+  "language": "csharp",
+  "locked": false,
+  "order": 15,
+  "imports": [
+    "using System.Reflection;",
+    "using System.Text;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using GH_IO.Serialization;"
+  ],
+  "modulePath": "Runtime.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "HawaComponent",
+  "classModifiers": "public abstract",
+  "classDeclaration": "public abstract class HawaComponent : GH_Component",
+  "codeFile": "Numbers.cs",
+  "codeHash": "sha256:a5cff1d944500d2bfbe8e0020b712414dfa9f81f5b2b0a748b8d8f71bff2939a"
+}

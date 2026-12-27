@@ -49,13 +49,6 @@
     "from typing import Any",
     "import torch"
   ],
-  "code": [
-    "def __call__(self, flow: Any) -> torch.Tensor:",
-    "    rho = flow.rho()",
-    "    eq = flow.equilibrium(flow, rho, flow.u())",
-    "    a = flow.shear_tensor(flow.f - eq) / (2 * rho * flow.stencil.cs ** 2)",
-    "    mag = torch.sqrt(2 * torch.einsum('ab...,ab...->...', a, a))",
-    "    self.tau_eff = 0.5 * (self.tau + torch.sqrt(self.tau ** 2 + 12 * self.constant ** 2 * mag))",
-    "    return flow.f - (flow.f - eq) / self.tau_eff"
-  ]
+  "codeFile": "__call__.py",
+  "codeHash": "sha256:258fea0ea520cf4403033c02a918a698c328c3968da23135a42bf130e005e10f"
 }

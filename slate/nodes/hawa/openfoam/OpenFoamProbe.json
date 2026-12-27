@@ -10,6 +10,7 @@
     "hawa/openfoam/OpenFoamPayload"
   ],
   "locked": true,
+  "order": 4,
   "imports": [
     "from hawa.motion import Vector"
   ],
@@ -17,10 +18,6 @@
     "hawa/openfoam/_prelude",
     "hawa/openfoam/OpenFoamPayload"
   ],
-  "code": [
-    "class OpenFoamProbe(OpenFoamPayload):",
-    "    id: Identifier",
-    "    location_m: Vector"
-  ],
-  "order": 4
+  "codeFile": "OpenFoamProbe.py",
+  "codeHash": "sha256:0af6cfed8220296bb93a116f8118238a88011272d900b2453d61cbef50387eea"
 }

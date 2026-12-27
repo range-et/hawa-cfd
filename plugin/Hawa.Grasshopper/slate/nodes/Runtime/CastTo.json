@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "CastTo",
+  "language": "csharp",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "using System.Reflection;",
+    "using System.Text;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using GH_IO.Serialization;"
+  ],
+  "modulePath": "Runtime.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "HawaGoo",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class HawaGoo : GH_Goo<string>",
+  "codeFile": "CastTo.cs",
+  "codeHash": "sha256:6e14ad40937ec10db2008ddcd05ebdbc61c0ec7baac7b83b0346500c12af9a6c"
+}

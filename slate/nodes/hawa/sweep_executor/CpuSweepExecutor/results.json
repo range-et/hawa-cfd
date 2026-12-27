@@ -39,9 +39,6 @@
     "from typing import Any",
     "from copy import deepcopy"
   ],
-  "code": [
-    "def results(self, candidate_id: str, generation: int) -> Any:",
-    "    with self._lock:",
-    "        return deepcopy(self._results.get((candidate_id, generation)))"
-  ]
+  "codeFile": "results.py",
+  "codeHash": "sha256:37ea353d1e7802c29f02773c39f1ad052ff5e1111b5439ae9f8be118fa57a7bc"
 }

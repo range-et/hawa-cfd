@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddGenericParameter("Case","C","Validated NEE case; connect to Solve",GH_ParamAccess.item);p.AddTextParameter("Plan","P","Ownership, scaling and supported limits",GH_ParamAccess.item);}

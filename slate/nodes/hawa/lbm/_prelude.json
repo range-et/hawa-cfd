@@ -5,19 +5,8 @@
   "kind": "prelude",
   "intent": "D2Q9 discrete velocities and lattice equilibrium weights.",
   "contract": "Defines 9-entry tuples VELOCITIES and WEIGHTS for D2Q9 BGK.",
-  "context": [],
   "locked": true,
-  "imports": [],
-  "uses": [],
-  "code": [
-    "VELOCITIES = (",
-    "    (0, 0), (1, 0), (0, 1), (-1, 0), (0, -1),",
-    "    (1, 1), (-1, 1), (-1, -1), (1, -1),",
-    ")",
-    "WEIGHTS = (",
-    "    4 / 9, 1 / 9, 1 / 9, 1 / 9, 1 / 9,",
-    "    1 / 36, 1 / 36, 1 / 36, 1 / 36,",
-    ")"
-  ],
-  "order": 0
+  "order": 0,
+  "codeFile": "_prelude.py",
+  "codeHash": "sha256:77fe22f634f06cfd572717900e5b3d7763189e800b1eb0cb0708f41f75a5aec8"
 }

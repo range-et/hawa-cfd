@@ -4,7 +4,7 @@ using System.Xml.Linq;
 using System.Text.Json;
 using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
-var root="/Users/r2d2/Desktop/hawa-canvas-36";
+var root="/Users/user/Desktop/hawa-canvas-36";
 var source=root+"/examples/grasshopper/33-neutral-city-to-pond.gh";
 var output=root+"/results/issue36";Directory.CreateDirectory(output);
 var backup=output+"/original-33.gh";if(!File.Exists(backup))File.Copy(source,backup);

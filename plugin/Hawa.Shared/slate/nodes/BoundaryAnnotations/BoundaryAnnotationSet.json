@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "BoundaryAnnotationSet",
+  "language": "csharp",
+  "locked": false,
+  "order": 14,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Runtime.CompilerServices;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/BoundaryMark",
+    "CaseGeometry/Bounds"
+  ],
+  "modulePath": "BoundaryAnnotations.cs",
+  "namespace": "Hawa.Shared",
+  "className": "BoundaryAnnotationSet",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed record BoundaryAnnotationSet(IReadOnlyList<BoundaryMark> Marks, IReadOnlyList<Line> Pairs, BoundingBox Bounds)",
+  "codeFile": "BoundaryAnnotationSet.cs",
+  "codeHash": "sha256:e1027174c8ddea43f7336e8edd106f231d1122a18ba2d36b74ba1cac53b72837"
+}

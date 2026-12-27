@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddGenericParameter("Mapped case","C","Child case with imported inlet",GH_ParamAccess.item);p.AddTextParameter("Boundary file","P","Saved file for Boundary Data",GH_ParamAccess.item);p.AddTextParameter("Report","R","Mapping and source quality report",GH_ParamAccess.item);}

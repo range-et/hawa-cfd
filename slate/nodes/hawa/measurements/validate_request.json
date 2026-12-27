@@ -56,10 +56,6 @@
     "hawa/measurements/Request/unique_bodies",
     "hawa/motion/check"
   ],
-  "code": [
-    "def validate_request(request: Any) -> Any:",
-    "    if isinstance(request, Request):",
-    "        request = request.model_dump(by_alias=True)",
-    "    return check(Request, request, 'Measurement')"
-  ]
+  "codeFile": "validate_request.py",
+  "codeHash": "sha256:188b399e834e1014027a090fd6b346e3c1085fac147e6a1da49650229fcaf4bc"
 }

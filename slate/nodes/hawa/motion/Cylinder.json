@@ -10,6 +10,7 @@
     "hawa/motion/Payload"
   ],
   "locked": true,
+  "order": 5,
   "imports": [
     "from __future__ import annotations",
     "from typing import Literal",
@@ -19,13 +20,6 @@
     "hawa/motion/_prelude",
     "hawa/motion/Payload"
   ],
-  "code": [
-    "class Cylinder(Payload):",
-    "    \"\"\"Cylinder along the body's local z axis.\"\"\"",
-    "    type: Literal['cylinder']",
-    "    center: Vector = Field(description='Centre, m')",
-    "    radius: Positive = Field(description='Radius, m')",
-    "    length: Positive = Field(description='Length, m')"
-  ],
-  "order": 5
+  "codeFile": "Cylinder.py",
+  "codeHash": "sha256:c241645227b069eb68fdfcb5dfa0f384ee6d4d03a5edec3b35547d2ca6a051d3"
 }

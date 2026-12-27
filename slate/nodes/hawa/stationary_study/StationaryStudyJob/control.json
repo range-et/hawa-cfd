@@ -43,11 +43,6 @@
   "uses": [
     "hawa/stationary_study/_prelude"
   ],
-  "code": [
-    "def control(self, action: Any) -> None:",
-    "    with self.condition:",
-    "        super().control(action)",
-    "        if action == 'close':",
-    "            self._release_frames()"
-  ]
+  "codeFile": "control.py",
+  "codeHash": "sha256:73888ae10df2581d909a206cf4a18850283552b9f1dd1f8d2d6dfc77d0be0efb"
 }

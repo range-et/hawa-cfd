@@ -3,7 +3,7 @@ using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Parameters;
 using Rhino.Geometry;
-var root="/Users/r2d2/Desktop/hawa-cfd/examples/grasshopper";
+var root="/Users/user/Desktop/hawa-cfd/examples/grasshopper";
 var io=new GH_DocumentIO();if(!io.Open(System.IO.Path.Combine(root,"11-block-3d-visualization.gh")))throw new Exception("Missing base example");var d=io.Document;
 var assembly=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Grasshopper");
 GH_Component Add(string type,float x,float y){var c=(GH_Component)Activator.CreateInstance(assembly.GetType("Hawa.Grasshopper."+type+"Component"));c.CreateAttributes();c.Attributes.Pivot=new PointF(x,y);d.AddObject(c,false);return c;}

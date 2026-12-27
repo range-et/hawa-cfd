@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p) { p.AddGenericParameter("Solution", "S", "Hawa Solution", GH_ParamAccess.item); p.AddPointParameter("Seeds", "P", "Up to 200 seed points", GH_ParamAccess.list); p.AddIntegerParameter("Steps", "N", "Integration steps, at most 1000", GH_ParamAccess.item, 100); }

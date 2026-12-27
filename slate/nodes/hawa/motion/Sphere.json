@@ -10,6 +10,7 @@
     "hawa/motion/Payload"
   ],
   "locked": true,
+  "order": 4,
   "imports": [
     "from __future__ import annotations",
     "from typing import Literal",
@@ -19,11 +20,6 @@
     "hawa/motion/_prelude",
     "hawa/motion/Payload"
   ],
-  "code": [
-    "class Sphere(Payload):",
-    "    type: Literal['sphere']",
-    "    center: Vector = Field(description='Centre, m')",
-    "    radius: Positive = Field(description='Radius, m')"
-  ],
-  "order": 4
+  "codeFile": "Sphere.py",
+  "codeHash": "sha256:0d2b9e200d2d7d5ea1fc6e2b816e69ba5563cc0b41469f0087ea78bcff94088f"
 }

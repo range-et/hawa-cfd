@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddGenericParameter("Map","M","Shared display settings",GH_ParamAccess.item);p.AddColourParameter("Colors","C","Legend colors",GH_ParamAccess.list);p.AddTextParameter("Labels","L","Legend labels",GH_ParamAccess.list);}

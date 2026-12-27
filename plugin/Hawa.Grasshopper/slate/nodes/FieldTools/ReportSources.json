@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "ReportSources",
+  "language": "csharp",
+  "intent": "A composed view names a wired child that delivered nothing (cancelled, failed or still running) and frames wired twice, instead of dropping them silently (#74).",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "FieldTools/Unwrap"
+  ],
+  "modulePath": "FieldTools.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "FieldTools",
+  "classModifiers": "internal static",
+  "classDeclaration": "internal static class FieldTools",
+  "codeFile": "ReportSources.cs",
+  "codeHash": "sha256:8b090fa950d35c740c690e40cf7cbcab3fc169b12e9ce73240519c6a35bd7dd7"
+}

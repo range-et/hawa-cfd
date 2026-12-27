@@ -5,8 +5,8 @@
   "kind": "prelude",
   "intent": "Module-level frame cache, lock, byte budget, and marching-tetrahedra lookup tables.",
   "contract": "Expose FRAMES, LOCK, MAX_BYTES, CUBE, TETRA, CORNER.",
-  "context": [],
   "locked": true,
+  "order": 0,
   "imports": [
     "from collections import OrderedDict",
     "import itertools",
@@ -19,15 +19,6 @@
     "import zipfile",
     "import numpy as np"
   ],
-  "uses": [],
-  "code": [
-    "FRAMES = OrderedDict()",
-    "LOCK = threading.Lock()",
-    "MAX_BYTES = 256 * 1024 ** 2",
-    "CUBE = np.array([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]])",
-    "TETRA = [(0, 5, 1, 6), (0, 1, 2, 6), (0, 2, 3, 6), (0, 3, 7, 6), (0, 7, 4, 6), (0, 4, 5, 6)]",
-    "CORNER = np.zeros((2, 2, 2), int)",
-    "CORNER[tuple(CUBE.T)] = np.arange(8)"
-  ],
-  "order": 0
+  "codeFile": "_prelude.py",
+  "codeHash": "sha256:02af8606f465c84e51f0e88e028c86377a92200fa75e5730cc2222ddb70abf1e"
 }

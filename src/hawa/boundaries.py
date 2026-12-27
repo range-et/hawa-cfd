@@ -6,7 +6,6 @@ from hawa.boundary_contracts import FACES, conditions
 from typing import Any, Dict, List, Tuple
 import numpy as np
 import torch
-from hawa.boundary_data import read, FieldInlet
 from hawa.boundary_contracts import conditions
 
 

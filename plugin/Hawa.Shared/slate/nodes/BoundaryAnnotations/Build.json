@@ -1,0 +1,30 @@
+{
+  "slate": 3,
+  "name": "Build",
+  "language": "csharp",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Runtime.CompilerServices;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/Anchor",
+    "BoundaryAnnotations/At",
+    "BoundaryAnnotations/BoundaryAnnotationSet",
+    "BoundaryAnnotations/BoundaryMark",
+    "BoundaryAnnotations/Legacy",
+    "BoundaryAnnotations/Patch",
+    "BoundaryAnnotations/_prelude"
+  ],
+  "modulePath": "BoundaryAnnotations.cs",
+  "namespace": "Hawa.Shared",
+  "className": "BoundaryAnnotations",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class BoundaryAnnotations",
+  "codeFile": "Build.cs",
+  "codeHash": "sha256:e2621888547cd454df39f48154791dd874bf957bf3defc1c939678db5d400f25"
+}

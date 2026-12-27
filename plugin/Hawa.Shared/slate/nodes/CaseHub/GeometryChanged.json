@@ -1,0 +1,27 @@
+{
+  "slate": 3,
+  "name": "GeometryChanged",
+  "language": "csharp",
+  "locked": false,
+  "order": 36,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/Change",
+    "CaseHub/Find",
+    "CaseHub/Notify",
+    "CaseHub/Stop",
+    "CaseHub/UI",
+    "CaseHub/_prelude",
+    "MeshContainment/Contains"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "GeometryChanged.cs",
+  "codeHash": "sha256:0e14127fbe0376e22f5f57e5bd5fd76f1393b23e1c9d3b57e95166927fb93d85"
+}

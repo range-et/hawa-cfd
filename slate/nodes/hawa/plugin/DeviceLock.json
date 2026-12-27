@@ -9,20 +9,13 @@
     "hawa/plugin/_prelude"
   ],
   "locked": true,
+  "order": 10,
   "imports": [
     "import threading"
   ],
   "uses": [
     "hawa/plugin/_prelude"
   ],
-  "code": [
-    "class DeviceLock:",
-    "    \"\"\"Re-entrant lock handed over in arrival order.",
-    "",
-    "    A session stepping in a loop releases and retakes it every chunk; with an",
-    "    ordinary lock it can retake it before a waiting thread wakes, so other",
-    "    device work and field reads could wait for the whole run.",
-    "    \"\"\""
-  ],
-  "order": 10
+  "codeFile": "DeviceLock.py",
+  "codeHash": "sha256:f7a1117f091ea329a405661af039d38a73cebaafc60ea383511e006505e1c2b6"
 }

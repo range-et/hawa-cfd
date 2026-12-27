@@ -63,16 +63,6 @@
   "uses": [
     "hawa/sweep_executor/CpuSweepExecutor/_run"
   ],
-  "code": [
-    "def poll(self, handle: str) -> Dict[str, Any]:",
-    "    run = self._run(handle)",
-    "    with run.condition:",
-    "        return dict(",
-    "            state=run.state,",
-    "            candidate_id=run.entry['candidate']['candidate_id'],",
-    "            generation=run.generation,",
-    "            reason=run.reason,",
-    "            result=deepcopy(run.result)",
-    "        )"
-  ]
+  "codeFile": "poll.py",
+  "codeHash": "sha256:58ae27a613a08c346629e33f994756e0dfbc9bb9ff504c5cae968a7c87d6a83d"
 }

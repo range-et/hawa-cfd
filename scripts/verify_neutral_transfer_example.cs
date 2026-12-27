@@ -4,7 +4,7 @@ using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Types;
 using System.Text.Json.Nodes;
-var root="/Users/r2d2/Desktop/hawa-cfd";var action="open";var control="A / city / Record";
+var root="/Users/user/Desktop/hawa-cfd";var action="open";var control="A / city / Record";
 var source=root+"/examples/grasshopper/33-neutral-city-to-pond.gh";var run=root+"/results/atmosphere-nesting/live-33-1";
 if(action=="open"){
  System.IO.Directory.CreateDirectory(run);var archive=new GH_IO.Serialization.GH_Archive();var d=new GH_Document();if(!archive.ReadFromFile(source)||!archive.ExtractObject(d,"Definition"))throw new Exception("Read failed");

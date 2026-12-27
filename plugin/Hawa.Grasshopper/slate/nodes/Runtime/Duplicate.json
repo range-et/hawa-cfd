@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "Duplicate",
+  "language": "csharp",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "using System.Reflection;",
+    "using System.Text;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using GH_IO.Serialization;"
+  ],
+  "uses": [
+    "Runtime/DeepClone",
+    "Runtime/_prelude"
+  ],
+  "modulePath": "Runtime.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "HawaGoo",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class HawaGoo : GH_Goo<string>",
+  "codeFile": "Duplicate.cs",
+  "codeHash": "sha256:7821216101b5e4c3b1e26cc49f0b7bea655e393243ca389dfcf9b72415f5b329"
+}

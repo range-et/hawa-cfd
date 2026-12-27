@@ -113,7 +113,7 @@ versions, fixed smoke policy, each comparison, source/index hashes, skips,
 artifact hashes and the integrity-checked raw evidence ZIP location/SHA256.
 Raw logs, JUnit, independent inventory, reference/candidate arrays, G6 rows and
 fixtures remain in `results/pr116-cuda-final-2026-11-17/` in the Windows worktree
-`C:/Users/range/Desktop/hawa-cfd-pr116-cuda-final`.
+`C:/Users/user/Desktop/hawa-cfd-pr116-cuda-final`.
 
 Reviewer: Codex Windows operator, executing these checks independently from the
 Mac implementation. G0/G1 retain the scoped method/contracts already reviewed;

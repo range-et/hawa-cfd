@@ -41,18 +41,6 @@
   "uses": [
     "hawa/native_data/_freeze_json"
   ],
-  "code": [
-    "def _validate_context(value: Any) -> Dict[str, Any]:",
-    "    if not isinstance(value, dict):",
-    "        raise ValueError('Native data context requires a case ID and nonnegative integer stamps')",
-    "    allowed_keys = {'case_id', 'revision', 'generation', 'version'}",
-    "    if set(value) - allowed_keys:",
-    "        raise ValueError('Native data context requires a case ID and nonnegative integer stamps')",
-    "    for k, v in value.items():",
-    "        if k == 'case_id' and (not isinstance(v, str) or not v):",
-    "            raise ValueError('Native data context requires a case ID and nonnegative integer stamps')",
-    "        if k != 'case_id' and (type(v) is not int or v < 0):",
-    "            raise ValueError('Native data context requires a case ID and nonnegative integer stamps')",
-    "    return _freeze_json(value)"
-  ]
+  "codeFile": "_validate_context.py",
+  "codeHash": "sha256:1d16045e4b16b5d42f2c5fee272d86f6a716a40c6225acf12787bcc44d3b33c2"
 }

@@ -34,11 +34,6 @@
     "from __future__ import annotations",
     "import threading"
   ],
-  "code": [
-    "def __init__(self) -> None:",
-    "    self.condition = threading.Condition(threading.Lock())",
-    "    self.owner = None",
-    "    self.depth = 0",
-    "    self.queue = []"
-  ]
+  "codeFile": "__init__.py",
+  "codeHash": "sha256:f3be6aebaaa9aaec071d02a8dcfd49ef6c3df241903aa555490e7ed6eb667bbb"
 }

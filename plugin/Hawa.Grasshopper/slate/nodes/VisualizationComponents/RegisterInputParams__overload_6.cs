@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p){p.AddGenericParameter("Map","M","Hawa Color Map",GH_ParamAccess.item);p.AddPlaneParameter("Plane","P","Legend origin and orientation",GH_ParamAccess.item,Plane.WorldXY);p.AddNumberParameter("Height","H","Legend height in model units",GH_ParamAccess.item,4);}

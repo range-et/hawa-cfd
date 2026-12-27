@@ -1,0 +1,1 @@
+private static void GeometryDeleted(object? sender, Rhino.DocObjects.RhinoObjectEventArgs e) { try { CaseHub.GeometryChanged(e.TheObject.Document.RuntimeSerialNumber,e.ObjectId); } catch (Exception error) { RhinoApp.WriteLine("Hawa geometry update: "+error.Message); } }

@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "StopCleanupWatchIfEmpty",
+  "language": "csharp",
+  "locked": false,
+  "order": 31,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/CleanupIdle",
+    "CaseHub/_prelude"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "StopCleanupWatchIfEmpty.cs",
+  "codeHash": "sha256:9090da63fcaadd7d8737af7f20fd5601e34a8b49a3b265e5bbb2004dccc8fa56"
+}

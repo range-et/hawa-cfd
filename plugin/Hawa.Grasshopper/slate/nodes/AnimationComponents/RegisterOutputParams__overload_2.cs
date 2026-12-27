@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddGenericParameter("Frame","F","Captured field",GH_ParamAccess.item);p.AddNumberParameter("Time","T","Simulation time",GH_ParamAccess.item);}

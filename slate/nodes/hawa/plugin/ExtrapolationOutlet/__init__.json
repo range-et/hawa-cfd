@@ -43,9 +43,6 @@
   "uses": [
     "hawa/plugin/_prelude"
   ],
-  "code": [
-    "def __init__(self, flow: Any) -> None:",
-    "    self.mask = flow.context.zero_tensor(flow.resolution, dtype=torch.bool)",
-    "    self.mask[-1] = True"
-  ]
+  "codeFile": "__init__.py",
+  "codeHash": "sha256:f1bf4fa1d61a8ae48ceabe38765ff1427d11ecdaa750e0cc62f4e78ab9e37784"
 }

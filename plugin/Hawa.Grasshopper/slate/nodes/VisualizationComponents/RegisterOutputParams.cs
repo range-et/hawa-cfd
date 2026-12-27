@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddLineParameter("Edges","E","Domain wireframe",GH_ParamAccess.list);p.AddPointParameter("Face centers","P","Label locations",GH_ParamAccess.list);p.AddTextParameter("Labels","L","Boundary names",GH_ParamAccess.list);}

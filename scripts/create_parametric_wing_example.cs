@@ -8,7 +8,7 @@ using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Types;
 using Rhino.Geometry;
-var root="/Users/r2d2/Desktop/hawa-parametric-wing-example";
+var root="/Users/user/Desktop/hawa-parametric-wing-example";
 bool geometryOnly=false; // Set true for transient geometry validation before Study is installed.
 var path=Path.Combine(root,"examples/grasshopper/35-parametric-wing-study.gh");
 if(!geometryOnly&&File.Exists(path))throw new Exception("Example 35 exists; preserve it and generate into an isolated new output checkout.");

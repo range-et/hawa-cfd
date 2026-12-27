@@ -10,19 +10,11 @@
     "hawa/measurements/MeasurementPayload"
   ],
   "locked": true,
-  "imports": [],
+  "order": 5,
   "uses": [
     "hawa/measurements/_prelude",
     "hawa/measurements/MeasurementPayload"
   ],
-  "code": [
-    "class Identity(MeasurementPayload):",
-    "    case_id: Identifier",
-    "    candidate_id: Identifier",
-    "    case_hash: Identifier",
-    "    geometry_hash: Identifier",
-    "    revision: Count",
-    "    generation: Count"
-  ],
-  "order": 5
+  "codeFile": "Identity.py",
+  "codeHash": "sha256:03e3f8333f0b813a6d720e58ff7b70a1c61d7a02a3845eff2ec5c17a53f6e395"
 }

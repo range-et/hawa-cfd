@@ -4,8 +4,8 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
 
 ## Environment & Baseline Telemetry
 
-- **Worktree:** `C:\Users\range\Documents\HAWA\worktrees\slate-migration` (branch `feat/slate-migration`)
-- **Reference Checkout:** `C:\Users\range\Desktop\hawa-cfd` (clean `main`, untouched oracle)
+- **Worktree:** `C:\Users\user\Documents\HAWA\worktrees\slate-migration` (branch `feat/slate-migration`)
+- **Reference Checkout:** `C:\Users\user\Desktop\hawa-cfd` (clean `main`, untouched oracle)
 - **Forge Model:** `qwen/qwen3-coder-next` via OpenRouter (`https://openrouter.ai/api/v1`, `OPENROUTER_API_KEY`)
 - **Token Budget (`slate/slate.json`):** `contextWindow: 6000`, `inputBudgetTokens: 4000`, `outputTokens: 2000` (upgraded from Slate's default `600`-token micro-packet input cap after Wave 1)
 - **Wave 1 Baseline Telemetry (12 nodes: 1 prelude, 1 class frame, 10 atomic units):**
@@ -19,49 +19,49 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
 
 ### `F-01` — Hardcoded `600`-token micro-packet budget & silently dropped `retryFeedback`
 - **Status:** Fixed locally (optional `llm.inputBudgetTokens` wired in Slate)
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\generation.ts#L6,L441`, `C:\Users\range\Desktop\slate\vscode-extension\src\batch_forge.ts#L373-L400`
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\generation.ts#L6,L441`, `C:\Users\user\Desktop\slate\vscode-extension\src\batch_forge.ts#L373-L400`
 - **What happened:** Even when `slate.json` set a larger `llm.contextWindow`, `buildGenerationPacket` clamped forge prompts with `Math.min(contextWindowTokens - outputBudgetTokens, FORGE_INPUT_BUDGET_TOKENS)` (`600`). On nodes with 3+ sibling helpers (`neutral_profile`, `scaling_report`), attempts landed at `577–599 / 600` tokens; on retries, `buildBoundedForgePacket` could not fit `retryFeedback` under 600 tokens, hit the `PacketError('...micro-packet budget')` loop, and fell back to resending without `retryFeedback`, causing Qwen to repeat blind mistakes across attempts 2–5.
 - **Root cause:** `FORGE_INPUT_BUDGET_TOKENS` was hardcoded to `600` with no `slate.json` `llm.inputBudgetTokens` config key, and `retryFeedback` was capped at `600` characters then dropped when the remaining headroom was `<40` chars.
 - **Workaround / Fix:** Wired optional `llm.inputBudgetTokens` through `slate_folder.ts`, `llama_transport.ts`, `batch_forge.ts`, and `harness_panel.ts` (preserving `600` when unset), scaled the `retryFeedback` char cap when `inputBudgetTokens > 600`, and configured `slate/slate.json` to `inputBudgetTokens: 4000`, `outputTokens: 2000`, `contextWindow: 6000`.
 
 ### `F-02` — `@lezer/python` rejects trailing-dot float literals (`1.`, `0.`, `10.`)
 - **Status:** Workaround active
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\python_adapter.ts` (`parseModule`) / `generation.ts` (`validateForgeCandidate`)
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\python_adapter.ts` (`parseModule`) / `generation.ts` (`validateForgeCandidate`)
 - **What happened:** Valid Python float literals such as `[1., 0., 0.]` or `0.` failed `@lezer/python` `parseModule(...).valid`, causing `"Candidate implementation is not valid Python."` / `"Candidate unit check is not valid Python."` whenever Qwen emitted or copied trailing-dot floats from specs/cases.
 - **Root cause:** `@lezer/python` grammar rejects trailing-dot float literals without a digit after `.`.
 - **Workaround / Fix:** Always write explicit `.0` decimals (`1.0`, `0.0`, `10.0`) in node `contract`s, `cases`, and instructions to Qwen.
 
 ### `F-03` — `batchForgeWorkspace` overwrites `node.check` with Qwen's self-written test
 - **Status:** Workaround active
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\batch_forge.ts#L504`
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\batch_forge.ts#L504`
 - **What happened:** `batch_forge.ts` replaces `node.check` with `candidate.check` produced by the model (`### Unit Check`). Weak self-written checks greenlit buggy code (e.g., `if height == 0:` failing on NumPy array inputs in `_log_height_ratio`, or `np.log(h / z0)` bypassing helper invariants).
 - **Root cause:** `candidate.check` supersedes any check assertions stored solely in `node.check` rather than merging or preserving pre-authored assertions.
 - **Workaround / Fix:** Encode critical edge-case and parity assertions inside immutable `node.cases` (`{"code": "..."}`) entries, which `verification_runner.ts` executes independently of `candidate.check`.
 
 ### `F-04` — `verification_runner.ts` does not auto-import `node.imports` into generated `test_<name>.py`
 - **Status:** Workaround active
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\verification_runner.ts`
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\verification_runner.ts`
 - **What happened:** Qwen repeatedly failed self-checks with `NameError: name 'np' is not defined` inside `def test_*():` when `import numpy as np` existed only in `node.imports` (for the target module) and not inside the test function body.
 - **Root cause:** Generated verification harnesses import the target function and helpers, not arbitrary module-level aliases declared in `node.imports`, inside `test_<name>.py`.
 - **Workaround / Fix:** Explicitly note in `contract` when Qwen's `def test_<name>():` must import modules like `import numpy as np` or `import torch` locally inside the test function.
 
 ### `F-05` — `declaredDepNames` skips `uses` when `context` is `[]`
 - **Status:** Workaround active
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\generation.ts#L1016-L1021`
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\generation.ts#L1016-L1021`
 - **What happened:** Because `indexNode` sets `annotation.dependencies = node.context`, an empty `context: []` array still satisfies `Array.isArray(annotation.dependencies)`. As a result, `annotation.uses` was ignored by `declaredDepNames`, disabling the nested-`def` shadowing guard and letting Qwen redefine sibling helpers (`_positive`, `_log_height_ratio`, `_normal`) locally inside target functions.
 - **Root cause:** Truthy `Array.isArray([])` short-circuits the fallback to `annotation.uses`.
 - **Workaround / Fix:** Always mirror sibling/cross-module dependency IDs into `context` as well as `uses`.
 
 ### `F-06` — Inline dependency bypass not caught by nested-`def` guard
 - **Status:** Workaround active
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\python_adapter.ts` (`findNestedPythonDefinitions`)
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\python_adapter.ts` (`findNestedPythonDefinitions`)
 - **What happened:** In `scaling_report`, Qwen passed weak checks by inlining `isinstance(val, (int, float))` (which erroneously accepts `bool`) instead of calling `_positive(...)`. The nested-`def` guard only inspects inner `def <dep>()` definitions, not inline rewrites.
 - **Root cause:** Static AST check only bans shadowed `def` statements, not semantic reimplementation.
 - **Workaround / Fix:** Add immutable `node.cases` testing `bool` / edge-case rejections (`True`, `False`, `NaN`, etc.) and explicitly instruct Qwen in `contract` to delegate to the exact helper signatures.
 
 ### `F-07` — `allStubs: true` re-forges legitimate `raise NotImplementedError` methods
 - **Status:** Workaround active
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\batch_forge.ts` / `slate_folder.ts` (`validateNodeStub`)
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\batch_forge.ts` / `slate_folder.ts` (`validateNodeStub`)
 - **What happened:** `SmagorinskyV1.native_generator` legitimately raises `NotImplementedError('Use the portable tensor path')`. Running `batchForgeWorkspace` with `allStubs: true` treats it as an unimplemented stub because the body matches the `NotImplementedError` stub detector.
 - **Root cause:** `validateNodeStub` treats any single `raise NotImplementedError(...)` body as an unfilled stub.
 - **Workaround / Fix:** Set `"locked": true` on intentional `NotImplementedError` methods or invoke `batchForgeWorkspace` with explicit `nodeIds`.
@@ -75,14 +75,14 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
 
 ### `F-09` — Incremental `library` burn-down issues (bypassed by clean-room worktree)
 - **Status:** Bypassed (tracked for Slate)
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\compile\python.ts#L59-L64`, `ci_verifier.ts`
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\compile\python.ts#L59-L64`, `ci_verifier.ts`
 - **What happened:** During initial incremental exploration, `libraryImport()` transformed `lib:src/hawa/step.py:coordinator` into `from src.hawa.step import coordinator` instead of stripping the configured `outDir` (`src/`), and `ci_verifier.ts` flagged library files inside `outDir` unless `allowLibraryInOutDir` is enabled.
 - **Root cause:** `libraryImport()` did not strip `compile.outDir` prefixes when generating package-relative imports.
 - **Workaround / Fix:** Adopted clean-room worktree rewrite (`library: []`, `compile.outDir: "src"`); retain note for upstream Slate fix.
 
 ### `F-10` — Parallel-wave sibling write race (`waveWrittenText` set after `await writeFile`)
 - **Status:** Fixed locally in Slate
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\batch_forge.ts#L653-L660`
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\batch_forge.ts#L653-L660`
 - **What happened:** Exposed by `test/batch_forge.test.ts:1358` (`concurrency: 2` forging `Counter/inc` and `Counter/dec` in the same wave): whichever sibling finished second aborted with `"changed on disk while forging; skipped write to avoid overwriting concurrent edits"`.
 - **Root cause:** `waveContext.waveWrittenText.set(target.nodeId, serialized)` ran *after* `await fs.promises.writeFile(...)`, allowing the parallel worker to resume on `await` and read the newly written sibling file before `waveWrittenText` recorded it, falling back to `parseNode(depText)` instead of `waveBaseline`.
 - **Workaround / Fix:** Record `waveContext.waveWrittenText.set(target.nodeId, serialized)` before `await fs.promises.writeFile(...)` (with `try/catch` cleanup on write error).
@@ -93,21 +93,21 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
 
 ### `F-11` — Pydantic `@validate_call` intercepts invalid-type inputs before function body `ValueError` checks
 - **Status:** Workaround active
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\verification_runner.ts` (`@validate_call` test harness wrapper)
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\verification_runner.ts` (`@validate_call` test harness wrapper)
 - **What happened:** On `hawa/cases/example_size(name: str, size: Optional[int] = None)`, passing `size=True` in both immutable `node.cases` and Qwen's `test_example_size()` raised `pydantic_core.ValidationError: Input should be a valid integer` instead of the body's `ValueError('Example size must be an integer from 8 to 128')` (`bool` is rejected by strict `int` validation before the function executes).
 - **Root cause:** Slate wraps isolated-test targets in `pydantic.validate_call(ConfigDict(strict=True))`, overriding custom `ValueError` messages on type mismatches during isolated verification.
 - **Workaround / Fix:** Test out-of-range valid-type values (e.g. `size=7`) for exact body `ValueError` regex matching in `node.cases`/`contract`, and assert bare `ValueError` (`ValidationError` subclasses `ValueError`) for type-rejection checks like `size=True`.
 
 ### `F-12` — `validateStubSource` treats decorated stubs (`@torch.no_grad()`, `DecoratedStatement`) as already implemented
 - **Status:** Workaround active (`overwrite: true`)
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\slate_folder.ts#L1189-L1202`
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\slate_folder.ts#L1189-L1202`
 - **What happened:** `VortexSimulation/advance`, `diagnostics`, `snapshot`, and `LettuceSimulation/advance` all still held `raise NotImplementedError(...)`, yet `batchForgeWorkspace` skipped them with `"Node already has an implementation (set overwrite: true to regenerate)"`.
 - **Root cause:** `validateStubSource` loops over top-level Lezer children looking strictly for `cur.name === 'FunctionDefinition'`, refusing `DecoratedStatement` (`@torch.no_grad() def ...`)!
 - **Workaround / Fix:** Pass `overwrite: true` in `batchForgeWorkspace` when targeting `@decorated` stub nodes (`overwrite` bypasses `validateNodeStub`).
 
 ### `F-13` — JPL-60 60-line limit also rejects verbose Qwen unit checks & `from slate.*` hallucinated imports
 - **Status:** Workaround active
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\generation.ts` (`validateForgeCandidate`)
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\generation.ts` (`validateForgeCandidate`)
 - **What happened:** `StepCoordinator/__call__` (`64L` unit check) and `optimization/evaluate` (`from slate.boundary import MeasuredBounceBack` + `79L` unit check) failed validation despite `4000/2000` token headroom.
 - **Root cause:** Qwen occasionally writes repetitive literal unit-test setups (`>60` lines) or invents `slate.*` import paths for dependency classes already injected into scope.
 - **Workaround / Fix:** Explicitly state in `contract`: `"Dependencies X, Y are ALREADY in scope (do NOT import); keep unit test <= 35 lines."`
@@ -120,34 +120,34 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
 
 ### `F-15` — Pydantic `@validate_call` copies container args, swallowing in-place mutations
 - **Status:** Workaround active (use pure returns)
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\verification_runner.ts` (`@validate_call` wrapper)
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\verification_runner.ts` (`@validate_call` wrapper)
 - **What happened:** On `boundary_contracts/_validate_patch(p, spec, by_face, names)`, Qwen's implementation mutated `by_face[face] = c` properly inside its body, yet callers observed `by_face == {}` under `pytest`.
 - **Root cause:** `@validate_call` validates typed `Dict[...]` / `Set[...]` inputs into new copies before invoking the wrapped function, discarding in-place caller mutations during isolated test runs.
 - **Workaround / Fix:** Return updated values purely (e.g., `(face, patch_id, condition)`) instead of mutating caller-owned container parameters when functions run standalone under Slate verification.
 
 ### `F-16` — Qwen shadows `_prelude` constants with truncated local dicts
 - **Status:** Workaround active
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\generation.ts` (neighbor signature view of `kind: "prelude"`)
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\generation.ts` (neighbor signature view of `kind: "prelude"`)
 - **What happened:** On `cases/example_size` (depending on `cases/_prelude`), Qwen did not see the 7 keys of `CASES` in `_prelude`'s signature summary and emitted `CASES = {'tgv2d-bgk': ..., 'tgv3d-bgk': ...}` locally, passing weak self-checks while causing `cases/make_case` to fail on `'cavity2d-bgk'`.
 - **Root cause:** `generation.ts` does not inject `_prelude` definitions verbatim or block local variable reassignments matching `_prelude` bindings (`findNestedPythonDefinitions` only checks nested `def`).
 - **Workaround / Fix:** State in `contract` that `<CONSTANT>` is already defined at module scope via `_prelude` and forbid redefining it locally; cover all `_prelude` keys in immutable `node.cases`.
 
 ### `F-17` — `_prelude` constants are not auto-imported into isolated `test_<name>.py`
 - **Status:** Workaround active
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\verification_runner.ts`
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\verification_runner.ts`
 - **What happened:** On `boundary_contracts/conditions`, both immutable `node.cases` and Qwen's `test_conditions()` hit `NameError: name 'FACES' is not defined` inside `test_conditions.py` even though `hawa/boundary_contracts/_prelude` was in `uses`/`context`.
 - **Root cause:** `verification_runner.ts` puts `_prelude` constants into `<target>_impl.py` scope, NOT into `test_<name>.py` globals.
 - **Workaround / Fix:** Use explicit literals (e.g., `('x-', 'x+', 'y-', 'y+', 'z-', 'z+')`) inside `node.cases` and tell Qwen in `contract` not to reference `_prelude` constants directly inside `test_<name>()`.
 
 ### `F-18` — Same-class sibling method coupling during `batchForgeWorkspace` wave partitioning
 - **Status:** Workaround active (staged sub-batches + `object.__new__` in helper tests)
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\batch_forge.ts#L152-L195` (`partitionTargetsIntoWaves`)
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\batch_forge.ts#L152-L195` (`partitionTargetsIntoWaves`)
 - **What happened:** `batch_forge.ts` places `__init__` in Wave 1 and all other sibling methods together in Wave 2 unless cross-node `uses`/`context` separates them. If `__init__` calls `self._equilibrium(...)`, or if `diagnostics` tests `.advance(2).diagnostics()` (calling `self.fields()` and `self.advance()`), running them in the same `waveStartNodes` snapshot exposes un-forged `NotImplementedError` stubs to sibling callers during verification.
 - **Workaround / Fix:** Test pure helper methods like `_equilibrium` via `object.__new__(Class)` without invoking `__init__`, and run intra-class dependent tiers in ordered sub-batches (`_equilibrium` → `__init__` → `fields`/`advance`/`snapshot` → `diagnostics` → downstream callers).
 
 ### `F-19` — `generation.ts` rejects 0-parameter Python functions (`def main() -> int:`)
 - **Status:** Workaround active (`argv: Optional[Sequence[str]] = None`)
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\generation.ts#L338`
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\generation.ts#L338`
 - **What happened:** `hawa/cli/main` (`def main() -> int:`) failed on attempt 1 with `"Generation requires a typed parameter list and return annotation."` even though it had zero parameters.
 - **Root cause:** Line 338 checks `!target.unit.parameters` (falsy for empty string `""` on 0-arg functions) instead of `target.unit.parameters == null` (note line 342 for TypeScript correctly checks `== null`).
 - **Workaround / Fix:** Accept an optional parameter (`def main(argv: Optional[Sequence[str]] = None) -> int:`) so 0-arg calls (`main()`) remain preserved cleanly while giving Slate a non-empty parameter list.
@@ -307,7 +307,7 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
 
 ### `F-32` — `identifierNames()` scans parameter/local variable names and auto-hoists colliding workspace symbols
 - **Status:** Workaround active (rename locals / lazy module-alias imports)
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\compile\python.ts` (`identifierNames`), `hawa/fields/cell_corners`, `hawa/fields/march`, `hawa/fields/_iso_half`, `hawa/fields/isosurface`, `hawa/field_collection/FieldCollection/isosurface`, `hawa/boundary_series/_ground_factors`
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\compile\python.ts` (`identifierNames`), `hawa/fields/cell_corners`, `hawa/fields/march`, `hawa/fields/_iso_half`, `hawa/fields/isosurface`, `hawa/field_collection/FieldCollection/isosurface`, `hawa/boundary_series/_ground_factors`
 - **What happened:** `@lezer/python` `VariableName` collection picks up bare local/parameter names such as `grid` (colliding with `hawa.roughness.grid`), `read` (`boundary_data` vs `boundary_series`), and `capture` (`walls` vs `fields` vs `boundary_series`), causing Slate's compiler either to inject spurious top-level imports (failing `ruff F401` unused import) or error on cross-module symbol ambiguity.
 - **Workaround / Fix:** Never name parameters/locals `grid`/`read`/`capture` when another module exports them; add explicit `"uses"`/`"context"` on intentional references (e.g. `hawa/boundaries/_validate_edge_compatibility` -> `hawa/boundary_data/read`), rename nested callbacks (`_capture`/`_reconstruct` in `walls/install_interpolated_walls`), and use module-alias lazy imports (`import hawa.roughness as _roughness; _roughness.grid(...)`) because `@lezer/python` parses attributes as `PropertyName` rather than `VariableName`.
 
@@ -325,7 +325,7 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
 
 ### `F-35` — `verification_runner.ts::collectExpandedDependencies` does not auto-inject `<module>/_prelude`
 - **Status:** Workaround active
-- **Location:** `C:\Users\range\Desktop\slate\vscode-extension\src\verification_runner.ts` (`collectExpandedDependencies`)
+- **Location:** `C:\Users\user\Desktop\slate\vscode-extension\src\verification_runner.ts` (`collectExpandedDependencies`)
 - **What happened:** Nodes referencing constants or imports defined only in their own module's `_prelude` fail isolated verification with `NameError` unless `<module>/_prelude` is explicitly listed in `"uses"`.
 - **Workaround / Fix:** Explicitly include `"hawa/<module>/_prelude"` in `"uses"` (and `"context"`) on every node that uses any `_prelude` constant or import.
 
@@ -480,7 +480,7 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
 
 - **Final repository status:** **`39 / 39` modules ported and compiled** (`503` total Slate nodes = `413` atomic units + `59` class/model frames + `24` `_prelude` nodes + `7` `_epilogue` nodes; `0` flows; `413 / 413` forged by `qwen/qwen3-coder-next` under 6000 total / 4000 input / 2000 output tokens; **`0` frontier-written implementation LOC**).
 - **OpenRouter API spend:** Cumulative **`$1.8503` / `$50.00`** (`$48.1497` remaining; **`+\$0.3670`** across Wave 6A, Wave 6B, and all Wave 6C full-suite parity passes from Wave 5B baseline `$1.4833`).
-- **Final checks (run from worktree CWD `C:\Users\range\Documents\HAWA\worktrees\slate-migration` after last forge):**
+- **Final checks (run from worktree CWD `C:\Users\user\Documents\HAWA\worktrees\slate-migration` after last forge):**
   - `compile-slate.js`: `39 / 39` modules compiled cleanly (zero cycles)
   - `slate_verify_ci.js`: **`PASSED`** (`[1/4 Schema] PASS` 503 nodes / 0 flows, `[2/4 Stub] PASS`, `[3/4 Code] PASS` parity=39/drift=39, `[4/4 Test] PASS` covered=413/413, missing=0, testFiles=98)
   - `.\.venv-dev\Scripts\ruff.exe check src`: **`All checks passed!`**
@@ -489,7 +489,7 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
 - **Exact categorization of remaining failures & omissions (`0` port regressions vs `main`):**
   1. **Pre-Slate repo policy/inventory audits (`14`–`15` failures):** `14x` `tests/test_mutation_policy.py::test_committed_policies_are_complete_and_reviewed[...]` (expected pre-Slate policy digest mismatch), `1x` `tests/test_function_coverage.py::test_csharp_inventory_overloads_accessors_local_functions_and_parse_errors` (`dotnet build` exit status `2147516571`), plus on Py3.12 (`mutmut` installed) `1x` `tests/test_mutation_policy.py::test_real_mutmut_never_mutates_a_line_outside_the_patch` (skipped on Py3.9).
   2. **Windows OS / filesystem platform limits (`15`–`16` failures):** `4x` `OSError: [WinError 1314]` unprivileged symlinks (`test_openfoam.py` x2, `test_admission_messages.py` x1, `test_tooling_entrypoints.py` x1 — last deselected on Py3.12 via `-m "not production_python"`); `9x` `FileNotFoundError` Windows `MAX_PATH` `>260`-char test paths (`test_stationary_failure_reporting.py` x4, `test_export.py` x2, `test_field_export.py` x2, `test_csv_export.py` x1); `2x` `test_admission_messages.py::test_capture_uses_expanded_home_path[1,2]` (`Path.expanduser()` on Windows uses `USERPROFILE`, not `HOME`); plus on Py3.12 `1x` `test_build_quality_completion.py::test_package_only_requires_the_tested_release_assemblies` (Windows Python 3.12 `shutil.copy2` `FileNotFoundError` message omits filename `Hawa.Rhino.rhp`).
-  3. **Pre-existing `main`-identical numerical/baseline failures (`5` failures, reproduced identically on untouched `C:\Users\range\Desktop\hawa-cfd`):** `1x` `test_neutral_external.py::test_fp32_storage_budget_sums_each_node_first` (`1.19e-7 > 1e-7` FP32 diff), `1x` `test_quality_tools.py::test_curved_wall_benchmark_reports_small_channel_error` (`0.167680` vs `0.167058`), `2x` `test_boundary_data.py::{test_capture_parent_child_units_and_coverage, test_rotated_mapping_mask_rejection_and_cancel}` (`1.0848e-5 > 1e-5` and `1.2905e-6 > 1e-7`), and `1x` `test_general_boundaries.py::test_channel_record_capture_with_walls` (`Mapped fluid inflow cannot reverse`).
+  3. **Pre-existing `main`-identical numerical/baseline failures (`5` failures, reproduced identically on untouched `C:\Users\user\Desktop\hawa-cfd`):** `1x` `test_neutral_external.py::test_fp32_storage_budget_sums_each_node_first` (`1.19e-7 > 1e-7` FP32 diff), `1x` `test_quality_tools.py::test_curved_wall_benchmark_reports_small_channel_error` (`0.167680` vs `0.167058`), `2x` `test_boundary_data.py::{test_capture_parent_child_units_and_coverage, test_rotated_mapping_mask_rejection_and_cancel}` (`1.0848e-5 > 1e-5` and `1.2905e-6 > 1e-7`), and `1x` `test_general_boundaries.py::test_channel_record_capture_with_walls` (`Mapped fluid inflow cannot reverse`).
   4. **Explicit environment omissions:** No CUDA or Apple MPS hardware on this Windows host (accelerator tests skipped via `solver_device`), no live Rhino 8 / Grasshopper UI session in this headless port run, and no C# `.NET` assembly rebuild (`FunctionInventory` / `Hawa.Rhino.rhp`).
 
 ---
@@ -505,7 +505,7 @@ Living log of friction points, harness bugs, edge cases, and workarounds encount
 
 - **F-62 (Greptile Round-2 lock-scope / v2-capture / text-contract / deterministic-clock fixes + PEP 8 two-line `if/raise` coverage gap):**
   - *Round-2 Greptile fixes (5 nodes):* Without an explicit lock-held assertion in `cases`, Qwen still dedented post-step updates (`assess`, `synchronize`, stability check, running means) outside `with self.lock:` in `Session/advance`, placed `for flow in (coarse.flow, fine):` outside `with coarse.lock:` in `refinement/run_refined`, and moved `checkpoint(coarse.flow.i)` to the end of the `while` loop until constrained by a `cps == [(0, False), (0, False), (2, False)]` regression case; `boundary_series/capture` mirrored `boundary_data/capture` by moving `p_out.open('xb')` outside the cleanup `try/except`; `airfoils/wing_analysis` restored string `limits` for `WingAnalysisComponent`; and `engine/LettuceSimulation/advance` switched from a real-clock `< 0.05s` check to a deterministic mocked `time.perf_counter` case (explicitly banning `MagicMock` in `contract` so Qwen didn't mock `sim.flow` into a `MagicMock` while keeping `import pytest, time` inside `def test_advance()`).
-  - *PEP 8 expansion vs single-line `main` guards under `coverage.py` + `function_coverage.py`:* Because `main` wrote compact single-line guards (`if bad: raise ValueError(...)`), execution of the `if` condition counted the line as covered even when the `raise` wasn't triggered; Slate's PEP 8 compiler/Qwen output expanded those into two-line blocks, leaving `163` missing lines across `23` `src/hawa/*.py` files under `function_coverage.py --strict --coverage-scope headless`. Additionally, `function_coverage.py::annotate` drops test attribution whenever two `<lambda>` expressions share the same `first_line` (`fields/isosurface` ternary), Qwen added a dead `try/except ImportError: _bs = None` in `ExternalLinks/_init_link_geometry`, and Qwen hallucinated a mathematically dead `if last is not None and abs(x - last) <= eps:` branch after `groups` coalescing in `mesh_voxel/voxelize_mesh`. Re-forging those 3 structural nodes via Qwen (`+$0.0162` incremental OpenRouter spend; cumulative **`$1.8953` / `$50.00`**, `0` frontier-written implementation LOC) and adding asserting tests in [test_slate_line_coverage.py](file:///C:/Users/range/Documents/HAWA/worktrees/slate-migration/tests/test_slate_line_coverage.py) (without modifying any mutation-pinned `tests/test_*.py`) passed `slate_verify_ci.js` (`413/413` covered), `ruff check .`, `device_smoke.py --device cpu` (`5/5`), and targeted Py3.9 + Py3.12 suites (`181 passed, 29 skipped, 1 deselected`).
+  - *PEP 8 expansion vs single-line `main` guards under `coverage.py` + `function_coverage.py`:* Because `main` wrote compact single-line guards (`if bad: raise ValueError(...)`), execution of the `if` condition counted the line as covered even when the `raise` wasn't triggered; Slate's PEP 8 compiler/Qwen output expanded those into two-line blocks, leaving `163` missing lines across `23` `src/hawa/*.py` files under `function_coverage.py --strict --coverage-scope headless`. Additionally, `function_coverage.py::annotate` drops test attribution whenever two `<lambda>` expressions share the same `first_line` (`fields/isosurface` ternary), Qwen added a dead `try/except ImportError: _bs = None` in `ExternalLinks/_init_link_geometry`, and Qwen hallucinated a mathematically dead `if last is not None and abs(x - last) <= eps:` branch after `groups` coalescing in `mesh_voxel/voxelize_mesh`. Re-forging those 3 structural nodes via Qwen (`+$0.0162` incremental OpenRouter spend; cumulative **`$1.8953` / `$50.00`**, `0` frontier-written implementation LOC) and adding asserting tests in [test_slate_line_coverage.py](file:///C:/Users/user/Documents/HAWA/worktrees/slate-migration/tests/test_slate_line_coverage.py) (without modifying any mutation-pinned `tests/test_*.py`) passed `slate_verify_ci.js` (`413/413` covered), `ruff check .`, `device_smoke.py --device cpu` (`5/5`), and targeted Py3.9 + Py3.12 suites (`181 passed, 29 skipped, 1 deselected`).
 
 - **F-63 (Mutation-gate parity & timeout sensitivities across Slate-compiled modules):**
   - *FP32 cancellation in `ExternalLinks` (`capture`/`apply`):* Keeping `self.mass_before` and subtracting post-step vs pre-step global domain sums introduced `1.46e-7` FP32 error (`> 1e-7`), failing `test_fp32_storage_budget_sums_each_node_first` on CPU (`i7-7700HQ`) and Linux CI. Re-forging via Qwen to compute node-first delta summation `(f.f[:, fluid] - self.saved[:, fluid.reshape(-1)]).sum(0).sum()` reduced the error to `1.01e-8` (`< 1e-7`, matching Py3.9/Py3.12 + Linux CI).

@@ -2,7 +2,7 @@
 using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
 using System.Text.Json.Nodes;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 var asm=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Grasshopper");
 var nodes=new JsonArray();var examples=new JsonArray();var used=new HashSet<string>();
 JsonArray Ports(IEnumerable<IGH_Param> ps)=>new JsonArray(ps.Select(p=>(JsonNode)new JsonObject{["name"]=p.Name,["description"]=p.Description,["access"]=p.Access.ToString(),["optional"]=p.Optional,["parameter_type"]=p.GetType().Name}).ToArray());

@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "ResultsComponents/Grid",
+    "Runtime/DeepClone",
+    "Runtime/ReadObject",
+    "Runtime/View"
+  ],
+  "modulePath": "AtmosphericTools.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "WallRoughnessComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class WallRoughnessComponent:HawaQueryComponent",
+  "codeFile": "SolveHawa.cs",
+  "codeHash": "sha256:2e920513c9c02dca4e1bc898ec62fbfa73cb2a3c8a37c5916387a56fee2f1c6d"
+}

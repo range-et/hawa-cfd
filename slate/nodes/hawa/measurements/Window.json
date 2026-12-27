@@ -10,6 +10,7 @@
     "hawa/measurements/MeasurementPayload"
   ],
   "locked": true,
+  "order": 8,
   "imports": [
     "from typing import Annotated",
     "from pydantic import Field, StrictInt"
@@ -18,12 +19,6 @@
     "hawa/measurements/_prelude",
     "hawa/measurements/MeasurementPayload"
   ],
-  "code": [
-    "class Window(MeasurementPayload):",
-    "    start_s: NonNegative",
-    "    end_s: Positive",
-    "    minimum_samples: Annotated[StrictInt, Field(ge=4, le=100000)]",
-    "    stationarity_absolute_coefficient_tolerance: NonNegative"
-  ],
-  "order": 8
+  "codeFile": "Window.py",
+  "codeHash": "sha256:3835e2c9ef835dfb3a7818a4b89942c48db9a9f85d9fd292c25e19ed8e87dddf"
 }

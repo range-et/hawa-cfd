@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p){p.AddGenericParameter("Case","C","Base Case",GH_ParamAccess.item);p.AddGenericParameter("Bodies","B","One to four Moving Body outputs",GH_ParamAccess.list);}

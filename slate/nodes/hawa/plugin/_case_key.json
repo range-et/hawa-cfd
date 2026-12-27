@@ -42,8 +42,6 @@
   "uses": [
     "hawa/plugin/canonical"
   ],
-  "code": [
-    "def _case_key(spec: Any) -> str:",
-    "    return hashlib.sha256(canonical(spec).encode()).hexdigest()"
-  ]
+  "codeFile": "_case_key.py",
+  "codeHash": "sha256:7740279611d504b8b3efee6c3ac1e230ed2a5d52148481324caa03b4f13d6579"
 }

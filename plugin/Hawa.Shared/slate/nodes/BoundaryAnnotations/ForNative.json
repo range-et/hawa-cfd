@@ -1,0 +1,27 @@
+{
+  "slate": 3,
+  "name": "ForNative",
+  "language": "csharp",
+  "intent": "Native cases are axis-aligned and use the six legacy face strings.",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Runtime.CompilerServices;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/BoundaryAnnotationSet",
+    "BoundaryAnnotations/Build",
+    "CaseGeometry/Bounds"
+  ],
+  "modulePath": "BoundaryAnnotations.cs",
+  "namespace": "Hawa.Shared",
+  "className": "BoundaryAnnotations",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class BoundaryAnnotations",
+  "codeFile": "ForNative.cs",
+  "codeHash": "sha256:d00ad2e22826ea18489a8aec2b04db224a4fad126a0716f77c1ad7fd9bb3a9c3"
+}

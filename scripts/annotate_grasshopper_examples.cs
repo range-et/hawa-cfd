@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Text.Json.Nodes;
 using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 var notes=JsonNode.Parse(System.IO.File.ReadAllText(root+"/examples/grasshopper/annotations.json"));
 var report=new JsonArray();
 foreach(var file in System.IO.Directory.GetFiles(root+"/examples/grasshopper","*.gh").OrderBy(x=>x)){

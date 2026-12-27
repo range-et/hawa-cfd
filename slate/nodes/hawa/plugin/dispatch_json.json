@@ -43,11 +43,6 @@
     "hawa/plugin/_prelude",
     "hawa/plugin/dispatch"
   ],
-  "code": [
-    "def dispatch_json(text: str) -> str:",
-    "    try:",
-    "        return json.dumps({'ok': True, 'result': dispatch(json.loads(text))}, allow_nan=False)",
-    "    except Exception as exc:",
-    "        return json.dumps({'ok': False, 'error': str(exc), 'type': type(exc).__name__})"
-  ]
+  "codeFile": "dispatch_json.py",
+  "codeHash": "sha256:1f30e38f0b8f9c8d663bafa3ceef7c233326259d2d0d944d1655d4660a3ed878"
 }

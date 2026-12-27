@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "Pick",
+  "language": "csharp",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Hawa.Shared;",
+    "using Rhino;",
+    "using Rhino.Geometry;",
+    "using Rhino.Input.Custom;",
+    "using Rhino.DocObjects;"
+  ],
+  "uses": [
+    "NativeSelection/SelectObjects"
+  ],
+  "modulePath": "NativeGeometry.cs",
+  "namespace": "Hawa.Native",
+  "className": "NativeGeometry",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class NativeGeometry",
+  "codeFile": "Pick.cs",
+  "codeHash": "sha256:51542ab7880172280c6462e3a050d5dce24cab82871a46b5c5a913d54dc0ac40"
+}

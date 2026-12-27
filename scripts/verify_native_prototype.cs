@@ -3,7 +3,7 @@
 using System.Text.Json.Nodes;
 using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 var hub=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Shared").GetType("Hawa.Shared.CaseHub");
 uint serial=__rhino_doc__.RuntimeSerialNumber;
 object Call(string name,params object[] args)=>hub.GetMethod(name).Invoke(null,args);

@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddCurveParameter("Lines","C","3D streamlines; seeds with fewer than two traced points are skipped",GH_ParamAccess.list);p.AddMeshParameter("Tubes","M","Colored stream tubes; black where the colour field is not simulated",GH_ParamAccess.item);}

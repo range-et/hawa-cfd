@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p) { p.AddGenericParameter("Solution", "S", "Hawa Solution", GH_ParamAccess.item); p.AddPointParameter("Points", "P", "Sample locations in model coordinates", GH_ParamAccess.list); p.AddBooleanParameter("Mean", "M", "Use sampled mean velocity", GH_ParamAccess.item, false); }

@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "csharp",
+  "kind": "prelude",
+  "locked": false,
+  "imports": [
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "BoundaryPreviewComponents/Accepted"
+  ],
+  "modulePath": "GeometryCheckComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "GeometryCheckComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class GeometryCheckComponent : HawaComponent",
+  "codeFile": "_prelude.cs",
+  "codeHash": "sha256:57f9ad85c0763678d12e4047abde9ec683eb3973fa34ba84698b5a0d65b22f8f"
+}

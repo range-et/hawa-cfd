@@ -51,13 +51,6 @@
     "from __future__ import annotations",
     "from typing import Any, Dict"
   ],
-  "code": [
-    "def metadata(self) -> Dict[str, Any]:",
-    "    return {",
-    "        'schema': 1,",
-    "        'poses': self.poses,",
-    "        'loads': self.history[-1]['loads'] if self.history else [],",
-    "        'transition_mass_lu': self.transition_mass",
-    "    }"
-  ]
+  "codeFile": "metadata.py",
+  "codeHash": "sha256:ef149d92d891a76771641f7efc2dfce069029a696a3633160f21c86f6975c67c"
 }

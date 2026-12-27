@@ -1,0 +1,14 @@
+{
+  "slate": 3,
+  "name": "SolverDecision",
+  "language": "csharp",
+  "locked": false,
+  "order": 5,
+  "modulePath": "SolverPolicy.cs",
+  "namespace": "Hawa.Shared",
+  "className": "SolverDecision",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed record SolverDecision(\nstring Collision,\ndouble Mach,\ndouble ReCell,\ndouble TauEst,\nbool AutoSelected,\nbool CurvedWallsRecommended,\nstring Reason)",
+  "codeFile": "SolverDecision.cs",
+  "codeHash": "sha256:bfb10059ad937555ac0f9488f96e857ca910e008cb3a5a4c59d61bf0be9dee32"
+}

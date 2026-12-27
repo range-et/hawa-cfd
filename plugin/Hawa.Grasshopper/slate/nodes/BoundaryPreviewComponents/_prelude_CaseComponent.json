@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "_prelude_CaseComponent",
+  "language": "csharp",
+  "kind": "prelude",
+  "locked": false,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "BoundaryPreviewComponents/Bounds"
+  ],
+  "modulePath": "BoundaryPreviewComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "CaseComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class CaseComponent : HawaComponent",
+  "codeFile": "_prelude_CaseComponent.cs",
+  "codeHash": "sha256:4b7b1e34c5186d124a2c9e87fa9d9a51f6d2c3db50ff14d11ed6d186d3c04c9f"
+}

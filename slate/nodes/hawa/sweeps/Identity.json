@@ -10,6 +10,7 @@
     "hawa/sweeps/Payload"
   ],
   "locked": true,
+  "order": 3,
   "imports": [
     "from typing import Optional",
     "from pydantic import Field, StrictInt, StrictStr"
@@ -18,14 +19,6 @@
     "hawa/sweeps/_prelude",
     "hawa/sweeps/Payload"
   ],
-  "code": [
-    "class Identity(Payload):",
-    "    candidate_id: StrictStr = Field(min_length=1)",
-    "    generation: StrictInt = Field(ge=0)",
-    "    geometry_hash: StrictStr = Field(min_length=1)",
-    "    case_hash: StrictStr = Field(min_length=1)",
-    "    case_id: Optional[StrictStr] = Field(default=None, min_length=1)",
-    "    revision: Optional[StrictInt] = Field(default=None, ge=0)"
-  ],
-  "order": 3
+  "codeFile": "Identity.py",
+  "codeHash": "sha256:8589e8e4a9747cd05d709c23b194cb722730844170c967423cfc23b37aa6fbef"
 }

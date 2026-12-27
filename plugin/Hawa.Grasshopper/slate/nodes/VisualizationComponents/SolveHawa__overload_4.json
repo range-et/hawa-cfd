@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 14,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "FieldTools/ColorAt",
+    "GeometryComponent/Contains"
+  ],
+  "modulePath": "VisualizationComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "ColorMapComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class ColorMapComponent:HawaComponent",
+  "overloadIndex": 4,
+  "codeFile": "SolveHawa__overload_4.cs",
+  "codeHash": "sha256:3c91b24395b659aa9c497a2810b8a3e4f67d2d42f831e6cb775d685c38e574cf"
+}

@@ -10,6 +10,7 @@
     "hawa/measurements/MeasurementPayload"
   ],
   "locked": true,
+  "order": 6,
   "imports": [
     "from pydantic import StrictFloat"
   ],
@@ -17,15 +18,6 @@
     "hawa/measurements/_prelude",
     "hawa/measurements/MeasurementPayload"
   ],
-  "code": [
-    "class References(MeasurementPayload):",
-    "    density_kg_m3: Positive",
-    "    speed_m_s: Positive",
-    "    area_m2: Positive",
-    "    chord_m: Positive",
-    "    pressure_pa: StrictFloat",
-    "    drag_axis_world: Vector",
-    "    lift_axis_world: Vector"
-  ],
-  "order": 6
+  "codeFile": "References.py",
+  "codeHash": "sha256:dae83436c7367f417d838d5033dd5882059ebc611b0a068d4d7a7bb70a558d22"
 }

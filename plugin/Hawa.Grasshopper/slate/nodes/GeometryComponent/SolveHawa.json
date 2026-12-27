@@ -1,0 +1,31 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "FieldTools/Mesh",
+    "GeometryComponent/Contains",
+    "GeometryComponent/InputsMissing",
+    "PollScheduler/Cancel",
+    "PollScheduler/Request",
+    "ResultsComponents/Axis",
+    "ResultsComponents/Origin",
+    "Runtime/DeepClone",
+    "Runtime/ReadObject"
+  ],
+  "modulePath": "GeometryComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "GeometryComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class GeometryComponent : HawaComponent",
+  "codeFile": "SolveHawa.cs",
+  "codeHash": "sha256:31e3289f50527d1eef2aa7939d70a6f3093eff82173d121e4f630a8e4ebeec17"
+}

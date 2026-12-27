@@ -4,7 +4,7 @@ using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Parameters;
 using System.Reflection;
 using System.Text.Json.Nodes;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 var io=new GH_DocumentIO();if(!io.Open(root+"/examples/grasshopper/01-tgv3d-bgk.gh"))throw new Exception("Cannot open example");
 var d=io.Document;Grasshopper.Instances.DocumentServer.AddDocument(d);Grasshopper.Instances.ActiveCanvas.Document=d;
 var solve=d.Objects.OfType<GH_Component>().First(c=>c.Name=="Hawa Solve");var run=d.Objects.OfType<GH_BooleanToggle>().First(t=>t.NickName=="Run / Pause");

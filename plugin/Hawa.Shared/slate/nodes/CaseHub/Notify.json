@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "Notify",
+  "language": "csharp",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/Drain",
+    "CaseHub/Find",
+    "CaseHub/_prelude"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Notify.cs",
+  "codeHash": "sha256:d3189b3738ae7b51d02674a4d1ed8c05d616ff754c513ec7a14c18e2a9f3e01c"
+}

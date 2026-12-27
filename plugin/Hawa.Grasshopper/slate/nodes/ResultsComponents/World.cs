@@ -1,0 +1,1 @@
+internal static Point3d World(JsonObject s, JsonNode p) { var o = Origin(s); var d = Spacing(s); return new Point3d(o[0], o[1], o[2]) + d * (Axis(s, 0) * p[0]!.GetValue<double>() + Axis(s, 1) * p[1]!.GetValue<double>() + Axis(s, 2) * p[2]!.GetValue<double>()); }

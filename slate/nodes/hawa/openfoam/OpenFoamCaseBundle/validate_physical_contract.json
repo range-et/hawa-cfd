@@ -66,11 +66,6 @@
     "hawa/openfoam/_validate_bundle_boundaries",
     "hawa/openfoam/_validate_bundle_probes"
   ],
-  "code": [
-    "@model_validator(mode='after')",
-    "def validate_physical_contract(self) -> OpenFoamCaseBundle:",
-    "    _validate_bundle_boundaries(self)",
-    "    _validate_bundle_probes(self)",
-    "    return self"
-  ]
+  "codeFile": "validate_physical_contract.py",
+  "codeHash": "sha256:e756ec1c9b3e899f21874f5d51fdefdb0ed17efbc66ec2760e826ec8f2a6ff73"
 }

@@ -58,14 +58,6 @@
     "from __future__ import annotations",
     "from pydantic import model_validator"
   ],
-  "code": [
-    "@model_validator(mode='after')",
-    "def validity(self) -> Sample:",
-    "    if self.valid:",
-    "        if self.force_world_n is None or self.torque_world_nm is None or self.reason:",
-    "            raise ValueError('Valid samples require vectors and an empty reason')",
-    "    elif self.force_world_n is not None or self.torque_world_nm is not None or not self.reason:",
-    "        raise ValueError('Invalid samples require null vectors and a reason')",
-    "    return self"
-  ]
+  "codeFile": "validity.py",
+  "codeHash": "sha256:aa29264d93cf5dec8052158654af6a224026ac73d6ddd51cf5206d568677be92"
 }

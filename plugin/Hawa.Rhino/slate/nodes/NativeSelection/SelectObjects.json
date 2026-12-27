@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "SelectObjects",
+  "language": "csharp",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Hawa.Shared;",
+    "using Rhino;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "HawaPanel/Edit",
+    "NativeIcons/Get",
+    "NativeSelection/CheckGeometry",
+    "NativeSelection/Fit"
+  ],
+  "modulePath": "NativeSelection.cs",
+  "namespace": "Hawa.Native",
+  "className": "NativeGeometry",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class NativeGeometry",
+  "codeFile": "SelectObjects.cs",
+  "codeHash": "sha256:db24111df885e766905833d35f0792dbbd43916c455dd14457a15c1866ab3794"
+}

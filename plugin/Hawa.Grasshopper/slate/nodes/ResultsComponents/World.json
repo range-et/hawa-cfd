@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "World",
+  "language": "csharp",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "ResultsComponents/Axis",
+    "ResultsComponents/Origin",
+    "ResultsComponents/Spacing"
+  ],
+  "modulePath": "ResultsComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "Coordinates",
+  "classModifiers": "internal static",
+  "classDeclaration": "internal static class Coordinates",
+  "codeFile": "World.cs",
+  "codeHash": "sha256:8f6c58e7c9edf2e10eb7a63822810ef10dea281c8f95e1c4a1e01f648011d798"
+}

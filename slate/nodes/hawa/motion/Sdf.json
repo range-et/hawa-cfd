@@ -10,6 +10,7 @@
     "hawa/motion/Payload"
   ],
   "locked": true,
+  "order": 6,
   "imports": [
     "from __future__ import annotations",
     "from typing import Annotated, List, Literal",
@@ -19,14 +20,6 @@
     "hawa/motion/_prelude",
     "hawa/motion/Payload"
   ],
-  "code": [
-    "class Sdf(Payload):",
-    "    \"\"\"Signed distances (negative inside) on a regular grid, C order (z fastest).\"\"\"",
-    "    type: Literal['sdf']",
-    "    origin: Vector = Field(description='First sample position, m')",
-    "    shape: Annotated[List[Annotated[StrictInt, Field(ge=3)]], Field(min_length=3, max_length=3)]",
-    "    spacing: Positive = Field(description='Sample spacing, m')",
-    "    values: Annotated[List[StrictFloat], Field(max_length=200000, fail_fast=True)] = Field(description='Signed distances, m')"
-  ],
-  "order": 6
+  "codeFile": "Sdf.py",
+  "codeHash": "sha256:6966861b4a1d756e736e474a56bedaa737ebae6578f9187611f74974fb2f7b5f"
 }

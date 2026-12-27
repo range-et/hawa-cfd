@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "Detach",
+  "language": "csharp",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Special;",
+    "using GH_IO.Serialization;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "LinkedCaseComponent/InputsMissing",
+    "LinkedCaseComponent/OnChanged"
+  ],
+  "modulePath": "LinkedCaseComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "LinkedCaseComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class LinkedCaseComponent : HawaComponent",
+  "codeFile": "Detach.cs",
+  "codeHash": "sha256:b7f342fac5e34d8ade9bbc2f9bac87ecc2b4532c5795fd53f1bc94a4d4209166"
+}

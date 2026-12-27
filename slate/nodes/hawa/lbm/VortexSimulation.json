@@ -9,6 +9,7 @@
     "hawa/backends/Backend"
   ],
   "locked": true,
+  "order": 2,
   "imports": [
     "from __future__ import annotations",
     "import math",
@@ -19,13 +20,6 @@
   "uses": [
     "hawa/backends/Backend"
   ],
-  "code": [
-    "class VortexSimulation:",
-    "    backend: Backend",
-    "    config: Any",
-    "    iteration: int",
-    "    elapsed_seconds: float",
-    "    f: torch.Tensor"
-  ],
-  "order": 2
+  "codeFile": "VortexSimulation.py",
+  "codeHash": "sha256:0fa2ba8fa385065661a87d272436bcc67a8d767c1b0842b47494d4e9990a3ea9"
 }

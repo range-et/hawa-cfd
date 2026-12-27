@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p){p.AddTextParameter("Manifest","M","Local manifest.json",GH_ParamAccess.item);p.AddIntegerParameter("Index","I","Zero-based frame index",GH_ParamAccess.item,0);}

@@ -38,19 +38,6 @@
     "from typing import Any, Dict",
     "import threading"
   ],
-  "code": [
-    "def __init__(self, entry: Dict[str, Any], generation: int) -> None:",
-    "    self.entry = entry",
-    "    self.generation = generation",
-    "    self.condition = threading.Condition()",
-    "    self.paused = False",
-    "    self.cancelled = False",
-    "    self.state = 'queued'",
-    "    self.reason = ''",
-    "    self.result = None",
-    "    self.session = None",
-    "    self._cap = None",
-    "    self.thread = None",
-    "    self.details = None"
-  ]
+  "codeFile": "__init__.py",
+  "codeHash": "sha256:6418de5c11431ab762365ea92312186e6c65b07a392063d0d990c659df111dc9"
 }

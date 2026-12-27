@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "Build",
+  "language": "csharp",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "CaseState/Value",
+    "SliceCutCells/Polygons"
+  ],
+  "modulePath": "SliceDisplay.cs",
+  "namespace": "Hawa.Shared",
+  "className": "SliceDisplay",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class SliceDisplay",
+  "codeFile": "Build.cs",
+  "codeHash": "sha256:d553531df21f011e8b4b31ce1b34b3ea1f0d62afd7e55df802669386c19874fa"
+}

@@ -42,12 +42,6 @@
     "import math",
     "import numpy as np"
   ],
-  "code": [
-    "def _rodrigues(axis: np.ndarray, angle: float) -> np.ndarray:",
-    "    if angle == 0.0:",
-    "        return np.eye(3)",
-    "    x, y, z = axis",
-    "    K = np.array([[0.0, -z, y], [z, 0.0, -x], [-y, x, 0.0]])",
-    "    return np.eye(3) + math.sin(angle) * K + (1.0 - math.cos(angle)) * (K @ K)"
-  ]
+  "codeFile": "_rodrigues.py",
+  "codeHash": "sha256:81c11af2453633965312d7aa94441e5028d411d7cfbc062d90c8ee4295d141b5"
 }

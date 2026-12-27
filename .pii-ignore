@@ -1,0 +1,6 @@
+# Relative paths excluded from non-secret PII rules (emails, phones, local paths).
+# Secret rules (private keys, API/cloud tokens, JWTs) ALWAYS remain enforced on
+# every tracked file, including paths listed below.
+# Upstream vendored files preserved verbatim per GPL/license notices:
+vendor/lettuce/UPSTREAM-pyproject.toml
+vendor/lettuce/examples/advanced_projects/efficient_bounce_back_obstacle/00_run_parametrized_project.ipynb

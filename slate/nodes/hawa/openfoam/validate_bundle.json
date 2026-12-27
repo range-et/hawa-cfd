@@ -63,9 +63,6 @@
     "hawa/openfoam/OpenFoamCaseBundle",
     "hawa/openfoam/OpenFoamCaseBundle/validate_physical_contract"
   ],
-  "code": [
-    "def validate_bundle(data: Any) -> Any:",
-    "    import hawa.motion as _motion",
-    "    return _motion.check(OpenFoamCaseBundle, data, 'OpenFOAM case bundle')"
-  ]
+  "codeFile": "validate_bundle.py",
+  "codeHash": "sha256:10323313b24e46fa64ecfebd9bd0ae2ad93b0f430e2a9d9948171887567874be"
 }

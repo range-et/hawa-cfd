@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "CancelExport",
+  "language": "csharp",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "CaseExports/CloseExport",
+    "CaseHub/Change",
+    "CaseHub/Find",
+    "CaseHub/Notify",
+    "CaseHub/UI"
+  ],
+  "modulePath": "CaseExports.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "CancelExport.cs",
+  "codeHash": "sha256:a6835351c75ad6afaf4c514f2fc053bf361ad0f9d75dabf039091439aa2071b5"
+}

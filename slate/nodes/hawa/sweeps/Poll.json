@@ -11,6 +11,7 @@
     "hawa/sweeps/SweepResult"
   ],
   "locked": true,
+  "order": 7,
   "imports": [
     "from typing import Literal, Optional",
     "from pydantic import StrictStr"
@@ -20,11 +21,6 @@
     "hawa/sweeps/CallbackIdentity",
     "hawa/sweeps/SweepResult"
   ],
-  "code": [
-    "class Poll(CallbackIdentity):",
-    "    state: Literal['queued', 'running', 'paused', 'completed', 'failed', 'cancelled', 'rejected']",
-    "    result: Optional[SweepResult] = None",
-    "    reason: StrictStr = ''"
-  ],
-  "order": 7
+  "codeFile": "Poll.py",
+  "codeHash": "sha256:f057b66ed53f89ea85733f9fb87ed09d0a85503f4415811e289b67153817b759"
 }

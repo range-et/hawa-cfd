@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "Reset",
+  "language": "csharp",
+  "locked": false,
+  "order": 25,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/Change",
+    "CaseHub/ClearResult",
+    "CaseHub/Get",
+    "CaseHub/Notify",
+    "CaseHub/Stop",
+    "ObstaclePreflight/Error"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Reset.cs",
+  "codeHash": "sha256:6d069f0175ed34f804fbbb061b142167baa22f6afac5d7e1422aa1e9a6d6cbb7"
+}

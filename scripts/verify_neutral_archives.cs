@@ -3,7 +3,7 @@ using Grasshopper.Kernel;
 using Grasshopper.Kernel.Parameters;
 using System.Text.Json.Nodes;
 using System.Xml.Linq;
-var root="/Users/r2d2/Desktop/hawa-cfd";var report=new JsonArray();
+var root="/Users/user/Desktop/hawa-cfd";var report=new JsonArray();
 foreach(int number in new[]{28,29,30}){
  var path=System.IO.Directory.GetFiles(root+"/examples/grasshopper",number+"-*.gh").Single();
  var archive=new GH_IO.Serialization.GH_Archive();if(!archive.ReadFromFile(path))throw new Exception("Read failed");

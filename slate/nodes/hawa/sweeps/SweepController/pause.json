@@ -40,12 +40,6 @@
   "imports": [
     "from __future__ import annotations"
   ],
-  "code": [
-    "def pause(self) -> None:",
-    "    if self._mode in ('cancelled', 'disposed'):",
-    "        return",
-    "    self._mode = 'paused'",
-    "    if self._handle is not None and self._pending is None:",
-    "        self._control('pause')"
-  ]
+  "codeFile": "pause.py",
+  "codeHash": "sha256:48aceb16f9b0797492eec9cbb88f84f9967dc9e4d6e86ef29a550e83d9d815e1"
 }

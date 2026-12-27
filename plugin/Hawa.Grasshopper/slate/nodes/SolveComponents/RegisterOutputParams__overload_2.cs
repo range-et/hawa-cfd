@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p) { p.AddBooleanParameter("Valid", "V", "Case preflight passed", GH_ParamAccess.item); p.AddTextParameter("Report", "R", "Scaling and allocation estimate", GH_ParamAccess.item); }

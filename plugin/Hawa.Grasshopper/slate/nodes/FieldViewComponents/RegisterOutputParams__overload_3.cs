@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddMeshParameter("Colored surface","M","Approximate offset surface field; black = not simulated",GH_ParamAccess.item);p.AddBooleanParameter("Valid","V","Sample validity",GH_ParamAccess.list);p.AddNumberParameter("Values","Q","Scalar values",GH_ParamAccess.list);}

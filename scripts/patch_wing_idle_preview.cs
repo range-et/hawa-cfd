@@ -7,7 +7,7 @@ using System.Text.Json.Nodes;
 using Grasshopper.Kernel;
 using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Special;
-var root="/Users/r2d2/Desktop/hawa-parametric-wing-example";
+var root="/Users/user/Desktop/hawa-parametric-wing-example";
 var path=Path.Combine(root,"examples/grasshopper/35-parametric-wing-study.gh");
 if(Grasshopper.Instances.DocumentServer.Any(d=>string.Equals(d.FilePath,path,StringComparison.OrdinalIgnoreCase)))throw new Exception("Close source example 35 first.");
 var output=Path.Combine(root,"results","wing-idle-preview-patch",DateTime.UtcNow.ToString("yyyyMMdd-HHmmss")+"-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(output);

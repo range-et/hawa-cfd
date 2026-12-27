@@ -1,7 +1,7 @@
 // Read the installed catalogue and every supported distributable definition.
 using Grasshopper.Kernel;
 using System.Text.Json.Nodes;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 var legacy=new Guid("a7bb3b0a-ae4f-42ae-9301-a3c55f077116");
 var proxies=Grasshopper.Instances.ComponentServer.ObjectProxies.Where(p=>p.Desc.Category=="Hawa").ToArray();
 var rows=new JsonArray();int visible=0,hidden=0;

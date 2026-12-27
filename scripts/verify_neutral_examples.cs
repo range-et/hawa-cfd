@@ -5,7 +5,7 @@ using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Types;
 using System.Text.Json.Nodes;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 var action="report";
 var example=28;
 var path=System.IO.Directory.GetFiles(root+"/examples/grasshopper",example+"-*.gh").Single();

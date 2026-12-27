@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "DrawViewportWires",
+  "language": "csharp",
+  "locked": false,
+  "order": 12,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "BoundaryPreviewComponents/Draw"
+  ],
+  "modulePath": "BoundaryPreviewComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "BoundarySetComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class BoundarySetComponent : HawaQueryComponent",
+  "overloadIndex": 2,
+  "codeFile": "DrawViewportWires__overload_2.cs",
+  "codeHash": "sha256:908ed446e0e95be5a35f64ce122f93fa54787e9f27714dee47528008addbbaf7"
+}

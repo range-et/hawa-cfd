@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "csharp",
+  "kind": "prelude",
+  "locked": false,
+  "imports": [
+    "using System.Reflection;",
+    "using System.Text;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using GH_IO.Serialization;"
+  ],
+  "modulePath": "Runtime.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "HawaGoo",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class HawaGoo : GH_Goo<string>",
+  "codeFile": "_prelude.cs",
+  "codeHash": "sha256:5475282fad8ed0e53221ab0c8256cca4662d4bf84d0308009907d72fd1ce125f"
+}

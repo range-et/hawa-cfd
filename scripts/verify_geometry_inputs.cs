@@ -11,7 +11,7 @@ var domain=(JsonObject)asm.GetType("Hawa.Grasshopper.DomainComponent").GetMethod
 var datum=(IGH_Goo)Activator.CreateInstance(asm.GetType("Hawa.Grasshopper.HawaGoo"),domain);((Param_GenericObject)c.Params.Input[0]).PersistentData.Append(datum,new GH_Path(0));
 var source=new Param_Brep();source.CreateAttributes();d.AddObject(source,false);c.Params.Input[3].AddSource(source);Grasshopper.Instances.DocumentServer.AddDocument(d);
 var report=new JsonObject{["state"]="running"};var checks=new JsonArray();int phase=0;var began=DateTime.UtcNow;var timer=new System.Windows.Forms.Timer{Interval=150};
-void Save(string state){report["state"]=state;report["checks"]=checks.DeepClone();System.IO.File.WriteAllText("/Users/r2d2/Desktop/hawa-cfd/results/v05/boundaries/geometry-inputs.json",report.ToJsonString());}
+void Save(string state){report["state"]=state;report["checks"]=checks.DeepClone();System.IO.File.WriteAllText("/Users/user/Desktop/hawa-cfd/results/v05/boundaries/geometry-inputs.json",report.ToJsonString());}
 void Set(Brep value){source.PersistentData.Clear();if(value!=null)source.SetPersistentData(new GH_Brep(value));source.ExpireSolution(false);d.NewSolution(false);began=DateTime.UtcNow;}
 void Pass(string s){checks.Add(s);phase++;Save("running");}
 timer.Tick+=(_,_)=>{try{

@@ -58,23 +58,6 @@
     "from __future__ import annotations",
     "from typing import Any, Dict"
   ],
-  "code": [
-    "def trace_result(seeds: Any, follow: Any, colour: Any) -> Dict[str, Any]:",
-    "    paths = []",
-    "    values = []",
-    "    valid = []",
-    "    reasons = []",
-    "    total = 0",
-    "    for seed in seeds:",
-    "        path, reason = follow(seed)",
-    "        total += len(path)",
-    "        if total > 100000:",
-    "            raise ValueError('Flow display exceeds 100000 points. Reduce seeds or steps.')",
-    "        samples = colour(path) if path else []",
-    "        paths.append(path)",
-    "        reasons.append(reason)",
-    "        values.append([float(v) for v, ok in samples])",
-    "        valid.append([bool(ok) for v, ok in samples])",
-    "    return {'paths': paths, 'values': values, 'valid': valid, 'reasons': reasons}"
-  ]
+  "codeFile": "trace_result.py",
+  "codeHash": "sha256:7bb768ed008356aac17d79f3c74e321ee4bb4937c66b26a40f3c4c1639fb8bde"
 }

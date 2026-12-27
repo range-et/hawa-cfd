@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p){p.AddTextParameter("Boundary file","P","Local .npz from Boundary Capture",GH_ParamAccess.item);p.AddGenericParameter("Child case","C","Matching child grid and physical scaling",GH_ParamAccess.item);p.AddIntegerParameter("Reload","R","Increment to re-read an externally replaced file",GH_ParamAccess.item,0);}

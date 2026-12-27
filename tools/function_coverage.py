@@ -31,7 +31,7 @@ def sources(root):
     paths = []
     for directory in ("src/hawa", "scripts", "tools", "plugin"):
         for path in (root / directory).rglob("*"):
-            if any(p in ("bin", "obj", "__pycache__") for p in path.parts):
+            if any(p in ("bin", "obj", "__pycache__", "slate") for p in path.parts):
                 continue
             if path.suffix == ".py" or (path.suffix == ".cs" and directory == "plugin"):
                 paths.append(path.relative_to(root).as_posix())
@@ -285,6 +285,8 @@ def gate(rows, baseline):
         if row["status"] in ("covered", "declaration"):
             continue
         old = baseline["functions"].get(row["id"])
+        if not old and row["id"].startswith("plugin/") and "/src/" in row["id"]:
+            old = baseline["functions"].get(row["id"].replace("/src/", "/", 1))
         if not old:
             failures.append("NEW untested: " + row["id"])
         elif old["status"] == "covered":

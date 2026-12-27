@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "Release",
+  "language": "csharp",
+  "locked": false,
+  "order": 29,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/AttemptCleanup",
+    "CaseHub/CleanupIdle",
+    "CaseHub/StopCleanupWatchIfEmpty",
+    "CaseHub/_prelude"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Release.cs",
+  "codeHash": "sha256:aa1088ea74fe61b00010b19a0f5b5579570b2e09f6db6a33f492f379634c3670"
+}

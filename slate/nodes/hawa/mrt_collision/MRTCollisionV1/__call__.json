@@ -87,21 +87,6 @@
     "from typing import Any",
     "import torch"
   ],
-  "code": [
-    "def __call__(self, flow: Any) -> Any:",
-    "    rho = flow.rho()",
-    "    feq = flow.equilibrium(flow, rho, flow.u())",
-    "    ",
-    "    key = (flow.f.device, flow.f.dtype)",
-    "    if key not in self._cache:",
-    "        e = flow.stencil.e",
-    "        m_mat, m_inv = d3q19_mrt_matrix(e)",
-    "        m_mat_t = torch.as_tensor(m_mat, device=flow.f.device, dtype=flow.f.dtype)",
-    "        m_inv_t = torch.as_tensor(m_inv, device=flow.f.device, dtype=flow.f.dtype)",
-    "        rates_t = torch.as_tensor(self.rates_np, device=flow.f.device, dtype=flow.f.dtype)",
-    "        self._cache[key] = (m_mat_t, m_inv_t, rates_t)",
-    "    ",
-    "    m_mat, m_inv, rates = self._cache[key]",
-    "    return mrt_collide_step(flow.f, feq, m_mat, m_inv, rates)"
-  ]
+  "codeFile": "__call__.py",
+  "codeHash": "sha256:52866212e44681ec27b9e61318fadd2d1ef874b554b4a35df2c5f2a8fef25bb2"
 }

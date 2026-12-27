@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p) { p.AddTextParameter("Example", "E", "Case name", GH_ParamAccess.item, "tgv3d-bgk"); p.AddIntegerParameter("Size", "N", "Sites per axis", GH_ParamAccess.item, 16); }

@@ -47,15 +47,6 @@
   "imports": [
     "from __future__ import annotations"
   ],
-  "code": [
-    "def check_refinement_budget(coarse_mb: float, fine_mb: float, limit_mb: float) -> None:",
-    "    combined_mb = coarse_mb + fine_mb",
-    "    if combined_mb > limit_mb:",
-    "        raise ValueError(",
-    "            'Combined coarse/fine memory {:.0f} MiB exceeds the {:.0f} MiB budget; increase dx, shrink the refinement region, or raise memory_limit_mb'.format(",
-    "                combined_mb, limit_mb",
-    "            )",
-    "        )",
-    "    return None"
-  ]
+  "codeFile": "check_refinement_budget.py",
+  "codeHash": "sha256:b05a4d51c65a7b1e57a82683033a3324de17dd00aabfe771b0de4a15e5b63e2f"
 }

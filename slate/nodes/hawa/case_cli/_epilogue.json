@@ -2,13 +2,12 @@
   "slate": 3,
   "name": "_epilogue",
   "language": "python",
+  "kind": "epilogue",
   "intent": "CLI module script entrypoint guard.",
   "contract": "Invokes main() when executed as __main__.",
   "context": [
     "hawa/case_cli/main"
   ],
-  "cases": [],
-  "check": [],
   "describedBy": "human",
   "locked": false,
   "order": 5,
@@ -18,8 +17,6 @@
   "uses": [
     "hawa/case_cli/main"
   ],
-  "code": [
-    "if __name__ == \"__main__\":",
-    "    raise SystemExit(main())"
-  ]
+  "codeFile": "_epilogue.py",
+  "codeHash": "sha256:34336821e270180f917411b77fe541ae43e60a9670634b7c9655bc9a07ce6531"
 }

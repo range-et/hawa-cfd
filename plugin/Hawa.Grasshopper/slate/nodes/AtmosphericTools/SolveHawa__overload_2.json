@@ -1,0 +1,30 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "FieldTools/World",
+    "ResultsComponents/Grid",
+    "ResultsComponents/Velocity",
+    "ResultsComponents/World",
+    "Runtime/DeepClone",
+    "Runtime/LocalPath",
+    "Runtime/ReadObject",
+    "Runtime/View"
+  ],
+  "modulePath": "AtmosphericTools.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "FlowStatisticsComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class FlowStatisticsComponent:HawaQueryComponent",
+  "overloadIndex": 2,
+  "codeFile": "SolveHawa__overload_2.cs",
+  "codeHash": "sha256:40b084853ab364cb997261602cded7655033684d19f98b8b83c4bd47ee4ceaf1"
+}

@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "Action",
+  "language": "csharp",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "using System.Runtime.InteropServices;",
+    "using System.Text.Json.Nodes;",
+    "using Eto.Forms;",
+    "using Eto.Drawing;",
+    "using Rhino;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "HawaPanel/Safe",
+    "HawaPanel/Text"
+  ],
+  "modulePath": "HawaPanel.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPanel",
+  "classModifiers": "public sealed partial",
+  "classDeclaration": "[Guid(\"34472112-31d7-4d1e-98f9-fb6130a50501\")]\npublic sealed partial class HawaPanel : Panel",
+  "codeFile": "Action.cs",
+  "codeHash": "sha256:d8d82adf2adcab9d99a7d580c5045e8bfa8dde5fc106ed696f3246a3fa9205d6"
+}

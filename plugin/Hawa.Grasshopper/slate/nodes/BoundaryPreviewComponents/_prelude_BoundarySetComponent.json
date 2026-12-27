@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "_prelude_BoundarySetComponent",
+  "language": "csharp",
+  "kind": "prelude",
+  "locked": false,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "BoundaryPreviewComponents/Bounds"
+  ],
+  "modulePath": "BoundaryPreviewComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "BoundarySetComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class BoundarySetComponent : HawaQueryComponent",
+  "codeFile": "_prelude_BoundarySetComponent.cs",
+  "codeHash": "sha256:c6d8d59c2a11094af860e718b51640770516f7468a5f5577d75f915e84e24547"
+}

@@ -87,13 +87,6 @@
     "from typing import Any",
     "from typing import List"
   ],
-  "code": [
-    "def _check_vec3(val: Any, positive: bool, message: str) -> List[float]:",
-    "    if not isinstance(val, (list, tuple)) or len(val) != 3:",
-    "        raise ValueError(message)",
-    "    for x in val:",
-    "        if isinstance(x, bool) or not isinstance(x, (int, float)) or not math.isfinite(x) or (positive and x <= 0):",
-    "            raise ValueError(message)",
-    "    return [float(x) for x in val]"
-  ]
+  "codeFile": "_check_vec3.py",
+  "codeHash": "sha256:c872b7e812b68f81d6db1fc97af24689ad0f9e0249dc32aef6f234d4855f0c5e"
 }

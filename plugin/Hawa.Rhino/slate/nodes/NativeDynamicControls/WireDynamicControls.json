@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "WireDynamicControls",
+  "language": "csharp",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "using Eto.Forms;",
+    "using Hawa.Shared;",
+    "using System.Text.Json.Nodes;"
+  ],
+  "uses": [
+    "NativeDynamicControls/BoundaryChanged",
+    "NativeDynamicControls/SetupChanged",
+    "NativeDynamicControls/ViewChanged"
+  ],
+  "modulePath": "NativeDynamicControls.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPanel",
+  "classModifiers": "public sealed partial",
+  "classDeclaration": "public sealed partial class HawaPanel",
+  "codeFile": "WireDynamicControls.cs",
+  "codeHash": "sha256:170f286a76cbe283e58122e5acbda9577ef17ede787f5dd27962ff172ab5840a"
+}

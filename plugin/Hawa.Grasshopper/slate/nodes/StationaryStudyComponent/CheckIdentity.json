@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "CheckIdentity",
+  "language": "csharp",
+  "locked": false,
+  "order": 9,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "Runtime/ToString"
+  ],
+  "modulePath": "StationaryStudyComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "StationaryStudyComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class StationaryStudyComponent : HawaComponent",
+  "codeFile": "CheckIdentity.cs",
+  "codeHash": "sha256:4f9302afcdbe519fdcdb8269e0995c59815fc3fd3c46ae62dfca7203e16c35d5"
+}

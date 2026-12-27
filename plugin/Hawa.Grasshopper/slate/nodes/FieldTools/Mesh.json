@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "Mesh",
+  "language": "csharp",
+  "locked": false,
+  "order": 6,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "FieldTools/World",
+    "ResultsComponents/World"
+  ],
+  "modulePath": "FieldTools.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "FieldTools",
+  "classModifiers": "internal static",
+  "classDeclaration": "internal static class FieldTools",
+  "codeFile": "Mesh.cs",
+  "codeHash": "sha256:70f097bd2547c7b0555fe4e802d21f7498be53ef28b467474ff4ee6beaf65d0d"
+}

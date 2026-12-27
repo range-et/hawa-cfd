@@ -1,0 +1,1 @@
+protected override void SolveHawa(IGH_DataAccess da) { var types = new JsonArray(); for (int i = 0; i < 6; i++) { string t = ""; da.GetData(i, ref t); types.Add(t.ToLowerInvariant()); } da.SetData(0, new HawaGoo(new JsonObject { ["kind"] = "Boundaries", ["label"] = "Hawa boundary faces", ["boundaries"] = types })); }

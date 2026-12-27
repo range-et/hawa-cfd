@@ -8,8 +8,6 @@
     "hawa/mesh_io/load_stl",
     "hawa/mesh_io/load_obj"
   ],
-  "cases": [],
-  "check": [],
   "describedBy": "human",
   "locked": false,
   "order": 5,
@@ -22,13 +20,6 @@
     "hawa/mesh_io/load_stl",
     "hawa/mesh_io/load_obj"
   ],
-  "code": [
-    "def load_mesh(path: Any) -> Dict[str, Any]:",
-    "    suffix = Path(path).suffix.lower()",
-    "    if suffix == '.stl':",
-    "        return load_stl(path)",
-    "    if suffix == '.obj':",
-    "        return load_obj(path)",
-    "    raise ValueError('Unsupported mesh format (expected .stl or .obj): ' + suffix)"
-  ]
+  "codeFile": "load_mesh.py",
+  "codeHash": "sha256:075729f3133e0a9cd2715e34139c878a56bb86bed5c31e3ce10dff97ead6e081"
 }

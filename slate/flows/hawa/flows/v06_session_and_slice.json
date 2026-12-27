@@ -1,0 +1,64 @@
+{
+  "slate": 3,
+  "name": "v06_session_and_slice",
+  "inputs": [
+    {
+      "name": "spec",
+      "annotation": "Dict[str, Any]"
+    },
+    {
+      "name": "device",
+      "annotation": "str"
+    },
+    {
+      "name": "request",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "session",
+      "annotation": "Any"
+    },
+    {
+      "name": "slice_data",
+      "annotation": "Dict[str, Any]"
+    }
+  ],
+  "instances": [
+    {
+      "id": "make",
+      "node": "hawa/dispatch_v06/make_v06_session"
+    },
+    {
+      "id": "slice",
+      "node": "hawa/dispatch_v06/slice_session_or_release"
+    }
+  ],
+  "wires": [
+    {
+      "from": "input:spec",
+      "to": "make.in:spec"
+    },
+    {
+      "from": "input:device",
+      "to": "make.in:device"
+    },
+    {
+      "from": "make.out",
+      "to": "slice.in:session"
+    },
+    {
+      "from": "input:request",
+      "to": "slice.in:request"
+    },
+    {
+      "from": "make.out",
+      "to": "output:session"
+    },
+    {
+      "from": "slice.out",
+      "to": "output:slice_data"
+    }
+  ]
+}

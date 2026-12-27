@@ -45,15 +45,6 @@
     "from typing import Any, Dict",
     "import torch"
   ],
-  "code": [
-    "def info(self) -> Dict[str, Any]:",
-    "    return {",
-    "        'requested': self.requested,",
-    "        'selected': str(self.device),",
-    "        'torch': torch.__version__,",
-    "        'cuda_available': torch.cuda.is_available(),",
-    "        'mps_available': torch.backends.mps.is_available(),",
-    "        'notes': self.notes",
-    "    }"
-  ]
+  "codeFile": "info.py",
+  "codeHash": "sha256:852d59847a177eeaafe5241abfd916a51de8834c1506ef971ae3d6baa2433da4"
 }

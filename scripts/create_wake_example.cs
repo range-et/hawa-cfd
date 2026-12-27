@@ -4,7 +4,7 @@ using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Parameters;
 using Rhino.Geometry;
 try{
-var root="/Users/r2d2/Desktop/hawa-cfd/examples/grasshopper";var assembly=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Grasshopper");var d=new GH_Document();
+var root="/Users/user/Desktop/hawa-cfd/examples/grasshopper";var assembly=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Grasshopper");var d=new GH_Document();
 T Add<T>(T c,float x,float y)where T:IGH_DocumentObject{c.CreateAttributes();c.Attributes.Pivot=new PointF(x,y);d.AddObject(c,false);return c;}
 GH_Component C(string n,float x,float y)=>Add((GH_Component)Activator.CreateInstance(assembly.GetType("Hawa.Grasshopper."+n+"Component")),x,y);
 void W(GH_Component a,int o,GH_Component b,int i)=>b.Params.Input[i].AddSource(a.Params.Output[o]);

@@ -2,19 +2,15 @@
   "slate": 3,
   "name": "_prelude",
   "language": "python",
+  "kind": "prelude",
   "intent": "Size cap for JSON case specification files loaded by the headless CLI.",
   "contract": "Expose MAX_SPEC_BYTES.",
-  "context": [],
-  "cases": [],
-  "check": [],
   "describedBy": "human",
   "locked": false,
   "order": 1,
   "imports": [
     "from __future__ import annotations"
   ],
-  "uses": [],
-  "code": [
-    "MAX_SPEC_BYTES = 16 * 1024 * 1024"
-  ]
+  "codeFile": "_prelude.py",
+  "codeHash": "sha256:ef89c8e105fed427551bc734a52722891ed88680e977f9baacf45d15b25e98d7"
 }

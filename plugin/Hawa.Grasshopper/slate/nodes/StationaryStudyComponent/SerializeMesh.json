@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "SerializeMesh",
+  "language": "csharp",
+  "intent": "Rhino's CombineIdentical can compare the float vertex view even when the mesh stores doubles. Index exact source coordinates without mutating it.",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "FieldTools/Mesh",
+    "StationaryStudyComponent/Point"
+  ],
+  "modulePath": "StationaryStudyComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "StationaryStudyComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class StationaryStudyComponent : HawaComponent",
+  "codeFile": "SerializeMesh.cs",
+  "codeHash": "sha256:cfec413025f36a0fb8e700b972da7686e99b03ad17b81768fe80443e45e09daf"
+}

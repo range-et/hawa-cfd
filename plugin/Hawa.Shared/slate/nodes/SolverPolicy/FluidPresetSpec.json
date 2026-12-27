@@ -1,0 +1,17 @@
+{
+  "slate": 3,
+  "name": "FluidPresetSpec",
+  "language": "csharp",
+  "locked": false,
+  "order": 4,
+  "uses": [
+    "BoundaryAnnotations/Label"
+  ],
+  "modulePath": "SolverPolicy.cs",
+  "namespace": "Hawa.Shared",
+  "className": "FluidPresetSpec",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed record FluidPresetSpec(string Name, string Label, double Viscosity, double Density)",
+  "codeFile": "FluidPresetSpec.cs",
+  "codeHash": "sha256:cf67de8597d1be74aba18d8c715479380c915779e6aacdb36c4244aff9558820"
+}

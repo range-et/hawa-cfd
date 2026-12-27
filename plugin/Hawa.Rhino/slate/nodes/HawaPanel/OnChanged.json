@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "OnChanged",
+  "language": "csharp",
+  "locked": false,
+  "order": 14,
+  "imports": [
+    "using System.Runtime.InteropServices;",
+    "using System.Text.Json.Nodes;",
+    "using Eto.Forms;",
+    "using Eto.Drawing;",
+    "using Rhino;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "HawaPanel/RefreshState",
+    "HawaPanel/Text",
+    "NativeDataControls/RefreshData",
+    "NativeExports/RefreshExport"
+  ],
+  "modulePath": "HawaPanel.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPanel",
+  "classModifiers": "public sealed partial",
+  "classDeclaration": "[Guid(\"34472112-31d7-4d1e-98f9-fb6130a50501\")]\npublic sealed partial class HawaPanel : Panel",
+  "codeFile": "OnChanged.cs",
+  "codeHash": "sha256:66c79de6529656e11df5493ceeb582b98260de84beede3137374ae201c914a12"
+}

@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddCurveParameter("Profile","C","Airfoil polyline",GH_ParamAccess.item);p.AddGenericParameter("Airfoil","A","Coordinates and provenance",GH_ParamAccess.item);p.AddTextParameter("Source","S","Data source",GH_ParamAccess.item);}
