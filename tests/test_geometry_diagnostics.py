@@ -8,8 +8,10 @@ import pytest
 
 from hawa.geometry_diagnostics import (
     D3Q19_HALF_OFFSETS,
+    _link_has_interior_crossing,
     _resolve_solid_mask,
     _segment_hits_triangle,
+    _segment_triangle_crossings,
     count_fluid_crossing_links,
     diagnose_body_resolution,
     min_solid_thickness_cells,
@@ -67,22 +69,20 @@ def _brute_force_crossing_links(geometry, domain, solid_mask):
         fa = (ai * ny + aj) * nz + ak
         fb = ((ai + ox) * ny + (aj + oy)) * nz + (ak + oz)
         links.append((p0, d, fa, fb))
-    crossed = set()
+    link_hits = {}
     for face in faces:
         v0, v1, v2 = verts[face]
         for p0, d, fa, fb in links:
-            hits = _segment_hits_triangle(p0, d, v0, v1, v2)
-            for a_idx, b_idx in zip(fa[hits].tolist(), fb[hits].tolist()):
-                crossed.add((a_idx, b_idx))
-    return len(crossed)
+            hits, t_vals, signs = _segment_triangle_crossings(p0, d, v0, v1, v2)
+            for a_idx, b_idx, tv, sv in zip(fa[hits].tolist(), fb[hits].tolist(), t_vals[hits].tolist(), signs[hits].tolist()):
+                link_hits.setdefault((a_idx, b_idx), []).append((tv, sv))
+    return sum(1 for entries in link_hits.values() if _link_has_interior_crossing(entries))
 
 
 @pytest.mark.parametrize("thickness", [0.3, 0.9, 1.0, 1.5])
 @pytest.mark.parametrize("angle", [0, 30, 45])
 def test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory(thickness, angle):
     domain = {"shape": [20, 20, 11], "dx": 1.0, "origin_world_m": [0.0, 0.0, 0.0]}
-    # Center on a node plane at 0 deg so 1.0 / 1.5 dx aligned plates sit cleanly on solid planes;
-    # 0.3 dx centered between planes misses all nodes to exercise unresolved thin-plate leaks too.
     center = (9.5, 9.5, 5.0) if (thickness == 0.3 and angle == 0) else (10.0, 10.0, 5.0)
     geom = _rotated_plate(thickness, angle, center=center, width=6.0, height=4.0)
     try:
@@ -105,7 +105,6 @@ def test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory(thick
         assert report["has_thin_feature_leak"] is False
         assert report["hint"] == ""
     elif angle == 45 and thickness == 1.5:
-        # Normal gap across diagonal D3Q19 links is at most sqrt(2) < 1.5 dx.
         assert fast_count == 0
         assert report["has_thin_feature_leak"] is False
         assert report["hint"] == ""
@@ -121,6 +120,69 @@ def test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory(thick
         assert "reduce cell size" in report["hint"]
 
 
+def test_edge_grazing_box_and_scale_invariance():
+    # Half-integer box [2.5, 5.5]^3: diagonal fluid links graze edges at t=0.5 without entering the solid.
+    vs = [
+        [2.5, 2.5, 2.5], [5.5, 2.5, 2.5], [5.5, 5.5, 2.5], [2.5, 5.5, 2.5],
+        [2.5, 2.5, 5.5], [5.5, 2.5, 5.5], [5.5, 5.5, 5.5], [2.5, 5.5, 5.5],
+    ]
+    box_geom = {"vertices_m": vs, "triangles": BOX_FACES}
+    box_dom = {"shape": [9, 9, 9], "dx": 1.0, "origin_world_m": [0.0, 0.0, 0.0]}
+    box_solid = voxelize_mesh(box_geom, box_dom)
+    assert count_fluid_crossing_links(box_geom, box_dom, box_solid) == 0
+    box_report = diagnose_body_resolution(box_geom, box_dom, box_solid)
+    assert box_report["has_thin_feature_leak"] is False
+    assert box_report["hint"] == ""
+    assert count_fluid_crossing_links(box_geom, box_dom) > 0
+
+    # Scaling mesh and lattice together by 1e-6 must preserve crossing counts identically.
+    unit_dom = {"shape": [20, 20, 11], "dx": 1.0, "origin_world_m": [0.0, 0.0, 0.0]}
+    unit_geom = _rotated_plate(1.0, 45.0, center=(10.0, 10.0, 5.0), width=6.0, height=4.0)
+    unit_solid = voxelize_mesh(unit_geom, unit_dom)
+    unit_crossings = count_fluid_crossing_links(unit_geom, unit_dom, unit_solid)
+    assert unit_crossings > 0
+
+    scale = 1e-6
+    micro_dom = {"shape": [20, 20, 11], "dx": scale, "origin_world_m": [0.0, 0.0, 0.0]}
+    micro_geom = {
+        "vertices_m": (np.asarray(unit_geom["vertices_m"], dtype=float) * scale).tolist(),
+        "triangles": BOX_FACES,
+    }
+    micro_solid = voxelize_mesh(micro_geom, micro_dom)
+    assert micro_solid == unit_solid
+    assert count_fluid_crossing_links(micro_geom, micro_dom, micro_solid) == unit_crossings
+    # Direct scale-invariant check on _segment_hits_triangle at 1e-6 scale and multi-scale batch.
+    v0 = np.array([-1.0, -1.0, 0.0]) * scale
+    v1 = np.array([1.0, -1.0, 0.0]) * scale
+    v2 = np.array([0.0, 1.0, 0.0]) * scale
+    p0 = np.array([[0.0, 0.0, -1.0], [0.0, 0.0, -1.0]]) * scale
+    d = np.array([[0.0, 0.0, 2.0], [1e4, 0.0, 0.0]]) * scale
+    assert _segment_hits_triangle(p0, d, v0, v1, v2).tolist() == [True, False]
+    # Small-area triangle (0 < |det| < 1) preserves positive vs negative crossing signs.
+    sv0, sv1, sv2 = np.array([-0.1, -0.1, 0.0]), np.array([0.1, -0.1, 0.0]), np.array([0.0, 0.1, 0.0])
+    sh, st, ss = _segment_triangle_crossings(
+        np.array([[0.0, 0.0, -0.5], [0.0, 0.0, 0.5]]),
+        np.array([[0.0, 0.0, 1.0], [0.0, 0.0, -1.0]]),
+        sv0, sv1, sv2,
+    )
+    assert sh.tolist() == [True, True] and int(ss[0]) == -int(ss[1]) and int(ss[0]) in (-1, 1)
+
+    # Shifted non-zero domain origin must produce identical crossing counts.
+    shift = np.array([5.0, -3.0, 2.0])
+    shift_dom = {"shape": [20, 20, 11], "dx": 1.0, "origin_world_m": shift.tolist()}
+    shift_geom = {"vertices_m": (np.asarray(unit_geom["vertices_m"]) + shift).tolist(), "triangles": BOX_FACES}
+    shift_solid = voxelize_mesh(shift_geom, shift_dom)
+    assert shift_solid == unit_solid
+    assert count_fluid_crossing_links(shift_geom, shift_dom, shift_solid) == unit_crossings
+    # Single-cell solid cube with zero crossings must NOT trigger solid_cells == 0 leak flag.
+    one_dom = {"shape": [7, 7, 7], "dx": 1.0, "origin_world_m": [0.0, 0.0, 0.0]}
+    one_geom = _rotated_plate(1.0, 0.0, center=(3.0, 3.0, 3.0), width=1.0, height=1.0)
+    one_solid = voxelize_mesh(one_geom, one_dom)
+    assert len(one_solid) == 1
+    one_rep = diagnose_body_resolution(one_geom, one_dom, one_solid)
+    assert one_rep["solid_cells"] == 1 and one_rep["crossing_links"] == 0 and one_rep["has_thin_feature_leak"] is False
+
+
 def test_geometry_diagnostics_guards_and_edge_cases():
     v0 = np.array([-1.0, -1.0, 0.0])
     v1 = np.array([1.0, -1.0, 0.0])
@@ -128,24 +190,52 @@ def test_geometry_diagnostics_guards_and_edge_cases():
     p0 = np.array([[0.0, 0.0, 1.0]])
     d = np.array([[1.0, 0.0, 0.0]])
     assert _segment_hits_triangle(p0, d, v0, v1, v2).tolist() == [False]
+    # Degenerate zero-area triangle never reports hits.
+    assert _segment_hits_triangle(np.array([[0.0, 0.0, -1.0]]), np.array([[0.0, 0.0, 2.0]]), v0, v0, v0).tolist() == [False]
 
+    # _link_has_interior_crossing unit edge cases.
+    assert _link_has_interior_crossing([]) is False
+    assert _link_has_interior_crossing([(0.5, 1)]) is True
+    assert _link_has_interior_crossing([(0.5, 1), (0.5, 1)]) is True
+    assert _link_has_interior_crossing([(0.5, 1), (0.5, -1)]) is False
+    assert _link_has_interior_crossing([(0.2, 1), (0.2, -1), (0.8, 1), (0.8, -1)]) is False
+    assert _link_has_interior_crossing([(0.2, 1), (0.2, -1), (0.6, -1)]) is True
+    assert _link_has_interior_crossing([(0.2, 1), (0.8, -1)]) is True
+
+    # _resolve_solid_mask valid and all invalid input paths.
     assert int(_resolve_solid_mask(None, [2, 2, 2]).sum()) == 0
     arr = np.zeros((2, 2, 2), dtype=bool)
     arr[1, 0, 1] = True
     assert _resolve_solid_mask(arr, [2, 2, 2]) is arr
     assert int(_resolve_solid_mask([0, 7], [2, 2, 2]).sum()) == 2
     assert int(_resolve_solid_mask([], [2, 2, 2]).sum()) == 0
-    with pytest.raises(ValueError, match="solid_mask"):
-        _resolve_solid_mask(np.zeros((2, 2, 2), dtype=int), [2, 2, 2])
-    with pytest.raises(ValueError, match="solid_mask"):
-        _resolve_solid_mask([99], [2, 2, 2])
+    for bad_mask in (
+        np.zeros((2, 2, 2), dtype=int),
+        np.zeros((2, 2, 3), dtype=bool),
+        (0, 1),
+        123,
+        [True],
+        ["0"],
+        [1.5],
+        [-1],
+        [8],
+        [99],
+    ):
+        with pytest.raises(ValueError, match="solid_mask"):
+            _resolve_solid_mask(bad_mask, [2, 2, 2])
 
+    # min_solid_thickness_cells valid and all invalid input paths.
     assert min_solid_thickness_cells(np.zeros((4, 4, 4), dtype=bool)) == 0
     cube = np.zeros((6, 6, 6), dtype=bool)
     cube[1:4, 2:5, 1:5] = True
     assert min_solid_thickness_cells(cube) == 3
-    with pytest.raises(ValueError, match="3D boolean"):
-        min_solid_thickness_cells(np.zeros((4, 4), dtype=bool))
+    for bad_solid in (
+        [[[True]]],
+        np.zeros((4, 4), dtype=bool),
+        np.zeros((4, 4, 4), dtype=int),
+    ):
+        with pytest.raises(ValueError, match="3D boolean"):
+            min_solid_thickness_cells(bad_solid)
 
     # Thick axis-aligned box shows zero crossing links and zero false diagnostic.
     domain = {"shape": [10, 10, 10], "dx": 1.0, "origin_world_m": [0.0, 0.0, 0.0]}

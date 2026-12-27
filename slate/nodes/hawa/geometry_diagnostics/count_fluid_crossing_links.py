@@ -1,14 +1,15 @@
 def count_fluid_crossing_links(geometry: Any, domain: Any, solid_mask: Any = None) -> int:
     shape, dx, origin = _domain(domain)
     vertices, faces = _validate_mesh(geometry, shape, dx, origin)
+    verts_lu = (vertices - origin) / dx
     fluid = ~_resolve_solid_mask(solid_mask, shape)
     nx, ny, nz = shape
     upper = np.array([nx - 2, ny - 2, nz - 2], dtype=int)
-    crossed = set()
+    link_hits: Dict[Tuple[int, int], List[Tuple[float, int]]] = {}
     for face in faces:
-        tri = vertices[face]
-        lo = np.maximum(1, np.floor((tri.min(0) - origin) / dx).astype(int) - 1)
-        hi = np.minimum(upper, np.ceil((tri.max(0) - origin) / dx).astype(int) + 1)
+        tri = verts_lu[face]
+        lo = np.maximum(1, np.floor(tri.min(0)).astype(int) - 1)
+        hi = np.minimum(upper, np.ceil(tri.max(0)).astype(int) + 1)
         ix0, ix1 = int(lo[0]), int(hi[0]) + 1
         iy0, iy1 = int(lo[1]), int(hi[1]) + 1
         iz0, iz1 = int(lo[2]), int(hi[2]) + 1
@@ -18,13 +19,13 @@ def count_fluid_crossing_links(geometry: Any, domain: Any, solid_mask: Any = Non
             if not len(ii):
                 continue
             ai, aj, ak = ii + ix0, jj + iy0, kk + iz0
-            p0 = origin + np.column_stack((ai, aj, ak)) * dx
-            dir_vec = np.broadcast_to(np.array([ox * dx, oy * dx, oz * dx]), p0.shape)
-            hits = _segment_hits_triangle(p0, dir_vec, tri[0], tri[1], tri[2])
+            p0 = np.column_stack((ai, aj, ak)).astype(float)
+            dir_vec = np.broadcast_to(np.array([float(ox), float(oy), float(oz)]), p0.shape)
+            hits, t_vals, signs = _segment_triangle_crossings(p0, dir_vec, tri[0], tri[1], tri[2])
             if not np.any(hits):
                 continue
             flat_a = (ai[hits] * ny + aj[hits]) * nz + ak[hits]
             flat_b = ((ai[hits] + ox) * ny + (aj[hits] + oy)) * nz + (ak[hits] + oz)
-            for fa, fb in zip(flat_a.tolist(), flat_b.tolist()):
-                crossed.add((fa, fb))
-    return len(crossed)
+            for fa, fb, tv, sv in zip(flat_a.tolist(), flat_b.tolist(), t_vals[hits].tolist(), signs[hits].tolist()):
+                link_hits.setdefault((fa, fb), []).append((tv, sv))
+    return sum(1 for entries in link_hits.values() if _link_has_interior_crossing(entries))

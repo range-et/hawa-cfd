@@ -11,7 +11,10 @@ import zlib
 
 import pytest
 
-from tools import check_pii
+try:
+    import check_pii
+except ImportError:  # pragma: no cover - repo root without tools/ on sys.path
+    from tools import check_pii
 
 
 def _png_chunk(chunk_type: bytes, data: bytes) -> bytes:

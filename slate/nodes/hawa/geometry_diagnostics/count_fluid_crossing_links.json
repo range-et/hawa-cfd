@@ -2,11 +2,12 @@
   "slate": 3,
   "name": "count_fluid_crossing_links",
   "language": "python",
-  "intent": "Count unique undirected D3Q19 fluid-fluid lattice links intersected by a closed manifold mesh.",
-  "contract": "_domain, _validate_mesh, D3Q19_HALF_OFFSETS, _resolve_solid_mask, and _segment_hits_triangle are in scope. For each mesh triangle, scan local padded grid box for in-bounds fluid-fluid D3Q19 links and deduplicate crossed pairs. Never refuses a run.",
+  "intent": "Count unique undirected D3Q19 fluid-fluid lattice links crossing the interior of a closed manifold mesh.",
+  "contract": "_domain, _validate_mesh, D3Q19_HALF_OFFSETS, _resolve_solid_mask, _segment_triangle_crossings, and _link_has_interior_crossing are in scope. Operate in dimensionless lattice units (vertices-origin)/dx for scale invariance and filter out exterior edge/vertex touches. Never refuses a run.",
   "context": [
     "hawa/geometry_diagnostics/_prelude",
-    "hawa/geometry_diagnostics/_segment_hits_triangle",
+    "hawa/geometry_diagnostics/_segment_triangle_crossings",
+    "hawa/geometry_diagnostics/_link_has_interior_crossing",
     "hawa/geometry_diagnostics/_resolve_solid_mask",
     "hawa/mesh_voxel/_domain",
     "hawa/mesh_voxel/_validate_mesh"
@@ -31,19 +32,20 @@
   ],
   "describedBy": "human",
   "locked": false,
-  "order": 3,
+  "order": 5,
   "imports": [
     "from __future__ import annotations",
-    "from typing import Any",
+    "from typing import Any, Dict, List, Tuple",
     "import numpy as np"
   ],
   "uses": [
     "hawa/geometry_diagnostics/_prelude",
-    "hawa/geometry_diagnostics/_segment_hits_triangle",
+    "hawa/geometry_diagnostics/_segment_triangle_crossings",
+    "hawa/geometry_diagnostics/_link_has_interior_crossing",
     "hawa/geometry_diagnostics/_resolve_solid_mask",
     "hawa/mesh_voxel/_domain",
     "hawa/mesh_voxel/_validate_mesh"
   ],
   "codeFile": "count_fluid_crossing_links.py",
-  "codeHash": "sha256:760dc1a959d0cae31c8701ed00dad8363f349c6d81c295a7499d4ca2d4ac2b3c"
+  "codeHash": "sha256:ce669d22fdc377aba8f4bd1bb214ddedfbab7355fa7183f4c383dd147788fec9"
 }

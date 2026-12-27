@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "_link_has_interior_crossing",
+  "language": "python",
+  "intent": "Distinguish genuine solid crossings from single-point exterior edge or vertex grazes.",
+  "contract": "Given list of (t, sign) triangle hits along a link, cluster hits within tol; return True iff at least one cluster has strictly one orientation sign (entering or exiting without immediate opposite-sign graze).",
+  "cases": [
+    {
+      "code": "assert _link_has_interior_crossing([(0.5, 1), (0.5, -1)]) is False\nassert _link_has_interior_crossing([(0.2, 1), (0.8, -1)]) is True"
+    }
+  ],
+  "check": [
+    "def test__link_has_interior_crossing():",
+    "    assert _link_has_interior_crossing([]) is False",
+    "    assert _link_has_interior_crossing([(0.5, 1), (0.5, -1)]) is False",
+    "    assert _link_has_interior_crossing([(0.2, 1), (0.8, -1)]) is True"
+  ],
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import List, Tuple"
+  ],
+  "uses": [],
+  "codeFile": "_link_has_interior_crossing.py",
+  "codeHash": "sha256:b134e32a9e743cc003cf3d1f728856b0c7062d4f5d5867e45b7889a4b9a3eeae"
+}
