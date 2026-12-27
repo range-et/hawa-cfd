@@ -40,12 +40,12 @@ var ycoord=Expr("x*y*0.5","Beam / draft ratio",-1100,220,yunit.Params.Output[0],
 var zcoord=Expr("-x*y","Section depth",-1350,320,fullness.Params.Output[0],ss);
 var points=Node("3581f42a-9592-4549-bd6b-1c0fc39d067b","Hull vertices",-850,140);Wire(xcoord.Params.Output[0],points,0);Wire(ycoord.Params.Output[0],points,1);Wire(zcoord.Params.Output[0],points,2);
 var mesh=Node("e2c0f9db-a862-4bd9-810c-ef2610e7a56f","Close station mesh",-600,160);Wire(points.Params.Output[0],mesh,0);Wire(faces,mesh,1);
-var rawVolume=Node("a8395a34-6153-4357-b4d5-76e68364b9d8","Measure raw volume",-360,60);Wire(mesh.Params.Output[0],rawVolume,0);
+var rawVolume=Node("7c0523e8-79c9-45a2-8777-cf0d46bc5432","Measure raw volume",-360,60);Wire(mesh.Params.Output[0],rawVolume,0);
 var factor=Expr("Sqrt(x/Abs(y))","Match target volume",-120,60,inputs[1],rawVolume.Params.Output[0]);
 var scale=Node("290f418a-65ee-406a-a9d0-35699815b512","Scale section YZ",120,160);Wire(mesh.Params.Output[0],scale,0);Wire(factor.Params.Output[0],scale,3);Wire(factor.Params.Output[0],scale,4);
 var origin=Add(new Param_Vector(),120,330);origin.NickName="Deck center (m)";origin.SetPersistentData((Vector3d)center);
 var move=Node("e9eb1dcf-92f6-4d4d-84ae-96222d60f56b","Position example hull",360,160);Wire(scale.Params.Output[0],move,0);Wire(origin,move,1);
-var volume=Node("a8395a34-6153-4357-b4d5-76e68364b9d8","Closed mesh volume (m³)",600,160);Wire(move.Params.Output[0],volume,0);
+var volume=Node("7c0523e8-79c9-45a2-8777-cf0d46bc5432","Closed mesh volume (m³)",600,160);Wire(move.Params.Output[0],volume,0);
 // Compare the ordinary GH graph with the archived generator before removing it.
 // Disable evaluation on this copy; no solver is started by this migration.
 foreach(var t in d.Objects.OfType<GH_BooleanToggle>())t.Value=false;

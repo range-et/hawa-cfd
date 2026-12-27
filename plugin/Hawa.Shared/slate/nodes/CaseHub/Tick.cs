@@ -30,7 +30,7 @@ public static void Tick()
 
             if (Find(c.Document) != c)
                 continue;
-            var before = (c.State, c.Steps, c.ResultVersion, c.ViewError, c.ExportState, c.ExportError, c.DataState, c.DataError);
+            var before = (c.State, c.Steps, c.Session, c.Job, c.ResultVersion, c.ViewError, c.ExportState, c.ExportError, c.DataState, c.DataError);
             Change(c, () =>
             {
                 try
@@ -54,8 +54,10 @@ public static void Tick()
                             throw preparation.Exception!.GetBaseException();
                         c.SpecData = preparation.Result;
                         Transport(new() { ["op"] = "check", ["case"] = c.SpecData.DeepClone() });
-                        c.Job = Transport(new() { ["op"] = "evaluate_submit", ["kind"] = "create", ["case"] = c.SpecData.DeepClone(), ["device"] = c.Device })["job"]!.GetValue<string>();
-                        c.State = "preparing";
+                        var created = Transport(new() { ["op"] = "evaluate_submit", ["kind"] = "create", ["case"] = c.SpecData.DeepClone(), ["device"] = c.Device });
+                        c.Job = created["job"]!.GetValue<string>();
+                        c.JobQueued = created["state"]?.GetValue<string>() == "queued";
+                        c.State = c.PauseRequested ? "paused" : c.JobQueued ? "queued" : "preparing";
                     }
 
                     if (c.Job != null && c.Session == null)
@@ -65,7 +67,12 @@ public static void Tick()
                         if (state is "failed" or "cancelled")
                             throw new InvalidOperationException(response["error"]?.GetValue<string>() ?? "Preparation cancelled");
                         if (state != "completed")
+                        {
+                            c.JobQueued = state == "queued";
+                            c.State = c.PauseRequested ? "paused" : c.JobQueued ? "queued" : "preparing";
                             return;
+                        }
+                        c.JobQueued = false;
                         c.Session = response["result"]!["status"]!["session"]!.GetValue<string>();
                         if (c.StartWhenReady)
                             Transport(new() { ["op"] = "start", ["session"] = c.Session, ["steps"] = c.Target });
@@ -91,7 +98,7 @@ public static void Tick()
                     Failure(c, "solver", e);
                 }
             });
-            if (before != (c.State, c.Steps, c.ResultVersion, c.ViewError, c.ExportState, c.ExportError, c.DataState, c.DataError))
+            if (before != (c.State, c.Steps, c.Session, c.Job, c.ResultVersion, c.ViewError, c.ExportState, c.ExportError, c.DataState, c.DataError))
                 Notify(c, "progress");
         }
     }

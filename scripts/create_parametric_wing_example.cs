@@ -121,7 +121,7 @@ try{
  var join=Stock("4bc9dbbf-fec8-4348-a3af-e33e7edc8e7b","Join loft and cap meshes",2460,110);Connect(meshBrep,0,join,0);
  var weld=Stock("9f6d85c9-1143-4538-bca7-69dcb11a74ef","Weld mesh seams",2700,110);Connect(join,0,weld,0);
  var angle=(Param_Number)weld.Params.Input[1];angle.PersistentData.Clear();angle.SetPersistentData(Math.PI);
- var normals=Stock("98c2a1f2-5ba6-4be0-8999-c540097406c5","Unify mesh normals",2940,110);Connect(weld,0,normals,0);
+ var normals=Stock("ca6a48f4-b681-4989-b0c1-301a2929a84c","Unify mesh normals",2940,110);Connect(weld,0,normals,0);
  var wing=Add(new Param_Mesh(),3180,110);wing.NickName="Actual closed wing mesh / study input";wing.AddSource(normals.Params.Output[0]);wing.Hidden=true;
  if(geometryOnly){
   var previous=Grasshopper.Instances.ActiveCanvas.Document;

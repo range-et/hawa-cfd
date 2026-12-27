@@ -531,12 +531,14 @@ namespace Hawa.Shared
                     if (c.Preparation != null)
                     {
                         c.StartWhenReady = true;
+                        c.State = "voxelizing";
                         return;
                     }
 
                     if (c.Job != null && c.Session == null)
                     {
                         c.StartWhenReady = true;
+                        c.State = c.JobQueued ? "queued" : "preparing";
                         return;
                     }
 
@@ -572,7 +574,8 @@ namespace Hawa.Shared
                     c.Job = response["job"]!.GetValue<string>();
                     c.RunRevision = c.Revision;
                     c.StartWhenReady = true;
-                    c.State = "preparing";
+                    c.JobQueued = response["state"]?.GetValue<string>() == "queued";
+                    c.State = c.JobQueued ? "queued" : "preparing";
                 }
                 catch (Exception e)
                 {
@@ -774,7 +777,7 @@ namespace Hawa.Shared
             var job = c.Job;
             var session = c.Session;
             c.Job = c.Session = null;
-            c.StartWhenReady = c.PauseRequested = false;
+            c.StartWhenReady = c.PauseRequested = c.JobQueued = false;
             c.StatusData = null;
             CloseQuery(c);
             if (job != null)
@@ -989,7 +992,7 @@ namespace Hawa.Shared
 
                     if (Find(c.Document) != c)
                         continue;
-                    var before = (c.State, c.Steps, c.ResultVersion, c.ViewError, c.ExportState, c.ExportError, c.DataState, c.DataError);
+                    var before = (c.State, c.Steps, c.Session, c.Job, c.ResultVersion, c.ViewError, c.ExportState, c.ExportError, c.DataState, c.DataError);
                     Change(c, () =>
                     {
                         try
@@ -1013,8 +1016,10 @@ namespace Hawa.Shared
                                     throw preparation.Exception!.GetBaseException();
                                 c.SpecData = preparation.Result;
                                 Transport(new() { ["op"] = "check", ["case"] = c.SpecData.DeepClone() });
-                                c.Job = Transport(new() { ["op"] = "evaluate_submit", ["kind"] = "create", ["case"] = c.SpecData.DeepClone(), ["device"] = c.Device })["job"]!.GetValue<string>();
-                                c.State = "preparing";
+                                var created = Transport(new() { ["op"] = "evaluate_submit", ["kind"] = "create", ["case"] = c.SpecData.DeepClone(), ["device"] = c.Device });
+                                c.Job = created["job"]!.GetValue<string>();
+                                c.JobQueued = created["state"]?.GetValue<string>() == "queued";
+                                c.State = c.PauseRequested ? "paused" : c.JobQueued ? "queued" : "preparing";
                             }
 
                             if (c.Job != null && c.Session == null)
@@ -1024,7 +1029,12 @@ namespace Hawa.Shared
                                 if (state is "failed" or "cancelled")
                                     throw new InvalidOperationException(response["error"]?.GetValue<string>() ?? "Preparation cancelled");
                                 if (state != "completed")
+                                {
+                                    c.JobQueued = state == "queued";
+                                    c.State = c.PauseRequested ? "paused" : c.JobQueued ? "queued" : "preparing";
                                     return;
+                                }
+                                c.JobQueued = false;
                                 c.Session = response["result"]!["status"]!["session"]!.GetValue<string>();
                                 if (c.StartWhenReady)
                                     Transport(new() { ["op"] = "start", ["session"] = c.Session, ["steps"] = c.Target });
@@ -1050,7 +1060,7 @@ namespace Hawa.Shared
                             Failure(c, "solver", e);
                         }
                     });
-                    if (before != (c.State, c.Steps, c.ResultVersion, c.ViewError, c.ExportState, c.ExportError, c.DataState, c.DataError))
+                    if (before != (c.State, c.Steps, c.Session, c.Job, c.ResultVersion, c.ViewError, c.ExportState, c.ExportError, c.DataState, c.DataError))
                         Notify(c, "progress");
                 }
             }

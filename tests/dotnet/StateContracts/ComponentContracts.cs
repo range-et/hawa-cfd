@@ -67,7 +67,7 @@ static class ComponentContracts
             // Archived counts inside [the original count, the current count] hide the appended ports from GH's reader.
             foreach (var (component, inputs, outputs, seen, inRange) in new (GH_Component, int, int, (int, int), bool)[] {
                 (new GeometryComponent(), 2, 2, (2, 2), true), (new GeometryComponent(), 1, 2, (4, 2), false), (new GeometryComponent(), 4, 3, (4, 2), false), (new GeometryComponent(), 2, 1, (4, 2), false), (new GeometryComponent(), 3, 4, (4, 2), false),
-                (new CheckpointComponent(), 4, 1, (4, 1), true), (new CheckpointComponent(), 5, 1, (5, 1), true), (new EvaluateComponent(), 6, 4, (6, 4), true), (new BoundaryCaptureComponent(), 4, 3, (4, 3), true), (new BoundaryPatchComponent(), 6, 1, (6, 1), true), (new ProbeComponent(), 1, 1, (1, 1), true) }) {
+                (new CheckpointComponent(), 4, 1, (4, 1), true), (new CheckpointComponent(), 5, 1, (5, 1), true), (new VectorsComponent(), 3, 1, (3, 1), true), (new VectorsComponent(), 4, 1, (4, 1), true), (new VectorsComponent(), 2, 1, (4, 1), false), (new EvaluateComponent(), 6, 4, (6, 4), true), (new BoundaryCaptureComponent(), 4, 3, (4, 3), true), (new BoundaryPatchComponent(), 6, 1, (6, 1), true), (new ProbeComponent(), 1, 1, (1, 1), true) }) {
                 var before = component.Params.Input.ToArray(); var outBefore = component.Params.Output.ToArray();
                 assert(component.Read(new GhArchive(inputs, outputs)), "Read failed");
                 assert(component.BaseReads == 1 && (component.InputsAtBaseRead, component.OutputsAtBaseRead) == seen, $"{component.GetType().Name} {inputs}/{outputs}: base read saw {component.InputsAtBaseRead}/{component.OutputsAtBaseRead}");

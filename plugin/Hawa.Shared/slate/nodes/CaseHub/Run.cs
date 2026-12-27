@@ -15,12 +15,14 @@ public static void Run(uint doc)
             if (c.Preparation != null)
             {
                 c.StartWhenReady = true;
+                c.State = "voxelizing";
                 return;
             }
 
             if (c.Job != null && c.Session == null)
             {
                 c.StartWhenReady = true;
+                c.State = c.JobQueued ? "queued" : "preparing";
                 return;
             }
 
@@ -56,7 +58,8 @@ public static void Run(uint doc)
             c.Job = response["job"]!.GetValue<string>();
             c.RunRevision = c.Revision;
             c.StartWhenReady = true;
-            c.State = "preparing";
+            c.JobQueued = response["state"]?.GetValue<string>() == "queued";
+            c.State = c.JobQueued ? "queued" : "preparing";
         }
         catch (Exception e)
         {

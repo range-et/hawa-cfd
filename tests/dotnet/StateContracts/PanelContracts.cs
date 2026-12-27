@@ -225,5 +225,96 @@ static class PanelContracts {
             using var closed=new HawaPanel(99999); // disposed document: no case creation
             assert(CaseHub.Find(99999)==null,"Closed document recreated");
         });
+        test("CaseHub and HawaPanel surface queued create jobs and gate Run until slot frees (#74)", () => {
+            var doc = new RhinoDoc(3210);
+            var origTransport = CaseHub.Transport;
+            string jobState = "queued";
+            int starts = 0;
+            try {
+                CaseHub.Transport = req => {
+                    string op = req["op"]!.GetValue<string>();
+                    if (op == "check") return new JsonObject { ["valid"] = true };
+                    if (op == "evaluate_submit") return new JsonObject { ["job"] = "q-job-1", ["state"] = jobState };
+                    if (op == "evaluate_poll") {
+                        if (jobState != "completed") return new JsonObject { ["job"] = "q-job-1", ["state"] = jobState };
+                        return new JsonObject { ["job"] = "q-job-1", ["state"] = "completed", ["result"] = new JsonObject { ["status"] = new JsonObject { ["session"] = "q-sess-1", ["state"] = "ready", ["steps"] = 0 } } };
+                    }
+                    if (op == "start") { starts++; return new JsonObject { ["state"] = "running" }; }
+                    if (op == "status") return new JsonObject { ["session"] = "q-sess-1", ["state"] = starts > 0 ? "running" : "ready", ["steps"] = starts > 0 ? 5 : 0 };
+                    return new JsonObject { ["ok"] = true };
+                };
+                using var panel = new HawaPanel(3210);
+                Button Btn(string name) => Walk(panel).OfType<Button>().Single(x => x.Text == name);
+                Btn("Block preset").PerformClick();
+                var c = CaseHub.Find(3210)!;
+                // 1. Queued on submit: CaseHub enters "queued", panel labels waiting-for-device and disables Run.
+                Btn("Run / Resume").PerformClick();
+                assert(c.State == "queued", "Queued submit did not report queued state: " + c.State);
+                assert(!Btn("Run / Resume").Enabled && Btn("Pause").Enabled && Btn("Cancel").Enabled, "Queued button gating wrong");
+                assert(Walk(panel).OfType<Label>().Any(x => x.Text.Contains("QUEUED: WAITING FOR THE DEVICE")), "Queued panel label missing");
+                // 2. Subsequent poll still queued stays queued; poll transitioning to running updates to preparing.
+                CaseHub.Tick();
+                assert(c.State == "queued" && !Btn("Run / Resume").Enabled, "Queued poll lost queued state");
+                jobState = "running";
+                CaseHub.Tick();
+                assert(c.State == "preparing" && !Btn("Run / Resume").Enabled, "Queued->running poll did not enter preparing");
+                jobState = "completed";
+                CaseHub.Tick();
+                assert(c.Session == "q-sess-1" && c.State == "running" && starts == 1, "Queued job did not start once slot freed");
+                // 3. Pause while queued preserves paused state, keeps Cancel enabled, resumes cleanly, and prevents auto-start on completion.
+                CaseHub.Cancel(3210);
+                starts = 0; jobState = "queued";
+                Btn("Run / Resume").PerformClick();
+                assert(c.State == "queued", "Second queued run did not enter queued");
+                Btn("Pause").PerformClick();
+                assert(c.State == "paused" && Btn("Run / Resume").Enabled && !Btn("Pause").Enabled && Btn("Cancel").Enabled, "Pause during queued run disabled Cancel or lost paused controls");
+                Btn("Run / Resume").PerformClick();
+                assert(c.State == "queued" && !Btn("Run / Resume").Enabled && Btn("Pause").Enabled && Btn("Cancel").Enabled, "Resuming paused queued job did not immediately restore queued controls");
+                jobState = "running";
+                CaseHub.Tick();
+                assert(c.State == "preparing", "Resumed queued job did not advance to preparing");
+                Btn("Pause").PerformClick();
+                assert(c.State == "paused" && Btn("Cancel").Enabled, "Pause during preparing run disabled Cancel");
+                Btn("Run / Resume").PerformClick();
+                assert(c.State == "preparing" && !Btn("Run / Resume").Enabled && Btn("Pause").Enabled, "Resuming paused preparing job did not restore preparing controls");
+                Btn("Pause").PerformClick();
+                CaseHub.Tick();
+                assert(c.State == "paused" && !Btn("Refresh field").Enabled, "Tick overwrote paused state during create poll");
+                c.SliceSteps = 0; // Suppress step-0 view capture so Notify depends on c.Session attachment.
+                long rvBefore = c.ResultVersion;
+                jobState = "completed";
+                CaseHub.Tick();
+                assert(c.Session == "q-sess-1" && starts == 0 && c.State == "paused" && c.ResultVersion == rvBefore && Btn("Refresh field").Enabled, "Paused queued job auto-started or left session controls disabled");
+                // 4. Selected geometry voxelizing -> pause/resume -> queued transition without getting stuck in pausing.
+                CaseHub.Cancel(3210);
+                var setup = c.Setup; setup["mode"] = "selected"; CaseHub.Edit(3210, new() { ["setup"] = setup }, c.Version);
+                var tcs = new TaskCompletionSource<JsonObject>();
+                CaseHub.PrepareGeometry = (_, _) => tcs.Task;
+                jobState = "queued";
+                CaseHub.Run(3210);
+                assert(c.State == "voxelizing", "Selected geometry did not enter voxelizing");
+                Btn("Pause").PerformClick();
+                assert(c.State == "pausing" && !Btn("Run / Resume").Enabled && !Btn("Pause").Enabled && Btn("Cancel").Enabled, "Pause during voxelizing misreported state");
+                CaseHub.Run(3210);
+                assert(c.State == "voxelizing" && !Btn("Run / Resume").Enabled && Btn("Pause").Enabled, "Resuming during voxelizing did not restore voxelizing");
+                Btn("Pause").PerformClick();
+                tcs.SetResult(CaseHub.BuildSpec(c));
+                CaseHub.Tick();
+                assert(c.State == "paused" && Btn("Run / Resume").Enabled && !Btn("Pause").Enabled && Btn("Cancel").Enabled, "Paused voxelization finishing into queued job stayed stuck in pausing");
+                Btn("Run / Resume").PerformClick();
+                assert(c.State == "queued" && !Btn("Run / Resume").Enabled && Btn("Pause").Enabled, "Resuming after paused voxelization did not restore queued state");
+                CaseHub.Cancel(3210);
+                var tcs2 = new TaskCompletionSource<JsonObject>();
+                CaseHub.PrepareGeometry = (_, _) => tcs2.Task;
+                CaseHub.Run(3210);
+                tcs2.SetResult(CaseHub.BuildSpec(c));
+                CaseHub.Tick();
+                assert(c.State == "queued" && !Btn("Run / Resume").Enabled, "Unpaused voxelizing->queued transition lost queued state");
+            } finally {
+                CaseHub.PrepareGeometry = null;
+                CaseHub.Close(3210);
+                CaseHub.Transport = origTransport;
+            }
+        });
     }
 }

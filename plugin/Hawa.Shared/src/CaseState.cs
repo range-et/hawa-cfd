@@ -56,6 +56,7 @@ namespace Hawa.Shared
         public ResultStamp? Result { get; internal set; }
         public bool StartWhenReady { get; internal set; }
         public bool PauseRequested { get; internal set; }
+        internal bool JobQueued;
         internal JsonObject? SpecData, SliceData, StatusData, ResultSpecData;
         public JsonObject? Spec => Copy(SpecData);
         public JsonObject? Slice => Copy(SliceData);
