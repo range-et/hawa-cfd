@@ -146,6 +146,7 @@
     "src/hawa/fields.py": "f3c30f8dc445332695928d1b1a01bd94d0657b7fc90947a87858c7d2bd91cd05",
     "src/hawa/flow_statistics.py": "8b98cd2d3e2c39930e3bc882ea929c170f8df593fa62cf70386a7f7dc4e525bd",
     "src/hawa/flows.py": "b377e7cc8cbac5ed07deacaa5b2f38374c14695c2a2fb3508e674764698949a1",
+    "src/hawa/geometry_diagnostics.py": "9f6d829396f394270b32c2da555d45ec279eb0ae308a186c493ad87220d4d0c0",
     "src/hawa/jobs.py": "377ec0af02cc0a0426b67c508ce09de3ddf5f821b2a1d454e5002f1284af75dc",
     "src/hawa/lbm.py": "59e6f12baff1c5921494bdc334450f23dfb7f00f555f30216e2105a2356e01f5",
     "src/hawa/measurements.py": "9586f5653da0feacb9a6360708a192c235e047a2e3ad9b14a039c31d052f34f2",
@@ -182,7 +183,7 @@
     "tests/dotnet/StateContracts/ComponentContracts.cs": "c6e7f4224b4ac14b4f14b0fdcee66986b23aa9082785c58a167f02806d204eb7",
     "tests/dotnet/StateContracts/ComponentStandIns.cs": "643dbfd943130c320aecf739d9a2776dec80c427faac5efd53f0560a303ad691",
     "tests/dotnet/StateContracts/GeometryAdmissionContracts.cs": "385c8df51c6f6158545b4d65f83d83b9638b5319d758e8cab6d4321892a95d43",
-    "tests/dotnet/StateContracts/GeometryKernelContracts.cs": "00b10d4c27c486fab92018d3c7728570a6e112adda663ad68898e59f1021d1e4",
+    "tests/dotnet/StateContracts/GeometryKernelContracts.cs": "06badd77a2df528c51a5ca5fa8e2ea093c6ecfdfc2ecce63cb42cb4c9d418641",
     "tests/dotnet/StateContracts/GrasshopperDouble.cs": "8cde659bb1e60a30524d05b5472baf8e290c6b79b80b210e5ab8a15746971a19",
     "tests/dotnet/StateContracts/HostDouble.cs": "fbbdfffc67658d2e0df8428ff3abf5fafbd8edd042a2eef6b0bbac58d02fd32a",
     "tests/dotnet/StateContracts/MonadAndPolicyContracts.cs": "ede46e4d6a30d1606a5b470937696309a5aa34a0dd7e53541c74cc7b513bb9f5",
@@ -206,7 +207,7 @@
     "tests/matrix/nesting.py": "85409bd1f9a3be433a3f03c4942a1951ffc3444534ff4ac0cc0bbbc7b93f9251",
     "tests/matrix/operations.py": "d86096dd214763007ef99a21f466fa8b1634f57035277e2cce1f354b7a7dcba7",
     "tests/matrix/stationary_study.py": "5934a74506bff4f9b06afe101ef18c6791ed39d0e33dd4da07408b34d6c8d3bc",
-    "tests/test_admission_messages.py": "8a8999f385bb3a629ee6b8b014ad975ad878207f9552686163369b3192e3437e",
+    "tests/test_admission_messages.py": "78828cd2e7badf5d5af096afcd11b6464ebe631b7c6e0cbb391d9c35e47ef591",
     "tests/test_airfoil_dispatch.py": "f1a5a19b4ef3e4046009a332e23800686eb4706ef36c7d93a01a410e9af0c2c0",
     "tests/test_airfoils.py": "289172bb568c7932ec15b0d760ab39896eb8b76f80d1d846a0f8f89a585d7895",
     "tests/test_atmosphere.py": "a058d0502e1cf55bfa4e3c3841211f762726d34f3dee0a6aec96630bba6a3a99",
@@ -214,6 +215,7 @@
     "tests/test_atmospheric_precision.py": "9a12a00e3c90978a40d6608f3dcdbaf00c17226947fa4f2466268ba15196bce6",
     "tests/test_backport_audit.py": "01802ceafaa8aa7d945b4fbcecaf654067f586c27d3d9245cd82af372894111d",
     "tests/test_boundary_data.py": "c02370f353f88eb4751db6e9bfb347be306168e7ea19966b1bd1cc9917e639a4",
+    "tests/test_boundary_nodes_regression.py": "8302eec5d049439e2686cfd7a91f6e8c32e150dcdfc8eab9c3ee2a6d5fd16efb",
     "tests/test_boundary_reflection.py": "55b789ac5c2415abed9ca31f550ef4893be997aa1655a700db89b1997a3a8934",
     "tests/test_boundary_series.py": "5bf4cc43a974f32f74d3e702ab02aab911d20de37d8e085541310c1492d0fb41",
     "tests/test_build_quality_completion.py": "a7f65218eeb3ce84df8ceec57339579556acda3ff5eddbb15f0928db2ce533c2",
@@ -237,6 +239,7 @@
     "tests/test_flows.py": "6e63a46cc1fbe83652db332e0a4e5ebe9507e6f4ecc65b76b0f54b58adb6eb99",
     "tests/test_function_coverage.py": "5e2b4c2c2b2514ad240777ed0d689d5422f96c0846f55abdafb4292909e879d5",
     "tests/test_general_boundaries.py": "807142676376da912ada3ff19804461ec164dfac38a98328d0267732f3c852a2",
+    "tests/test_geometry_diagnostics.py": "a7f5114a4a3b7c58e09f7c48ecf8880d01f7391821b7f4ef3f49ab73b8f762a3",
     "tests/test_host_acceptance.py": "38292ef35b00dcf9ead1999bb6d7721ad38efe1e67b608ebb7c58acb35b6d906",
     "tests/test_integration_review.py": "78acff8aa50fd0c75c2f0a7c88a0f545c44bde91e66e36369efd8487aafb36f6",
     "tests/test_jobs.py": "06dab97555639f6bd2e828d02f5a1041c2eb499ff6564ca4a724214f45fef105",
@@ -268,7 +271,7 @@
     "tests/test_outflow.py": "6be72f0ab31ce4eacb61eea778126d63a2cc13790ee1c8c8f8a8add0c3355e70",
     "tests/test_payload_schemas.py": "841435c2f5e933c7c1f4dcdff799dc4e8ee65443946b02461aab79421807b836",
     "tests/test_physical_case.py": "dbbcba745a7485be82523b8d298d02186e92f7485ab7db9bcb9ee0f8d2906169",
-    "tests/test_pii_scan.py": "b3fd8c77b2d43be3b185d0f8e56b34510badf3bfc4349f04db55178cfee3f973",
+    "tests/test_pii_scan.py": "50111036ae9de7c263b190c6f202cefc2ea4c113489ac4a51a73e0d33478412f",
     "tests/test_plugin_quality_completion.py": "2c25311ca0be14f52a260c2441e198b88b2ce288e0ddb3961e92cb51242c32b9",
     "tests/test_plugin_quality_edges.py": "6aa685f36ceb03f2d9f84c0c52c38788467aa6d1e2e637cea4a92a7d77da1e66",
     "tests/test_plugin_service.py": "a51ba4909e2cc0bc391b2a5e5a08f292b95cd6f7209092a052fcb6ddd67a5cc2",
@@ -311,7 +314,7 @@
     "tests/test_wing_sweep_report.py": "83af609422e40ad54b3f12840602ef49aef535ac25a614fa951e3fc6f6ca9822",
     "tools/FunctionInventory/FunctionInventory.csproj": "5b40122f82db47b69ba4101cd6af9c1d1516df164ebd158355964f18e3cf33ac",
     "tools/FunctionInventory/Program.cs": "fdea78af6e03f436023ee8aa1ec5387f8f951ae4646f007ae3bb25c8964d5a1b",
-    "tools/check_pii.py": "a22c2559f6315b33a395fce3bc48911ded1e039ed37e72569ab5ffea85001845",
+    "tools/check_pii.py": "e516334bdf94dbad67a7cfbc2c2b03d1f5cfc703329d0319d299bf7a1d1af3a1",
     "tools/function_coverage.py": "832a47d07dfa74f64e5e4dca11fcf09ad4cbf11b9af5f222148077b9d1129542",
     "tools/mutation/check_results.py": "baae49e644602a2e9dce8d71775d06f15b78b2804ac9b599485e79d8eabb25fa",
     "tools/mutation/cpu_only.py": "6ebb52379e55b028181788b77688457c9de855d490e301aec22540825106415c",
@@ -352,6 +355,7 @@
       "tests/test_admission_messages.py::test_preflight_routes_only_boundary_capture_and_uses_default_reserve",
       "tests/test_admission_messages.py::test_output_paths_validate_nested_ancestor_and_report_actual_path",
       "tests/test_admission_messages.py::test_example_admission_report_preserves_public_fields",
+      "tests/test_admission_messages.py::test_check_refinement_omitted_memory_limit_enforces_1024_mib_default",
       "tests/test_airfoil_dispatch.py::test_naca_defaults_and_explicit_trailing_edge",
       "tests/test_airfoil_dispatch.py::test_import_normalizes_translated_scaled_coordinates",
       "tests/test_airfoil_dispatch.py::test_polar_metadata_sorting_and_degree_interpolation",
@@ -431,6 +435,9 @@
       "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
       "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
       "tests/test_boundary_data.py::test_checkpoint_keeps_rejected_history",
+      "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+      "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
+      "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
       "tests/test_boundary_reflection.py::test_declared_criteria_and_lattice_scale",
       "tests/test_boundary_reflection.py::test_specs_and_faces_for_both_systems",
       "tests/test_boundary_reflection.py::test_block_occupancy_and_halo",
@@ -1322,6 +1329,19 @@
       "tests/test_general_boundaries.py::test_multistep_reversal_and_cropped_window",
       "tests/test_general_boundaries.py::test_channel_record_capture_with_walls",
       "tests/test_general_boundaries.py::test_refinement_and_reset_guards",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]",
+      "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
       "tests/test_host_acceptance.py::test_complete_two_examples_with_polling_and_cleanup",
       "tests/test_host_acceptance.py::test_preflight_refuses_user_work_and_old_ack",
       "tests/test_host_acceptance.py::test_deadlines_do_not_reset_on_waits_and_cleanup_has_own_deadline",
@@ -3479,6 +3499,7 @@
       "tests/test_admission_messages.py::test_capture_uses_expanded_home_path[1]",
       "tests/test_admission_messages.py::test_capture_uses_expanded_home_path[2]",
       "tests/test_admission_messages.py::test_check_case_reports_full_estimate_with_series_reserve",
+      "tests/test_admission_messages.py::test_check_refinement_omitted_memory_limit_enforces_1024_mib_default",
       "tests/test_admission_messages.py::test_dangling_output_link_is_refused_before_capture",
       "tests/test_admission_messages.py::test_dispatch_job_rejects_bad_output_paths_before_starting",
       "tests/test_admission_messages.py::test_estimator_uses_fixed_population_and_attachment_budgets[extra0-218880-64]",
@@ -3571,6 +3592,9 @@
       "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
       "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
       "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+      "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+      "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+      "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
       "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
       "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
       "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -4453,6 +4477,19 @@
       "tests/test_general_boundaries.py::test_sgs_zero_and_device",
       "tests/test_general_boundaries.py::test_slip_edges_and_shear_projection",
       "tests/test_general_boundaries.py::test_smagorinsky_manufactured_stress",
+      "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]",
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]",
       "tests/test_host_acceptance.py::test_audit_reads_loaded_modules_and_does_not_import_solver",
       "tests/test_host_acceptance.py::test_cancel_missing_response_recovers_owned_and_does_not_claim_pass",
       "tests/test_host_acceptance.py::test_cancel_open_before_ownership_requires_late_cleanup",
@@ -6822,6 +6859,20 @@
           "passed"
         ]
       ],
+      "tests/test_admission_messages.py::test_check_refinement_omitted_memory_limit_enforces_1024_mib_default": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
       "tests/test_airfoil_dispatch.py::test_naca_defaults_and_explicit_trailing_edge": [
         [
           "setup",
@@ -7915,6 +7966,48 @@
         ]
       ],
       "tests/test_boundary_data.py::test_checkpoint_keeps_rejected_history": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes": [
         [
           "setup",
           "passed"
@@ -20385,6 +20478,188 @@
         ]
       ],
       "tests/test_general_boundaries.py::test_refinement_and_reset_guards": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]": [
+        [
+          "setup",
+          "passed"
+        ],
+        [
+          "call",
+          "passed"
+        ],
+        [
+          "teardown",
+          "passed"
+        ]
+      ],
+      "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases": [
         [
           "setup",
           "passed"
@@ -79587,6 +79862,8 @@
         "tests/test_admission_messages.py::test_budget_refusal_messages_name_budget_and_settings",
         "tests/test_admission_messages.py::test_exact_budget_limits_and_attached_capture_reserve",
         "tests/test_admission_messages.py::test_example_admission_report_preserves_public_fields",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/normalized2D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/normalized2D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/normalized2D/valid]",
@@ -79729,6 +80006,7 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -80342,6 +80620,7 @@
       },
       "tests": [
         "tests/test_admission_messages.py::test_budget_refusal_messages_name_budget_and_settings",
+        "tests/test_admission_messages.py::test_check_refinement_omitted_memory_limit_enforces_1024_mib_default",
         "tests/test_admission_messages.py::test_exact_budget_limits_and_attached_capture_reserve",
         "tests/test_mutation_cpu.py::test_refinement_omitted_steps_runs_default_200_coarse_400_fine",
         "tests/test_plugin_service.py::test_refined_run_waits_on_pause_outside_the_device_lock",
@@ -80483,6 +80762,7 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -81530,6 +81810,7 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -82790,6 +83071,7 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -83665,6 +83947,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -84544,6 +84829,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -85120,6 +85408,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -85750,6 +86041,7 @@
         "total": 2
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
         "tests/test_boundary_reflection.py::test_build_state_roundtrip_and_incoming_count[N]",
         "tests/test_boundary_reflection.py::test_cut_face_reports_comparison_and_settling[N]",
@@ -85808,6 +86100,7 @@
         "total": 16
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
         "tests/test_boundary_reflection.py::test_build_state_roundtrip_and_incoming_count[N]",
         "tests/test_boundary_reflection.py::test_cut_face_reports_comparison_and_settling[N]",
@@ -85867,6 +86160,7 @@
         "total": 18
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
         "tests/test_boundary_reflection.py::test_build_state_roundtrip_and_incoming_count[N]",
         "tests/test_boundary_reflection.py::test_cut_face_reports_comparison_and_settling[N]",
@@ -85926,6 +86220,7 @@
         "total": 22
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
         "tests/test_boundary_reflection.py::test_build_state_roundtrip_and_incoming_count[N]",
         "tests/test_boundary_reflection.py::test_cut_face_reports_comparison_and_settling[N]",
@@ -85986,6 +86281,7 @@
         "total": 4
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
         "tests/test_boundary_reflection.py::test_build_state_roundtrip_and_incoming_count[N]",
         "tests/test_boundary_reflection.py::test_cut_face_reports_comparison_and_settling[N]",
@@ -86036,6 +86332,7 @@
         "total": 6
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
         "tests/test_boundary_reflection.py::test_build_state_roundtrip_and_incoming_count[N]",
         "tests/test_boundary_reflection.py::test_cut_face_reports_comparison_and_settling[N]",
@@ -86115,6 +86412,7 @@
         "total": 14
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
         "tests/test_boundary_reflection.py::test_build_state_roundtrip_and_incoming_count[N]",
         "tests/test_boundary_reflection.py::test_cut_face_reports_comparison_and_settling[N]",
@@ -86165,6 +86463,7 @@
         "total": 2
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
         "tests/test_boundary_reflection.py::test_build_state_roundtrip_and_incoming_count[N]",
         "tests/test_boundary_reflection.py::test_cut_face_reports_comparison_and_settling[N]",
@@ -86224,6 +86523,7 @@
         "tests/test_admission_messages.py::test_dispatch_job_rejects_bad_output_paths_before_starting",
         "tests/test_admission_messages.py::test_external_budget_counts_each_asymmetric_face_once",
         "tests/test_admission_messages.py::test_external_estimate_counts_exterior_union_and_accepts_exact_cell_cap",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -86466,6 +86766,7 @@
         "tests/test_admission_messages.py::test_dispatch_job_rejects_bad_output_paths_before_starting",
         "tests/test_admission_messages.py::test_external_budget_counts_each_asymmetric_face_once",
         "tests/test_admission_messages.py::test_external_estimate_counts_exterior_union_and_accepts_exact_cell_cap",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -86723,6 +87024,7 @@
         "tests/test_admission_messages.py::test_dispatch_job_rejects_bad_output_paths_before_starting",
         "tests/test_admission_messages.py::test_external_budget_counts_each_asymmetric_face_once",
         "tests/test_admission_messages.py::test_external_estimate_counts_exterior_union_and_accepts_exact_cell_cap",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -88980,6 +89282,8 @@
       "tests": [
         "tests/test_admission_messages.py::test_budget_refusal_messages_name_budget_and_settings",
         "tests/test_admission_messages.py::test_example_admission_report_preserves_public_fields",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/normalized2D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/normalized2D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/normalized2D/valid]",
@@ -89123,6 +89427,8 @@
         "total": 12
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/normalized2D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/normalized2D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/normalized2D/valid]",
@@ -94632,6 +94938,9 @@
         "tests/test_admission_messages.py::test_capture_uses_expanded_home_path[1]",
         "tests/test_boundary_data.py::test_capture_parent_child_units_and_coverage",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/probes/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/probes/moving3D/valid]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/probes/normalized2D/cancel]",
@@ -95151,6 +95460,9 @@
         "tests/test_admission_messages.py::test_capture_uses_expanded_home_path[1]",
         "tests/test_boundary_data.py::test_capture_parent_child_units_and_coverage",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/probes/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/probes/moving3D/valid]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/probes/normalized2D/cancel]",
@@ -95603,6 +95915,7 @@
         "total": 4
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
         "tests/test_compatibility_matrix.py::test_field_product[field/2/fluid/memory/cp/contours]",
         "tests/test_compatibility_matrix.py::test_field_product[field/2/fluid/memory/cp/isosurface]",
         "tests/test_compatibility_matrix.py::test_field_product[field/2/fluid/memory/cp/plane]",
@@ -100189,6 +100502,206 @@
       "status": "covered"
     },
     {
+      "path": "src/hawa/geometry_diagnostics.py",
+      "language": "Python",
+      "name": "_segment_hits_triangle",
+      "signature": "_segment_hits_triangle(p0: np.ndarray, direction: np.ndarray, v0: np.ndarray, v1: np.ndarray, v2: np.ndarray, eps: float=1e-12) -> np.ndarray",
+      "kind": "FunctionDef",
+      "line": 20,
+      "end_line": 35,
+      "first_line": 20,
+      "code_name": "_segment_hits_triangle",
+      "declaration": false,
+      "visibility": "private",
+      "summary": "",
+      "fingerprint": "6f9b152c3abbc5bcbc79989072ccd44766b54b36b24e509e96babcc93b27c332",
+      "id": "src/hawa/geometry_diagnostics.py::_segment_hits_triangle",
+      "branches": {
+        "hit": 2,
+        "total": 2
+      },
+      "tests": [
+        "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]"
+      ],
+      "lines": {
+        "hit": 15,
+        "total": 15
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/geometry_diagnostics.py",
+      "language": "Python",
+      "name": "_resolve_solid_mask",
+      "signature": "_resolve_solid_mask(solid_mask: Any, shape: List[int]) -> np.ndarray",
+      "kind": "FunctionDef",
+      "line": 41,
+      "end_line": 55,
+      "first_line": 41,
+      "code_name": "_resolve_solid_mask",
+      "declaration": false,
+      "visibility": "private",
+      "summary": "",
+      "fingerprint": "86bc16ef704ab45d2f90bf0bf7cdf41b7fe307316f57361fcf097cf5fe990541",
+      "id": "src/hawa/geometry_diagnostics.py::_resolve_solid_mask",
+      "branches": {
+        "hit": 10,
+        "total": 10
+      },
+      "tests": [
+        "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]"
+      ],
+      "lines": {
+        "hit": 14,
+        "total": 14
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/geometry_diagnostics.py",
+      "language": "Python",
+      "name": "count_fluid_crossing_links",
+      "signature": "count_fluid_crossing_links(geometry: Any, domain: Any, solid_mask: Any=None) -> int",
+      "kind": "FunctionDef",
+      "line": 61,
+      "end_line": 90,
+      "first_line": 61,
+      "code_name": "count_fluid_crossing_links",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "3a4325be7cda0cdf2a1cd2132a667337f2544b2ab87b515c39f31f14b6035fbb",
+      "id": "src/hawa/geometry_diagnostics.py::count_fluid_crossing_links",
+      "branches": {
+        "hit": 10,
+        "total": 10
+      },
+      "tests": [
+        "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]"
+      ],
+      "lines": {
+        "hit": 29,
+        "total": 29
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/geometry_diagnostics.py",
+      "language": "Python",
+      "name": "min_solid_thickness_cells",
+      "signature": "min_solid_thickness_cells(solid: np.ndarray) -> int",
+      "kind": "FunctionDef",
+      "line": 96,
+      "end_line": 108,
+      "first_line": 96,
+      "code_name": "min_solid_thickness_cells",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "38945aa514a7e49ac47603a2606dfb5d0397b755ed3927969e07fe7aec11c27a",
+      "id": "src/hawa/geometry_diagnostics.py::min_solid_thickness_cells",
+      "branches": {
+        "hit": 6,
+        "total": 6
+      },
+      "tests": [
+        "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]"
+      ],
+      "lines": {
+        "hit": 12,
+        "total": 12
+      },
+      "status": "covered"
+    },
+    {
+      "path": "src/hawa/geometry_diagnostics.py",
+      "language": "Python",
+      "name": "diagnose_body_resolution",
+      "signature": "diagnose_body_resolution(geometry: Any, domain: Any, solid_mask: Any=None) -> Dict[str, Any]",
+      "kind": "FunctionDef",
+      "line": 114,
+      "end_line": 134,
+      "first_line": 114,
+      "code_name": "diagnose_body_resolution",
+      "declaration": false,
+      "visibility": "public/conventional",
+      "summary": "",
+      "fingerprint": "3fa58b6eb785605ac2e30423166aec1c1bd8e7a9e92deb256da263db83415c39",
+      "id": "src/hawa/geometry_diagnostics.py::diagnose_body_resolution",
+      "branches": {
+        "hit": 0,
+        "total": 0
+      },
+      "tests": [
+        "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]"
+      ],
+      "lines": {
+        "hit": 8,
+        "total": 8
+      },
+      "status": "covered"
+    },
+    {
       "path": "src/hawa/jobs.py",
       "language": "Python",
       "name": "Job.__init__",
@@ -101620,6 +102133,19 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/open-mesh/cpu]",
         "tests/test_flows.py::test_mesh_and_sgs_flows",
         "tests/test_flows.py::test_namedtuple_multi_output_flows",
+        "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]",
         "tests/test_measurement_pipeline.py::test_manufactured_recipe_measurements_and_sweep_keep_identity_and_gap",
         "tests/test_measurement_pipeline.py::test_speed_changes_reference_coefficients_without_changing_geometry",
         "tests/test_measurements.py::test_arithmetic_overflow_rejects_results",
@@ -103924,6 +104450,19 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/rotated-domain/cpu]",
         "tests/test_flows.py::test_mesh_and_sgs_flows",
         "tests/test_flows.py::test_namedtuple_multi_output_flows",
+        "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]",
         "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
         "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
         "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
@@ -104024,6 +104563,19 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/rotated-domain/cpu]",
         "tests/test_flows.py::test_mesh_and_sgs_flows",
         "tests/test_flows.py::test_namedtuple_multi_output_flows",
+        "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]",
         "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
         "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
         "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
@@ -104127,6 +104679,19 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/open-mesh/cpu]",
         "tests/test_flows.py::test_mesh_and_sgs_flows",
         "tests/test_flows.py::test_namedtuple_multi_output_flows",
+        "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]",
         "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
         "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
         "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
@@ -104201,6 +104766,19 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle-10.0/speed-1.0/selection-1/cpu]",
         "tests/test_flows.py::test_mesh_and_sgs_flows",
         "tests/test_flows.py::test_namedtuple_multi_output_flows",
+        "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]",
         "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
         "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
         "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
@@ -104274,6 +104852,19 @@
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/open-mesh/cpu]",
         "tests/test_flows.py::test_mesh_and_sgs_flows",
         "tests/test_flows.py::test_namedtuple_multi_output_flows",
+        "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]",
         "tests/test_mesh_io_and_cli.py::test_binary_ascii_stl_and_obj_roundtrip_and_voxelize_parity",
         "tests/test_mesh_io_and_cli.py::test_case_cli_run_rejected_and_error_paths_and_entrypoint",
         "tests/test_mesh_io_and_cli.py::test_case_cli_run_subcommand_plain_and_curved_mesh",
@@ -104378,6 +104969,7 @@
         "total": 2
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -104555,6 +105147,7 @@
         "total": 2
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -104704,6 +105297,7 @@
         "total": 2
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -104796,6 +105390,7 @@
         "total": 0
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -105216,6 +105811,7 @@
         "total": 10
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -105308,6 +105904,7 @@
         "total": 4
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -105401,6 +105998,7 @@
         "total": 6
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -105494,6 +106092,7 @@
         "total": 18
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -105700,6 +106299,7 @@
         "total": 0
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -105777,6 +106377,7 @@
         "total": 2
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -105853,6 +106454,7 @@
         "total": 0
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -105902,6 +106504,7 @@
         "total": 0
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -105978,6 +106581,7 @@
         "total": 8
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -106055,6 +106659,7 @@
         "total": 0
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -106103,6 +106708,7 @@
         "total": 10
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -106152,6 +106758,7 @@
         "total": 10
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -106229,6 +106836,7 @@
         "total": 4
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -106277,6 +106885,7 @@
         "total": 8
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -113648,6 +114257,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -114418,6 +115030,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -115171,6 +115786,8 @@
       "tests": [
         "tests/test_admission_messages.py::test_budget_refusal_messages_name_budget_and_settings",
         "tests/test_admission_messages.py::test_example_admission_report_preserves_public_fields",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/normalized2D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/normalized2D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/normalized2D/valid]",
@@ -115308,6 +115925,7 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -115952,6 +116570,7 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -116599,6 +117218,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -117322,6 +117944,7 @@
       "tests": [
         "tests/test_atmospheric_precision.py::test_session_quality_reports_unresolved_molecular_dissipation[1.0]",
         "tests/test_atmospheric_precision.py::test_session_quality_reports_unresolved_molecular_dissipation[10.0]",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle--10.0/speed-0.5/selection-0/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle--10.0/speed-0.5/selection-1/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle--10.0/speed-1.0/selection-0/cpu]",
@@ -117618,6 +118241,7 @@
         "total": 0
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle--10.0/speed-0.5/selection-0/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle--10.0/speed-0.5/selection-1/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle--10.0/speed-1.0/selection-0/cpu]",
@@ -117840,6 +118464,7 @@
       "tests": [
         "tests/test_atmospheric_precision.py::test_session_quality_reports_unresolved_molecular_dissipation[1.0]",
         "tests/test_atmospheric_precision.py::test_session_quality_reports_unresolved_molecular_dissipation[10.0]",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle--10.0/speed-0.5/selection-0/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle--10.0/speed-0.5/selection-1/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle--10.0/speed-1.0/selection-0/cpu]",
@@ -118138,6 +118763,7 @@
       "tests": [
         "tests/test_atmospheric_precision.py::test_session_quality_reports_unresolved_molecular_dissipation[1.0]",
         "tests/test_atmospheric_precision.py::test_session_quality_reports_unresolved_molecular_dissipation[10.0]",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle--10.0/speed-0.5/selection-0/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle--10.0/speed-0.5/selection-1/cpu]",
         "tests/test_compatibility_matrix.py::test_stationary_study_product[stationary-study/angle--10.0/speed-1.0/selection-0/cpu]",
@@ -118500,6 +119126,7 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -118893,6 +119520,7 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -119200,6 +119828,7 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -119596,6 +120225,7 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -120055,6 +120685,7 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -120544,6 +121175,7 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
         "tests/test_boundary_reflection.py::test_build_state_roundtrip_and_incoming_count[N]",
         "tests/test_boundary_reflection.py::test_cut_face_reports_comparison_and_settling[N]",
@@ -120957,6 +121589,7 @@
         "total": 0
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/expected-mismatch]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/fields/moving3D/valid]",
@@ -121044,6 +121677,7 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
         "tests/test_boundary_reflection.py::test_build_state_roundtrip_and_incoming_count[N]",
         "tests/test_boundary_reflection.py::test_cut_face_reports_comparison_and_settling[N]",
@@ -121466,6 +122100,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -122087,6 +122724,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_series.py::test_cropped_solid_masks_and_partial_stencils",
         "tests/test_boundary_series.py::test_mapped_neutral_backend_parity[cpu]",
         "tests/test_boundary_series.py::test_three_stage_recording_preserves_absolute_clock_and_kinetic_stress",
@@ -122618,6 +123258,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_series.py::test_cropped_solid_masks_and_partial_stencils",
         "tests/test_boundary_series.py::test_mapped_neutral_backend_parity[cpu]",
         "tests/test_boundary_series.py::test_three_stage_recording_preserves_absolute_clock_and_kinetic_stress",
@@ -123149,6 +123792,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_series.py::test_cropped_solid_masks_and_partial_stencils",
         "tests/test_boundary_series.py::test_mapped_neutral_backend_parity[cpu]",
         "tests/test_boundary_series.py::test_three_stage_recording_preserves_absolute_clock_and_kinetic_stress",
@@ -123744,6 +124390,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_series.py::test_cropped_solid_masks_and_partial_stencils",
         "tests/test_boundary_series.py::test_mapped_neutral_backend_parity[cpu]",
         "tests/test_boundary_series.py::test_three_stage_recording_preserves_absolute_clock_and_kinetic_stress",
@@ -124274,6 +124923,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_series.py::test_cropped_solid_masks_and_partial_stencils",
         "tests/test_boundary_series.py::test_mapped_neutral_backend_parity[cpu]",
         "tests/test_boundary_series.py::test_three_stage_recording_preserves_absolute_clock_and_kinetic_stress",
@@ -124804,6 +125456,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_series.py::test_cropped_solid_masks_and_partial_stencils",
         "tests/test_boundary_series.py::test_mapped_neutral_backend_parity[cpu]",
         "tests/test_boundary_series.py::test_three_stage_recording_preserves_absolute_clock_and_kinetic_stress",
@@ -125333,6 +125988,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_series.py::test_cropped_solid_masks_and_partial_stencils",
         "tests/test_boundary_series.py::test_mapped_neutral_backend_parity[cpu]",
         "tests/test_boundary_series.py::test_three_stage_recording_preserves_absolute_clock_and_kinetic_stress",
@@ -125859,6 +126517,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_series.py::test_cropped_solid_masks_and_partial_stencils",
         "tests/test_boundary_series.py::test_mapped_neutral_backend_parity[cpu]",
         "tests/test_boundary_series.py::test_three_stage_recording_preserves_absolute_clock_and_kinetic_stress",
@@ -127077,6 +127738,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_series.py::test_mapped_neutral_backend_parity[cpu]",
         "tests/test_boundary_series.py::test_three_stage_recording_preserves_absolute_clock_and_kinetic_stress",
         "tests/test_boundary_series.py::test_v2_time_pressure_ground_initialization_and_live_step",
@@ -127287,6 +127951,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_series.py::test_mapped_neutral_backend_parity[cpu]",
         "tests/test_boundary_series.py::test_three_stage_recording_preserves_absolute_clock_and_kinetic_stress",
         "tests/test_boundary_series.py::test_v2_time_pressure_ground_initialization_and_live_step",
@@ -127508,6 +128175,9 @@
         "tests/test_admission_messages.py::test_capture_uses_expanded_home_path[1]",
         "tests/test_boundary_data.py::test_capture_parent_child_units_and_coverage",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/probes/moving3D/cancel]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/probes/moving3D/valid]",
         "tests/test_compatibility_matrix.py::test_export_product_cpu[exports/probes/normalized2D/cancel]",
@@ -128959,6 +129629,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_series.py::test_cropped_solid_masks_and_partial_stencils",
         "tests/test_boundary_series.py::test_mapped_neutral_backend_parity[cpu]",
         "tests/test_boundary_series.py::test_three_stage_recording_preserves_absolute_clock_and_kinetic_stress",
@@ -129499,6 +130172,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_series.py::test_cropped_solid_masks_and_partial_stencils",
         "tests/test_boundary_series.py::test_mapped_neutral_backend_parity[cpu]",
         "tests/test_boundary_series.py::test_three_stage_recording_preserves_absolute_clock_and_kinetic_stress",
@@ -130039,6 +130715,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_series.py::test_cropped_solid_masks_and_partial_stencils",
         "tests/test_boundary_series.py::test_mapped_neutral_backend_parity[cpu]",
         "tests/test_boundary_series.py::test_three_stage_recording_preserves_absolute_clock_and_kinetic_stress",
@@ -131022,6 +131701,7 @@
         "total": 8
       },
       "tests": [
+        "tests/test_admission_messages.py::test_check_refinement_omitted_memory_limit_enforces_1024_mib_default",
         "tests/test_mutation_cpu.py::test_refinement_omitted_steps_runs_default_200_coarse_400_fine",
         "tests/test_plugin_service.py::test_refined_run_waits_on_pause_outside_the_device_lock",
         "tests/test_quality_tools.py::test_refinement_benchmark_reports_measured_error_and_mass",
@@ -131583,6 +132263,7 @@
       },
       "tests": [
         "tests/test_admission_messages.py::test_budget_refusal_messages_name_budget_and_settings",
+        "tests/test_admission_messages.py::test_check_refinement_omitted_memory_limit_enforces_1024_mib_default",
         "tests/test_general_boundaries.py::test_refinement_and_reset_guards",
         "tests/test_mutation_cpu.py::test_refinement_omitted_steps_runs_default_200_coarse_400_fine",
         "tests/test_plugin_service.py::test_refined_run_waits_on_pause_outside_the_device_lock",
@@ -133889,6 +134570,7 @@
         "tests/test_boundary_data.py::test_capture_parent_child_units_and_coverage",
         "tests/test_boundary_data.py::test_nonuniform_device_parity[cpu]",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -134048,6 +134730,7 @@
         "tests/test_boundary_data.py::test_capture_parent_child_units_and_coverage",
         "tests/test_boundary_data.py::test_nonuniform_device_parity[cpu]",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -134201,6 +134884,7 @@
         "tests/test_boundary_data.py::test_capture_parent_child_units_and_coverage",
         "tests/test_boundary_data.py::test_nonuniform_device_parity[cpu]",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -134337,6 +135021,7 @@
         "total": 0
       },
       "tests": [
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
         "tests/test_boundary_reflection.py::test_build_state_roundtrip_and_incoming_count[N]",
         "tests/test_boundary_reflection.py::test_cut_face_reports_comparison_and_settling[N]",
@@ -134396,6 +135081,7 @@
         "tests/test_boundary_data.py::test_capture_parent_child_units_and_coverage",
         "tests/test_boundary_data.py::test_nonuniform_device_parity[cpu]",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -138655,8 +139341,8 @@
       "code_name": "scan_line",
       "declaration": false,
       "visibility": "public/conventional",
-      "summary": "Scan a single line for secrets and (unless secrets_only) contact/financial/path PII.",
-      "fingerprint": "7047f94f8d954e7237cd67df4d6be2f6d7bb3560117aafcba848092235ff693a",
+      "summary": "Scan a single line for secrets and (unless secrets_only or inline-ignored) contact/financial/path PII.",
+      "fingerprint": "0e3e22ac7b440449ff974e3e2bb08184d7a284a3891e90dd4e816e1907d2ad46",
       "id": "tools/check_pii.py::scan_line",
       "branches": {
         "hit": 29,
@@ -139436,6 +140122,7 @@
         "tests/test_admission_messages.py::test_capture_uses_expanded_home_path[1]",
         "tests/test_admission_messages.py::test_capture_uses_expanded_home_path[2]",
         "tests/test_admission_messages.py::test_check_case_reports_full_estimate_with_series_reserve",
+        "tests/test_admission_messages.py::test_check_refinement_omitted_memory_limit_enforces_1024_mib_default",
         "tests/test_admission_messages.py::test_dangling_output_link_is_refused_before_capture",
         "tests/test_admission_messages.py::test_dispatch_job_rejects_bad_output_paths_before_starting",
         "tests/test_admission_messages.py::test_estimator_uses_fixed_population_and_attachment_budgets[extra0-218880-64]",
@@ -139528,6 +140215,9 @@
         "tests/test_boundary_data.py::test_quality_flux_and_record_provenance",
         "tests/test_boundary_data.py::test_rotated_mapping_mask_rejection_and_cancel",
         "tests/test_boundary_data.py::test_uniform_regression_and_time_profile",
+        "tests/test_boundary_nodes_regression.py::test_cavity2d_wall_rows_are_masked_and_invalid_while_lid_remains_fluid",
+        "tests/test_boundary_nodes_regression.py::test_native_block_300_steps_boundary_set_and_moving_body_boundary_nodes",
+        "tests/test_boundary_nodes_regression.py::test_poiseuille2d_wall_rows_are_masked_and_invalid_while_channel_remains_fluid",
         "tests/test_boundary_reflection.py::test_acoustic_and_vortex_reject_a_nan_metric_sample",
         "tests/test_boundary_reflection.py::test_acoustic_pass_decision_uses_the_criterion",
         "tests/test_boundary_reflection.py::test_acoustic_pressure_dirichlet_faces_reflect[N]",
@@ -140410,6 +141100,19 @@
         "tests/test_general_boundaries.py::test_sgs_zero_and_device",
         "tests/test_general_boundaries.py::test_slip_edges_and_shear_projection",
         "tests/test_general_boundaries.py::test_smagorinsky_manufactured_stress",
+        "tests/test_geometry_diagnostics.py::test_geometry_diagnostics_guards_and_edge_cases",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[0-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[30-1.5]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.3]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-0.9]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.0]",
+        "tests/test_geometry_diagnostics.py::test_thin_rotated_plate_fixtures_match_brute_force_and_remain_advisory[45-1.5]",
         "tests/test_host_acceptance.py::test_audit_reads_loaded_modules_and_does_not_import_solver",
         "tests/test_host_acceptance.py::test_cancel_missing_response_recovers_owned_and_does_not_claim_pass",
         "tests/test_host_acceptance.py::test_cancel_open_before_ownership_requires_late_cleanup",
