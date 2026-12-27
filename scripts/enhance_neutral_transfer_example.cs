@@ -4,7 +4,7 @@ using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Special;
 using Rhino.Geometry;
 using System.Drawing;
-var root="/Users/r2d2/Desktop/hawa-cfd";var source=root+"/examples/grasshopper/33-neutral-city-to-pond.gh";
+var root="/Users/user/Desktop/hawa-cfd";var source=root+"/examples/grasshopper/33-neutral-city-to-pond.gh";
 var io=new GH_DocumentIO();if(!io.Open(source))throw new Exception("Read failed");var d=io.Document;
 var before=d.Objects.Select(o=>o.InstanceGuid).ToHashSet();
 var planes=d.Objects.OfType<GH_Component>().Where(c=>c.Name=="Hawa Plane Field").OrderBy(c=>c.Attributes.Pivot.Y).ToArray();

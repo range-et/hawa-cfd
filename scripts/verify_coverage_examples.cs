@@ -4,7 +4,7 @@ using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Types;
 using System.Text.Json.Nodes;
-var root="/Users/r2d2/Desktop/hawa-cfd";var example=31;var action="open";
+var root="/Users/user/Desktop/hawa-cfd";var example=31;var action="open";
 var output=root+"/results/compatibility-v1/host";System.IO.Directory.CreateDirectory(output);
 if(action=="open"){
  if(__rhino_doc__.Objects.Count!=0)throw new Exception("Use an empty test model");__rhino_doc__.ModelUnitSystem=Rhino.UnitSystem.Meters;

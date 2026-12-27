@@ -1,7 +1,7 @@
 // Run after saving the bound-live-sync pair from the developer test. Isolated case only.
 using Grasshopper.Kernel;
 using System.Text.Json.Nodes;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 var hub=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Shared").GetType("Hawa.Shared.CaseHub");
 object Call(string name,params object[] args)=>hub.GetMethod(name).Invoke(null,args);
 uint serial=__rhino_doc__.RuntimeSerialNumber;dynamic c=Call("Get",serial);string saved=(string)Call("Save",serial);string session=(string)c.Session;

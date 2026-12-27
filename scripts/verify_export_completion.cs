@@ -7,7 +7,7 @@ using System.Text.Json.Nodes;
 using System.Globalization;
 using Rhino;
 using Rhino.Geometry;
-var root = "/Users/r2d2/Desktop/hawa-issue-35-complete";
+var root = "/Users/user/Desktop/hawa-issue-35-complete";
 var output = System.IO.Path.Combine(root, "results", "native-export-host", DateTime.UtcNow.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N"));
 System.IO.Directory.CreateDirectory(output);
 var assembly = AppDomain.CurrentDomain.GetAssemblies().Single(a => a.GetName().Name == "Hawa.Shared");

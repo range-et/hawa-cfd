@@ -3,7 +3,7 @@ using Rhino.Geometry;
 using System.Text.Json.Nodes;
 using System.Threading;
 using System.Threading.Tasks;
-var root="/Users/r2d2/Desktop/hawa-cfd/results/v05/boundaries";
+var root="/Users/user/Desktop/hawa-cfd/results/v05/boundaries";
 var assembly=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Shared");
 var mesher=assembly.GetType("Hawa.Shared.SurfaceMeshing");var walls=assembly.GetType("Hawa.Shared.WallLinks");var containment=assembly.GetType("Hawa.Shared.MeshContainment");
 System.IO.File.WriteAllText(root+"/geometry.json","{\"state\":\"running\"}");

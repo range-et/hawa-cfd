@@ -5,7 +5,7 @@ using System.Text.Json.Nodes;
 using Eto.Forms;
 using Rhino;
 using Rhino.Geometry;
-var root="/Users/r2d2/Desktop/hawa-issue-35-complete";
+var root="/Users/user/Desktop/hawa-issue-35-complete";
 var output=Path.Combine(root,"results","native-data-host",DateTime.UtcNow.ToString("yyyyMMdd-HHmmss")+"-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(output);
 var shared=AppDomain.CurrentDomain.GetAssemblies().Single(a=>a.GetName().Name=="Hawa.Shared");
 var native=AppDomain.CurrentDomain.GetAssemblies().Single(a=>a.GetName().Name=="Hawa.Rhino");

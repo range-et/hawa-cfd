@@ -7,7 +7,7 @@ using System.Text.Json.Nodes;
 using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Types;
-var root="/Users/r2d2/Desktop/hawa-parametric-wing-example";
+var root="/Users/user/Desktop/hawa-parametric-wing-example";
 if(Rhino.RhinoDoc.ActiveDoc==null||Rhino.RhinoDoc.ActiveDoc.ModelUnitSystem!=Rhino.UnitSystem.Meters)throw new Exception("Use an owned metre-unit Rhino test document.");
 var assembly=AppDomain.CurrentDomain.GetAssemblies().Single(a=>a.GetName().Name=="Hawa.Grasshopper");
 var runtime=assembly.GetType("Hawa.Grasshopper.EmbeddedRuntime");

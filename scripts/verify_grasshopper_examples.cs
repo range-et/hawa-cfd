@@ -11,7 +11,7 @@ var assembly=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name==
 var bridge=assembly.GetType("Hawa.Grasshopper.EmbeddedRuntime");
 JsonObject Call(JsonObject r)=>(JsonObject)bridge.GetMethod("Call").Invoke(null,new object[]{r});
 var results=new JsonArray();
-foreach(var file in System.IO.Directory.GetFiles("/Users/r2d2/Desktop/hawa-cfd/examples/grasshopper","*.gh").Where(x=>!System.IO.Path.GetFileName(x).StartsWith("09-")).OrderBy(x=>x)) {
+foreach(var file in System.IO.Directory.GetFiles("/Users/user/Desktop/hawa-cfd/examples/grasshopper","*.gh").Where(x=>!System.IO.Path.GetFileName(x).StartsWith("09-")).OrderBy(x=>x)) {
  var io=new GH_DocumentIO();if(!io.Open(file))throw new Exception("Cannot open "+file);var d=io.Document; string session=null;
  try {
  Console.WriteLine("Checking "+file); d.Enabled=true;
@@ -32,4 +32,4 @@ foreach(var file in System.IO.Directory.GetFiles("/Users/r2d2/Desktop/hawa-cfd/e
  }catch(Exception ex) { throw new Exception(System.IO.Path.GetFileName(file)+" / "+string.Join(";",d.Objects.OfType<GH_Component>().SelectMany(c=>c.RuntimeMessages(GH_RuntimeMessageLevel.Error).Select(m=>c.Name+": "+m)))+" / "+ex.Message); }finally {if(session!=null)Call(new JsonObject{["op"]="close",["session"]=session});d.Enabled=false;d.Dispose();}
 }
 var report=new JsonObject{["passed"]=true,["definitions"]=results};
-System.IO.Directory.CreateDirectory("/Users/r2d2/Desktop/hawa-cfd/results/plugin");System.IO.File.WriteAllText("/Users/r2d2/Desktop/hawa-cfd/results/plugin/definitions.json",report.ToJsonString());Console.WriteLine(report.ToJsonString());
+System.IO.Directory.CreateDirectory("/Users/user/Desktop/hawa-cfd/results/plugin");System.IO.File.WriteAllText("/Users/user/Desktop/hawa-cfd/results/plugin/definitions.json",report.ToJsonString());Console.WriteLine(report.ToJsonString());

@@ -3,7 +3,7 @@ using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Types;
 using System.Text.Json.Nodes;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 var files=System.IO.Directory.GetFiles(root+"/examples/grasshopper","*.gh").Where(f=>{int n=int.Parse(System.IO.Path.GetFileName(f).Substring(0,2));return n<=8||n==11||n==12||n==14;}).OrderBy(f=>f).ToArray();
 var reports=new JsonArray();int index=0;GH_Document current=null;bool started=false;DateTime began=DateTime.UtcNow;
 var timer=new System.Windows.Forms.Timer{Interval=300};

@@ -5,7 +5,7 @@ var asm=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa
 uint serial=__rhino_doc__.RuntimeSerialNumber;dynamic c=hub.GetMethod("Get").Invoke(null,new object[]{serial});
 if((string)c.State!="completed"||c.Result==null)throw new Exception("Complete example 23 first");
 string session=(string)c.Session;int phase=0;var checks=new JsonArray();var report=new JsonObject{["state"]="running"};var began=DateTime.UtcNow;var timer=new System.Windows.Forms.Timer{Interval=200};
-void Save(string state){report["state"]=state;report["checks"]=checks.DeepClone();System.IO.File.WriteAllText("/Users/r2d2/Desktop/hawa-cfd/results/v05/boundaries/slice-display.json",report.ToJsonString());}
+void Save(string state){report["state"]=state;report["checks"]=checks.DeepClone();System.IO.File.WriteAllText("/Users/user/Desktop/hawa-cfd/results/v05/boundaries/slice-display.json",report.ToJsonString());}
 void Set(){var view=(JsonObject)c.View;view["axis"]=phase%3;view["position"]=.57;hub.GetMethod("Edit").Invoke(null,new object[]{serial,new JsonObject{["view"]=view,["field"]=phase<3?"speed":"pressure"},(long)c.Version,"panel",true});began=DateTime.UtcNow;}
 timer.Tick+=(_,_)=>{try{
  if((DateTime.UtcNow-began).TotalSeconds>30)throw new Exception("Field query timeout");

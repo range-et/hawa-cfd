@@ -23,7 +23,7 @@
 ## Actual checks
 
 Own `.venv`: Python 3.9.25, NumPy 2.0.2; own `.venv-dev`: Python 3.12.4.
-`hawa` and `lettuce` imports resolve into `/Users/r2d2/Desktop/hawa-40-wing-example`
+`hawa` and `lettuce` imports resolve into `/Users/user/Desktop/hawa-40-wing-example`
 and its `vendor/lettuce`, respectively. All checks used `OMP_NUM_THREADS=1` and
 `MKL_NUM_THREADS=1`; no solver/backend is selected by this recipe.
 

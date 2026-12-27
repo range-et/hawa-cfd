@@ -2,7 +2,7 @@
 using Grasshopper.Kernel;
 using System.Xml.Linq;
 using System.Text.Json.Nodes;
-var root="/Users/r2d2/Desktop/hawa-cfd";var output=root+"/results/atmosphere-nesting/archives";System.IO.Directory.CreateDirectory(output);var report=new JsonArray();
+var root="/Users/user/Desktop/hawa-cfd";var output=root+"/results/atmosphere-nesting/archives";System.IO.Directory.CreateDirectory(output);var report=new JsonArray();
 var layouts=new Dictionary<string,int>{{"3c7b9535-cfa0-473e-8dbb-61c984374f10",6},{"3c7b9535-cfa0-473e-8dbb-61c984374f13",7},{"3c7b9535-cfa0-473e-8dbb-61c984374f15",9},{"a7bb3b0a-ae4f-42ae-9301-a3c55f077123",6},{"a7bb3b0a-ae4f-42ae-9301-a3c55f077124",4},{"a7bb3b0a-ae4f-42ae-9301-a3c55f077129",7},{"a7bb3b0a-ae4f-42ae-9301-a3c55f077130",5}};
 foreach(var path in System.IO.Directory.GetFiles(root+"/examples","*.gh",System.IO.SearchOption.AllDirectories).Where(p=>!System.IO.Path.GetFileName(p).StartsWith("09-"))){
  var a=new GH_IO.Serialization.GH_Archive();if(!a.ReadFromFile(path))throw new Exception("Read failed");var xml=XDocument.Parse(a.Serialize_Xml());var d=new GH_Document();if(!a.ExtractObject(d,"Definition"))throw new Exception("Extract failed");

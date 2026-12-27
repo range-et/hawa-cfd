@@ -6,7 +6,7 @@ using Grasshopper.Kernel;
 using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Types;
-var root="/Users/r2d2/Desktop/hawa-domain-30";
+var root="/Users/user/Desktop/hawa-domain-30";
 var output=root+"/results/refinement-admission-host";
 System.IO.Directory.CreateDirectory(output);
 var assembly=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Grasshopper");

@@ -4,7 +4,7 @@ using Grasshopper.Kernel;
 using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Types;
 using Rhino.Geometry;
-var root="/Users/r2d2/Desktop/hawa-cfd";var path=root+"/examples/grasshopper/14-curved-sphere-pressure.gh";
+var root="/Users/user/Desktop/hawa-cfd";var path=root+"/examples/grasshopper/14-curved-sphere-pressure.gh";
 var io=new GH_DocumentIO();if(!io.Open(path))throw new Exception("Cannot open example 14");var d=io.Document;
 var geo=d.Objects.OfType<GH_Component>().Single(c=>c.Name=="Hawa Geometry");
 if(geo.Params.Input.Count!=4)throw new Exception("Updated Geometry component not loaded");

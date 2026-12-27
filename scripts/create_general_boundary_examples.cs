@@ -4,7 +4,7 @@ using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Parameters;
 using Rhino.Geometry;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 var assembly=AppDomain.CurrentDomain.GetAssemblies().First(a=>a.GetName().Name=="Hawa.Grasshopper");
 foreach(int example in new[]{25,26,27}){
  var name=example==25?"25-channel-boundaries":example==26?"26-bidirectional-open-faces":"27-cropped-solid-boundary";

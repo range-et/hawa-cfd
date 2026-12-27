@@ -4,7 +4,7 @@ using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Special;
 using Rhino.Geometry;
 using System.Text.Json.Nodes;
-var action="add";var root="/Users/r2d2/Desktop/hawa-cfd";
+var action="add";var root="/Users/user/Desktop/hawa-cfd";
 var d=Grasshopper.Instances.ActiveCanvas.Document;
 if(!d.FilePath.EndsWith("live-33-5/owned.gh"))throw new Exception("Wrong document");
 if(action=="add"){

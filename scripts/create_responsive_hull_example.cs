@@ -8,7 +8,7 @@ using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Types;
 using Rhino.Geometry;
 using System.Text.Json.Nodes;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 var path=root+"/examples/grasshopper/10-responsive-hull-search.gh";
 var io=new GH_DocumentIO();if(!io.Open(path))throw new Exception("Missing supported example");var d=io.Document;d.Enabled=true;
 var old=d.Objects.OfType<GH_Component>().SingleOrDefault(c=>c.ComponentGuid==new Guid("a7bb3b0a-ae4f-42ae-9301-a3c55f077116"));

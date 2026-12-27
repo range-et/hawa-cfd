@@ -4,7 +4,7 @@ using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Types;
 using System.Text.Json.Nodes;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 Grasshopper.Instances.ActiveCanvas.Document=null;foreach(var old in Grasshopper.Instances.DocumentServer.ToArray()){Grasshopper.Instances.DocumentServer.RemoveDocument(old);old.Dispose();}
 var names=new[]{"13-record-and-playback.gh","15-fixed-refinement.gh","16-cylinder-wake-recording.gh"};
 var reports=new JsonArray();int index=0,phase=0;GH_Document doc=null;DateTime began=DateTime.UtcNow;

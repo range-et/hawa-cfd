@@ -9,6 +9,6 @@ var view=__rhino_doc__.Views.ActiveView;
 view.ActiveViewport.SetCameraLocation(new Point3d(-4,-6,11),false);view.ActiveViewport.SetCameraTarget(new Point3d(8,6,4.5),false);view.ActiveViewport.ZoomBoundingBox(new BoundingBox(3,4.5,3.5,13,7.5,5.5));
 for(int k=0;k<variants.Length;k++){
 for(int j=0;j<3;j++){genes[j].SetSliderValue(variants[k][j]);genes[j].ExpireSolution(false);}d.NewSolution(false);__rhino_doc__.Views.Redraw();
-var cap=new Rhino.Display.ViewCapture{Width=1920,Height=1080,ScaleScreenItems=false,DrawAxes=false,DrawGrid=false,DrawGridAxes=false};using(var b=cap.CaptureToBitmap(view))b.Save($"/Users/r2d2/Desktop/hawa-cfd/docs/captures/hull-variant-{k+1}.jpg",System.Drawing.Imaging.ImageFormat.Jpeg);
+var cap=new Rhino.Display.ViewCapture{Width=1920,Height=1080,ScaleScreenItems=false,DrawAxes=false,DrawGrid=false,DrawGridAxes=false};using(var b=cap.CaptureToBitmap(view))b.Save($"/Users/user/Desktop/hawa-cfd/docs/captures/hull-variant-{k+1}.jpg",System.Drawing.Imaging.ImageFormat.Jpeg);
 }
 Console.WriteLine("Captured four parametric hull shapes from the native Grasshopper preview.");

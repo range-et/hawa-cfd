@@ -3,7 +3,7 @@ using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Types;
 using Grasshopper.Kernel.Parameters;
 using System.Text.Json.Nodes;
-var root="/Users/r2d2/Desktop/hawa-cfd";var files=System.IO.Directory.GetFiles(root+"/examples/grasshopper","*.gh").Where(f=>int.Parse(System.IO.Path.GetFileName(f).Substring(0,2))>=17&&int.Parse(System.IO.Path.GetFileName(f).Substring(0,2))<=19).OrderBy(f=>f).ToArray();
+var root="/Users/user/Desktop/hawa-cfd";var files=System.IO.Directory.GetFiles(root+"/examples/grasshopper","*.gh").Where(f=>int.Parse(System.IO.Path.GetFileName(f).Substring(0,2))>=17&&int.Parse(System.IO.Path.GetFileName(f).Substring(0,2))<=19).OrderBy(f=>f).ToArray();
 var reports=new JsonArray();int index=0;GH_Document d=null;bool started=false;DateTime began=DateTime.UtcNow;var timer=new System.Windows.Forms.Timer{Interval=300};
 void Save(string state){System.IO.File.WriteAllText(root+"/results/motion/native-examples.json",new JsonObject{["state"]=state,["results"]=JsonNode.Parse(reports.ToJsonString())}.ToJsonString());}
 void Close(){if(d!=null){Grasshopper.Instances.ActiveCanvas.Document=null;Grasshopper.Instances.DocumentServer.RemoveDocument(d);d.Dispose();d=null;}}

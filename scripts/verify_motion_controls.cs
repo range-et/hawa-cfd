@@ -3,7 +3,7 @@ using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Parameters;
 using System.Reflection;
 using System.Text.Json.Nodes;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 Grasshopper.Instances.ActiveCanvas.Document=null;foreach(var old in Grasshopper.Instances.DocumentServer.ToArray()){Grasshopper.Instances.DocumentServer.RemoveDocument(old);old.Dispose();}
 var io=new GH_DocumentIO();io.Open(root+"/examples/grasshopper/20-motion-cycle-search.gh");var d=io.Document;Grasshopper.Instances.DocumentServer.AddDocument(d);Grasshopper.Instances.ActiveCanvas.Document=d;
 var motion=d.Objects.OfType<GH_Component>().First(c=>c.Name=="Hawa Oscillation");var eval=d.Objects.OfType<GH_Component>().First(c=>c.Name=="Hawa Motion Evaluate");var search=d.Objects.OfType<GH_Component>().First(c=>c.Name=="Hawa Search");var body=d.Objects.OfType<GH_Component>().First(c=>c.Name=="Hawa Moving Body");

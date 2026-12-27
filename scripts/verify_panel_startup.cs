@@ -9,7 +9,7 @@ using Eto.Forms;
 using Rhino;
 using Rhino.Geometry;
 var phase = "empty";
-var evidence = "/Users/r2d2/Desktop/hawa-issue-31/results/issue31-host";
+var evidence = "/Users/user/Desktop/hawa-issue-31/results/issue31-host";
 var doc = __rhino_doc__;
 if(doc!=RhinoDoc.ActiveDoc || doc.Objects.Any(o=>!o.IsDeleted) ||
    (!string.IsNullOrEmpty(doc.Path) && !doc.Path.StartsWith(evidence+"/",StringComparison.Ordinal)))

@@ -2,7 +2,7 @@ using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
 using System.Text.Json.Nodes;
 using System.Reflection;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 Grasshopper.Instances.ActiveCanvas.Document=null;foreach(var old in Grasshopper.Instances.DocumentServer.ToArray()){Grasshopper.Instances.DocumentServer.RemoveDocument(old);old.Dispose();}
 var io=new GH_DocumentIO();io.Open(root+"/examples/grasshopper/10-responsive-hull-search.gh");var d=io.Document;Grasshopper.Instances.DocumentServer.AddDocument(d);Grasshopper.Instances.ActiveCanvas.Document=d;d.NewSolution(false);
 var ev=d.Objects.OfType<GH_Component>().First(c=>c.Name=="Hawa Evaluate");var search=d.Objects.OfType<GH_Component>().First(c=>c.Name=="Hawa Search");var geo=d.Objects.OfType<GH_Component>().First(c=>c.Name=="Hawa Geometry");var run=d.Objects.OfType<GH_BooleanToggle>().First(t=>t.NickName=="Run search");var pause=d.Objects.OfType<GH_BooleanToggle>().First(t=>t.NickName=="Pause");

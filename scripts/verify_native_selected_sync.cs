@@ -4,7 +4,7 @@ using System.Text.Json.Nodes;
 using Grasshopper.Kernel;
 using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Types;
-var root="/Users/r2d2/Desktop/hawa-cfd";
+var root="/Users/user/Desktop/hawa-cfd";
 if(Grasshopper.Instances.DocumentServer.DocumentCount!=0)throw new Exception("Close owned test definitions first");
 string copy=root+"/results/v05/release/22-selected-canopy-test-"+Guid.NewGuid().ToString("N")+".3dm";
 System.IO.File.Copy(root+"/examples/native-prototype/22-selected-canopy.3dm",copy);

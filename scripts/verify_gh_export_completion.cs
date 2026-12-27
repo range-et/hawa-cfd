@@ -10,7 +10,7 @@ using Grasshopper.Kernel.Special;
 using Grasshopper.Kernel.Types;
 using Rhino.Geometry;
 if(Rhino.RhinoDoc.ActiveDoc==null||Rhino.RhinoDoc.ActiveDoc.ModelUnitSystem!=Rhino.UnitSystem.Meters)throw new Exception("Use an owned Rhino test document with model units set to metres before starting this check.");
-var root="/Users/r2d2/Desktop/hawa-issue-35-complete";
+var root="/Users/user/Desktop/hawa-issue-35-complete";
 var output=Path.Combine(root,"results","gh-export-host",DateTime.UtcNow.ToString("yyyyMMdd-HHmmss")+"-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(output);
 var assembly=AppDomain.CurrentDomain.GetAssemblies().Single(a=>a.GetName().Name=="Hawa.Grasshopper");
 var runtime=assembly.GetType("Hawa.Grasshopper.EmbeddedRuntime");

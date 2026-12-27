@@ -241,7 +241,7 @@ commands, source/index digest, environment, smoke comparisons, all 41 new CUDA
 row outcomes, skip reasons and artifact hashes. Raw manifests, logs, independent
 collection, JUnit, CPU/reference arrays, complete G6 rows and fixtures are under
 `results/pr119-windows-cuda-2026-11-17/` in the isolated Windows worktree
-`C:/Users/range/Desktop/hawa-cfd-pr119-cuda`; the record includes the complete ZIP
+`C:/Users/user/Desktop/hawa-cfd-pr119-cuda`; the record includes the complete ZIP
 path, size and SHA256. Source/index snapshots stayed unchanged until all checks
 and the final independent verifier completed. The subsequent commit adds only
 documentation/evidence.

@@ -5,7 +5,7 @@ using Grasshopper.Kernel;
 using Grasshopper.Kernel.Parameters;
 using Grasshopper.Kernel.Types;
 
-var assembly = Assembly.LoadFile("/Users/r2d2/Desktop/hawa-cfd/dist/Hawa/Hawa.Grasshopper.gha");
+var assembly = Assembly.LoadFile("/Users/user/Desktop/hawa-cfd/dist/Hawa/Hawa.Grasshopper.gha");
 var bridge = assembly.GetType("Hawa.Grasshopper.EmbeddedRuntime")!;
 JsonObject Call(JsonObject request) { try { return (JsonObject)bridge.GetMethod("Call")!.Invoke(null, new object[] { request })!; } catch (Exception e) { throw new Exception(request.ToJsonString() + " :: " + e.GetBaseException().ToString()); } }
 GH_Component Component(string name) => (GH_Component)Activator.CreateInstance(assembly.GetType("Hawa.Grasshopper." + name)!)!;
@@ -46,8 +46,8 @@ try
     var mesh = (GH_Mesh)slice.Params.Output[0].VolatileData.AllData(true).First();
     if (!mesh.Value.IsValid || mesh.Value.Vertices.Count != 256) throw new Exception("Invalid slice mesh");
     var output = new JsonObject { ["passed"] = true, ["components"] = assembly.GetTypes().Count(t => !t.IsAbstract && typeof(GH_Component).IsAssignableFrom(t)), ["steps"] = 25, ["slice_vertices"] = mesh.Value.Vertices.Count, ["runtime"] = JsonNode.Parse(Call(new JsonObject { ["op"] = "info" }).ToJsonString()) };
-    System.IO.Directory.CreateDirectory("/Users/r2d2/Desktop/hawa-cfd/results/plugin");
-    System.IO.File.WriteAllText("/Users/r2d2/Desktop/hawa-cfd/results/plugin/grasshopper.json", output.ToJsonString());
+    System.IO.Directory.CreateDirectory("/Users/user/Desktop/hawa-cfd/results/plugin");
+    System.IO.File.WriteAllText("/Users/user/Desktop/hawa-cfd/results/plugin/grasshopper.json", output.ToJsonString());
     Console.WriteLine(output.ToJsonString());
 }
 finally
