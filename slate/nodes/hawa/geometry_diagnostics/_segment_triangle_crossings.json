@@ -2,8 +2,8 @@
   "slate": 3,
   "name": "_segment_triangle_crossings",
   "language": "python",
-  "intent": "Scale-invariant vectorized Moller-Trumbore test returning hit mask, parameter t, and orientation sign.",
-  "contract": "Given segment starts p0 (N,3), vectors direction (N,3), and triangle vertices v0, v1, v2 (3,), normalize parallelism cutoff by |direction|*|edge1|*|edge2| and return (hits, t, signs).",
+  "intent": "Scale- and vertex-order-invariant Moller-Trumbore test returning hit mask, parameter t, and orientation sign.",
+  "contract": "Given segment starts p0 (N,3), vectors direction (N,3), and triangle vertices v0, v1, v2 (3,), normalize parallelism cutoff by |direction|*|edge1 x edge2| so scaling and skinny triangles are exact; return (hits, t, signs).",
   "cases": [
     {
       "code": "import numpy as np\nh, t, s = _segment_triangle_crossings(np.array([[0.0,0.0,-1e-6]]), np.array([[0.0,0.0,2e-6]]), np.array([-1e-6,-1e-6,0.0]), np.array([1e-6,-1e-6,0.0]), np.array([0.0,1e-6,0.0]))\nassert h.tolist() == [True] and abs(float(t[0]) - 0.5) < 1e-9"
@@ -26,5 +26,5 @@
   ],
   "uses": [],
   "codeFile": "_segment_triangle_crossings.py",
-  "codeHash": "sha256:38488d25d6739a43db9b247c6861de8ffdd25f3b7c331b68c2613dafa1dd4b55"
+  "codeHash": "sha256:38d31918d0b7cf9324705904a1e9b1688e2ad6d7e48b979e5faf8b0ab5e6bd20"
 }

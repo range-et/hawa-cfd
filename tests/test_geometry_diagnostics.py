@@ -69,14 +69,19 @@ def _brute_force_crossing_links(geometry, domain, solid_mask):
         fa = (ai * ny + aj) * nz + ak
         fb = ((ai + ox) * ny + (aj + oy)) * nz + (ak + oz)
         links.append((p0, d, fa, fb))
-    link_hits = {}
+    link_state = {}
     for face in faces:
         v0, v1, v2 = verts[face]
         for p0, d, fa, fb in links:
             hits, t_vals, signs = _segment_triangle_crossings(p0, d, v0, v1, v2)
             for a_idx, b_idx, tv, sv in zip(fa[hits].tolist(), fb[hits].tolist(), t_vals[hits].tolist(), signs[hits].tolist()):
-                link_hits.setdefault((a_idx, b_idx), []).append((tv, sv))
-    return sum(1 for entries in link_hits.values() if _link_has_interior_crossing(entries))
+                bit = 1 if sv > 0 else 2
+                prev = link_state.get((a_idx, b_idx))
+                if prev is None:
+                    link_state[(a_idx, b_idx)] = (tv, tv, bit)
+                else:
+                    link_state[(a_idx, b_idx)] = (min(prev[0], tv), max(prev[1], tv), prev[2] | bit)
+    return sum(1 for lo_t, hi_t, mask in link_state.values() if _link_has_interior_crossing(lo_t, hi_t, mask))
 
 
 @pytest.mark.parametrize("thickness", [0.3, 0.9, 1.0, 1.5])
@@ -192,15 +197,23 @@ def test_geometry_diagnostics_guards_and_edge_cases():
     assert _segment_hits_triangle(p0, d, v0, v1, v2).tolist() == [False]
     # Degenerate zero-area triangle never reports hits.
     assert _segment_hits_triangle(np.array([[0.0, 0.0, -1.0]]), np.array([[0.0, 0.0, 2.0]]), v0, v0, v0).tolist() == [False]
+    # Skinny triangle accepts perpendicular interior hit regardless of vertex cycling.
+    skinny = [
+        np.array([2.0, 2.0 - 1e-12, 3.25]),
+        np.array([6.0, 6.0 - 1e-12, 3.25]),
+        np.array([6.0, 6.0 + 1e-12, 3.25]),
+    ]
+    for k in range(3):
+        a, b, c = skinny[k], skinny[(k + 1) % 3], skinny[(k + 2) % 3]
+        sh, st, _ = _segment_triangle_crossings(np.array([[5.0, 5.0, 3.0]]), np.array([[0.0, 0.0, 1.0]]), a, b, c)
+        assert sh.tolist() == [True] and float(st[0]) == pytest.approx(0.25)
 
-    # _link_has_interior_crossing unit edge cases.
-    assert _link_has_interior_crossing([]) is False
-    assert _link_has_interior_crossing([(0.5, 1)]) is True
-    assert _link_has_interior_crossing([(0.5, 1), (0.5, 1)]) is True
-    assert _link_has_interior_crossing([(0.5, 1), (0.5, -1)]) is False
-    assert _link_has_interior_crossing([(0.2, 1), (0.2, -1), (0.8, 1), (0.8, -1)]) is False
-    assert _link_has_interior_crossing([(0.2, 1), (0.2, -1), (0.6, -1)]) is True
-    assert _link_has_interior_crossing([(0.2, 1), (0.8, -1)]) is True
+    # _link_has_interior_crossing O(1) state edge cases (empty, face, single graze, dual-t nonconvex crossing).
+    assert _link_has_interior_crossing(0.0, 0.0, 0) is False
+    assert _link_has_interior_crossing(0.5, 0.5, 1) is True
+    assert _link_has_interior_crossing(0.5, 0.5, 2) is True
+    assert _link_has_interior_crossing(0.5, 0.5, 3) is False
+    assert _link_has_interior_crossing(0.25, 0.75, 3) is True
 
     # _resolve_solid_mask valid and all invalid input paths.
     assert int(_resolve_solid_mask(None, [2, 2, 2]).sum()) == 0

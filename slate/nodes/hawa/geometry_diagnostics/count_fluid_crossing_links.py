@@ -5,7 +5,7 @@ def count_fluid_crossing_links(geometry: Any, domain: Any, solid_mask: Any = Non
     fluid = ~_resolve_solid_mask(solid_mask, shape)
     nx, ny, nz = shape
     upper = np.array([nx - 2, ny - 2, nz - 2], dtype=int)
-    link_hits: Dict[Tuple[int, int], List[Tuple[float, int]]] = {}
+    link_state: Dict[Tuple[int, int], Tuple[float, float, int]] = {}
     for face in faces:
         tri = verts_lu[face]
         lo = np.maximum(1, np.floor(tri.min(0)).astype(int) - 1)
@@ -27,5 +27,10 @@ def count_fluid_crossing_links(geometry: Any, domain: Any, solid_mask: Any = Non
             flat_a = (ai[hits] * ny + aj[hits]) * nz + ak[hits]
             flat_b = ((ai[hits] + ox) * ny + (aj[hits] + oy)) * nz + (ak[hits] + oz)
             for fa, fb, tv, sv in zip(flat_a.tolist(), flat_b.tolist(), t_vals[hits].tolist(), signs[hits].tolist()):
-                link_hits.setdefault((fa, fb), []).append((tv, sv))
-    return sum(1 for entries in link_hits.values() if _link_has_interior_crossing(entries))
+                bit = 1 if sv > 0 else 2
+                prev = link_state.get((fa, fb))
+                if prev is None:
+                    link_state[(fa, fb)] = (tv, tv, bit)
+                else:
+                    link_state[(fa, fb)] = (tv if tv < prev[0] else prev[0], tv if tv > prev[1] else prev[1], prev[2] | bit)
+    return sum(1 for lo_t, hi_t, mask in link_state.values() if _link_has_interior_crossing(lo_t, hi_t, mask))

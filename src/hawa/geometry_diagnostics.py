@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Tuple, List, Any, Dict
+from typing import Tuple, Any, List, Dict
 import numpy as np
 import math
 from hawa.mesh_voxel import _domain, _validate_mesh
@@ -15,15 +15,19 @@ D3Q19_HALF_OFFSETS = ((1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (1, -1, 0), (1
 
 
 # slate: nodes/hawa/geometry_diagnostics/_segment_triangle_crossings
-# intent: Scale-invariant vectorized Moller-Trumbore test returning hit mask, parameter t, and orientation sign.
-# contract: Given segment starts p0 (N,3), vectors direction (N,3), and triangle vertices v0, v1, v2 (3,), normalize parallelism cutoff by |direction|*|edge1|*|edge2| and return (hits, t, signs).
+# intent: Scale- and vertex-order-invariant Moller-Trumbore test returning hit mask, parameter t, and orientation sign.
+# contract: Given segment starts p0 (N,3), vectors direction (N,3), and triangle vertices v0, v1, v2 (3,), normalize parallelism cutoff by |direction|*|edge1 x edge2| so scaling and skinny triangles are exact; return (hits, t, signs).
 def _segment_triangle_crossings(p0: np.ndarray, direction: np.ndarray, v0: np.ndarray, v1: np.ndarray, v2: np.ndarray, eps: float = 1e-12) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
     edge1 = v1 - v0
     edge2 = v2 - v0
+    normal_norm = float(np.linalg.norm(np.cross(edge1, edge2)))
+    if normal_norm == 0.0:
+        n = len(direction)
+        return np.zeros(n, dtype=bool), np.zeros(n, dtype=float), np.zeros(n, dtype=np.int8)
     pvec = np.cross(direction, edge2)
     det = np.einsum('ij,j->i', pvec, edge1)
-    scale = np.linalg.norm(direction, axis=1) * (float(np.linalg.norm(edge1)) * float(np.linalg.norm(edge2)))
-    valid = np.abs(det) > eps * np.maximum(scale, 1e-300)
+    scale = np.linalg.norm(direction, axis=1) * normal_norm
+    valid = np.abs(det) > eps * scale
     if not np.any(valid):
         return valid, np.zeros(len(det), dtype=float), np.zeros(len(det), dtype=np.int8)
     safe_det = np.where(valid, det, 1.0)
@@ -46,22 +50,12 @@ def _segment_hits_triangle(p0: np.ndarray, direction: np.ndarray, v0: np.ndarray
 
 
 # slate: nodes/hawa/geometry_diagnostics/_link_has_interior_crossing
-# intent: Distinguish genuine solid crossings from single-point exterior edge or vertex grazes.
-# contract: Given list of (t, sign) triangle hits along a link, cluster hits within tol; return True iff at least one cluster has strictly one orientation sign (entering or exiting without immediate opposite-sign graze).
-def _link_has_interior_crossing(hits: List[Tuple[float, int]], tol: float = 1e-9) -> bool:
-    if not hits:
+# intent: Distinguish genuine solid crossings from single-point exterior edge or vertex grazes in O(1) per-link state.
+# contract: Given bounded per-link (min_t, max_t, sign_mask) where sign_mask has bit 1 for det>0 and bit 2 for det<0, return False for empty mask or single-point opposite-sign graze (max_t - min_t <= tol and sign_mask == 3), else True.
+def _link_has_interior_crossing(min_t: float, max_t: float, sign_mask: int, tol: float = 1e-9) -> bool:
+    if sign_mask == 0:
         return False
-    ordered = sorted(hits, key=lambda item: item[0])
-    cluster_t, pos, neg = ordered[0][0], ordered[0][1] > 0, ordered[0][1] < 0
-    for t_val, sign in ordered[1:]:
-        if t_val - cluster_t <= tol:
-            pos = pos or sign > 0
-            neg = neg or sign < 0
-        else:
-            if pos != neg:
-                return True
-            cluster_t, pos, neg = t_val, sign > 0, sign < 0
-    return pos != neg
+    return (max_t - min_t) > tol or sign_mask != 3
 
 
 # slate: nodes/hawa/geometry_diagnostics/_resolve_solid_mask
@@ -85,8 +79,8 @@ def _resolve_solid_mask(solid_mask: Any, shape: List[int]) -> np.ndarray:
 
 
 # slate: nodes/hawa/geometry_diagnostics/count_fluid_crossing_links
-# intent: Count unique undirected D3Q19 fluid-fluid lattice links crossing the interior of a closed manifold mesh.
-# contract: _domain, _validate_mesh, D3Q19_HALF_OFFSETS, _resolve_solid_mask, _segment_triangle_crossings, and _link_has_interior_crossing are in scope. Operate in dimensionless lattice units (vertices-origin)/dx for scale invariance and filter out exterior edge/vertex touches. Never refuses a run.
+# intent: Count unique undirected D3Q19 fluid-fluid lattice links crossing the interior of a closed manifold mesh with O(1) memory per link.
+# contract: _domain, _validate_mesh, D3Q19_HALF_OFFSETS, _resolve_solid_mask, _segment_triangle_crossings, and _link_has_interior_crossing are in scope. Operate in dimensionless lattice units (vertices-origin)/dx for scale invariance and maintain O(1) (min_t, max_t, sign_mask) state per link. Never refuses a run.
 def count_fluid_crossing_links(geometry: Any, domain: Any, solid_mask: Any = None) -> int:
     shape, dx, origin = _domain(domain)
     vertices, faces = _validate_mesh(geometry, shape, dx, origin)
@@ -94,7 +88,7 @@ def count_fluid_crossing_links(geometry: Any, domain: Any, solid_mask: Any = Non
     fluid = ~_resolve_solid_mask(solid_mask, shape)
     nx, ny, nz = shape
     upper = np.array([nx - 2, ny - 2, nz - 2], dtype=int)
-    link_hits: Dict[Tuple[int, int], List[Tuple[float, int]]] = {}
+    link_state: Dict[Tuple[int, int], Tuple[float, float, int]] = {}
     for face in faces:
         tri = verts_lu[face]
         lo = np.maximum(1, np.floor(tri.min(0)).astype(int) - 1)
@@ -116,8 +110,13 @@ def count_fluid_crossing_links(geometry: Any, domain: Any, solid_mask: Any = Non
             flat_a = (ai[hits] * ny + aj[hits]) * nz + ak[hits]
             flat_b = ((ai[hits] + ox) * ny + (aj[hits] + oy)) * nz + (ak[hits] + oz)
             for fa, fb, tv, sv in zip(flat_a.tolist(), flat_b.tolist(), t_vals[hits].tolist(), signs[hits].tolist()):
-                link_hits.setdefault((fa, fb), []).append((tv, sv))
-    return sum(1 for entries in link_hits.values() if _link_has_interior_crossing(entries))
+                bit = 1 if sv > 0 else 2
+                prev = link_state.get((fa, fb))
+                if prev is None:
+                    link_state[(fa, fb)] = (tv, tv, bit)
+                else:
+                    link_state[(fa, fb)] = (tv if tv < prev[0] else prev[0], tv if tv > prev[1] else prev[1], prev[2] | bit)
+    return sum(1 for lo_t, hi_t, mask in link_state.values() if _link_has_interior_crossing(lo_t, hi_t, mask))
 
 
 # slate: nodes/hawa/geometry_diagnostics/min_solid_thickness_cells

@@ -13,7 +13,7 @@ import pytest
 
 try:
     import check_pii
-except ImportError:  # pragma: no cover - repo root without tools/ on sys.path
+except ImportError:
     from tools import check_pii
 
 
