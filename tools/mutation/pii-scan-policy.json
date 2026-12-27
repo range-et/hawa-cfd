@@ -1,0 +1,1260 @@
+{
+  "tool": "mutmut==3.7.0",
+  "mutants": 954,
+  "inventory_sha256": "f31d0b706782a77e94e04d4d30e4d26b307195305d62efe5da9d8211d3f74694",
+  "scope": "Whole-module mutmut 3.7.0 study for tools/check_pii.py (Wave 1 PII, local path, PNG metadata, and non-bypassable secret scanning including inline pii-ignore secret enforcement).",
+  "control_test_files": [
+    "tests/test_pii_scan.py"
+  ],
+  "sources": {
+    "tools/check_pii.py": "e516334bdf94dbad67a7cfbc2c2b03d1f5cfc703329d0319d299bf7a1d1af3a1",
+    "tests/test_pii_scan.py": "f0aab2d09c5a315ba7d98c220e50da854de826992eae1c4c88d3e0cb61119463"
+  },
+  "reviewed_survivors": {
+    "check_pii.x__decode_png_chunk__mutmut_105": {
+      "status": "survived",
+      "diff_sha256": "9b1ddd5f8a7db22ccda5c552d93a1334fdd94b0f5f20c786a37377d367af8d06",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_106": {
+      "status": "survived",
+      "diff_sha256": "cfe39529587cabd7297bb2eb52b7eb9ebd063ec38d91b281941b3e7e4a1b01f8",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_11": {
+      "status": "survived",
+      "diff_sha256": "af5e751de2fac5973c1315ee90aa9d9ba4ccae74eaac57165a58779ba4aacece",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_117": {
+      "status": "survived",
+      "diff_sha256": "1654ec362b2b78b807c5f219d1f6530a1829cae63469c71282ddc4e2b68cc0c6",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_118": {
+      "status": "survived",
+      "diff_sha256": "bb9ec694a90d6109471259d3eae60f9e845920b0002708b195304b6ccb6d38ba",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "36b23a69e8b7d7a5b8c3656b1bc63d14ff7e938ad44a415741bec3a345e65df5",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_120": {
+      "status": "survived",
+      "diff_sha256": "dc86ce06742e30597462e876e8187a203ced6a4127313a8b60c354d08bb4403c",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_121": {
+      "status": "survived",
+      "diff_sha256": "8b723f1a1bacb6f48a8e2d1b3a681b7f29fc65d6b6d06bf0ee2010741d5b7148",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_122": {
+      "status": "survived",
+      "diff_sha256": "8116b240fcb67de85ad59e88d7c92b1327d38e3e140c3f61a95a47c00ed8c863",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_14": {
+      "status": "survived",
+      "diff_sha256": "c7d002e83d9dd7702df0387390f7ffd07fca679400e1fd82d0847f710d9e93d7",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_15": {
+      "status": "survived",
+      "diff_sha256": "e8a270caaefb1f6cf096057158f65eb1da99806eda9f28229b21819095719ed2",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_16": {
+      "status": "survived",
+      "diff_sha256": "a1f6f33006117d9d4b434e980899c43964ed8104a1c7afb4fd3d331c64306bd4",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "6252dac18bed3d22a8f6c5be3df8ff69364cd0bc29563bedfb7b55b5a3097107",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_30": {
+      "status": "survived",
+      "diff_sha256": "4a6e862d9c32fe05ad9c90f1322388bc8af1077e810d5447b950fb9915e0a75d",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_31": {
+      "status": "survived",
+      "diff_sha256": "303f311d2deaac5378fbf5e6fd76ec2ddb48973bd47a42edda1c1b27fad576f4",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_34": {
+      "status": "survived",
+      "diff_sha256": "9e85f5594af4c5fcc3f82ee4139a4b92425501fcceaaa01efaf734af5349a2b8",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "46ff1d7ac09d658003c3cdd09b6b0d4e8dae0191ba2437b9493152edbe65937a",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_44": {
+      "status": "survived",
+      "diff_sha256": "6bfe09737e96db8a2086d05424b3c423a4d099fb5d6f646f49747db7feafb17f",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_45": {
+      "status": "survived",
+      "diff_sha256": "0490835861775902b50956040cb36eaa71edca1a5fc5f5723ed4d91bde92f675",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_46": {
+      "status": "survived",
+      "diff_sha256": "3af0b4d25af058c483a200e32974f0741240506bcd4bba1d9d46d01a5834bc09",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_47": {
+      "status": "survived",
+      "diff_sha256": "cadd00aa5c390964ab08d728b3e50e6ec2ca78029dd7ec8a5eba91ccb147b125",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_48": {
+      "status": "survived",
+      "diff_sha256": "9f41f29e514a0fcab69a397e850f9ca3c392aa04a519b6d2e800bea5b23dae1b",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_49": {
+      "status": "survived",
+      "diff_sha256": "4261141d18cc16ac97910ec7da6928bd2bdd991e0712a4023c0c3afac0c5c083",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_53": {
+      "status": "survived",
+      "diff_sha256": "bae273d5bad605c0cdb7806301eb468c2afa41539ccdd4543fab4a5e9f419d0f",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_54": {
+      "status": "survived",
+      "diff_sha256": "362f1af7cb2aac75e402271177be09d30c3830e646ee98b6fc99deebf5100620",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_56": {
+      "status": "survived",
+      "diff_sha256": "9680f3398345f9bda582b98d0b5848fa392f295436b056dea6f9f59de7346d3e",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_57": {
+      "status": "survived",
+      "diff_sha256": "ce682e479fa685b4f03f6dd8afbb51537d8ffed725130bb02daef0c210cca30d",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_58": {
+      "status": "survived",
+      "diff_sha256": "7ed73c82e5bcf7e281c330790cf3d88486c3f2b0148594719803d9cc24b3e23e",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_68": {
+      "status": "survived",
+      "diff_sha256": "31b5b6506b88c8bbd6596ebf7bdbae7ed98c07559e111510f3e2d4273cea932e",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_69": {
+      "status": "survived",
+      "diff_sha256": "ecbf479af58ef99efeaa37530f98d47ea8fb7d89cb3dde233619d1027d5d844f",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_70": {
+      "status": "survived",
+      "diff_sha256": "058f773b39d27d29470fbf3c17aede349cb92662c6cae601b8403c7f60a6aa8b",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_71": {
+      "status": "survived",
+      "diff_sha256": "25eeebf6b5f84c44111a19096984eae4216f86e6980078feb82932ef3f9b0a05",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_72": {
+      "status": "survived",
+      "diff_sha256": "7b42d36b0d259d382987730ae7f2df3127dd0849f6d07c27b6bbecf039b1c40d",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_73": {
+      "status": "survived",
+      "diff_sha256": "a99d9309e78824e94a29e72ac81e84fcdaaf17918dcb3a60fb8c1c9a3647e2e8",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_74": {
+      "status": "survived",
+      "diff_sha256": "9be087e908897adea2818e2285ba0087ce08c89a8e14e2a794f0a92106ef4867",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_78": {
+      "status": "survived",
+      "diff_sha256": "87db46a08bae87c99602f16d67f6ee0c0003aa4fd9ac0d8d6b8aecc1c2eb66fc",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_79": {
+      "status": "survived",
+      "diff_sha256": "040ab42951fee9f1958dbc7eade7efe3dbc94582edd97f7c385d7c88c2ba0d1c",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_81": {
+      "status": "survived",
+      "diff_sha256": "6258f58be9a6837aca011e226a55c60e42fb9daae7e6cb268c598befcb4065eb",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_82": {
+      "status": "survived",
+      "diff_sha256": "3bf84b994dfa53d5d6570848608bae617612c6185259c6a7e1c1740118af6324",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_83": {
+      "status": "survived",
+      "diff_sha256": "05601673f46297316882fafcdbdc730945115a0f2b47928d65c47dd9f47110e4",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_89": {
+      "status": "survived",
+      "diff_sha256": "062a83dba079a7ecacac07eb9a1b31fd2ef3458f050c152bf19785421cc6e476",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_94": {
+      "status": "survived",
+      "diff_sha256": "9d2c1a86a3b1b4b4dfdf1c40d6a193d5a375ff120ee9ceed9d2abc240b27ff0a",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__decode_png_chunk__mutmut_95": {
+      "status": "survived",
+      "diff_sha256": "ef74bee412f4bf26e2cef177c27dd20e25771f9ccdb6e457f6ef67ea9cfe6757",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__decode_png_chunk`."
+    },
+    "check_pii.x__inflate_capped__mutmut_10": {
+      "status": "survived",
+      "diff_sha256": "e235a72d5ee48fdf4e5c33e41bfc13ab69df2e4f2ab4f41e5f53dc0d6268c28d",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__inflate_capped`."
+    },
+    "check_pii.x__inflate_capped__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "7780b73ea76b26805432562c20c0ea3634ef987ed3c8705a166fdb5a0a89b9dd",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__inflate_capped`."
+    },
+    "check_pii.x__inflate_capped__mutmut_13": {
+      "status": "survived",
+      "diff_sha256": "813cb2db234518283aa76269e0f2be950950ff2d372c2196589c000dd556f264",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__inflate_capped__mutmut_14": {
+      "status": "survived",
+      "diff_sha256": "08318657223a1e7a1f4732c1387896a1c535410b681dda463e9e3dd9e4236140",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__inflate_capped`."
+    },
+    "check_pii.x__inflate_capped__mutmut_6": {
+      "status": "survived",
+      "diff_sha256": "ac207f7a1a0f4d90a3872aef3a9d52f7aff0047370e50dafeb0bace5f8701a8b",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__inflate_capped`."
+    },
+    "check_pii.x__inflate_capped__mutmut_9": {
+      "status": "survived",
+      "diff_sha256": "356da90948973439f146386a18d28241ea136362c51fac5a9cc88da12e75f275",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__inflate_capped`."
+    },
+    "check_pii.x__is_likely_binary__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "bc5bcc109a54117d622b21a84efa1368e4f80581a3f23896a95e6c3074490ed7",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__is_likely_binary`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "cada36a260e1fc0b5727346eb10687fd1be139b08dece9d4639cea973c1218a9",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__list_files_via_git__mutmut_13": {
+      "status": "survived",
+      "diff_sha256": "cb9ad1f0c471e351406ac87745e6fbd35534cf71ed13f126ca866b66beb07076",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_14": {
+      "status": "survived",
+      "diff_sha256": "995149e06cff00e9f17c942562335f687861fffed16a6c774804a5e537e4b587",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__list_files_via_git__mutmut_15": {
+      "status": "survived",
+      "diff_sha256": "0b7a3f2cd33d0a718df0fd6c57486bc47d91fb5fa97d47567a5be0da1bc6aca9",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_16": {
+      "status": "survived",
+      "diff_sha256": "96719c0e4088bfad7e843ae6d527b5e23a4405bede7d2f131b1a18e865addda3",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__list_files_via_git__mutmut_17": {
+      "status": "survived",
+      "diff_sha256": "af3098e37db6b58510eaf4523549aa29d0bf1d65d25aed7c96a8a3e2a341dbe5",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_18": {
+      "status": "survived",
+      "diff_sha256": "373a9509a53d29bc6909db33dec81b6595cb2ddcc26af8acc8170f1cd3a3d3f1",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_27": {
+      "status": "survived",
+      "diff_sha256": "8a9d15520e8d6711ec802a5d098a5739f03a6a7a9b866506dca68578571a1989",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "75b84bc738661caf491b9e586c9650eb9480b8e8b14acb451cf0a9b23e5f5788",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "ae2ca4d436adc00db3eba535f39dde4719aeff62edc40745ca1126fc4b250f7a",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_31": {
+      "status": "survived",
+      "diff_sha256": "85fe89dbc8c0188b0c6ceff16d20ec4fe2bb9ee7439fa77b917e3bb604392c6d",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_32": {
+      "status": "survived",
+      "diff_sha256": "8b20188c72dd2c45d30130250b48ff47ed02609403768055254dcaed08f76055",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_34": {
+      "status": "survived",
+      "diff_sha256": "581032e22652267d765ef6bf720de2ff92a038a1a93d583a033b6900d8e71b8b",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__list_files_via_git__mutmut_35": {
+      "status": "survived",
+      "diff_sha256": "fe11283ba2aa0ed328baa5f8655b72830b2af8dbb0a2a22e22a57ec779b194c8",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_36": {
+      "status": "survived",
+      "diff_sha256": "f9fb4b47862f6b7fc28e63873c888936405828062526cffae0e16477f3d941fb",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__list_files_via_git__mutmut_37": {
+      "status": "survived",
+      "diff_sha256": "46f3d21c5027fb57edcb406052fe3bc07252305a1f1db878662ecd1071ad9cd2",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_38": {
+      "status": "survived",
+      "diff_sha256": "4782b52cb6b60a59f961e62256fa755c60908aec07d496727b7b6d1ad4a580ac",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__list_files_via_git__mutmut_39": {
+      "status": "survived",
+      "diff_sha256": "39bde1daac30665b998fb54fd2a930104af2fb2cda13ac6da211de6227f742d5",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_4": {
+      "status": "survived",
+      "diff_sha256": "675d49c673af07639b61199635994107eab52f42849ed99155859bd669c4d98b",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "d046f1a9cd058feaccc508924507894cdaaca31698be3d4314cd3167091b5828",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__list_files_via_git__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "788dc10346ae3a65aaaeed18e8faa9601805b1ff1f36764ab6a2cbacdaee802a",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_42": {
+      "status": "survived",
+      "diff_sha256": "fa6df3d28859dd1a35ec57b549c2205d345210cd86dc69369db8402f955da33c",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__list_files_via_git__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "abb064ac9d157a512e065e6c54a399a586bf6130f7dc7d20e2a29f5e841af0e0",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_44": {
+      "status": "survived",
+      "diff_sha256": "0ad23150943406729a1755b00ecd02159c961c2c53833500903cc59324fd3c3f",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__list_files_via_git__mutmut_45": {
+      "status": "survived",
+      "diff_sha256": "31679ebe32b42a3b071d03a886f8a7857f9c18b31edbe4d3b95b481d682884c9",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_46": {
+      "status": "survived",
+      "diff_sha256": "897a37a615d330609d75be47709d596ab79709b554737fb5096ca4c13d78f969",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_49": {
+      "status": "survived",
+      "diff_sha256": "8ec67d8590e3f0354e1cbf706ab9ee34974abc38697423af4712f5a898cf9574",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_52": {
+      "status": "survived",
+      "diff_sha256": "d3883d776af34d04b4c7eda1ec3dc035b985badc6713fe06ee3528b627ec0c5e",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_53": {
+      "status": "survived",
+      "diff_sha256": "8074e9404b296b7953b7d8df071992a6e93050cdc3aa059fc0b7c781f390e16b",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_55": {
+      "status": "survived",
+      "diff_sha256": "d0558f68159a170d078a15d760e49ccdb2e7f56cf268f6765c20c6ee02d1f6a9",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_56": {
+      "status": "survived",
+      "diff_sha256": "b80d2fe447b2162a8c1cef38a9a635ad309d3b56778301637e15b2403077f339",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__list_files_via_git__mutmut_57": {
+      "status": "survived",
+      "diff_sha256": "4cfbe825afb4f33d6d285b001548cbda1e1f6e7e5b73cdd01fcfd3f543db510e",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_58": {
+      "status": "survived",
+      "diff_sha256": "885dc8acdedd87b6e6a19940d4a56a8394374cbeb50bacc3f440f93382729024",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x__list_files_via_git__mutmut_8": {
+      "status": "survived",
+      "diff_sha256": "c3cf3bae71fe49ef838c63b550c60d61b3afa94e9ed67cdc65be9a8ffd15cb98",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x__list_files_via_git__mutmut_9": {
+      "status": "survived",
+      "diff_sha256": "3839c45734217cf8b448ebac92593804093858a28fdc46ae33aa60e7ba8e527f",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x__list_files_via_git`."
+    },
+    "check_pii.x_format_report_text__mutmut_15": {
+      "status": "survived",
+      "diff_sha256": "c8a9c86a02133d171fb5dd6ec27645ecba14b692d566576042a8e77105db3e0d",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_format_report_text`."
+    },
+    "check_pii.x_format_report_text__mutmut_16": {
+      "status": "survived",
+      "diff_sha256": "6099a955b6e565ce163f961ebe9c1b856d06c7344082cad3c3611390b74493c7",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_format_report_text`."
+    },
+    "check_pii.x_format_report_text__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "de3fba45520836a60d8f7289f9ddbdf62e2ccd3b878a1d1a49322ca98708eb62",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_format_report_text__mutmut_39": {
+      "status": "survived",
+      "diff_sha256": "b2fc59965ae40060aeea5bbaeeb47cf3a4682c5af5509d355c1a2348c7ad93e8",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_format_report_text__mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "c6ea012a9f3c3869938eaf2966061d2f967866b5868d4495cc7a2abfac087139",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_format_report_text`."
+    },
+    "check_pii.x_format_report_text__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "41211c07461eb3d3a7cfd82942b1891db11f79be45466097a711c543b7ab08a0",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_format_report_text`."
+    },
+    "check_pii.x_format_report_text__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "76d32ebe7885f2776efcbe9547a241018bf76acf819e8d7e4f4ebfa0efb59c9a",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_is_allowlisted_email__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "3b01a094052841f8c5bd35c6056dc224d0eaad0535d6069373b35fbe38b5bd71",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_allowlisted_email`."
+    },
+    "check_pii.x_is_allowlisted_email__mutmut_13": {
+      "status": "survived",
+      "diff_sha256": "0f0ca7ca44b588922710492b255911522485ad09f9fd8babe846a33a5c4f243e",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_allowlisted_email`."
+    },
+    "check_pii.x_is_allowlisted_email__mutmut_15": {
+      "status": "survived",
+      "diff_sha256": "4571cac13cde20e6de5f46a97a5297888a65ba9f0d819122772e7fbb447101b7",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_allowlisted_email`."
+    },
+    "check_pii.x_is_card_brand_prefix__mutmut_1": {
+      "status": "survived",
+      "diff_sha256": "33de45c4def21011f5c87d3fcb587cda7e74ccf451b880d388f14762c29a2823",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_card_brand_prefix`."
+    },
+    "check_pii.x_is_card_brand_prefix__mutmut_25": {
+      "status": "survived",
+      "diff_sha256": "0373b4cb67008199d5a9d67c4e7d201a03c5e69d493147faf0c8b41deae96e4f",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_card_brand_prefix`."
+    },
+    "check_pii.x_is_card_brand_prefix__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "93a4fe50db13aeffc3364457a771262aae7237cb3a1f99d541ea95391e4992e5",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_card_brand_prefix`."
+    },
+    "check_pii.x_is_card_brand_prefix__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "9b6e10d9e68ffa67a5d6079764bd4982622e13627634534946949201b0137acd",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_card_brand_prefix`."
+    },
+    "check_pii.x_is_card_brand_prefix__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "86a2d998d3ac05bd68c458fa14afaaf91b7486c41292ad04095f02ed9a5a43e4",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_card_brand_prefix`."
+    },
+    "check_pii.x_is_card_brand_prefix__mutmut_30": {
+      "status": "survived",
+      "diff_sha256": "93c01c55c6230e75b6bd39ce49daf475eb50a9bf8727107bcf87589ee0e5b803",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_card_brand_prefix`."
+    },
+    "check_pii.x_is_card_brand_prefix__mutmut_31": {
+      "status": "survived",
+      "diff_sha256": "ac0f26752d967b64f746cfaf0105189e98d43d4f068224beeceeb9c69d67869e",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_card_brand_prefix`."
+    },
+    "check_pii.x_is_card_brand_prefix__mutmut_33": {
+      "status": "survived",
+      "diff_sha256": "707d678652ce01c0bb5ac50649df3fe6e769b219362a96e09cfb2b84db39f4ae",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_card_brand_prefix`."
+    },
+    "check_pii.x_is_card_brand_prefix__mutmut_37": {
+      "status": "survived",
+      "diff_sha256": "9f48aaa15fdcd9d25eefce3d99c9c78294ca867f9e43a1427cc06df810b21421",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_card_brand_prefix`."
+    },
+    "check_pii.x_is_card_brand_prefix__mutmut_4": {
+      "status": "survived",
+      "diff_sha256": "754fd6120ce15494fe0c1e2635b94339061389f259f65d5c2fbc3ab15c6dbefa",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_card_brand_prefix`."
+    },
+    "check_pii.x_is_card_brand_prefix__mutmut_5": {
+      "status": "survived",
+      "diff_sha256": "377266dedb59d2e973129065f89ce3665e56d78330847715ac671ca06d1d7149",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_card_brand_prefix`."
+    },
+    "check_pii.x_is_card_brand_prefix__mutmut_6": {
+      "status": "survived",
+      "diff_sha256": "9fc788f952167edb41871b5ded8d93724967a75f16b0311e2dcbb65be9d54535",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_card_brand_prefix`."
+    },
+    "check_pii.x_is_path_ignored__mutmut_14": {
+      "status": "survived",
+      "diff_sha256": "5f0612d832d04aed7bc6ad854ce6551b9b2c9736e12d86ea9517915e59f0dcfc",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_is_path_ignored`."
+    },
+    "check_pii.x_is_path_ignored__mutmut_20": {
+      "status": "survived",
+      "diff_sha256": "9811bd5c3fd6af168c4e14096ecea5a580670167b4a6a822100157db3d3f2d75",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_load_ignore_rules__mutmut_10": {
+      "status": "survived",
+      "diff_sha256": "dc8503eeaaefdb808db137357f47048233609fe7f04f3e2c07b967d7a507ef41",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_load_ignore_rules`."
+    },
+    "check_pii.x_load_ignore_rules__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "31e9e05386af8cd26e816533dc112005f2d8dea55d0a77e8bcaef52f3cf9a81a",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_load_ignore_rules`."
+    },
+    "check_pii.x_load_ignore_rules__mutmut_4": {
+      "status": "survived",
+      "diff_sha256": "820202c3db724b3fadb8b0e1fb3e0131abe25e0703a7c8ef967964b2007f7276",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_load_ignore_rules`."
+    },
+    "check_pii.x_load_ignore_rules__mutmut_8": {
+      "status": "survived",
+      "diff_sha256": "e6c279f60c82b2a981dafef9a2e05ebeec8addfe44ca78c29f5aeca5ee119fe7",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_load_ignore_rules`."
+    },
+    "check_pii.x_main__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "61e314c844e179fc392638a9bcd8d85357e0813da96a7667950e4c7dae4f330d",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_13": {
+      "status": "survived",
+      "diff_sha256": "c940d386a94b6eadeb0ed24e6013e63317a3569aff450cfed3f83e673c39ae1f",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_17": {
+      "status": "survived",
+      "diff_sha256": "ae98ac0ea4667adcda2e6c4865831ea3f8d9af9aa9d01966908801f8b3a51092",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_18": {
+      "status": "survived",
+      "diff_sha256": "591678777cace653b195166ec72c083d17e7724ed6dcd24fd07c4dfb98ba78c1",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_main__mutmut_19": {
+      "status": "survived",
+      "diff_sha256": "5bfc9dd484f4ae8fe69c9e458a7fe907e3052a24ed6293c284768b67b8558d13",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_2": {
+      "status": "survived",
+      "diff_sha256": "6442f39dae3137f9b40caeff102787425d26d8d9c080dfa035388b35463cdc7f",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_20": {
+      "status": "survived",
+      "diff_sha256": "b781093fd41a7f2af61ef2108cc6da368e25c1e6f974dc1dd0382890f56af5e8",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_24": {
+      "status": "survived",
+      "diff_sha256": "821ab1d1c1c85f18bf419c039958bb8bcfc5384a30727a7b9aa0254dd89cade1",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "8ea69547043dd102175559c7399ee5616c325e376d842319ac7f73be239aff42",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "25611797861968295c77fdd763d7c2526742671aa1fac7cf4b3d8ccdd5408fba",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_main__mutmut_35": {
+      "status": "survived",
+      "diff_sha256": "b01bd8168f8f5c40fcb329383f37917e2e6c573b5db75fbd2841a09a15e82b76",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_main__mutmut_36": {
+      "status": "survived",
+      "diff_sha256": "2d7d88323f41f60cba9fe4142025dc18e573536c9b58b81bfdc16bb27e471430",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_37": {
+      "status": "survived",
+      "diff_sha256": "43051ecfb91ca596be036bef7bf37ee945968a6081cb3ac191cd63605578590c",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_4": {
+      "status": "survived",
+      "diff_sha256": "c607d3ea78ef48e6b2f37004af678a6b721c542a4354bc12429cca268fd91c70",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "66be3d219d9ef315ae5981e1be221a0a67917b480d78c60d2a12dc2efb73cecc",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "3a91b588192186d63ce85f9f6989e386f5d01aa8346dac2480fb6fc44b3f47e0",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_48": {
+      "status": "survived",
+      "diff_sha256": "861a08acdd571455dc6e9d7401e58f91ddbb5f6ba38c3c384ec3b9ecc77e737d",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_main__mutmut_49": {
+      "status": "survived",
+      "diff_sha256": "176e50fa85df24bc05f94474e5908c02fe7d71995029da45b54b2b4e1f518086",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_5": {
+      "status": "survived",
+      "diff_sha256": "5763f2f818c3914bb8b27f4a79146dab03849d3dfea85f67c9b25e3a7ebf65a0",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_50": {
+      "status": "survived",
+      "diff_sha256": "5aa6a00e57fce3da070b02f384b17fe5df81d7d4ffeaa3a08aab4ed2681be6a5",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_55": {
+      "status": "survived",
+      "diff_sha256": "0fae69d7b0424a214ea96ff46492c5b5eb164f50669acdd0faada7bec88fa73c",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_57": {
+      "status": "survived",
+      "diff_sha256": "c0803631853ef2b2d3cab7eba28b8989b9b1fe5f6bab9813c29b93fc9bb442c0",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_58": {
+      "status": "survived",
+      "diff_sha256": "7774b963f0ded37dbe9f0c0187a06d07bd13300224ac8a8ed15045399dddc3e1",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_61": {
+      "status": "survived",
+      "diff_sha256": "82c22b689a39963ea09ff4a9a5c912c0eab9eb326f97b609707e4ba44d100cde",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_63": {
+      "status": "survived",
+      "diff_sha256": "c0eb94ebc6c54784b9bd2f749d4328972432b0aa16297391995faf220b0a7837",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_64": {
+      "status": "survived",
+      "diff_sha256": "3cde5ffe74d9ab0791f37ef08f2686d794f7b34fed31fffaadfb4a9227b00a90",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_8": {
+      "status": "survived",
+      "diff_sha256": "3c07e78e9e067fe0376ba63bf3ca7cea168c97a91dd1377730affdee635719da",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_main__mutmut_9": {
+      "status": "survived",
+      "diff_sha256": "348bf0f9b6be63bcf868982accd1082ef833ef0f5c0b1d406f6aa11664716c4f",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_main`."
+    },
+    "check_pii.x_passes_luhn_check__mutmut_10": {
+      "status": "survived",
+      "diff_sha256": "c182bfbcd0ddff37b544ef4dc477768289767e17c5791b74d64ecf321e0c7a3a",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_passes_luhn_check`."
+    },
+    "check_pii.x_passes_luhn_check__mutmut_11": {
+      "status": "survived",
+      "diff_sha256": "f81cbf6443226c7cc52edf8674381b815bbf0ca59ae48af443f796bd60cea498",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_passes_luhn_check`."
+    },
+    "check_pii.x_passes_luhn_check__mutmut_14": {
+      "status": "survived",
+      "diff_sha256": "a5fe117c9666b25931f2fbfe0d3a6bc4f3cb99330257913cb4b373cdcb3a6ff3",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_passes_luhn_check`."
+    },
+    "check_pii.x_passes_luhn_check__mutmut_15": {
+      "status": "survived",
+      "diff_sha256": "d74d932cf93ef44953be1769955f40a42dab32c286b2e5665f47f2bf7f28320f",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_passes_luhn_check`."
+    },
+    "check_pii.x_passes_luhn_check__mutmut_16": {
+      "status": "survived",
+      "diff_sha256": "9d2dfeac460a1ff8c7b49c260caad6b52fafdc180174f4f881262cf821aad7ac",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_passes_luhn_check`."
+    },
+    "check_pii.x_passes_luhn_check__mutmut_17": {
+      "status": "survived",
+      "diff_sha256": "e08e26b69676314cd09886c56796ab499225c9cf545368be2c407408e4283b9c",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_passes_luhn_check`."
+    },
+    "check_pii.x_passes_luhn_check__mutmut_19": {
+      "status": "survived",
+      "diff_sha256": "e388373fc91ca13d1e6e938db5c97690719a859044a034ce9423a4e106662271",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_passes_luhn_check`."
+    },
+    "check_pii.x_passes_luhn_check__mutmut_23": {
+      "status": "survived",
+      "diff_sha256": "c3076dcb3f8d3704585fed32bfddf635ec87cf9bface93aa4d2adc477a5f1f01",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_passes_luhn_check`."
+    },
+    "check_pii.x_passes_luhn_check__mutmut_31": {
+      "status": "survived",
+      "diff_sha256": "16ed22957b48dda026812816ff0b7322af42dd2fa22161fb436878b0cf8cf0ea",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_passes_luhn_check`."
+    },
+    "check_pii.x_passes_luhn_check__mutmut_37": {
+      "status": "survived",
+      "diff_sha256": "d3f475fdee82ebe2612274ae7d063f77fc0c6a66baca3f113028e6baec0c45af",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_passes_luhn_check`."
+    },
+    "check_pii.x_passes_luhn_check__mutmut_38": {
+      "status": "survived",
+      "diff_sha256": "7a97082f8b40e16abd4148e8fea0fd641b2e14a0404a4c78a21609bb3de8988a",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_passes_luhn_check`."
+    },
+    "check_pii.x_passes_luhn_check__mutmut_39": {
+      "status": "survived",
+      "diff_sha256": "ef15742677bda2fccae82c8c7a118ca94224c4b62fb0b59f3608fd30fbb331bc",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_passes_luhn_check`."
+    },
+    "check_pii.x_redact_match__mutmut_10": {
+      "status": "survived",
+      "diff_sha256": "921eee77cdfefd86e939416e84d52d701161f92a95d3d65103b2d7443329d1c7",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_redact_match`."
+    },
+    "check_pii.x_redact_match__mutmut_20": {
+      "status": "survived",
+      "diff_sha256": "44a35f8d9e6604b3ca3dc75e1e9f4337d5c5d2910d5354c77aefd4669bed23b2",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_redact_match`."
+    },
+    "check_pii.x_redact_match__mutmut_21": {
+      "status": "survived",
+      "diff_sha256": "1446724aa5d09eb7e85fd1e9402a31b4c28f9cb3ad54a4e7cfb90c9340e9ef84",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_redact_match`."
+    },
+    "check_pii.x_redact_match__mutmut_23": {
+      "status": "survived",
+      "diff_sha256": "c20ea29d35aeeb19e4b631342ce880287eada9644dcaf50c81856dcb633d5f3e",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_redact_match`."
+    },
+    "check_pii.x_redact_match__mutmut_7": {
+      "status": "survived",
+      "diff_sha256": "05b5ca6af081caaf660553799b01ce082029b74b5b00855f1e24747fa75ad075",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_redact_match`."
+    },
+    "check_pii.x_redact_match__mutmut_8": {
+      "status": "survived",
+      "diff_sha256": "d215a3079ab9ecadeda2a2b96305b5b4a0472115665bf5ff4789313f2aa1e2c7",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_redact_match`."
+    },
+    "check_pii.x_scan_line__mutmut_102": {
+      "status": "survived",
+      "diff_sha256": "acfcb0d8c5da39f671a069e6ca842f6b7b2f6e905d0fe8264c3d5d415c593e67",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_103": {
+      "status": "survived",
+      "diff_sha256": "653f4c4e7d6f13202abd2c5c42b455ed6b7cfa4c31747690c272e1cd4bac2ba6",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_115": {
+      "status": "survived",
+      "diff_sha256": "863d8c807f4317b1005e097bc9d98a8f519e4556e2a7ad8ac035f55f165b650c",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_scan_line__mutmut_116": {
+      "status": "survived",
+      "diff_sha256": "87b027e72644bfde1485a90859dcfffcaef379eeb984181a74b8a9e0d7e1c831",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_121": {
+      "status": "survived",
+      "diff_sha256": "56086d754e84a838e92aa8429b594ef7b433e2f82d7bd920209a597786925aa8",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_122": {
+      "status": "survived",
+      "diff_sha256": "fd4dea526c4dab67bfb22cf22406a7276323e34f02e8d5e22ca0e73b568f8671",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_140": {
+      "status": "survived",
+      "diff_sha256": "ef304d5709bc8156d107edbf8aa2650f7592423d15f3fe34165c1f2381148e9b",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_143": {
+      "status": "survived",
+      "diff_sha256": "13166ee6c9b917368f7952db66caee9bd970a69ba7665c2bb85d9e7161dd8d37",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_156": {
+      "status": "survived",
+      "diff_sha256": "4fd6b941271eeb9bf9e556bb162362a8d100dbd31467a3726e93d08fc5dadbc6",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_157": {
+      "status": "survived",
+      "diff_sha256": "fa13732f58754677cab2a25a6c642d30c07c1f3c19f34588589ca68e056d56d9",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_158": {
+      "status": "survived",
+      "diff_sha256": "98e6930d91b8523df5ab34d64b1d88eb5c17a174a98a7095810a67de72a99242",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_159": {
+      "status": "survived",
+      "diff_sha256": "0bdc8155f762c40231110b748c13eb0570cd4346c4b052f7365cd8479bedc968",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_24": {
+      "status": "survived",
+      "diff_sha256": "0fb9b7289feb88055825ce74f68878134dff573359207fdd44bcbb7dec11d1b5",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_25": {
+      "status": "survived",
+      "diff_sha256": "1c1a6431ff10addeefad722f55908af2b1f1fd7ffb39e6c7e05d860f10f9d63d",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_38": {
+      "status": "survived",
+      "diff_sha256": "1e55ffc6a94fe74dafc3fc337306b59fe42572e2cd014131f3dcebca39b1ec7b",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_48": {
+      "status": "survived",
+      "diff_sha256": "c864f5a8b08ec98c12f8032f85ff4c3206a38329de616ccefeec4c12d27284c1",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_scan_line__mutmut_49": {
+      "status": "survived",
+      "diff_sha256": "0d87f5ca0202998d2d80673d2afec0f6829889733e27b2d88850287b30282af6",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_56": {
+      "status": "survived",
+      "diff_sha256": "b4c2689c9b7957c7947f2c0adb80d130b35e1845cd0b48fe3e77986a39a6910b",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_57": {
+      "status": "survived",
+      "diff_sha256": "c9fc9da204f8379ae9d8c39374f1929deeeb1de08af236c9b0c25083622a492c",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_64": {
+      "status": "survived",
+      "diff_sha256": "ad24ad22a669a48a9afd0a95a128fa985bd5b596052cfd0b5b82d3c30d0cd526",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_scan_line__mutmut_65": {
+      "status": "survived",
+      "diff_sha256": "0cd280a27d46c504410fb0fb78040149a59e5b97f517e7904def90ceedd98485",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_72": {
+      "status": "survived",
+      "diff_sha256": "b3d8d29594f273dcdd215466d540f53ae069664ce61ebbe9aa880da883c8d87f",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_73": {
+      "status": "survived",
+      "diff_sha256": "eccf5b4d746bfc7f64d0a3cc2b289268f8ec5d88f6687b03460d5478b0583291",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_86": {
+      "status": "survived",
+      "diff_sha256": "b788755daf709abd49df3d070f4f48bb959038498f647bd529a68bfb84489130",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_line__mutmut_94": {
+      "status": "survived",
+      "diff_sha256": "053c3ecbb2ab3d7069367def087335fa42d1052c6256a48f94e6a2aea229c412",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_scan_line__mutmut_95": {
+      "status": "survived",
+      "diff_sha256": "463c8d0f9a8167da6437c14e75fc7c4c202a5732d6c56e2215020c62c3af7beb",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_line`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_13": {
+      "status": "survived",
+      "diff_sha256": "942626cd8ddea8dda02147fe02079046e7f709ea3e149ca9c7cd8be219d6e0fd",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_14": {
+      "status": "survived",
+      "diff_sha256": "88d96b0d92427e76a477f6e909c97dd837e31ea1cc9e06ca43dd1417e3c505b6",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_2": {
+      "status": "survived",
+      "diff_sha256": "4e28eb25edbb5062a85807d10f770cec4c754d1c584ee90ab3d9f4b047d50f8d",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_21": {
+      "status": "survived",
+      "diff_sha256": "2bfb0f838fcb26d12846965c3c063bd35f8008424314274a99c0e3329f508a80",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "d1db58b1901d74c0bffa954c3dda41840c9c1e0320db4eca6b0f93a2197a4ee3",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "3eadc92cf9c7144073a7170a471d7b9671218d2c605e76e6ce214d5219f69654",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_3": {
+      "status": "survived",
+      "diff_sha256": "e798c95d1ddabefa00627ac3f4a833a45b3e630f9612c842c8110e772443a80e",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_35": {
+      "status": "survived",
+      "diff_sha256": "31178e12da88c0f695751a90f9d6b14951540e89f08ad8dfec69c4f13890c03d",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_36": {
+      "status": "survived",
+      "diff_sha256": "4580b3060f84ee7adc36994fe623adcf9a79fe595186e1f4db1af15b8a394c99",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_37": {
+      "status": "survived",
+      "diff_sha256": "1aa9d8ec1a72b15ed8f335f60192c2fbf6fef3a8c49af06d663e2f7fb08615de",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_4": {
+      "status": "survived",
+      "diff_sha256": "29c346472497ede63407cf23383ad2b572c2e8811b30d433aab07808e8f61fb3",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "c6709d6ac2c1590dc6cac7092e901c7d291e189b2ab2f88248cc126c010df299",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_44": {
+      "status": "survived",
+      "diff_sha256": "77566995746c0738571eb8adc9f591d3420b7fae3d4caf19c95eb8f96e40c3eb",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_45": {
+      "status": "survived",
+      "diff_sha256": "3ad1755fb680fe307cf6c6b19c80cd874316d17a7e16b72010ea7496b8ca727c",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_47": {
+      "status": "survived",
+      "diff_sha256": "ce237a5e6f3bfc3559e0dd9e2e872551e646ee419de0defa50be1218875cd8d9",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_49": {
+      "status": "survived",
+      "diff_sha256": "cfb31a771554847d244c4e0d9b079711304b4eb726e60534d30ba5e2315e8935",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_50": {
+      "status": "survived",
+      "diff_sha256": "56bcd34084a45f4ec2b7f2aa0beca16ea1760aaa4cf8b965499bef2b42fd53cb",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_57": {
+      "status": "survived",
+      "diff_sha256": "9bc71600957f09d7ec958233d53bc66b37165ae538a121ea503588a517d13a92",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_58": {
+      "status": "survived",
+      "diff_sha256": "998d006fc368d5b8f481d99a7f6553bda9901d8a70e39b092f84f395267d11e6",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_61": {
+      "status": "survived",
+      "diff_sha256": "ca809ac65d1ee107c2d3b3ee3fb8e6495c314ee8b8d54f099d99daad5cdaf4b3",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_62": {
+      "status": "survived",
+      "diff_sha256": "3c725199cb081d949b90868b8c85e38a4fe11bdcc0c7df5192bd7a4198d779b0",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_73": {
+      "status": "survived",
+      "diff_sha256": "58473347723bddb295d5e87315467691f80735fd8e15fafd337628f959cb674a",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_png_metadata__mutmut_85": {
+      "status": "survived",
+      "diff_sha256": "7c1f623af8ae9fde3a035d783d7a5757c2f4630c895c6c54224685c56a4c37ef",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_png_metadata`."
+    },
+    "check_pii.x_scan_workspace__mutmut_1": {
+      "status": "survived",
+      "diff_sha256": "8f8dcd5f4a078aa2920a25f0a4b20e98bf1f43690d72f86bed86a57cb5e9294f",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_10": {
+      "status": "survived",
+      "diff_sha256": "1f18d4f2000810bb266656abe06be5913ce077f41ae7c6852df579c6302d4853",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_108": {
+      "status": "survived",
+      "diff_sha256": "9b942980350e23afdaa94675bf3ccacf8291971f89320f24f5fdafa9b4629e78",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_11": {
+      "status": "survived",
+      "diff_sha256": "114b710cdf7fb92acdd212fa0e8083a06919277d0d1f2c016dbdbc5a02698b4c",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_137": {
+      "status": "survived",
+      "diff_sha256": "4d5543e59a868e864939a4d291ff90316ed06f73615b0edafea60b0919ce8614",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_scan_workspace__mutmut_138": {
+      "status": "survived",
+      "diff_sha256": "7b6f2fc8db26f9f23e910c430f99ba0b62f8225598e8e0aedd7873be35bf43f1",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_139": {
+      "status": "survived",
+      "diff_sha256": "5090bbae652c3570b6f94a7d32f6818eb2f6450db83625ed7ad87628b6352d22",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_20": {
+      "status": "survived",
+      "diff_sha256": "ea0bd4d0b423095d10a750fbaa8b23cdd84f5efff4f847f7fd4ac51d72e1a2b4",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_25": {
+      "status": "survived",
+      "diff_sha256": "e947a7432513bd7b2fbc6854445c6d458c99304765e10ee6012d8877d2a03124",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_26": {
+      "status": "survived",
+      "diff_sha256": "c00d11a4a2a537b424a2826353f5d6fa420dba3d1c8e1415c9b07f527bf50de7",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_27": {
+      "status": "survived",
+      "diff_sha256": "c7f9192fa4c9f7b420552ce28093653fce556e7b83308cfdae58fd116e24663e",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_36": {
+      "status": "survived",
+      "diff_sha256": "c4a6ae343e4b06bf2f7161caf902474a7d915461e6452175d27fdb6b082c6294",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_37": {
+      "status": "survived",
+      "diff_sha256": "ad3a6b8e8614f9988a2b98f613fb47a25d5f4acc4decad849a03e9bb27baf5d8",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "ae0ed9a043d176a3132aa9664eb8bf96b3a529b3e92e3df757a6049b6b724771",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "8d06e1a5e49b04b53afe95f42ba483b99229c1a18ccf224b7516caf98de622c9",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_42": {
+      "status": "survived",
+      "diff_sha256": "37105dc82025fb70f7096c9387c1070d7c588cd6e601ff6bad4575de8b9afb0d",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "b8da4390ca7f0c41b73d165975f3c84e6782bcd9bb28a65a46e9b30a91518ecc",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_49": {
+      "status": "survived",
+      "diff_sha256": "037e30748a03f2cd75a24ce48c10edca566c5ba1f61c0452171e33a8e0a3fc1a",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_50": {
+      "status": "survived",
+      "diff_sha256": "40563befd16277eadecacbb58f8df7ea42cf603b10e2142ffb43336e8b939014",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_51": {
+      "status": "survived",
+      "diff_sha256": "b20ad6cacbf379eeeded8d73031d95d9d09f60e7401f4313ecf2c07dfb8eb276",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_52": {
+      "status": "survived",
+      "diff_sha256": "cd08e96a4f6ba6379fe540139966aae485ff253d96a23ed208ee057bf4dba097",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_53": {
+      "status": "survived",
+      "diff_sha256": "838fd6d6fbc5b2df8a08dc00a1208de6f6ad70f9943e605e952c9803614de8ba",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_54": {
+      "status": "survived",
+      "diff_sha256": "a421f5ddc498c80ddd5aa2b23364a1c6768750cce5d8fbc578c52ce81f2c0a20",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_55": {
+      "status": "survived",
+      "diff_sha256": "e39f84f58984066154e50b0534c74c29c0afd1571f43fd6c5a14d599ddef6d9c",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_56": {
+      "status": "survived",
+      "diff_sha256": "8a685997b89c632983b050f485afafcffd94834ace8c0d12af18d80957154a27",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_60": {
+      "status": "survived",
+      "diff_sha256": "58ebd547cf748dfa8b5575a174357262455992873f09477ec5272994488bd284",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_63": {
+      "status": "survived",
+      "diff_sha256": "0394ace185119153b2f0112d6936713fa3d564818f45f4d5bbdb848033945f79",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_65": {
+      "status": "survived",
+      "diff_sha256": "ef566aa3640824112bbae4f7de07316718ad685322a1b262cc2c21b9fcf44438",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_66": {
+      "status": "survived",
+      "diff_sha256": "0411376e55b77f1cbc892e10ae13298635bcacf93fde81ffe29edab8071a30fd",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_67": {
+      "status": "survived",
+      "diff_sha256": "efea705b0bc8df0c8be09dcf3e6087310985c7dbf3290e4bae2d8c99fa310b07",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_68": {
+      "status": "survived",
+      "diff_sha256": "dd3c55a481fba9860eeadbc66f48239a61da585239cb88afef37a80233c2ac3a",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_72": {
+      "status": "survived",
+      "diff_sha256": "281c6f8b0ff98bc7d3d78086c1c10393218d7f93c1ea980ca7a6f88dcdfde42b",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_73": {
+      "status": "survived",
+      "diff_sha256": "e72ecbb67103991707ae14db7054ed3a127e6bbdd1e084c76d4bc7da50888d44",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_74": {
+      "status": "survived",
+      "diff_sha256": "2a941c86d9348340a6ace643ecd5331fc1cb5198db1f9a5ea375276037f96fa3",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_82": {
+      "status": "survived",
+      "diff_sha256": "3a2500c4a833fb5aa20f21bc9aea57adc12c68a3863f36de23f5089710ed89de",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_85": {
+      "status": "survived",
+      "diff_sha256": "4d8dcc39128c5fa7a827ff98ab1645b45c94ff92b5d175c822283b23b6ea7070",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_86": {
+      "status": "survived",
+      "diff_sha256": "30c828900865fd3c0cdd4376153a9c0405607afa6e8c4415d0fd8c9b6650d8ad",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_88": {
+      "status": "survived",
+      "diff_sha256": "03e674e17c41b42f8846f8c98a91d9e344b9dbefe9a21a2f4de58daf70f8d215",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_89": {
+      "status": "survived",
+      "diff_sha256": "7eb407d3367ed54efcea49b32e3e568ff4400445046c015be53a3e2ce1004483",
+      "reason": "Diagnostic string decoration only: error/report wording or casing decoration does not alter scan verdict."
+    },
+    "check_pii.x_scan_workspace__mutmut_90": {
+      "status": "survived",
+      "diff_sha256": "9e36942903da4f4e7ff9bcb8119a1679414e8dad782f490ea00c3ee157270886",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    },
+    "check_pii.x_scan_workspace__mutmut_91": {
+      "status": "survived",
+      "diff_sha256": "405010d6ad0d6ad9eb826e9c1587429473a6987d88185844671d0439dd8d2eba",
+      "reason": "Unresolved (test gap): pinned pii-scan tests do not assert this detail/edge in `check_pii.x_scan_workspace`."
+    }
+  }
+}

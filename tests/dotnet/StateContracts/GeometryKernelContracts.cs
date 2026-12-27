@@ -49,6 +49,75 @@ static class GeometryKernelContracts
             // Shifted beyond the tolerance, the high layer correctly leaves the box.
             assert(Count(.5,0,3,7,-1e-3)==64,"A face beyond the tolerance stayed solid");
         });
+        // Analytic oriented box rotated about Z: exact local closest point and ray/slab crossings.
+        (Mesh Mesh, BoundingBox Bounds, Func<Point3d,double,bool> AnalyticContains) RotatedBox(Point3d center, double half, double angleDeg){
+            double rad=angleDeg*Math.PI/180.0, cos=Math.Cos(rad), sin=Math.Sin(rad);
+            Point3d ToLocal(Point3d p){double dx=p.X-center.X, dy=p.Y-center.Y, dz=p.Z-center.Z; return new(cos*dx+sin*dy, -sin*dx+cos*dy, dz);}
+            Point3d ToWorld(Point3d q)=>new(center.X+cos*q.X-sin*q.Y, center.Y+sin*q.X+cos*q.Y, center.Z+q.Z);
+            Vector3d DirToLocal(Vector3d v)=>new(cos*v.X+sin*v.Y, -sin*v.X+cos*v.Y, v.Z);
+            var corners=new List<Point3d>(8);
+            foreach(double sx in new[]{-half,half})foreach(double sy in new[]{-half,half})foreach(double sz in new[]{-half,half})corners.Add(ToWorld(new(sx,sy,sz)));
+            var bounds=new BoundingBox(
+                new(corners.Min(p=>p.X),corners.Min(p=>p.Y),corners.Min(p=>p.Z)),
+                new(corners.Max(p=>p.X),corners.Max(p=>p.Y),corners.Max(p=>p.Z)));
+            var mesh=new Mesh{Bounds=bounds};
+            mesh.Closest=(p,t)=>{
+                var q=ToLocal(p); double[] v={q.X,q.Y,q.Z}, c=new double[3]; bool inside=true;
+                for(int a=0;a<3;a++){c[a]=Math.Clamp(v[a],-half,half);inside&=v[a]>-half&&v[a]<half;}
+                if(inside){double gap=double.PositiveInfinity;for(int a=0;a<3;a++)foreach(double f in new[]{-half,half})if(Math.Abs(v[a]-f)<gap){gap=Math.Abs(v[a]-f);c=(double[])v.Clone();c[a]=f;}}
+                var near=ToWorld(new(c[0],c[1],c[2])); return near.DistanceTo(p)<=t?new MeshPoint(near):null;
+            };
+            mesh.Hits=line=>{
+                var oL=ToLocal(line.From); var dL=DirToLocal(line.To-line.From);
+                double[] o={oL.X,oL.Y,oL.Z}, d={dL.X,dL.Y,dL.Z}; double t0=0, t1=1;
+                for(int a=0;a<3;a++){
+                    if(Math.Abs(d[a])<1e-15){if(o[a]<-half||o[a]>half)return Array.Empty<Point3d>(); continue;}
+                    double u=(-half-o[a])/d[a], v=(half-o[a])/d[a];
+                    t0=Math.Max(t0,Math.Min(u,v)); t1=Math.Min(t1,Math.Max(u,v));
+                }
+                if(t0>t1)return Array.Empty<Point3d>();
+                return new[]{t0,t1}.Where(t=>t>0&&t<1).Select(t=>line.From+t*(line.To-line.From)).ToArray();
+            };
+            bool Analytic(Point3d p, double tol){
+                var q=ToLocal(p);
+                double dx=Math.Max(Math.Abs(q.X)-half,0), dy=Math.Max(Math.Abs(q.Y)-half,0), dz=Math.Max(Math.Abs(q.Z)-half,0);
+                return Math.Sqrt(dx*dx+dy*dy+dz*dz)<=tol;
+            }
+            return (mesh,bounds,Analytic);
+        }
+        test("containment and wall links preserve exact surface classification on a 30-degree rotated cube (#77)",()=>{
+            foreach(double dx in new[]{.5,.25,.2,.1})foreach(double origin in new[]{0,.1,1000.1}){
+                // Place Z faces on lattice planes (origin+3*dx .. origin+7*dx) and rotate 30 deg in XY.
+                var center=new Point3d(origin+5*dx,origin+5*dx,origin+5*dx); double half=2*dx; double tol=dx*1e-5;
+                var cube=RotatedBox(center,half,30.0);
+                var solid=new List<int>(); int expected=0; int n=11;
+                for(int i=0;i<n;i++)for(int j=0;j<n;j++)for(int k=0;k<n;k++){
+                    var p=new Point3d(origin+i*dx,origin+j*dx,origin+k*dx);
+                    bool want=cube.AnalyticContains(p,tol); bool got=MeshContainment.Contains(cube.Mesh,cube.Bounds,p,tol);
+                    assert(got==want,$"30-deg cube mismatch at dx={dx} origin={origin} ({i},{j},{k}): got={got} want={want}");
+                    if(want){expected++; solid.Add((i*n+j)*n+k);}
+                }
+                assert(expected>0,"30-deg rotated cube had zero solid nodes");
+                // Both Z-aligned face planes (k=3 and k=7) must retain identical node counts despite rotation.
+                int lowZ=solid.Count(idx=>idx%n==3), highZ=solid.Count(idx=>idx%n==7);
+                assert(lowZ>0&&lowZ==highZ,$"30-deg cube dropped Z face layer at dx={dx} origin={origin}: low={lowZ} high={highZ}");
+                var links=WallLinks.Build(new[]{cube.Mesh},new[]{n,n,n},solid,new(origin,origin,origin),new(dx,0,0),new(0,dx,0),new(0,0,dx),CancellationToken.None);
+                assert(links.Count>0&&links.All(r=>{double q=r![2]!.GetValue<double>(); return q>0&&q<=1.0;}),"30-deg cube curved wall links out of bounds");
+            }
+            // Sub-tolerance shift of a 30-deg cube keeps both Z face layers; beyond-tolerance shift drops the high layer.
+            var tolCube=RotatedBox(new(5,5,5-1e-6),2,30.0);
+            int lowTol=0, highTol=0;
+            for(int i=1;i<=9;i++)for(int j=1;j<=9;j++){
+                if(MeshContainment.Contains(tolCube.Mesh,tolCube.Bounds,new(i,j,3),1e-5))lowTol++;
+                if(MeshContainment.Contains(tolCube.Mesh,tolCube.Bounds,new(i,j,7),1e-5))highTol++;
+            }
+            assert(lowTol>0&&lowTol==highTol,$"30-deg cube sub-tolerance shift dropped high Z layer: low={lowTol} high={highTol}");
+            var farCube=RotatedBox(new(5,5,5-1e-3),2,30.0);
+            int highFar=0;
+            for(int i=1;i<=9;i++)for(int j=1;j<=9;j++)
+                if(MeshContainment.Contains(farCube.Mesh,farCube.Bounds,new(i,j,7),1e-5))highFar++;
+            assert(highFar==0,"30-deg cube shifted beyond tolerance kept high Z face solid");
+        });
         test("a node solid within the surface tolerance resolves its wall link",()=>{
             // The node at 1.75 lies 2.5e-7 outside the face, inside containment's dx*1e-5.
             double face=1.75-2.5e-7;var mesh=Box(new(1,1,1),new(face,face,face));var start=new Point3d(2,1.5,1.5);var segment=new Vector3d(-.25,0,0);

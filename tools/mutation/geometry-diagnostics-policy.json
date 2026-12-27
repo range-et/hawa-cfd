@@ -1,0 +1,430 @@
+{
+  "tool": "mutmut==3.7.0",
+  "mutants": 481,
+  "inventory_sha256": "d48b51a7fb09ba3c5ddfdf86759a918b0efe4c812e4c0af14ef6bb46152c9ebf",
+  "scope": "Whole-module mutmut 3.7.0 study for src/hawa/geometry_diagnostics.py (#79 Wave 1 advisory D3Q19 thin-feature crossing diagnostics: area-normal scale-invariant Moller-Trumbore test, O(1) edge-graze filtering, and invalid-input guards).",
+  "control_test_files": [
+    "tests/test_geometry_diagnostics.py"
+  ],
+  "sources": {
+    "src/hawa/geometry_diagnostics.py": "4b07baf9d6edd077a4bea5e0459a0a5e74aae34f104b5a3b75072cdebd50b25f",
+    "tests/test_geometry_diagnostics.py": "897f70b14797dcf37079b37ce938f752b5f407ce6a6e432d4710bf5ad60996cb"
+  },
+  "reviewed_survivors": {
+    "hawa.geometry_diagnostics.x__link_has_interior_crossing__mutmut_7": {
+      "status": "survived",
+      "diff_sha256": "8d6c5cb812433181627415a5b85c3ccd275e1fd87a93b8f71dfac8817c8174c7",
+      "reason": "Boundary tolerance edge: changing strict/non-strict inequality or tolerance sign at 1e-11/1e-12 is within floating-point boundary tie epsilon."
+    },
+    "hawa.geometry_diagnostics.x__resolve_solid_mask__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "fcab51ff9fd331e00aaf8b45210a34435e391eebd01287e04c4237ef976adf19",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.geometry_diagnostics.x__resolve_solid_mask__mutmut_27": {
+      "status": "survived",
+      "diff_sha256": "bc66808e5585c7b662fe9d093d0238eb1e17af9387984845f00ef9295ab450c5",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.geometry_diagnostics.x__resolve_solid_mask__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "92416096efb1d85a640a17a9b30a4b83871a2939ac5bfe759f842263bf440d17",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.geometry_diagnostics.x__segment_hits_triangle__mutmut_11": {
+      "status": "survived",
+      "diff_sha256": "451403a797623d6e6c60dd38524bbc5d629df24d13ed7488574ea3f85ef20132",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x__segment_hits_triangle`."
+    },
+    "hawa.geometry_diagnostics.x__segment_hits_triangle__mutmut_12": {
+      "status": "survived",
+      "diff_sha256": "ccc77bfb2f1297c58b06edf8f15d852d07439ac0c61c31a2a74df709b8f8f0da",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x__segment_hits_triangle`."
+    },
+    "hawa.geometry_diagnostics.x__segment_hits_triangle__mutmut_13": {
+      "status": "survived",
+      "diff_sha256": "ff55fd5b503480413c4ddffa7da3ecc586a7a062d91f15c716e275df1be089ec",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x__segment_hits_triangle`."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_107": {
+      "status": "survived",
+      "diff_sha256": "d16f96829983fba0453eccbb84ec556c34b20d26436f1ed5a8ecd2a1f5f5404c",
+      "reason": "Equivalent: numpy einsum subscript case does not alter contraction semantics."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_116": {
+      "status": "survived",
+      "diff_sha256": "c717495debc26417aa8f7e35aac91974e63e24fd60d3621a456d699287c80102",
+      "reason": "Boundary tolerance edge: changing strict/non-strict inequality or tolerance sign at 1e-11/1e-12 is within floating-point boundary tie epsilon."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_118": {
+      "status": "survived",
+      "diff_sha256": "599a5cca3d4ba21ba5c940f1fb8b5e980f25b54f839dedd51cad2fccfae26310",
+      "reason": "Boundary tolerance edge: changing strict/non-strict inequality or tolerance sign at 1e-11/1e-12 is within floating-point boundary tie epsilon."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_121": {
+      "status": "survived",
+      "diff_sha256": "d6f0331b20b2ef2eb298b26b1312546dd70d3e2712bec9a16a7430d6b250af0c",
+      "reason": "Boundary tolerance edge: changing strict/non-strict inequality or tolerance sign at 1e-11/1e-12 is within floating-point boundary tie epsilon."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_124": {
+      "status": "survived",
+      "diff_sha256": "46b6338ec6719e8643eac51089c2d4503a7a9b41df059585fb90c62760749d1b",
+      "reason": "Boundary tolerance edge: changing strict/non-strict inequality or tolerance sign at 1e-11/1e-12 is within floating-point boundary tie epsilon."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_125": {
+      "status": "survived",
+      "diff_sha256": "5317911c9ce178fa4cfa5d79d734f59e2c500a4362f0cc113636b73e755b925c",
+      "reason": "Boundary tolerance edge: changing strict/non-strict inequality or tolerance sign at 1e-11/1e-12 is within floating-point boundary tie epsilon."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_126": {
+      "status": "survived",
+      "diff_sha256": "8d61e06de757ddf8e065ec1ab82dc62ab2ca223eac7b0172954f109538eeb1c3",
+      "reason": "Boundary tolerance edge: changing strict/non-strict inequality or tolerance sign at 1e-11/1e-12 is within floating-point boundary tie epsilon."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_127": {
+      "status": "survived",
+      "diff_sha256": "efeebc1546b3491ff510cb579a4ceda1efb6eedc0d02ecd507d2ecfa3550e68c",
+      "reason": "Boundary tolerance edge: changing strict/non-strict inequality or tolerance sign at 1e-11/1e-12 is within floating-point boundary tie epsilon."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_130": {
+      "status": "survived",
+      "diff_sha256": "3d0d376fe35258cb2abcfd02b2b5322baf15f9b7bcbab404f90aa469a02a5304",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_137": {
+      "status": "survived",
+      "diff_sha256": "c2b7678ab4618e433b9a9adf4782935cfe33562da0b567d468b32bd712c9891e",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x__segment_triangle_crossings`."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_14": {
+      "status": "survived",
+      "diff_sha256": "bf4d5274f74ba6d06abe948ee109820ebfe8e3b05e105d1327ee9c9bdc2e68cd",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x__segment_triangle_crossings`."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_17": {
+      "status": "survived",
+      "diff_sha256": "352a9c2e348efe5dfc53c649b7c849a001d012d0fe2aaf665afe691e41e70ae5",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_19": {
+      "status": "survived",
+      "diff_sha256": "b0c8b20c68c560e588541a4a81b880a819d6c6036a3ad41fbb44774635105b0d",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_20": {
+      "status": "survived",
+      "diff_sha256": "f4e2b0816ff2d54b8ce58988a739c75e9cd8a9dffbb31c7b0619dda68d710bbb",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x__segment_triangle_crossings`."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_21": {
+      "status": "survived",
+      "diff_sha256": "8e1b302edd5ae92494f315e68b72b3173715bf1375f18cd6a3987909b19b7ca3",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_23": {
+      "status": "survived",
+      "diff_sha256": "0b7fbd09c02b1e40ed0ce36fb8367ec87ca8c06027d8c992c639b431ea745c83",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_24": {
+      "status": "survived",
+      "diff_sha256": "b623744ae4e5fa78222aa4f1f52a006ca2ef842bc2d159c187a429bd9859b812",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x__segment_triangle_crossings`."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_25": {
+      "status": "survived",
+      "diff_sha256": "7daee02fe2e91a4a713a741036583f5f19b6b76a8095e760002b9c099339bcb3",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_27": {
+      "status": "survived",
+      "diff_sha256": "f11f04bb5a558c1b7410e90b34ea2054bc29dcf308587ac24f608d7194f5eb29",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "42a045b52c460cf8238f96f949c09534f764f9ae0f732e2cab84a9e58aeeca9c",
+      "reason": "Equivalent: numpy einsum subscript case does not alter contraction semantics."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_45": {
+      "status": "survived",
+      "diff_sha256": "259261546898773424d10ca19c8665547b8618a760a8271cfbd5d114a94e2882",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x__segment_triangle_crossings`."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_47": {
+      "status": "survived",
+      "diff_sha256": "b41f9dbc9f08b2b2f4828acb90e65838a3e529f0f051221bfd5c6db75b7d84b7",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x__segment_triangle_crossings`."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_51": {
+      "status": "survived",
+      "diff_sha256": "be1b8501853d710f02ae6fc3b8476f93700079f2a4f9ed09c7c7267dc7eef2b8",
+      "reason": "Boundary tolerance edge: changing strict/non-strict inequality or tolerance sign at 1e-11/1e-12 is within floating-point boundary tie epsilon."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_56": {
+      "status": "survived",
+      "diff_sha256": "0fa1105011d3ff7a181ed9938eb6147761574a44138d27444ef8dcb9b69b328f",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_58": {
+      "status": "survived",
+      "diff_sha256": "760c36b8b9916ee4546db62052f069e358f199b4e712df088efab1e2fded9758",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_60": {
+      "status": "survived",
+      "diff_sha256": "62846501e0dcd724a5fe17a53146d7355b3d917ee32e1797a49277e264b6fc8f",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_62": {
+      "status": "survived",
+      "diff_sha256": "9e68f04001812ff676210e3fafda47a7c7f4d9258723e4fa9bb011fa899820ea",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_70": {
+      "status": "survived",
+      "diff_sha256": "35367061b4fa0b751132e27815c59005796774b8923291e413f68f29051615ad",
+      "reason": "Equivalent: safe_det fallback value is masked out by `valid & ...` for all invalid entries."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_82": {
+      "status": "survived",
+      "diff_sha256": "4d6e3bdf360b2d3739ad1d06a398302a6e01354fa980d49cc1d65cdfd4011b79",
+      "reason": "Equivalent: numpy einsum subscript case does not alter contraction semantics."
+    },
+    "hawa.geometry_diagnostics.x__segment_triangle_crossings__mutmut_97": {
+      "status": "survived",
+      "diff_sha256": "ae31558d2e585bda33fd95e7bfc7a301b58aaf5ab6b935d083efd34d1b8a33f6",
+      "reason": "Equivalent: numpy einsum subscript case does not alter contraction semantics."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_125": {
+      "status": "survived",
+      "diff_sha256": "dcb662af273bd007c2dcafb6061cf1c764436264520ad99272d7816d933b0ee5",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_126": {
+      "status": "survived",
+      "diff_sha256": "c5a6e1348823a9bf73d190f8f8d774dae4cee7de3da8e4cf675b5a784a130bd8",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_127": {
+      "status": "survived",
+      "diff_sha256": "c4a23f56ef84764e7633b5642da15a68235b39ca187b72c40b133de1ae0d6626",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_128": {
+      "status": "survived",
+      "diff_sha256": "23783a648e33d17f4fdc0a82d15247196466c33261f99c80dfff831c47576fb3",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_130": {
+      "status": "survived",
+      "diff_sha256": "e4687a8a19bfdc75032dd095964b1fe825ad4f2c7b3cc6a1485f8182300c6e87",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_131": {
+      "status": "survived",
+      "diff_sha256": "88d3c3d69659a25700b6907b603668432ba06cee576d938304244ff1e2af94c1",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_132": {
+      "status": "survived",
+      "diff_sha256": "04de0f0e20dd0f7cf287771b47a006a0972585c17d4e9f92ea6228d12c2fb659",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_133": {
+      "status": "survived",
+      "diff_sha256": "cab6250cf47cc82ca8673c17471d47b2d39c105eda7b578e5dcf3b3d5c118574",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_134": {
+      "status": "survived",
+      "diff_sha256": "370f9ba8ecb985b257ff418463b388120ef9cf215c86f8be3fe903f2939883c6",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_135": {
+      "status": "survived",
+      "diff_sha256": "654c1f674bba94353d10f54731529587a27091cfb41e5f6518ec5da721a9ea00",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_136": {
+      "status": "survived",
+      "diff_sha256": "15184fb59074e71780a1a9a39d2553e5f7953f058e4b1e04b0cc01355c159bb9",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_147": {
+      "status": "survived",
+      "diff_sha256": "b84eaac55cdd3d51c84007a773d75ed4df2e2df3e7bdd5fe283752de5acce9d4",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_149": {
+      "status": "survived",
+      "diff_sha256": "7cfdb145b09b22321b1fa00a31cfbf9d4998986d44f7bbded54ba6c59d873404",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_155": {
+      "status": "survived",
+      "diff_sha256": "b116b40d67f90e9099607c42cf19b76b46382c1d6b0fdf7d3e4949625a1887ff",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_156": {
+      "status": "survived",
+      "diff_sha256": "7f00c20e7dad17191363e2a686fc93ed72c4a8c1178bd7becc07877123c50223",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_158": {
+      "status": "survived",
+      "diff_sha256": "a20afc2ee31352d9131c201661b45ede6302e31566287e0daca2830990e88e6d",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_24": {
+      "status": "survived",
+      "diff_sha256": "82f46f03c817f881e402dd68e55919a081c1fed0199217770a3420f32bc5a4bc",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_26": {
+      "status": "survived",
+      "diff_sha256": "5ff81319e972f74a24cff08cb76c6917013605ab79ae81a1de4c69bc7dd479b0",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_27": {
+      "status": "survived",
+      "diff_sha256": "df896efc52bda554082698776dc20fa1784b066d594d0b229ef8a22085afddb8",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_28": {
+      "status": "survived",
+      "diff_sha256": "7d79732b7395437f9b98419a236a25ad3ca72e6aa5f16eca2756d85080b1f926",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "2a81a2d1219d701d4a434c51e10c9bac870a51e79780bba99fb55e8e7e94cfc6",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_30": {
+      "status": "survived",
+      "diff_sha256": "a44a9b2ab4530bfdf86b585a49e7608781e424edddc4e59b933eccf6b8745eae",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_31": {
+      "status": "survived",
+      "diff_sha256": "3b65cddbf395d4c9d8f2130464b000250f965eec2e06146a8f12de9486bb8898",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_32": {
+      "status": "survived",
+      "diff_sha256": "bad6dcf73c47e111f829ce36d9cf486d95c58ed73c9071ea7c4c84087bec2a69",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "a594b7f699b120a01571703ffbc33892cb3f8b0f148a63bdda28876ed8314ccf",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_42": {
+      "status": "survived",
+      "diff_sha256": "ecbc6acebc162a2d5c0da84bdc67bd6546ffcb38536100321c2b9d3032d63134",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_46": {
+      "status": "survived",
+      "diff_sha256": "520d772c603eba1695157837dee01c578aa0e3219f51e6d76f31b0b98f088732",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_53": {
+      "status": "survived",
+      "diff_sha256": "ccef6ec8bd85327115ef292303a002b74ae755d2fcb92ee7f8ddd3c349acaa57",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_55": {
+      "status": "survived",
+      "diff_sha256": "b8494e9b94d35910424e4ef5736c796b3724c9005c71aaae4e3c6dc009c93564",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_57": {
+      "status": "survived",
+      "diff_sha256": "00d697ad9a70b4bc4d664a11ba512d7b901a5b15364077c3adad1d25c0718c51",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_61": {
+      "status": "survived",
+      "diff_sha256": "bd9e575457e4321394cfc59cd4a7b8a0cad4bd8108ae8d4afd718a1aac377d8c",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_90": {
+      "status": "survived",
+      "diff_sha256": "5970384e83e5bc4e90c51a5366af857d30a12353cab54dee407563d9af2f352b",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_count_fluid_crossing_links`."
+    },
+    "hawa.geometry_diagnostics.x_count_fluid_crossing_links__mutmut_96": {
+      "status": "survived",
+      "diff_sha256": "1557d3360c133233cfebb66ddf8e51793f2ce6577f12d641018348c528444144",
+      "reason": "Equivalent: numpy defaults to float64 / inferred integer dtype identically for these arrays."
+    },
+    "hawa.geometry_diagnostics.x_diagnose_body_resolution__mutmut_22": {
+      "status": "survived",
+      "diff_sha256": "0fd67f9f78a7be441648b100b2055462016604fa03c6be066d5d8345f9bcf77d",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_diagnose_body_resolution`."
+    },
+    "hawa.geometry_diagnostics.x_diagnose_body_resolution__mutmut_26": {
+      "status": "survived",
+      "diff_sha256": "efa3d30c88c8b18b27cce206ed332c60920c674ee4a3379f439168a0581ecc60",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    },
+    "hawa.geometry_diagnostics.x_min_solid_thickness_cells__mutmut_29": {
+      "status": "survived",
+      "diff_sha256": "86b9ea22a453b4011c8a58fccf7a0bac442073e6fde538759a28a9eae85cabdc",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_min_solid_thickness_cells`."
+    },
+    "hawa.geometry_diagnostics.x_min_solid_thickness_cells__mutmut_30": {
+      "status": "survived",
+      "diff_sha256": "7eb566f8ca65ccb03ea4567c24499dcc35f7fb3f0ac075dec042801255f50aa2",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_min_solid_thickness_cells`."
+    },
+    "hawa.geometry_diagnostics.x_min_solid_thickness_cells__mutmut_32": {
+      "status": "survived",
+      "diff_sha256": "41a0e724895b74e326a1c8bccf28e54c48b260813823b42d5293a37b69831f2b",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_min_solid_thickness_cells`."
+    },
+    "hawa.geometry_diagnostics.x_min_solid_thickness_cells__mutmut_36": {
+      "status": "survived",
+      "diff_sha256": "3bcec75c65cf25f44ca4eeeaa6a54ac39500cb5a00acd5f9cc932c43cb7a0269",
+      "reason": "Equivalent: numpy pad defaults constant_values to 0/False for boolean arrays."
+    },
+    "hawa.geometry_diagnostics.x_min_solid_thickness_cells__mutmut_39": {
+      "status": "survived",
+      "diff_sha256": "d043354e0b96cde96e1526f31b6a08e07d132b73ac278c274f442a41fe3517a3",
+      "reason": "Equivalent: numpy pad defaults constant_values to 0/False for boolean arrays."
+    },
+    "hawa.geometry_diagnostics.x_min_solid_thickness_cells__mutmut_40": {
+      "status": "survived",
+      "diff_sha256": "d2a96e7e304bf1eafdf587d0d6bc2d77c266b2356c38825d4c0123fe50b52e8d",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_min_solid_thickness_cells`."
+    },
+    "hawa.geometry_diagnostics.x_min_solid_thickness_cells__mutmut_41": {
+      "status": "survived",
+      "diff_sha256": "350f760c2fb5034ad596e3f80d7a1de918ecf7fc7afe8e9689ba561387541d8d",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_min_solid_thickness_cells`."
+    },
+    "hawa.geometry_diagnostics.x_min_solid_thickness_cells__mutmut_42": {
+      "status": "survived",
+      "diff_sha256": "768cabd15071241fcc82caeb3deb45a13bf082cadcad287360421b18455bfbfb",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_min_solid_thickness_cells`."
+    },
+    "hawa.geometry_diagnostics.x_min_solid_thickness_cells__mutmut_43": {
+      "status": "survived",
+      "diff_sha256": "4da6d9153506b130a70b7b43c9db7bacefcfd38c6e1467d135a84c16d08dd9d1",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_min_solid_thickness_cells`."
+    },
+    "hawa.geometry_diagnostics.x_min_solid_thickness_cells__mutmut_44": {
+      "status": "survived",
+      "diff_sha256": "d976eb577d4756a71876ca9364a2f6a897596bcf7c13c680ea8c592d68441c5e",
+      "reason": "Unresolved (test gap): pinned geometry-diagnostics tests do not distinguish this boundary/edge mutation in `hawa.geometry_diagnostics.x_min_solid_thickness_cells`."
+    },
+    "hawa.geometry_diagnostics.x_min_solid_thickness_cells__mutmut_8": {
+      "status": "survived",
+      "diff_sha256": "8d12c6f2a8b86da48d058383c969a9ac986b23e7a82094302b5b0070106734ca",
+      "reason": "Diagnostic string decoration only: exception/guard behavior is unchanged; exact diagnostic message wording or case is not an API contract."
+    }
+  }
+}

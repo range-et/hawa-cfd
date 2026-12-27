@@ -41,7 +41,8 @@ One explicit assertion debt remains under #75 (owner: unassigned): the
 combined refinement fallback default changing from 1024 to 1025 MiB is not
 distinguished when memory_limit_mb is absent. It is not claimed equivalent;
 completion requires a missing-key combined-budget boundary regression and fresh
-validity mutation evidence. Explicit combined thresholds and per-case defaults
+validity mutation evidence.
+(Update 2026-12-27, Wave 1: retired by `test_check_refinement_omitted_memory_limit_enforces_1024_mib_default` in `tests/test_admission_messages.py` and fresh WSL2 `mutmut 3.7.0` `validity-foundation` and `numerical-export` runs killing `hawa.refinement.x_check_refinement__mutmut_120` plus 8 additional `check_refinement` mutants.) Explicit combined thresholds and per-case defaults
 are asserted. Policy dependency pinning remains bounded; unchanged boundary_contracts imports
 are not a whole-import-graph provenance claim. Exact budget thresholds, attached
 reserve, asymmetric faces, route selection and

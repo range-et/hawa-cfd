@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "_link_has_interior_crossing",
+  "language": "python",
+  "intent": "Distinguish genuine solid crossings from single-point exterior edge or vertex grazes in O(1) per-link state.",
+  "contract": "Given bounded per-link (min_t, max_t, sign_mask) where sign_mask has bit 1 for det>0 and bit 2 for det<0, return False for empty mask or single-point opposite-sign graze (max_t - min_t <= tol and sign_mask == 3), else True.",
+  "cases": [
+    {
+      "code": "assert _link_has_interior_crossing(0.5, 0.5, 3) is False\nassert _link_has_interior_crossing(0.25, 0.75, 3) is True\nassert _link_has_interior_crossing(0.5, 0.5, 1) is True"
+    }
+  ],
+  "check": [
+    "def test__link_has_interior_crossing():",
+    "    assert _link_has_interior_crossing(0.0, 0.0, 0) is False",
+    "    assert _link_has_interior_crossing(0.5, 0.5, 3) is False",
+    "    assert _link_has_interior_crossing(0.25, 0.75, 3) is True",
+    "    assert _link_has_interior_crossing(0.5, 0.5, 1) is True"
+  ],
+  "describedBy": "human",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "from __future__ import annotations"
+  ],
+  "uses": [],
+  "codeFile": "_link_has_interior_crossing.py",
+  "codeHash": "sha256:31c0f35da80394678063d90fd1bef2757863f7aa6fc57873d5473072de023a4a"
+}
