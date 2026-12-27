@@ -136,7 +136,62 @@ outdated).
 Live on macOS: 22 labels, Y± → wall edit and toggle (a5bdef2); 22 inlet arrow and
 outlet tick (cbcd81c, tick faint at domain-fit zoom); 25 Boundary Set and 08 Case
 selected versus unselected with a real click, all labels and glyphs visible over
-the Plane Field (9d6f4c5, #108). Windows has not been checked.
+the Plane Field (9d6f4c5, #108). Live on Windows Rhino 8.37 (`8.37.26307.15001`,
+`acf8363`, #108 closed): Shaded perspective captures at domain-fit default framing
+with computed field preview enabled confirm all six foreground face labels, the
+blue `+X` inlet arrow, and the 4-stroke white-haloed open/outlet tick are legible
+over the opaque field mesh on native example `22` (`22-selected-canopy.3dm`, CPU
+`40/40` steps, `t=0.03553 s`), GH `25` (CPU `80` steps, `Boundary Set` selected),
+and GH `08` (`CUDA:0` `65` steps, `Case` selected).
+
+## Windows Rhino 8.37 Wave 1–3 acceptance checks (December 27, 2026)
+
+Host: Windows 11, Rhino `8.37.26307.15001`, NVIDIA GeForce GTX 1050 (`sm_61`,
+4096 MiB, driver `528.79`), embedded Python 3.9, WSL2 Ubuntu OpenFOAM `2606`.
+Build: `main` (`acf8363`) plus Wave 2 PR #158 upgraded `.gh` archives (`10`, `35`).
+Legacy `09-parametric-hull-galapagos.gh` remains untouched and excluded.
+
+- **Examples `10` & `35` cross-platform stock GUIDs (#137 Windows side, #122 closed):**
+  - Replaced missing GUIDs with stock `Volume` (`7c0523e8-79c9-45a2-8777-cf0d46bc5432`)
+    in `10-responsive-hull-search.gh` (`68` objs, `57` edges, `0` placeholders, `0`
+    proxy wires, hull volume `6.0 m³`) and stock `Unify Mesh`
+    (`ca6a48f4-b681-4989-b0c1-301a2929a84c`) in `35-parametric-wing-study.gh` (`138`
+    objs, `123` edges, `0` placeholders, closed outward mesh `V=5288, F=5409`,
+    `GeomCheck=True`). Silent `GH_Archive` proxy scan confirmed `0` missing GUIDs
+    across all `32/32` supported `.gh` examples.
+  - Example `10` live bounded search on `cuda:0` (`2` candidates, `40` iterations):
+    `completed: 2/2`, `Best fitness=6.585397`, `Best genes=[0.845, 0.933, 1.729]`,
+    `0` errors.
+  - Example `35` live CPU multi-candidate `Stationary Study` (`dx=0.025 m`,
+    `Settling=400`, `Sample=40`, `Angles=[-3, +3]`, `Speeds=[1]`): with passive
+    `SolutionStart`/`SolutionEnd` logging (`222/222`) and two injected mid-run
+    intervening Grasshopper solutions (`PendingCount` stayed `1`), completed
+    automatically in `73.95 s` (`study-000` accepted `CL=0.090996, CD=1.557405,
+    CM=0.007993`, `SurfaceField V=5288 F=10572`, `study-001` stationarity-rejected);
+    mid-run Pause → Cancel and mid-run Document Dispose drained
+    `HawaPollScheduler.PendingCount=0`.
+  - Omission: macOS Rhino 8 live re-check of `10` and `35` remains open on `#137`.
+- **On-plane CAD voxelization parity (#77 closed):** Native `NativeGeometry.Prepare`
+  and GH `DomainComponent -> GeometryComponent` produced bit-for-bit identical
+  solids (`125/125`, `X/Y/Z=25/25`) and curved `wall_links` (`690`) for `[0.3, 0.7]³`
+  at `dx=0.1`; native analytic startup preset (`cell=0.3, width=1.2`) kept symmetric
+  X layers `xs=[8..12]`.
+- **Domain-face wall/slip masking (#80 closed):** Default 300-step native block
+  (`17×13×9`, CPU, `t=3.464 s`) masked `221/221` nodes as invalid/solid-black on
+  both `z=0` (wall) and `z=8` (slip), with `110` fluid / `43` solid-black nodes on
+  the `y=6` XZ mid-plane (visually verified).
+- **Admission & output-path messages (#75 closed):** Live `33-neutral-city-to-pond.gh`
+  Child B `Neutral Lab` reported `estimated_peak_mb=77.15625` and
+  `estimated_peak_with_series_mb=589.15625` (`series_reserve_mb=512`); tight budget,
+  existing output directory/file, missing parent folder, and flush-inlet pressure
+  refusals surfaced actionable guidance before job start.
+- **CUDA & OpenFOAM 2606 checks:** GTX 1050 `device_smoke.py --device cuda` (`5/5`
+  pass), `mrt-v1` (`rel_u=1.439e-6 <= 3e-4`), `vandriest-v1` (`rel_u=7.090e-6 <=
+  3e-4`), 3D CUDA Poiseuille vs WSL2 OpenFOAM `2606` `simpleFoam` (`0.193%`
+  centerline / `0.792%` 7-probe L2 diff), and `scripts/compare_openfoam_controls.py`
+  (`COMPLETED`, monotonic Channel 07 and Cavity 06 convergence) all passed. These
+  are bounded workflow/calibration checks, not full aerodynamic or atmospheric
+  qualification.
 
 ## Boundary-transfer development coverage
 

@@ -229,18 +229,30 @@ def test_pause_from_a_thread_holding_the_device_lock_lets_the_worker_stop(monkey
     import threading
     plugin = mps_labelled(monkeypatch)
     a = plugin.Session({"example": "tgv3d-bgk", "size": 8}, 'mps')
+    entered_advance = threading.Event()
+    allow_acquire = threading.Event()
+    real_advance = a.advance
+
+    def gated_advance(count):
+        if not entered_advance.is_set():
+            entered_advance.set()
+            allow_acquire.wait(5)
+        return real_advance(count)
+
+    monkeypatch.setattr(a, 'advance', gated_advance)
     a.start(10**6)
-    end = time.monotonic()+5
-    while a.flow.i == 0 and time.monotonic() < end: time.sleep(.005)
+    assert entered_advance.wait(5)
     out = []
     def job():
         # A query job holds the lock while it pauses the session (save/load).
-        plugin.MPS_LOCK.acquire(timeout=5)
+        assert plugin.MPS_LOCK.acquire(timeout=5)
         try:
+            allow_acquire.set()
             a.pause(); out.append((a.state, plugin.MPS_LOCK.owner == threading.get_ident(), plugin.MPS_LOCK.depth))
         except RuntimeError as exc:
             out.append(str(exc))
         finally:
+            allow_acquire.set()
             plugin.MPS_LOCK.release()
     worker = threading.Thread(target=job, daemon=True); worker.start(); worker.join(5)
     assert out == [('paused', True, 1)] and a.thread is None
