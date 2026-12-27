@@ -429,3 +429,29 @@ def test_example_admission_report_preserves_public_fields():
     assert report['example'] == 'tgv3d-bgk'
     assert report['estimated_peak_mb'] > 0
     assert report['memory_limit_mb'] == 1024
+
+
+def test_check_refinement_omitted_memory_limit_enforces_1024_mib_default(monkeypatch):
+    import hawa.plugin as plugin
+
+    coarse = _basic_spec(shape=(20, 20, 20))
+    fine = _basic_spec(shape=(19, 19, 19))
+    coarse.pop("memory_limit_mb")
+    fine.pop("memory_limit_mb")
+    fine["dx"] = 0.05
+    fine["refinement_lower"] = [4, 4, 4]
+    fine["refinement_upper"] = [13, 13, 13]
+    fine["origin"] = [0.4, 0.4, 0.4]
+
+    estimates = {"coarse": 512.0, "fine": 512.0}
+    monkeypatch.setattr(
+        plugin,
+        "check_case",
+        lambda spec: {"estimated_peak_mb": estimates["fine"] if "refinement_lower" in spec else estimates["coarse"]},
+    )
+    check_refinement({"case": coarse, "fine_case": fine, "steps": 10})
+
+    estimates["fine"] = 512.5
+    with pytest.raises(ValueError, match="1024 MiB budget"):
+        check_refinement({"case": coarse, "fine_case": fine, "steps": 10})
+

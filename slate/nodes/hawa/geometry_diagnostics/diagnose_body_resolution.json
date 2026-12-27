@@ -1,0 +1,48 @@
+{
+  "slate": 3,
+  "name": "diagnose_body_resolution",
+  "language": "python",
+  "intent": "Return non-blocking advisory thin-feature crossing link count, min solid thickness, and cell-size hint.",
+  "contract": "_domain, _resolve_solid_mask, count_fluid_crossing_links, and min_solid_thickness_cells are in scope. Never refuses for under-resolution; sets advisory_only=True.",
+  "context": [
+    "hawa/geometry_diagnostics/_resolve_solid_mask",
+    "hawa/geometry_diagnostics/count_fluid_crossing_links",
+    "hawa/geometry_diagnostics/min_solid_thickness_cells",
+    "hawa/mesh_voxel/_domain"
+  ],
+  "cases": [
+    {
+      "code": "vs = [[2.5,2.5,2.5],[5.5,2.5,2.5],[5.5,5.5,2.5],[2.5,5.5,2.5],[2.5,2.5,5.5],[5.5,2.5,5.5],[5.5,5.5,5.5],[2.5,5.5,5.5]]\nfs = [[0,3,2],[0,2,1],[4,5,6],[4,6,7],[0,1,5],[0,5,4],[2,3,7],[2,7,6],[0,4,7],[0,7,3],[1,2,6],[1,6,5]]\nrep = diagnose_body_resolution({'vertices_m': vs, 'triangles': fs}, {'shape': [9,9,9], 'dx': 1.0, 'origin_world_m': [0.0,0.0,0.0]})\nassert rep['advisory_only'] is True and rep['has_thin_feature_leak'] is True and rep['crossing_links'] > 0"
+    }
+  ],
+  "check": [
+    "def test_diagnose_body_resolution():",
+    "    from hawa.mesh_voxel import voxelize_mesh",
+    "    vs = [[2.5,2.5,2.5],[5.5,2.5,2.5],[5.5,5.5,2.5],[2.5,5.5,2.5],",
+    "          [2.5,2.5,5.5],[5.5,2.5,5.5],[5.5,5.5,5.5],[2.5,5.5,5.5]]",
+    "    fs = [[0,3,2],[0,2,1],[4,5,6],[4,6,7],[0,1,5],[0,5,4],",
+    "          [2,3,7],[2,7,6],[0,4,7],[0,7,3],[1,2,6],[1,6,5]]",
+    "    geom = {'vertices_m': vs, 'triangles': fs}",
+    "    dom = {'shape': [9, 9, 9], 'dx': 1.0, 'origin_world_m': [0.0, 0.0, 0.0]}",
+    "    solid = voxelize_mesh(geom, dom)",
+    "    clean = diagnose_body_resolution(geom, dom, solid)",
+    "    assert clean['advisory_only'] is True and clean['has_thin_feature_leak'] is False and clean['hint'] == ''",
+    "    leak = diagnose_body_resolution(geom, dom)",
+    "    assert leak['advisory_only'] is True and leak['has_thin_feature_leak'] is True and 'reduce cell size' in leak['hint']"
+  ],
+  "describedBy": "human",
+  "locked": false,
+  "order": 5,
+  "imports": [
+    "from __future__ import annotations",
+    "from typing import Any, Dict"
+  ],
+  "uses": [
+    "hawa/geometry_diagnostics/_resolve_solid_mask",
+    "hawa/geometry_diagnostics/count_fluid_crossing_links",
+    "hawa/geometry_diagnostics/min_solid_thickness_cells",
+    "hawa/mesh_voxel/_domain"
+  ],
+  "codeFile": "diagnose_body_resolution.py",
+  "codeHash": "sha256:0ca8005d345fb89ad78853d08102e1feff283c8f69f6f2a709b04a26453cc667"
+}

@@ -1,0 +1,33 @@
+{
+  "slate": 3,
+  "name": "min_solid_thickness_cells",
+  "language": "python",
+  "intent": "Compute minimum contiguous solid run length in cells across X, Y, Z axes.",
+  "contract": "Require solid is a 3D bool ndarray else ValueError. Return 0 when empty, else minimum solid run length along any axis.",
+  "cases": [
+    {
+      "code": "import numpy as np\ng = np.zeros((5, 5, 5), dtype=bool)\ng[1:4, 2:4, 1:5] = True\nassert min_solid_thickness_cells(g) == 2"
+    }
+  ],
+  "check": [
+    "def test_min_solid_thickness_cells():",
+    "    import pytest",
+    "    import numpy as np",
+    "    assert min_solid_thickness_cells(np.zeros((4, 4, 4), dtype=bool)) == 0",
+    "    g = np.zeros((5, 5, 5), dtype=bool)",
+    "    g[1:4, 2:4, 1:5] = True",
+    "    assert min_solid_thickness_cells(g) == 2",
+    "    with pytest.raises(ValueError, match='3D boolean'):",
+    "        min_solid_thickness_cells(np.zeros((4, 4), dtype=bool))"
+  ],
+  "describedBy": "human",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "from __future__ import annotations",
+    "import numpy as np"
+  ],
+  "uses": [],
+  "codeFile": "min_solid_thickness_cells.py",
+  "codeHash": "sha256:7c6b260f248e9952ddce8887a473a036b1dd41b52aa35a44bddb16adc1c38f3e"
+}

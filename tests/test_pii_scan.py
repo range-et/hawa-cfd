@@ -90,6 +90,10 @@ def test_scan_line_detects_all_rules_and_skips_scientific_false_positives():
 
     assert check_pii.scan_line(email_line + "  # pii-ignore", 13) == []
     assert check_pii.scan_line(email_line + "  # slate-pii-ignore", 14) == []
+    # Inline ignore markers must NEVER suppress secrets on the same line (even with secrets_only).
+    assert [h["rule"] for h in check_pii.scan_line(email_line + " " + tok_line + "  # pii-ignore", 15)] == ["secret_token"]
+    assert [h["rule"] for h in check_pii.scan_line(key_line + "  # slate-pii-ignore", 16)] == ["private_key"]
+    assert [h["rule"] for h in check_pii.scan_line(jwt_line + "  # pii-ignore", 17)] == ["jwt"]
 
 
 def test_png_metadata_scanning_covers_all_chunk_types():

@@ -1,0 +1,35 @@
+{
+  "slate": 3,
+  "name": "_segment_hits_triangle",
+  "language": "python",
+  "intent": "Vectorized Moller-Trumbore intersection test between lattice segments and a single triangle.",
+  "contract": "Given segment starts p0 (N, 3) and vectors direction (N, 3) plus triangle vertices v0, v1, v2 (3,), return boolean array (N,) marking intersections within [0, 1] and parallel rays false.",
+  "cases": [
+    {
+      "code": "import numpy as np\np0 = np.array([[0.0, 0.0, -1.0], [0.0, 0.0, -1.0]])\ndir_v = np.array([[0.0, 0.0, 2.0], [1.0, 0.0, 0.0]])\nhits = _segment_hits_triangle(p0, dir_v, np.array([-1.0, -1.0, 0.0]), np.array([1.0, -1.0, 0.0]), np.array([0.0, 1.0, 0.0]))\nassert hits.tolist() == [True, False]"
+    }
+  ],
+  "check": [
+    "def test__segment_hits_triangle():",
+    "    import numpy as np",
+    "    p0 = np.array([[0.0, 0.0, -1.0], [0.0, 0.0, -1.0], [5.0, 5.0, -1.0]])",
+    "    dir_v = np.array([[0.0, 0.0, 2.0], [1.0, 0.0, 0.0], [0.0, 0.0, 2.0]])",
+    "    v0 = np.array([-1.0, -1.0, 0.0])",
+    "    v1 = np.array([1.0, -1.0, 0.0])",
+    "    v2 = np.array([0.0, 1.0, 0.0])",
+    "    hits = _segment_hits_triangle(p0, dir_v, v0, v1, v2)",
+    "    assert hits.tolist() == [True, False, False]",
+    "    parallel_only = _segment_hits_triangle(np.array([[0.0, 0.0, 1.0]]), np.array([[1.0, 0.0, 0.0]]), v0, v1, v2)",
+    "    assert parallel_only.tolist() == [False]"
+  ],
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "from __future__ import annotations",
+    "import numpy as np"
+  ],
+  "uses": [],
+  "codeFile": "_segment_hits_triangle.py",
+  "codeHash": "sha256:eb5dad85d26c1ea32c25b1aab5cb36c9caaab2fab84bd690449bdbe9f02faf50"
+}

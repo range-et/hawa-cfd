@@ -212,9 +212,9 @@ def _has_inline_ignore(line: str) -> bool:
 
 
 def scan_line(line: str, line_number: int, secrets_only: bool = False) -> List[Dict[str, Any]]:
-    """Scan a single line for secrets and (unless secrets_only) contact/financial/path PII."""
+    """Scan a single line for secrets and (unless secrets_only or inline-ignored) contact/financial/path PII."""
     if _has_inline_ignore(line):
-        return []
+        secrets_only = True
     hits: List[Dict[str, Any]] = []
     if not secrets_only:
         for match in _EMAIL_RE.finditer(line):
