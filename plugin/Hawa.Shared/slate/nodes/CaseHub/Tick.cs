@@ -56,8 +56,8 @@ public static void Tick()
                         Transport(new() { ["op"] = "check", ["case"] = c.SpecData.DeepClone() });
                         var created = Transport(new() { ["op"] = "evaluate_submit", ["kind"] = "create", ["case"] = c.SpecData.DeepClone(), ["device"] = c.Device });
                         c.Job = created["job"]!.GetValue<string>();
-                        if (!c.PauseRequested)
-                            c.State = created["state"]?.GetValue<string>() == "queued" ? "queued" : "preparing";
+                        c.JobQueued = created["state"]?.GetValue<string>() == "queued";
+                        c.State = c.PauseRequested ? "paused" : c.JobQueued ? "queued" : "preparing";
                     }
 
                     if (c.Job != null && c.Session == null)
@@ -68,10 +68,11 @@ public static void Tick()
                             throw new InvalidOperationException(response["error"]?.GetValue<string>() ?? "Preparation cancelled");
                         if (state != "completed")
                         {
-                            if (!c.PauseRequested)
-                                c.State = state == "queued" ? "queued" : "preparing";
+                            c.JobQueued = state == "queued";
+                            c.State = c.PauseRequested ? "paused" : c.JobQueued ? "queued" : "preparing";
                             return;
                         }
+                        c.JobQueued = false;
                         c.Session = response["result"]!["status"]!["session"]!.GetValue<string>();
                         if (c.StartWhenReady)
                             Transport(new() { ["op"] = "start", ["session"] = c.Session, ["steps"] = c.Target });

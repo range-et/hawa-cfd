@@ -21,7 +21,7 @@ private static void Stop(CaseState c)
     var job = c.Job;
     var session = c.Session;
     c.Job = c.Session = null;
-    c.StartWhenReady = c.PauseRequested = false;
+    c.StartWhenReady = c.PauseRequested = c.JobQueued = false;
     c.StatusData = null;
     CloseQuery(c);
     if (job != null)

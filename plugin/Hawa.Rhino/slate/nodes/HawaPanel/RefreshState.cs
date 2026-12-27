@@ -105,7 +105,7 @@ private void RefreshState(bool force = false)
         bool working = c.State is "running" or "preparing" or "queued" or "voxelizing" or "pausing";
         run.Enabled = !working && (!c.Imported || c.Session != null);
         pause.Enabled = c.State is "running" or "preparing" or "queued" or "voxelizing";
-        cancel.Enabled = working || c.Session != null;
+        cancel.Enabled = working || c.Session != null || c.Job != null;
         reset.Enabled = true;
         refresh.Enabled = c.Session != null;
         var visibility = c.View;
