@@ -1,0 +1,1 @@
+internal static JsonObject Request(JsonObject frame,string action,string field="speed")=>new(){["op"]="field",["action"]=action,["frame"]=frame["frame"]!.DeepClone(),["frames"]=frame["frames"]?.DeepClone()??(action=="plane"&&frame["case"]?["shape"]?.AsArray().Count==3?new JsonArray(frame["frame"]!.DeepClone()):null),["field"]=field};

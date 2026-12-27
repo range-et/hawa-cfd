@@ -1,0 +1,1 @@
+public override void DocumentContextChanged(GH_Document document, GH_DocumentContext context){if(context==GH_DocumentContext.Close||context==GH_DocumentContext.Unloaded||context==GH_DocumentContext.Lock)requireDisable=true;base.DocumentContextChanged(document,context);}

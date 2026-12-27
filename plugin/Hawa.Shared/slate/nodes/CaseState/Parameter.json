@@ -1,0 +1,20 @@
+{
+  "slate": 3,
+  "name": "Parameter",
+  "language": "csharp",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "using System.Text.Json.Nodes;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/Label"
+  ],
+  "modulePath": "CaseState.cs",
+  "namespace": "Hawa.Shared",
+  "className": "Parameter",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed record Parameter(string Key, string Label, double Minimum, double Maximum, double Default, string Unit)",
+  "codeFile": "Parameter.cs",
+  "codeHash": "sha256:4e8f054e40bc468bc6cd616c8d7cc72435bbac371f96d1bb38bb98985b940617"
+}

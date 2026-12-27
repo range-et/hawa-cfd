@@ -68,28 +68,6 @@
     "hawa/openfoam/_prelude",
     "hawa/openfoam/_blockmesh_patch_face_centers"
   ],
-  "code": [
-    "def _render_parabolic_u_field(origin: Any, size: Any, cells: Any, face: str, velocity: Any, profile_axis: int) -> str:",
-    "    centers = _blockmesh_patch_face_centers(origin, size, cells, face)",
-    "    ax = int(profile_axis)",
-    "    lo = origin[ax]",
-    "    span = size[ax]",
-    "    ",
-    "    lines = [",
-    "        '        type            fixedValue;',",
-    "        '        value           nonuniform List<vector>',",
-    "        f'        {len(centers)}',",
-    "        '        ('",
-    "    ]",
-    "    ",
-    "    for pt in centers:",
-    "        eta = (pt[ax] - lo) / span",
-    "        w = 4.0 * eta * (1.0 - eta)",
-    "        lines.append(",
-    "            f'            ({velocity[0] * w:.12g} {velocity[1] * w:.12g} {velocity[2] * w:.12g})'",
-    "        )",
-    "    ",
-    "    lines.append('        );')",
-    "    return '\\n'.join(lines)"
-  ]
+  "codeFile": "_render_parabolic_u_field.py",
+  "codeHash": "sha256:e91dee6bacf685dceb9dfebc3d672582da0a78e27e1ea1cd6103a2117a94f7bc"
 }

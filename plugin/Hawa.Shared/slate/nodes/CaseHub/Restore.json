@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "Restore",
+  "language": "csharp",
+  "locked": false,
+  "order": 17,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/Parse",
+    "CaseHub/Apply",
+    "CaseHub/Change",
+    "CaseHub/ClearResult",
+    "CaseHub/Get",
+    "CaseHub/Notify",
+    "CaseHub/Stop",
+    "CaseHub/Validate"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Restore.cs",
+  "codeHash": "sha256:481a64ff21bc790cb20de07ef79e52122417289a60e55fa7e0cdf3aa528aae6b"
+}

@@ -5,15 +5,11 @@
   "kind": "class",
   "intent": "Drop-in CPU BounceBackBoundary collecting per-body full-way momentum-exchange loads.",
   "contract": "Subclasses lt.BounceBackBoundary.",
-  "context": [],
   "locked": true,
+  "order": 4,
   "imports": [
     "import lettuce as lt"
   ],
-  "uses": [],
-  "code": [
-    "class StationaryLoads(lt.BounceBackBoundary):",
-    "    \"\"\"Drop-in obstacle boundary collecting per-body CPU loads.\"\"\""
-  ],
-  "order": 4
+  "codeFile": "StationaryLoads.py",
+  "codeHash": "sha256:60f575c0c445a767114fdfc61ea13d1ad4ebf8e4e750c5101ee49ad20e23d4bf"
 }

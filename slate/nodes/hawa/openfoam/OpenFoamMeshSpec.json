@@ -10,6 +10,7 @@
     "hawa/openfoam/OpenFoamPayload"
   ],
   "locked": true,
+  "order": 6,
   "imports": [
     "from typing import Annotated, Literal, Optional",
     "from pydantic import Field, StrictFloat, StrictInt",
@@ -19,15 +20,6 @@
     "hawa/openfoam/_prelude",
     "hawa/openfoam/OpenFoamPayload"
   ],
-  "code": [
-    "class OpenFoamMeshSpec(OpenFoamPayload):",
-    "    cells: CellCounts",
-    "    solver: Literal[\"simpleFoam\", \"icoFoam\"] = \"simpleFoam\"",
-    "    max_iterations: Annotated[StrictInt, Field(ge=1, le=20000)] = 1000",
-    "    residual_tolerance: Positive = 1e-9",
-    "    delta_t: Positive = 1.0",
-    "    p_ref_cell: Optional[Annotated[StrictInt, Field(ge=0)]] = None",
-    "    p_ref_value: StrictFloat = 0.0"
-  ],
-  "order": 6
+  "codeFile": "OpenFoamMeshSpec.py",
+  "codeHash": "sha256:0d0281532b795291f5616453099db103f7f6b3ce632682725de3f721e090afe6"
 }

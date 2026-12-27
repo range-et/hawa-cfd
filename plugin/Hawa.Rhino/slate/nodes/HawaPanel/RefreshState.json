@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "RefreshState",
+  "language": "csharp",
+  "locked": false,
+  "order": 15,
+  "imports": [
+    "using System.Runtime.InteropServices;",
+    "using System.Text.Json.Nodes;",
+    "using Eto.Forms;",
+    "using Eto.Drawing;",
+    "using Rhino;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "HawaPanel/Text",
+    "HawaPanel/ToColor",
+    "NativeDataControls/RefreshData",
+    "NativeExports/RefreshExport"
+  ],
+  "modulePath": "HawaPanel.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPanel",
+  "classModifiers": "public sealed partial",
+  "classDeclaration": "[Guid(\"34472112-31d7-4d1e-98f9-fb6130a50501\")]\npublic sealed partial class HawaPanel : Panel",
+  "codeFile": "RefreshState.cs",
+  "codeHash": "sha256:e56622d8612b8c5814c1b32dce7899a6469348b1b0918a5c7e85647cb3a28abc"
+}

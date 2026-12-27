@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "Close",
+  "language": "csharp",
+  "locked": false,
+  "order": 37,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/Change",
+    "CaseHub/Notify",
+    "CaseHub/Stop",
+    "CaseHub/UI",
+    "CaseHub/_prelude",
+    "MeshContainment/Contains"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Close.cs",
+  "codeHash": "sha256:4d18ad7679ee42796e57cb562364f61d26a9d18b8faf103b7b2446c1fba1c52c"
+}

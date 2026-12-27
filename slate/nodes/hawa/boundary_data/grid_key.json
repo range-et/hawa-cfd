@@ -45,14 +45,6 @@
   "uses": [
     "hawa/boundary_data/geometry"
   ],
-  "code": [
-    "def grid_key(spec: Dict[str, Any]) -> Dict[str, Any]:",
-    "    o, b, dx = geometry(spec)",
-    "    return {",
-    "        'shape': list(spec['shape']),",
-    "        'origin_m': o.tolist(),",
-    "        'basis': b.tolist(),",
-    "        'dx_m': dx",
-    "    }"
-  ]
+  "codeFile": "grid_key.py",
+  "codeHash": "sha256:fc47277c62ce4ddedc086373c27527ec7cb5e187a694c9dc356b19eb4136b8ab"
 }

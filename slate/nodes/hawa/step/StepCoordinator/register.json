@@ -82,14 +82,6 @@
     "from __future__ import annotations",
     "from typing import Any, Callable, Optional"
   ],
-  "code": [
-    "def register(self, name: str, after_collision: Optional[Callable[[], Any]] = None, after_stream: Optional[Callable[[], Any]] = None) -> None:",
-    "    if name in self.names:",
-    "        raise ValueError('Duplicate step extension: ' + name)",
-    "    self.names.add(name)",
-    "    if after_collision is not None:",
-    "        self.after_collision.append(after_collision)",
-    "    if after_stream is not None:",
-    "        self.after_stream.append(after_stream)"
-  ]
+  "codeFile": "register.py",
+  "codeHash": "sha256:65c78b6c397cae8f61e1dcc45585c73d91d4d16a11b5933b4321e21a0e5cb35e"
 }

@@ -1,0 +1,1 @@
+protected override void SolveHawa(IGH_DataAccess da){string path="";int reload=0;da.GetData(0,ref path);da.GetData(2,ref reload);var r=View(new JsonObject{["op"]="boundary",["action"]="attach",["path"]=LocalPath(path),["case"]=ReadObject(da,1),["reload"]=reload});if(r==null)return;da.SetData(0,new HawaGoo(r["case"]!.AsObject()));da.SetData(1,r["report"]!.ToJsonString());}

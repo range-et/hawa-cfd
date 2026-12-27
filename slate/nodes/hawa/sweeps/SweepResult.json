@@ -12,6 +12,7 @@
     "hawa/sweeps/Coefficients"
   ],
   "locked": true,
+  "order": 5,
   "imports": [
     "from typing import Literal",
     "from pydantic import StrictBool"
@@ -22,13 +23,6 @@
     "hawa/sweeps/Identity",
     "hawa/sweeps/Coefficients"
   ],
-  "code": [
-    "class SweepResult(Payload):",
-    "    identity: Identity",
-    "    quality: Literal['accepted', 'warning', 'rejected']",
-    "    window_valid: StrictBool",
-    "    stationarity_passed: StrictBool",
-    "    coefficients: Coefficients"
-  ],
-  "order": 5
+  "codeFile": "SweepResult.py",
+  "codeHash": "sha256:421d67c6334a1da932311638cc63512ae88e4f87466dd61640491f1adeba9a63"
 }

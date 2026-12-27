@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "Validate",
+  "language": "csharp",
+  "locked": false,
+  "order": 14,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseData/ValidateImportedSource",
+    "MeshContainment/Contains",
+    "NativeSettings/DefaultSetup",
+    "NativeSettings/DefaultView",
+    "NativeSettings/Parameters",
+    "NativeSettings/Validate"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Validate.cs",
+  "codeHash": "sha256:6a11ebbc7ed1905627e5c271d5ec40ebec5654535e97f2160d780b1ae4d81435"
+}

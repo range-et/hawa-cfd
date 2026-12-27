@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import math
-from pathlib import Path
-import struct
 from typing import Any, Dict, List, Tuple
 import numpy as np
+from pathlib import Path
+import struct
+import math
 from hawa.mesh_links import wall_links_for_mesh
 from hawa.mesh_voxel import _domain, voxelize_mesh
 

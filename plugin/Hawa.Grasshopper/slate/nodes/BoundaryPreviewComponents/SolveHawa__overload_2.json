@@ -1,0 +1,27 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 11,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "Runtime/Numbers",
+    "Runtime/ReadObject",
+    "Runtime/View"
+  ],
+  "modulePath": "BoundaryPreviewComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "BoundarySetComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class BoundarySetComponent : HawaQueryComponent",
+  "overloadIndex": 2,
+  "codeFile": "SolveHawa__overload_2.cs",
+  "codeHash": "sha256:fe222332d65d18090712013620b1fb2b977ea57fa72601b538d427a98967e33d"
+}

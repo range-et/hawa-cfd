@@ -9,15 +9,13 @@
     "hawa/sweeps/_prelude"
   ],
   "locked": true,
+  "order": 1,
   "imports": [
     "from pydantic import BaseModel, ConfigDict"
   ],
   "uses": [
     "hawa/sweeps/_prelude"
   ],
-  "code": [
-    "class Payload(BaseModel):",
-    "    model_config = ConfigDict(extra='forbid')"
-  ],
-  "order": 1
+  "codeFile": "Payload.py",
+  "codeHash": "sha256:0431d6559e911b058fb46d1368e47762371f6146f9abc6bc425c1c2172b56c66"
 }

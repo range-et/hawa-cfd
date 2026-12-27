@@ -47,17 +47,6 @@
     "hawa/plugin/_prelude",
     "hawa/plugin/DeviceLock"
   ],
-  "code": [
-    "def release(self) -> None:",
-    "    with MPS_LOCK, self.lock, self.release_lock:",
-    "        if self.flow is not None:",
-    "            self.released_status = self.status()",
-    "        device_type = self.backend.device.type if self.backend is not None else None",
-    "        self.flow = self.solver = self.initial_f = self.initial_wall_velocity = None",
-    "        self.mean_u = self.mean_p = self.mean_rho = None",
-    "        gc.collect()",
-    "        if device_type == 'mps' and torch.backends.mps.is_available():",
-    "            torch.mps.synchronize()",
-    "            torch.mps.empty_cache()"
-  ]
+  "codeFile": "release.py",
+  "codeHash": "sha256:8199bab0114011a5fe682ff36562dc22c580615b27e3a638f8d55a4a7c2e7d11"
 }

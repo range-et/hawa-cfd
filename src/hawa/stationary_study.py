@@ -15,10 +15,8 @@ from hawa.sweeps import SweepController, plot_segments
 from typing import Any, Dict
 from hawa.mesh_voxel import _number, _domain, voxelize_mesh
 from hawa.measurements import Probe, validate_request
-from hawa.boundary_data import geometry
 from hawa.sweep_executor import _geometry_hash, CpuSweepExecutor
 from hawa.jobs import Job, Cancelled
-from hawa.recording import record
 from hawa.sweeps import SweepController, plot_segments
 
 

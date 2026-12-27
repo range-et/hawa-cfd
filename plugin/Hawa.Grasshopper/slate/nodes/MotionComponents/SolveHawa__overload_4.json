@@ -1,0 +1,29 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 11,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "FieldTools/Mesh",
+    "ResultsComponents/Grid",
+    "ResultsComponents/World",
+    "Runtime/DeepClone",
+    "Runtime/Numbers",
+    "Runtime/ReadObject"
+  ],
+  "modulePath": "MotionComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "BodyPreviewComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class BodyPreviewComponent:HawaComponent",
+  "overloadIndex": 4,
+  "codeFile": "SolveHawa__overload_4.cs",
+  "codeHash": "sha256:e773cafa7253c95b055faefbf85a6e965f8de40d2290fd316627366ad3a53cca"
+}

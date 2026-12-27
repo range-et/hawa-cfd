@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "BoundaryPreviewComponents/Accepted",
+    "FieldTools/Mesh",
+    "GeometryCheckComponent/InputsMissing",
+    "PollScheduler/Request",
+    "Runtime/ToString"
+  ],
+  "modulePath": "GeometryCheckComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "GeometryCheckComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class GeometryCheckComponent : HawaComponent",
+  "codeFile": "SolveHawa.cs",
+  "codeHash": "sha256:b74d067baef7141110b86debc13b11c2abca214f90e10525cbb06aee44c8b7b8"
+}

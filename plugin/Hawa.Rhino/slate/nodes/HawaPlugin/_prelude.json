@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "csharp",
+  "kind": "prelude",
+  "locked": false,
+  "imports": [
+    "using System.Runtime.InteropServices;",
+    "using Eto.Forms;",
+    "using Rhino;",
+    "using Rhino.Commands;",
+    "using Rhino.FileIO;",
+    "using Rhino.PlugIns;",
+    "using Hawa.Shared;"
+  ],
+  "modulePath": "HawaPlugin.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPlugin",
+  "classModifiers": "public sealed",
+  "classDeclaration": "[Guid(\"8a52c518-ad40-459c-8fb4-a745c5db0500\")]\npublic sealed class HawaPlugin : PlugIn",
+  "codeFile": "_prelude.cs",
+  "codeHash": "sha256:581928a5404c1eb532d5a931c6add0b14b96c39145910e1f3ee4c87d97453de4"
+}

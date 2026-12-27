@@ -7,7 +7,6 @@ from collections import deque
 import itertools
 from typing import Any, Dict, List, Tuple
 import numpy as np
-from hawa.roughness import grid
 from hawa.motion import pose
 
 

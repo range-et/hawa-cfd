@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net7.0</TargetFramework>
+    <DefaultItemExcludes>$(DefaultItemExcludes);slate/**</DefaultItemExcludes>
     <OutputType>Library</OutputType>
     <AssemblyName>Hawa.Grasshopper</AssemblyName>
     <TargetExt>.gha</TargetExt>

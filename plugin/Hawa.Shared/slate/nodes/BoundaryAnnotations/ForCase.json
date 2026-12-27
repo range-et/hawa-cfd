@@ -1,0 +1,27 @@
+{
+  "slate": 3,
+  "name": "ForCase",
+  "language": "csharp",
+  "intent": "Grasshopper case JSON: NEE patches win; otherwise legacy strings or the plugin default. Cached per JSON text instance so a redraw does not reparse large solid lists.",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Runtime.CompilerServices;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/BoundaryAnnotationSet",
+    "BoundaryAnnotations/Parse",
+    "BoundaryAnnotations/_prelude"
+  ],
+  "modulePath": "BoundaryAnnotations.cs",
+  "namespace": "Hawa.Shared",
+  "className": "BoundaryAnnotations",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class BoundaryAnnotations",
+  "codeFile": "ForCase.cs",
+  "codeHash": "sha256:e44c6253821f6a903d5c3edb9f2dc5cdbb4ce7d90f051bcf178e3bb707261d6f"
+}

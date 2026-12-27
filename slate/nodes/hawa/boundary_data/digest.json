@@ -37,12 +37,6 @@
     "from pathlib import Path",
     "from typing import Any"
   ],
-  "code": [
-    "def digest(path: Any) -> str:",
-    "    h = hashlib.sha256()",
-    "    with open(path, 'rb') as f:",
-    "        while chunk := f.read(1024**2):",
-    "            h.update(chunk)",
-    "    return h.hexdigest()"
-  ]
+  "codeFile": "digest.py",
+  "codeHash": "sha256:1e9b60ff3d178709bab8d8952ad5b065418361cea303a9d3727d214a2285dd38"
 }

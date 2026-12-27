@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "Triple",
+  "language": "csharp",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "StationaryStudyComponent/Number"
+  ],
+  "modulePath": "StationaryStudyComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "StationaryStudyComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class StationaryStudyComponent : HawaComponent",
+  "codeFile": "Triple.cs",
+  "codeHash": "sha256:745b88b0be2f80a6743dba92fb61408ee7dad384ffe1fb7a2efa4531c4ec06da"
+}

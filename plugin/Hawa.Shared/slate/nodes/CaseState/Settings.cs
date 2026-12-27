@@ -1,0 +1,1 @@
+public JsonObject Settings() => new() { ["schema"] = 2, ["imported_source"] = ImportedSource, ["setup"] = Setup, ["view"] = View, ["id"] = Id.ToString(), ["speed"] = Speed, ["cell"] = Cell, ["width"] = Width, ["target"] = Target, ["device"] = Device, ["field"] = Field };

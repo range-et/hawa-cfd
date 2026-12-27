@@ -1,0 +1,27 @@
+{
+  "slate": 3,
+  "name": "PollData",
+  "language": "csharp",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseData/AdoptData",
+    "CaseData/CheckDataContext",
+    "CaseData/CloseData",
+    "CaseData/DataContext",
+    "CaseData/DataSummary",
+    "CaseHub/Find",
+    "JsonCompatibility/DeepClone"
+  ],
+  "modulePath": "CaseData.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "PollData.cs",
+  "codeHash": "sha256:a64776b7d275e03afc64ab8aa4024d30a98ce37a852c81661e265f5fce565c7c"
+}

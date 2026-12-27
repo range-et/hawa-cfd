@@ -5,21 +5,14 @@
   "kind": "class",
   "intent": "Selected PyTorch compute device wrapper and diagnostic notes.",
   "contract": "Dataclass with fields device (torch.device), requested (str), and notes (List[str], default factory list). Methods synchronize and info are owned nodes.",
-  "context": [],
   "locked": true,
+  "order": 1,
   "imports": [
     "from __future__ import annotations",
     "from dataclasses import dataclass, field",
     "from typing import Any, Dict, List",
     "import torch"
   ],
-  "uses": [],
-  "code": [
-    "@dataclass",
-    "class Backend:",
-    "    device: torch.device",
-    "    requested: str",
-    "    notes: List[str] = field(default_factory=list)"
-  ],
-  "order": 1
+  "codeFile": "Backend.py",
+  "codeHash": "sha256:6b99680d576ae2157f2758647b98b8aeb80b8f70aaad226cd74dd0f628340225"
 }

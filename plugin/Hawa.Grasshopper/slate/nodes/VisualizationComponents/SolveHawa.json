@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "ResultsComponents/World",
+    "Runtime/ReadObject"
+  ],
+  "modulePath": "VisualizationComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "DomainPreviewComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class DomainPreviewComponent:HawaComponent",
+  "codeFile": "SolveHawa.cs",
+  "codeHash": "sha256:30ed972b8a89b598edfbf6a0f8c0964ea2b8b91790de73ac5f3cc6b5bc44620b"
+}

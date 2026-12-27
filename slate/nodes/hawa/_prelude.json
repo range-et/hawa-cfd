@@ -5,10 +5,6 @@
   "intent": "Package root metadata for Hawa's Rhino-independent numerical core.",
   "contract": "Exposes __version__ matching pyproject.toml (0.5.0) without importing Rhino or Grasshopper.",
   "locked": true,
-  "imports": [],
-  "uses": [],
-  "code": [
-    "\"\"\"Hawa's numerical core has no Rhino dependency.\"\"\"",
-    "__version__ = \"0.5.0\""
-  ]
+  "codeFile": "_prelude.py",
+  "codeHash": "sha256:91fd14f4d6e72548ba0ed2e02ecbc2534df90aa8645643b9438103bc078e2b1d"
 }

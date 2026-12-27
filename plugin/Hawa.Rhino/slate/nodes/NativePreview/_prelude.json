@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "_prelude",
+  "language": "csharp",
+  "kind": "prelude",
+  "locked": false,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "NativePreview/Changed"
+  ],
+  "modulePath": "NativePreview.cs",
+  "namespace": "Hawa.Native",
+  "className": "NativePreview",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class NativePreview : DisplayConduit, IDisposable",
+  "codeFile": "_prelude.cs",
+  "codeHash": "sha256:e33f8a3fa61612cc527e50fab165c372e486f21e462d755f970f25d7e8adfffa"
+}

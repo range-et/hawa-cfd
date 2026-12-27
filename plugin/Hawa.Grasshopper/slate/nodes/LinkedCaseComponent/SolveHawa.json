@@ -1,0 +1,27 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Special;",
+    "using GH_IO.Serialization;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "Icons/Get",
+    "LinkedCaseComponent/OnChanged",
+    "LinkedCaseComponent/Schedule",
+    "Runtime/ToString"
+  ],
+  "modulePath": "LinkedCaseComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "LinkedCaseComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class LinkedCaseComponent : HawaComponent",
+  "codeFile": "SolveHawa.cs",
+  "codeHash": "sha256:d94a9922a9327591efbba5a606f431f935f87a037a33ea48cfdae25fc02e0cde"
+}

@@ -1,0 +1,18 @@
+{
+  "slate": 3,
+  "name": "MonadPalette",
+  "language": "csharp",
+  "intent": "Simplified Monad design tokens from monad_system (commits 062c705 and dd6dd26). Monochrome ink UI controls, five domain-agnostic signal roles, flat hairline rules.",
+  "locked": false,
+  "order": 4,
+  "uses": [
+    "MonadTheme/MonadRgb"
+  ],
+  "modulePath": "MonadTheme.cs",
+  "namespace": "Hawa.Shared",
+  "className": "MonadPalette",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed record MonadPalette(\nbool IsDark,\nMonadRgb Background,\nMonadRgb Layer01,\nMonadRgb Layer02,\nMonadRgb Layer03,\nMonadRgb PrimaryText,\nMonadRgb SecondaryText,\nMonadRgb DisabledText,\nMonadRgb Border,\nMonadRgb BorderSubtle,\nMonadRgb SignalInfo,\nMonadRgb SignalWarning,\nMonadRgb SignalStart,\nMonadRgb SignalEnd,\nMonadRgb SignalAlert)",
+  "codeFile": "MonadPalette.cs",
+  "codeHash": "sha256:92b5c11cc6a55840a5c473a385e54aeae05db05d79218fad58b55be0e2f3ce91"
+}

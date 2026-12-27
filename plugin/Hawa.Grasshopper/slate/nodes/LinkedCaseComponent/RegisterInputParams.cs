@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p) { foreach (var setting in CaseHub.Parameters) { p.AddNumberParameter(setting.Label, setting.Key, setting.Unit + "; connect a slider for bidirectional editing", GH_ParamAccess.item); p[p.ParamCount - 1].Optional = true; } }

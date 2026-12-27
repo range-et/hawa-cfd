@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "GeometryReplaced",
+  "language": "csharp",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "using System.Runtime.InteropServices;",
+    "using Eto.Forms;",
+    "using Rhino;",
+    "using Rhino.Commands;",
+    "using Rhino.FileIO;",
+    "using Rhino.PlugIns;",
+    "using Hawa.Shared;"
+  ],
+  "modulePath": "HawaPlugin.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPlugin",
+  "classModifiers": "public sealed",
+  "classDeclaration": "[Guid(\"8a52c518-ad40-459c-8fb4-a745c5db0500\")]\npublic sealed class HawaPlugin : PlugIn",
+  "codeFile": "GeometryReplaced.cs",
+  "codeHash": "sha256:d8cab5337538345d5424a380a92c8b2615f17bb88df67cfa1a5480bf9609d013"
+}

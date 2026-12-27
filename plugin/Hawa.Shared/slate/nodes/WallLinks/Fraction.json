@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "Fraction",
+  "language": "csharp",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino.Geometry;",
+    "using Rhino.Geometry.Intersect;"
+  ],
+  "uses": [
+    "MeshContainment/Contains",
+    "WallLinks/TriangleFraction"
+  ],
+  "modulePath": "WallLinks.cs",
+  "namespace": "Hawa.Shared",
+  "className": "WallLinks",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class WallLinks",
+  "codeFile": "Fraction.cs",
+  "codeHash": "sha256:27089723925bb7753ffbdea3663795056a286ff539b9cb0443e55bd3653e4645"
+}

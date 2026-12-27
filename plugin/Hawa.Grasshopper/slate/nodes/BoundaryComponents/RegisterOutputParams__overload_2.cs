@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddGenericParameter("Mapped case","C","Connect to Solve or Record",GH_ParamAccess.item);p.AddTextParameter("Report","R","Validation report",GH_ParamAccess.item);}

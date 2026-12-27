@@ -54,12 +54,6 @@
     "hawa/fields/scalar",
     "hawa/fields/validity_mask"
   ],
-  "code": [
-    "def sample_scalar(fields: Dict[str, Any], points: Any, name: str, spec: Dict[str, Any]) -> Tuple[List[float], List[bool]]:",
-    "    from hawa.plugin import sample_arrays",
-    "    values = scalar(fields, name, spec)",
-    "    proxy = {**fields, 'pressure': values, 'solid': validity_mask(fields, name)}",
-    "    rows = sample_arrays(proxy, points)",
-    "    return [r['pressure'] if r else 0.0 for r in rows], [r is not None for r in rows]"
-  ]
+  "codeFile": "sample_scalar.py",
+  "codeHash": "sha256:a8cfa65e91cb6e6039f48ed0f98055aa9d343567b5b8fc6dfabb8bc56a28ad2c"
 }

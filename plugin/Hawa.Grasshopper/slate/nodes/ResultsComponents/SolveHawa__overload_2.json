@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 11,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "ResultsComponents/Grid",
+    "ResultsComponents/Velocity",
+    "Runtime/DeepClone",
+    "Runtime/ReadObject",
+    "Runtime/View"
+  ],
+  "modulePath": "ResultsComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "SampleComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class SampleComponent : HawaQueryComponent",
+  "overloadIndex": 2,
+  "codeFile": "SolveHawa__overload_2.cs",
+  "codeHash": "sha256:9a21db972fbea09171ec780dfc6c58059b0536c46eeb9938d330af705eaace6e"
+}

@@ -39,11 +39,6 @@
     "from __future__ import annotations",
     "from typing import Any"
   ],
-  "code": [
-    "def _run(self, handle: str) -> Any:",
-    "    with self._lock:",
-    "        if handle not in self._handles:",
-    "            raise ValueError('Unknown or closed executor handle')",
-    "        return self._handles[handle]"
-  ]
+  "codeFile": "_run.py",
+  "codeHash": "sha256:95d3b178f942746608d9d9235bc995fb3f83d176db2ef46686b50ccb2b9db97d"
 }

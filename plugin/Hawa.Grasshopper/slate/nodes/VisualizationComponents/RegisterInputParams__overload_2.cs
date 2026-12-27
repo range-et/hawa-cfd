@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p){p.AddBoxParameter("Box","B","Seed region",GH_ParamAccess.item);p.AddIntegerParameter("X count","X","Count",GH_ParamAccess.item,2);p.AddIntegerParameter("Y count","Y","Count",GH_ParamAccess.item,8);p.AddIntegerParameter("Z count","Z","Count",GH_ParamAccess.item,8);}

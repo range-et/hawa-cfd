@@ -17,7 +17,6 @@ import numpy as np
 from pydantic import ConfigDict, Field, StrictFloat, StrictInt, StrictStr, model_validator
 from hawa.boundary_contracts import FACES
 from hawa.motion import Payload, Positive, Vector
-from hawa.boundary_series import solid_mask
 
 
 # slate: nodes/hawa/openfoam/_prelude

@@ -5,15 +5,11 @@
   "kind": "class",
   "intent": "Time-dependent X- equilibrium velocity boundary reading BoundarySeries v1 archives.",
   "contract": "Subclasses lt.EquilibriumBoundaryPU.",
-  "context": [],
   "locked": true,
+  "order": 9,
   "imports": [
     "import lettuce as lt"
   ],
-  "uses": [],
-  "code": [
-    "class FieldInlet(lt.EquilibriumBoundaryPU):",
-    "    \"\"\"Existing equilibrium inlet generalized to a time-dependent vector plane.\"\"\""
-  ],
-  "order": 9
+  "codeFile": "FieldInlet.py",
+  "codeHash": "sha256:cddd72dd363b0aad538d958c9b672b080219d08133f002f6d649a856c52171e7"
 }

@@ -40,13 +40,6 @@
     "import math",
     "from pydantic import model_validator"
   ],
-  "code": [
-    "@model_validator(mode='after')",
-    "def sample_count(self) -> Sdf:",
-    "    if math.prod(self.shape) > 200000:",
-    "        raise ValueError('SDF shape exceeds 200000 samples')",
-    "    if len(self.values) != math.prod(self.shape):",
-    "        raise ValueError('SDF values must match its shape')",
-    "    return self"
-  ]
+  "codeFile": "sample_count.py",
+  "codeHash": "sha256:704f023665eb2d55c4246e617f5099c77ce58d33670c4717369008cce12ba8ce"
 }

@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddMeshParameter("Legend","L","Colored legend mesh",GH_ParamAccess.item);p.AddTextParameter("Labels","T","Range labels",GH_ParamAccess.list);p.AddPointParameter("Locations","P","Label locations",GH_ParamAccess.list);}

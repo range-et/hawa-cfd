@@ -54,9 +54,6 @@
     "from typing import Any",
     "import numpy as np"
   ],
-  "code": [
-    "def uniform_cells(axes: Any) -> np.ndarray:",
-    "    widths = np.meshgrid(*[np.diff(a) for a in axes], indexing='ij')",
-    "    return np.isclose(widths[0], widths[1]) & np.isclose(widths[1], widths[2])"
-  ]
+  "codeFile": "uniform_cells.py",
+  "codeHash": "sha256:662a97e2dde6124c5e185104efd6f558d9368b9e1de98663fe15cf9d7dafbbd6"
 }

@@ -55,8 +55,6 @@
   "uses": [
     "hawa/fields/cell_corners"
   ],
-  "code": [
-    "def leaf(axes: List[np.ndarray], values: np.ndarray, valid: np.ndarray) -> Tuple[Any, Any, Any, Any, Any]:",
-    "    return axes, values, cell_corners(valid).all(axis=0), None, None"
-  ]
+  "codeFile": "leaf.py",
+  "codeHash": "sha256:29416cf9fe724e5cc83aa4a889901e499b8e17d1db35be7c44ed3e66daf625f9"
 }

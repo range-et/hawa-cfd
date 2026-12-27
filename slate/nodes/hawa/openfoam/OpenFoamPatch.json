@@ -11,6 +11,7 @@
     "hawa/openfoam/OpenFoamBoundaryCondition"
   ],
   "locked": true,
+  "order": 3,
   "imports": [
     "from typing import Literal"
   ],
@@ -19,11 +20,6 @@
     "hawa/openfoam/OpenFoamPayload",
     "hawa/openfoam/OpenFoamBoundaryCondition"
   ],
-  "code": [
-    "class OpenFoamPatch(OpenFoamPayload):",
-    "    id: Identifier",
-    "    face: Literal[\"x-\", \"x+\", \"y-\", \"y+\", \"z-\", \"z+\"]",
-    "    condition: OpenFoamBoundaryCondition"
-  ],
-  "order": 3
+  "codeFile": "OpenFoamPatch.py",
+  "codeHash": "sha256:20e8eb68a0afa50b88ce4821534660bdbbd78385d1056f20b947903a417e4a9b"
 }

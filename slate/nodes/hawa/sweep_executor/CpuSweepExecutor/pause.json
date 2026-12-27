@@ -69,10 +69,6 @@
   "uses": [
     "hawa/sweep_executor/CpuSweepExecutor/_run"
   ],
-  "code": [
-    "def pause(self, handle: str) -> None:",
-    "    run = self._run(handle)",
-    "    with run.condition:",
-    "        run.paused = True"
-  ]
+  "codeFile": "pause.py",
+  "codeHash": "sha256:3ea635683f724fcb4cafacb47cc7d1b4f2ea9debc42271ceedec0933f0173484"
 }

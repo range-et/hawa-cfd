@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddTextParameter("Manifest","M","Recording manifest path",GH_ParamAccess.item);p.AddTextParameter("State","S","Progress",GH_ParamAccess.item);p.AddGenericParameter("Solution","Sln","Completed simulation",GH_ParamAccess.item);}

@@ -50,28 +50,6 @@
     "from __future__ import annotations",
     "from copy import deepcopy"
   ],
-  "code": [
-    "def tick(self) -> None:",
-    "    if self._pending is not None:",
-    "        self._drain()",
-    "        return",
-    "    if self._handle is not None:",
-    "        self._poll_active()",
-    "        return",
-    "    if self._mode != 'running':",
-    "        return",
-    "    index = next((i for i, r in enumerate(self._records) if r['state'] == 'queued'), None)",
-    "    if index is None:",
-    "        return",
-    "    self._active = index",
-    "    try:",
-    "        handle = self._executor.start(deepcopy(self._candidates[index]), self.generation)",
-    "        if handle is None:",
-    "            raise ValueError('start must return a resource handle')",
-    "        self._handle = handle",
-    "        self._records[index]['state'] = 'running'",
-    "    except Exception as exc:",
-    "        self._records[index].update(state='failed', reason='start failed: ' + str(exc))",
-    "        self._active = None"
-  ]
+  "codeFile": "tick.py",
+  "codeHash": "sha256:1457e8e1f86ff524a6da799ebf76906724acab1b5d4013614c2ee7b2193de3d4"
 }

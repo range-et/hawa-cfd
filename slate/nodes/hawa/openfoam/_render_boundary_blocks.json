@@ -56,24 +56,6 @@
     "hawa/openfoam/_prelude",
     "hawa/openfoam/_render_boundary_patch"
   ],
-  "code": [
-    "def _render_boundary_blocks(bundle: Dict[str, Any]) -> Tuple[List[str], List[str], List[str]]:",
-    "    dims = bundle['dimensions']",
-    "    origin = bundle['domain_origin_m']",
-    "    size = bundle['domain_size_m']",
-    "    cells = bundle['mesh']['cells']",
-    "    rho = bundle['density_kg_m3']",
-    "    ",
-    "    by_face = {p['face']: p['condition'] for p in bundle['boundaries']}",
-    "    bm_bounds, u_bounds, p_bounds = [], [], []",
-    "    ",
-    "    for face in FACES:",
-    "        name, _, _, verts = _FACE_META[face]",
-    "        bm, u, p = _render_boundary_patch(face, name, verts, by_face[face], dims, origin, size, cells, rho)",
-    "        bm_bounds.append(bm)",
-    "        u_bounds.append(u)",
-    "        p_bounds.append(p)",
-    "    ",
-    "    return bm_bounds, u_bounds, p_bounds"
-  ]
+  "codeFile": "_render_boundary_blocks.py",
+  "codeHash": "sha256:34f3b0436b4208a36664a447ac1beef4de280be800f80d6bb037eae66a455a78"
 }

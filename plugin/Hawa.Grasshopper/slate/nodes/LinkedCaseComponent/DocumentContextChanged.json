@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "DocumentContextChanged",
+  "language": "csharp",
+  "locked": false,
+  "order": 9,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Special;",
+    "using GH_IO.Serialization;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "LinkedCaseComponent/Detach",
+    "OptimizationComponents/Close"
+  ],
+  "modulePath": "LinkedCaseComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "LinkedCaseComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class LinkedCaseComponent : HawaComponent",
+  "codeFile": "DocumentContextChanged.cs",
+  "codeHash": "sha256:33a263565d5ec2e75699a84827443519726aa274a12bc51d110205f90ef0b7f2"
+}

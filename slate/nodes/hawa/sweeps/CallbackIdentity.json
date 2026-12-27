@@ -10,6 +10,7 @@
     "hawa/sweeps/Payload"
   ],
   "locked": true,
+  "order": 6,
   "imports": [
     "from pydantic import Field, StrictInt, StrictStr"
   ],
@@ -17,10 +18,6 @@
     "hawa/sweeps/_prelude",
     "hawa/sweeps/Payload"
   ],
-  "code": [
-    "class CallbackIdentity(Payload):",
-    "    candidate_id: StrictStr = Field(min_length=1)",
-    "    generation: StrictInt = Field(ge=0)"
-  ],
-  "order": 6
+  "codeFile": "CallbackIdentity.py",
+  "codeHash": "sha256:de8dea92ca9c731e6140b1a7bf537079bbf99a4127e213ea9c7c78d61613480b"
 }

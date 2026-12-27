@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "MakeDomain",
+  "language": "csharp",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "Runtime/Numbers"
+  ],
+  "modulePath": "SetupComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "DomainComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class DomainComponent : HawaComponent",
+  "codeFile": "MakeDomain.cs",
+  "codeHash": "sha256:eb7a9a8bb566212a4806dc4c4879b7722f275b3e51a4861426c8b64e37fcce88"
+}

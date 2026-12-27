@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "PostDrawObjects",
+  "language": "csharp",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "NativePreview/Dispose"
+  ],
+  "modulePath": "NativePreview.cs",
+  "namespace": "Hawa.Native",
+  "className": "NativePreview",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class NativePreview : DisplayConduit, IDisposable",
+  "codeFile": "PostDrawObjects.cs",
+  "codeHash": "sha256:f00d0f5780a3eae02e6667ef4953114de557a66627996d1d7c3fbb32f73e6257"
+}

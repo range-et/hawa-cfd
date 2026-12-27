@@ -43,17 +43,6 @@
   "uses": [
     "hawa/fields/_prelude"
   ],
-  "code": [
-    "def tetra_value(lo: np.ndarray, hi: np.ndarray, corners: np.ndarray, points: np.ndarray) -> np.ndarray:",
-    "    t = np.clip((points - lo) / (hi - lo), 0, 1)",
-    "    rows = np.arange(len(t))",
-    "    bits = np.zeros(t.shape, int)",
-    "    value = previous = corners[0]",
-    "    for axis in np.argsort(-t, axis=1, kind='stable').T:",
-    "        bits[rows, axis] = 1",
-    "        current = corners[CORNER[tuple(bits.T)]]",
-    "        value = value + t[rows, axis] * (current - previous)",
-    "        previous = current",
-    "    return value"
-  ]
+  "codeFile": "tetra_value.py",
+  "codeHash": "sha256:071a68d5b7a9a09813b7e22fcf6c6b9c66575992df45b29cfeff5a0fe0c366d4"
 }

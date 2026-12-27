@@ -53,11 +53,6 @@
   "uses": [
     "hawa/sweep_executor/CpuSweepExecutor/_run"
   ],
-  "code": [
-    "def cancel(self, handle: str) -> None:",
-    "    run = self._run(handle)",
-    "    with run.condition:",
-    "        run.cancelled = True",
-    "        run.condition.notify_all()"
-  ]
+  "codeFile": "cancel.py",
+  "codeHash": "sha256:375ac1d523c6ecbd880d1b01fcd4a82fb147e4e110e875970efe29c052f27e18"
 }

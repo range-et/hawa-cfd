@@ -40,12 +40,6 @@
   "uses": [
     "hawa/jobs/_prelude"
   ],
-  "code": [
-    "def take_device(self, state: str = 'running') -> None:",
-    "    if not SHARE_DEVICE_LOCK:",
-    "        return",
-    "    while not MPS_LOCK.acquire(stop=lambda: self.paused or self.cancelled):",
-    "        self.checkpoint(self.steps, state)",
-    "    self.holds_device = True"
-  ]
+  "codeFile": "take_device.py",
+  "codeHash": "sha256:55a1f0bb49853ca75b3aab17b7768f4ff9e60909b3e60e0a5d5a2e32bf342910"
 }

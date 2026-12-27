@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "DocumentContextChanged",
+  "language": "csharp",
+  "locked": false,
+  "order": 17,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "OptimizationComponents/Close"
+  ],
+  "modulePath": "MotionComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "MotionEvaluateComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class MotionEvaluateComponent:HawaComponent",
+  "codeFile": "DocumentContextChanged.cs",
+  "codeHash": "sha256:a67b063bfd50c064438010b5eadc8eaf9bedf98485b3f3b33b24cd769bdfbd99"
+}

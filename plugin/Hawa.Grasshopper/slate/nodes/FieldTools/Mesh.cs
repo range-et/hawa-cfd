@@ -1,0 +1,1 @@
+internal static Mesh Mesh(JsonObject data,JsonObject frame){var m=new Mesh();foreach(var p in data["vertices"]!.AsArray())m.Vertices.Add(Coordinates.World(World(frame),p!));foreach(var f in data["faces"]!.AsArray())m.Faces.AddFace(f![0]!.GetValue<int>(),f[1]!.GetValue<int>(),f[2]!.GetValue<int>());m.Normals.ComputeNormals();return m;}

@@ -54,11 +54,6 @@
   "uses": [
     "hawa/sweep_executor/CpuSweepExecutor/_run"
   ],
-  "code": [
-    "def resume(self, handle: str) -> None:",
-    "    run = self._run(handle)",
-    "    with run.condition:",
-    "        run.paused = False",
-    "        run.condition.notify_all()"
-  ]
+  "codeFile": "resume.py",
+  "codeHash": "sha256:70f08535137697fd5922b7f84d767a0202cc06fbb708cf1e7e779843ac22c592"
 }

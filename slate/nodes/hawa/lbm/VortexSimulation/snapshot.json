@@ -45,14 +45,6 @@
     "from typing import Any, Dict",
     "import torch"
   ],
-  "code": [
-    "@torch.no_grad()",
-    "def snapshot(self) -> Dict[str, Any]:",
-    "    rho, u = self.fields()",
-    "    return {",
-    "        'density': rho.cpu().numpy().copy(),",
-    "        'velocity': u.cpu().numpy().copy(),",
-    "        'iteration': self.iteration",
-    "    }"
-  ]
+  "codeFile": "snapshot.py",
+  "codeHash": "sha256:bb4a177c3841fae278dad6a0bf0aea568f713b537f5c9af53c9f0c035ce551b1"
 }

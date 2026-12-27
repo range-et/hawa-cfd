@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "Grid",
+  "language": "csharp",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "ResultsComponents/Axis",
+    "ResultsComponents/Origin",
+    "ResultsComponents/Spacing"
+  ],
+  "modulePath": "ResultsComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "Coordinates",
+  "classModifiers": "internal static",
+  "classDeclaration": "internal static class Coordinates",
+  "codeFile": "Grid.cs",
+  "codeHash": "sha256:e48278bf8d991996228a841e166c2afebd5bf7bd19005f9374bf65c57e178632"
+}

@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "Bind",
+  "language": "csharp",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/Change",
+    "CaseHub/Notify",
+    "CaseState/Value",
+    "NativeSettings/Parameters"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Bind.cs",
+  "codeHash": "sha256:7a0ed50fddbd6f0241bf901bdebfe34549c532f47baf202c4382819d58615998"
+}

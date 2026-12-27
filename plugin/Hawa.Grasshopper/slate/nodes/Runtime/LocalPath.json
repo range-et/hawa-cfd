@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "LocalPath",
+  "language": "csharp",
+  "locked": false,
+  "order": 10,
+  "imports": [
+    "using System.Reflection;",
+    "using System.Text;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using GH_IO.Serialization;"
+  ],
+  "modulePath": "Runtime.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "HawaComponent",
+  "classModifiers": "public abstract",
+  "classDeclaration": "public abstract class HawaComponent : GH_Component",
+  "codeFile": "LocalPath.cs",
+  "codeHash": "sha256:92bd4db6a6460f94cf9df6a9368c171afd9d1f5bd6ba639f382481795a0c2a90"
+}

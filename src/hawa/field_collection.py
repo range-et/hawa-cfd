@@ -9,7 +9,7 @@ from hawa.boundary_data import geometry
 from hawa.fields import lattice_weights
 from typing import Any, Dict, Tuple, List
 from hawa.boundary_data import geometry
-from hawa.fields import cell_corners, display_solid, get, scalar, validity_mask, lattice_weights, trace_result, trace_seed, contours, grid_lines, leaf, match_faces, march, uniform_cells
+from hawa.fields import lattice_weights
 
 
 # slate: nodes/hawa/field_collection/_prelude

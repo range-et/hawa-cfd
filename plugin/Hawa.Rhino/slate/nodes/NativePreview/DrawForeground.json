@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "DrawForeground",
+  "language": "csharp",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;",
+    "using Hawa.Shared;"
+  ],
+  "modulePath": "NativePreview.cs",
+  "namespace": "Hawa.Native",
+  "className": "NativePreview",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class NativePreview : DisplayConduit, IDisposable",
+  "codeFile": "DrawForeground.cs",
+  "codeHash": "sha256:07fc05d5797b53763bf2712c72851bd59038db83cede118047630e6f7b3f7d4c"
+}

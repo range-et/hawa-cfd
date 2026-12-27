@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddTextParameter("Quality","Q","Sampled envelope status",GH_ParamAccess.item);p.AddBooleanParameter("Transfer eligible","T","Passes the bounded transfer policy; not physical validation",GH_ParamAccess.item);p.AddTextParameter("Report","R","Diagnostics, time, cadence and limits",GH_ParamAccess.item);}

@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "Request",
+  "language": "csharp",
+  "intent": "Called only from the host UI thread. The predicate captures a generation or job identity, never waits on a worker, and becomes false after cleanup.",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "using Grasshopper.Kernel;",
+    "using Eto.Forms;"
+  ],
+  "uses": [
+    "PollScheduler/Drain",
+    "PollScheduler/_prelude"
+  ],
+  "modulePath": "PollScheduler.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "HawaPollScheduler",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class HawaPollScheduler",
+  "codeFile": "Request.cs",
+  "codeHash": "sha256:dd8f372f35e93b289d40eb8f68ec4c3e5f66c44815bb47155e3e6c8f242fc30f"
+}

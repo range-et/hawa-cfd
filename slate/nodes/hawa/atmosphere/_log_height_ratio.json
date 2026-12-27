@@ -56,12 +56,6 @@
     "from typing import Any",
     "import numpy as np"
   ],
-  "code": [
-    "def _log_height_ratio(height: Any, roughness: float) -> Any:",
-    "    import math",
-    "    import numpy as np",
-    "    ",
-    "    with np.errstate(divide='ignore'):",
-    "        return np.logaddexp(0.0, np.log(height) - math.log(roughness))"
-  ]
+  "codeFile": "_log_height_ratio.py",
+  "codeHash": "sha256:a6e6e6e5b5718217feff36b41e8268678e9266793f930136195e06f866066e13"
 }

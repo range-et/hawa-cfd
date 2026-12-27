@@ -39,13 +39,6 @@
     "from __future__ import annotations",
     "import threading"
   ],
-  "code": [
-    "def suspend(self) -> int:",
-    "    with self.condition:",
-    "        if self.owner != threading.get_ident():",
-    "            return 0",
-    "        depth, self.depth, self.owner = self.depth, 0, None",
-    "        self.condition.notify_all()",
-    "        return depth"
-  ]
+  "codeFile": "suspend.py",
+  "codeHash": "sha256:d266673c46592c91ed23668b00142c7b2cdf59392db44dc1394ecff42b87483d"
 }

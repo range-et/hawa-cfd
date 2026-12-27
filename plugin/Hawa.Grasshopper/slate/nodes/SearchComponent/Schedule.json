@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "Schedule",
+  "language": "csharp",
+  "locked": false,
+  "order": 4,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Special;"
+  ],
+  "uses": [
+    "MotionComponents/RequestCandidate",
+    "OptimizationComponents/RequestCandidate"
+  ],
+  "modulePath": "SearchComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "SearchComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class SearchComponent : HawaComponent",
+  "codeFile": "Schedule.cs",
+  "codeHash": "sha256:ba5f2d203a850faf57fc2fdf0a8ed34c567379d7c254305daa17b28db6f197b0"
+}

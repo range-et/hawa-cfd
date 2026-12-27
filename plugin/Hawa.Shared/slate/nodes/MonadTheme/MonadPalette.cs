@@ -1,0 +1,16 @@
+public sealed record MonadPalette(
+    bool IsDark,
+    MonadRgb Background,
+    MonadRgb Layer01,
+    MonadRgb Layer02,
+    MonadRgb Layer03,
+    MonadRgb PrimaryText,
+    MonadRgb SecondaryText,
+    MonadRgb DisabledText,
+    MonadRgb Border,
+    MonadRgb BorderSubtle,
+    MonadRgb SignalInfo,
+    MonadRgb SignalWarning,
+    MonadRgb SignalStart,
+    MonadRgb SignalEnd,
+    MonadRgb SignalAlert);

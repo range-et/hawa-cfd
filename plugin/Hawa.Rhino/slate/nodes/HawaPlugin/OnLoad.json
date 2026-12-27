@@ -1,0 +1,32 @@
+{
+  "slate": 3,
+  "name": "OnLoad",
+  "language": "csharp",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "using System.Runtime.InteropServices;",
+    "using Eto.Forms;",
+    "using Rhino;",
+    "using Rhino.Commands;",
+    "using Rhino.FileIO;",
+    "using Rhino.PlugIns;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "HawaPlugin/Closed",
+    "HawaPlugin/GeometryDeleted",
+    "HawaPlugin/GeometryReplaced",
+    "HawaPlugin/Redraw",
+    "NativeIcons/PanelIcon",
+    "NativePreparation/Prepare",
+    "NativePreview/Changed"
+  ],
+  "modulePath": "HawaPlugin.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPlugin",
+  "classModifiers": "public sealed",
+  "classDeclaration": "[Guid(\"8a52c518-ad40-459c-8fb4-a745c5db0500\")]\npublic sealed class HawaPlugin : PlugIn",
+  "codeFile": "OnLoad.cs",
+  "codeHash": "sha256:f1d4e1cd9285775e8adef5913324e6ff573ee3504967aec7f72e7bf418457e5f"
+}

@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "BuildSpec",
+  "language": "csharp",
+  "locked": false,
+  "order": 19,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "JsonCompatibility/DeepClone",
+    "NativeSettings/Shape",
+    "SolverPolicy/Resolve",
+    "SurfaceMeshing/Create"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "BuildSpec.cs",
+  "codeHash": "sha256:33595dbcdf36a2a80470acfb32d777f0b8113fe6623b17dec344253524c3bae1"
+}

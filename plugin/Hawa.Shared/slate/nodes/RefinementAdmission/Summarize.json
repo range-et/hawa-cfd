@@ -1,0 +1,21 @@
+{
+  "slate": 3,
+  "name": "Summarize",
+  "language": "csharp",
+  "intent": "Return a plain ASD-STE100 summary of a validated 2:1 refinement patch (#19).",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "using System.Text.Json.Nodes;"
+  ],
+  "uses": [
+    "RefinementAdmission/Require"
+  ],
+  "modulePath": "RefinementAdmission.cs",
+  "namespace": "Hawa.Shared",
+  "className": "RefinementAdmission",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class RefinementAdmission",
+  "codeFile": "Summarize.cs",
+  "codeHash": "sha256:f14413b1f2a8d173b88d1c810bb03bd4e9c0aa8f27efab46621aac5806830c4c"
+}

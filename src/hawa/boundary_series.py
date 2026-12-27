@@ -17,8 +17,6 @@ from typing import Any, Dict, List, Tuple
 from hawa.admission import check_capture_budget, validate_new_output_file
 from hawa.recording import read_manifest
 from hawa.boundary_data import grid_key, geometry, digest
-from hawa.roughness import grid
-from hawa.fields import read_frame
 
 
 # slate: nodes/hawa/boundary_series/_prelude

@@ -58,17 +58,6 @@
     "import time",
     "import torch"
   ],
-  "code": [
-    "@torch.no_grad()",
-    "def advance(self, steps: int) -> LettuceSimulation:",
-    "    if not isinstance(steps, int) or isinstance(steps, bool) or steps < 0:",
-    "        raise ValueError('steps must be a nonnegative integer')",
-    "    ",
-    "    self.backend.synchronize()",
-    "    start = time.perf_counter()",
-    "    self.simulation(steps)",
-    "    self.backend.synchronize()",
-    "    self.elapsed_seconds += time.perf_counter() - start",
-    "    return self"
-  ]
+  "codeFile": "advance.py",
+  "codeHash": "sha256:6bfa74e7ebbcc96651257fa3596253e33e2ec846eb8d23985ff1bb1877d0b7f7"
 }

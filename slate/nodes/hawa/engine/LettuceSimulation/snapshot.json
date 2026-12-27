@@ -44,14 +44,6 @@
     "from __future__ import annotations",
     "from typing import Any, Dict"
   ],
-  "code": [
-    "def snapshot(self) -> Dict[str, Any]:",
-    "    return {",
-    "        'populations': self.flow.f.detach().cpu().numpy().copy(),",
-    "        'density': self.flow.rho().detach().cpu().numpy().copy(),",
-    "        'velocity': self.flow.u().detach().cpu().numpy().copy(),",
-    "        'pressure': self.flow.p_pu.detach().cpu().numpy().copy(),",
-    "        'iteration': self.flow.i",
-    "    }"
-  ]
+  "codeFile": "snapshot.py",
+  "codeHash": "sha256:5f369bf44e9f5886eaa00db557f3a0689fa5a99378eb43c56e5b043ad2f5346d"
 }

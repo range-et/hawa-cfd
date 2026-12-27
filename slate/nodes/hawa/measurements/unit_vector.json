@@ -50,11 +50,6 @@
   "uses": [
     "hawa/measurements/finite_vectors"
   ],
-  "code": [
-    "def unit_vector(value: Any) -> np.ndarray:",
-    "    v = finite_vectors([value], 1)[0]",
-    "    if not np.isclose(np.linalg.norm(v), 1.0, rtol=0.0, atol=1e-10):",
-    "        raise ValueError('Axis must be a unit vector')",
-    "    return np.asarray(v, dtype=float)"
-  ]
+  "codeFile": "unit_vector.py",
+  "codeHash": "sha256:d558908090acf23c53fc1bc5299308ef20cb587114c94808db9cf907d3e23724"
 }

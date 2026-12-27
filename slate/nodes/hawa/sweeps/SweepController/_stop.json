@@ -43,15 +43,6 @@
   "imports": [
     "from __future__ import annotations"
   ],
-  "code": [
-    "def _stop(self, mode: str) -> None:",
-    "    if self._mode == 'disposed':",
-    "        return",
-    "    self._mode = mode",
-    "    for idx, rec in enumerate(self._records):",
-    "        if idx != self._active and rec['state'] == 'queued':",
-    "            rec.update(state='cancelled', reason='Sweep ' + mode)",
-    "    if self._handle is not None and self._pending is None:",
-    "        self._terminal('cancelled', 'Sweep ' + mode, cancel=True)"
-  ]
+  "codeFile": "_stop.py",
+  "codeHash": "sha256:77a86899e855ca5b9f5df35669ef93ef8e822060248fa19917951ec9db68686b"
 }

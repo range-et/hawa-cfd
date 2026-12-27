@@ -50,11 +50,6 @@
     "from __future__ import annotations",
     "import torch"
   ],
-  "code": [
-    "def _rotate(vector: torch.Tensor, matrix: torch.Tensor) -> torch.Tensor:",
-    "    # Compute weighted sum of matrix columns using vector components",
-    "    result = vector[..., 0, None] * matrix[0] + vector[..., 1, None] * matrix[1]",
-    "    result = result + vector[..., 2, None] * matrix[2]",
-    "    return result"
-  ]
+  "codeFile": "_rotate.py",
+  "codeHash": "sha256:f78492a74620f2a3cfd92d2acd0e55bccb2637f9b52c29cbc4b8af29bef849da"
 }

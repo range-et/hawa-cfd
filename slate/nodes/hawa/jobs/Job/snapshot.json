@@ -44,17 +44,6 @@
     "from typing import Any, Dict",
     "import copy"
   ],
-  "code": [
-    "def snapshot(self) -> Dict[str, Any]:",
-    "    with self.condition:",
-    "        return {",
-    "            'job': self.id,",
-    "            'key': self.key,",
-    "            'state': self.state,",
-    "            'steps': self.steps,",
-    "            'target': self.target,",
-    "            'error': self.error,",
-    "            'result': copy.deepcopy(self.result)",
-    "        }"
-  ]
+  "codeFile": "snapshot.py",
+  "codeHash": "sha256:25482d4840704a8d6e92479e2518d7c75026f74e71a2f20ef3ff7b9320fe6b1f"
 }

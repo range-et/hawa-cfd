@@ -59,12 +59,6 @@
   "uses": [
     "hawa/boundary_series/BoundarySeries/at"
   ],
-  "code": [
-    "def strain_at(self, time: Any) -> Any:",
-    "    self.at(time)",
-    "    if self.strain is None:",
-    "        return None",
-    "    w = (time - self.times[self.cached]) / (self.times[self.cached + 1] - self.times[self.cached])",
-    "    return self.strain[0] * (1.0 - w) + self.strain[1] * w"
-  ]
+  "codeFile": "strain_at.py",
+  "codeHash": "sha256:2f3d3263082dcda82e26d7945d96664fb76961fa50f53e5df05d201afaf3d11a"
 }

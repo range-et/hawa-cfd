@@ -9,6 +9,7 @@
     "hawa/openfoam/_prelude"
   ],
   "locked": true,
+  "order": 1,
   "imports": [
     "from pydantic import ConfigDict",
     "from hawa.motion import Payload"
@@ -16,9 +17,6 @@
   "uses": [
     "hawa/openfoam/_prelude"
   ],
-  "code": [
-    "class OpenFoamPayload(Payload):",
-    "    model_config = ConfigDict(extra=\"forbid\", allow_inf_nan=False, revalidate_instances=\"always\")"
-  ],
-  "order": 1
+  "codeFile": "OpenFoamPayload.py",
+  "codeHash": "sha256:4989d58290fce2fc18e3f923e5577c11e7aa0917bfc9b092f74884edf2650ff1"
 }

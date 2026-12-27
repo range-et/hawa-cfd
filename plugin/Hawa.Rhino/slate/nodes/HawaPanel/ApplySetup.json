@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "ApplySetup",
+  "language": "csharp",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "using System.Runtime.InteropServices;",
+    "using System.Text.Json.Nodes;",
+    "using Eto.Forms;",
+    "using Eto.Drawing;",
+    "using Rhino;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "HawaPanel/Edit"
+  ],
+  "modulePath": "HawaPanel.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPanel",
+  "classModifiers": "public sealed partial",
+  "classDeclaration": "[Guid(\"34472112-31d7-4d1e-98f9-fb6130a50501\")]\npublic sealed partial class HawaPanel : Panel",
+  "codeFile": "ApplySetup.cs",
+  "codeHash": "sha256:3c2841cde4313a6b6156e0424a22213752ce37ea9610621d3b1ef0534fa5764a"
+}

@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p){p.AddTextParameter("Manifest","M","Removed",GH_ParamAccess.item);p.AddGenericParameter("Frame","F","Removed",GH_ParamAccess.item);p.AddPointParameter("Seeds","P","Removed",GH_ParamAccess.list);p.AddIntegerParameter("Last frame","I","Removed",GH_ParamAccess.item,1);for(int i=0;i<4;i++)p[i].Optional=true;}

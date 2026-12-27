@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "Runtime/Call",
+    "Runtime/LocalPath"
+  ],
+  "modulePath": "AirfoilComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "AirfoilComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class AirfoilComponent:HawaComponent",
+  "codeFile": "SolveHawa.cs",
+  "codeHash": "sha256:d02164d658e3cb1e052b0ed65f6cfda0adb307ce40573fe672b2988bd34c69c8"
+}

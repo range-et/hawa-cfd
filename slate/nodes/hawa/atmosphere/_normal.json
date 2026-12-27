@@ -69,15 +69,6 @@
     "from typing import Any",
     "import numpy as np"
   ],
-  "code": [
-    "def _normal(value: Any) -> np.ndarray:",
-    "    n = np.asarray(value, dtype=float)",
-    "    if n.shape != (3,):",
-    "        raise ValueError('Surface normal must be a finite unit vector')",
-    "    if not np.all(np.isfinite(n)):",
-    "        raise ValueError('Surface normal must be a finite unit vector')",
-    "    if not np.isclose(np.linalg.norm(n), 1.0, rtol=0, atol=1e-10):",
-    "        raise ValueError('Surface normal must be a finite unit vector')",
-    "    return n"
-  ]
+  "codeFile": "_normal.py",
+  "codeHash": "sha256:e98cbed0e3e77fe8dfd042f8ff03d319bd098ae131a48cab3aa068b7000ecc52"
 }

@@ -13,6 +13,7 @@
     "hawa/sweep_executor/_Capture"
   ],
   "locked": true,
+  "order": 7,
   "imports": [
     "from typing import Any, Dict, List",
     "from copy import deepcopy",
@@ -28,9 +29,6 @@
     "hawa/sweep_executor/_Run",
     "hawa/sweep_executor/_Capture"
   ],
-  "code": [
-    "class CpuSweepExecutor:",
-    "    \"\"\"One fresh private Session per candidate; methods never join a live worker.\"\"\""
-  ],
-  "order": 7
+  "codeFile": "CpuSweepExecutor.py",
+  "codeHash": "sha256:9e7cfd6a150542f6f0d82089d34c42096c1394a007a2ee82963a5dc30265e3b5"
 }

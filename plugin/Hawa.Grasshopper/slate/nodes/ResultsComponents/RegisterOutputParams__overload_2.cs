@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p) { p.AddVectorParameter("Velocity", "U", "Physical velocity vectors", GH_ParamAccess.list); p.AddNumberParameter("Pressure", "P", "Physical pressure", GH_ParamAccess.list); p.AddBooleanParameter("Valid", "V", "Point lies inside the lattice", GH_ParamAccess.list); }

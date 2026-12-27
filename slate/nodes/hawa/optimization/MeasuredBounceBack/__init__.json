@@ -43,15 +43,6 @@
     "from typing import Any",
     "import torch"
   ],
-  "code": [
-    "def __init__(self, flow: Any, mask: torch.Tensor, window: int) -> None:",
-    "    super().__init__(mask)",
-    "    self.links: List[Tuple[int, Any, torch.Tensor]] = []",
-    "    self.history: deque = deque(maxlen=window)",
-    "    for i, e in enumerate(flow.stencil.e):",
-    "        if not any(e):",
-    "            continue",
-    "        fluid_source = ~torch.roll(mask, tuple(int(v) for v in e), (0, 1, 2))",
-    "        self.links.append((i, e, mask & fluid_source))"
-  ]
+  "codeFile": "__init__.py",
+  "codeHash": "sha256:42adf967fa65ded3b7fb8b1415ea9df2bf0fb6d08035518389a527b50db228e2"
 }

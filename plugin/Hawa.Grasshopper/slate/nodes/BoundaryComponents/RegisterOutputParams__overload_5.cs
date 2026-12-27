@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddGenericParameter("Case","C","Experimental case for Solve/Record and v2 flow transfer; inspect quality and statistics",GH_ParamAccess.item);p.AddTextParameter("Report","R","Numerical method, wall placement and limits",GH_ParamAccess.item);}

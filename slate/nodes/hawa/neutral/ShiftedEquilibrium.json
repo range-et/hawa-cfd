@@ -9,6 +9,7 @@
     "hawa/neutral/_prelude"
   ],
   "locked": true,
+  "order": 4,
   "imports": [
     "from typing import Any",
     "import torch",
@@ -17,9 +18,6 @@
   "uses": [
     "hawa/neutral/_prelude"
   ],
-  "code": [
-    "class ShiftedEquilibrium(lt.Equilibrium):",
-    "    \"\"\"Shifted D3Q19 equilibrium distribution g = f - w.\"\"\""
-  ],
-  "order": 4
+  "codeFile": "ShiftedEquilibrium.py",
+  "codeHash": "sha256:6637b1451d82ef328053f0a1168521e5a4cc59c455fa05a9a1e9f697fb90e22f"
 }

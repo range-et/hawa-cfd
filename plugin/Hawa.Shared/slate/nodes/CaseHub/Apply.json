@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "Apply",
+  "language": "csharp",
+  "locked": false,
+  "order": 15,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/Parse",
+    "CaseHub/ClearResult",
+    "CaseHub/CloseQuery",
+    "CaseHub/Stop",
+    "JsonCompatibility/DeepClone",
+    "NativeSettings/DefaultSetup",
+    "NativeSettings/DefaultView",
+    "ObstaclePreflight/Error"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Apply.cs",
+  "codeHash": "sha256:1f675817f3830e3845a40cf13e40e220a759001f636081be475064e32bd47ee7"
+}

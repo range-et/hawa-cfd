@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "ApplyView",
+  "language": "csharp",
+  "locked": false,
+  "order": 9,
+  "imports": [
+    "using System.Runtime.InteropServices;",
+    "using System.Text.Json.Nodes;",
+    "using Eto.Forms;",
+    "using Eto.Drawing;",
+    "using Rhino;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "HawaPanel/EditView"
+  ],
+  "modulePath": "HawaPanel.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPanel",
+  "classModifiers": "public sealed partial",
+  "classDeclaration": "[Guid(\"34472112-31d7-4d1e-98f9-fb6130a50501\")]\npublic sealed partial class HawaPanel : Panel",
+  "codeFile": "ApplyView.cs",
+  "codeHash": "sha256:abdc3a2b705dfa68ad2393853aa28e4307117d3b428531cddc66e4d6082adaff"
+}

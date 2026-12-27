@@ -38,11 +38,6 @@
     "from typing import Any, Dict",
     "import numpy as np"
   ],
-  "code": [
-    "def solid_mask(spec: Dict[str, Any]) -> np.ndarray:",
-    "    import numpy as np",
-    "    value = np.zeros(spec['shape'], bool)",
-    "    value.flat[spec.get('solid', [])] = True",
-    "    return value"
-  ]
+  "codeFile": "solid_mask.py",
+  "codeHash": "sha256:88b6c6503dd75908163aebb902e86c1b36d67581ecdb9ffdbd431d9e91e15485"
 }

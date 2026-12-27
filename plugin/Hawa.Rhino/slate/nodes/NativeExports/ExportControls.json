@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "ExportControls",
+  "language": "csharp",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "using Eto.Forms;",
+    "using Hawa.Shared;",
+    "using Rhino;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "HawaPanel/Action",
+    "HawaPanel/Layout",
+    "NativeExports/BrowseExport",
+    "NativeExports/CaptureProbes",
+    "NativeExports/ExportText",
+    "NativeExports/StartExport"
+  ],
+  "modulePath": "NativeExports.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPanel",
+  "classModifiers": "public sealed partial",
+  "classDeclaration": "public sealed partial class HawaPanel",
+  "codeFile": "ExportControls.cs",
+  "codeHash": "sha256:f80287991d759ee2db102ec0b05716e688637c7860f66abfed1cc2c1f15eef65"
+}

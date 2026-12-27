@@ -59,14 +59,6 @@
   "uses": [
     "hawa/measurements/unit_vector"
   ],
-  "code": [
-    "@model_validator(mode='after')",
-    "def unique_bodies(self) -> Request:",
-    "    ids = [body.body_id for body in self.bodies]",
-    "    if len(set(ids)) != len(ids):",
-    "        raise ValueError('Body IDs must be unique')",
-    "    if self.load_axis_world is not None:",
-    "        unit_vector(self.load_axis_world)",
-    "    return self"
-  ]
+  "codeFile": "unique_bodies.py",
+  "codeHash": "sha256:a7d1169bd74cbadceb39115e69dd0ae65d6512f29de7b16b7d3188374811d719"
 }

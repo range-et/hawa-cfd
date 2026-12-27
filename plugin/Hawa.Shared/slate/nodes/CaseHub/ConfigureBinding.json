@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "ConfigureBinding",
+  "language": "csharp",
+  "locked": false,
+  "order": 8,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/Change",
+    "CaseState/Value",
+    "NativeSettings/Parameters"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "ConfigureBinding.cs",
+  "codeHash": "sha256:d6a19366149e246fb9bdb577f9a26df8ed3f2752132c00100ca0c2f15ce81acc"
+}

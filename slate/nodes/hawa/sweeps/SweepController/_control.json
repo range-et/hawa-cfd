@@ -45,11 +45,6 @@
   "imports": [
     "from __future__ import annotations"
   ],
-  "code": [
-    "def _control(self, action: str) -> None:",
-    "    try:",
-    "        getattr(self._executor, action)(self._handle)",
-    "    except Exception as exc:",
-    "        self._terminal('failed', action + ' failed: ' + str(exc), cancel=True)"
-  ]
+  "codeFile": "_control.py",
+  "codeHash": "sha256:83a56782612201d004b10d1bcee64b02f6387b7caddd31d31d5cf189914063a2"
 }

@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "ApplyTheme",
+  "language": "csharp",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "using System.Runtime.InteropServices;",
+    "using System.Text.Json.Nodes;",
+    "using Eto.Forms;",
+    "using Eto.Drawing;",
+    "using Rhino;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "HawaPanel/ToColor"
+  ],
+  "modulePath": "HawaPanel.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPanel",
+  "classModifiers": "public sealed partial",
+  "classDeclaration": "[Guid(\"34472112-31d7-4d1e-98f9-fb6130a50501\")]\npublic sealed partial class HawaPanel : Panel",
+  "codeFile": "ApplyTheme.cs",
+  "codeHash": "sha256:77cca53ae0699a73e02909bd9cf17092c7a7bdd58cbdff8da61ab009c1f53a0c"
+}

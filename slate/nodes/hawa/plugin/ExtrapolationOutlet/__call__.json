@@ -38,10 +38,6 @@
     "from __future__ import annotations",
     "from typing import Any"
   ],
-  "code": [
-    "def __call__(self, flow: Any) -> Any:",
-    "    value = flow.f.clone()",
-    "    value[:, -1] = flow.f[:, -2]",
-    "    return value"
-  ]
+  "codeFile": "__call__.py",
+  "codeHash": "sha256:12df42242f7a2976fd8129d91222ffdb216d7bb0aa2edd0155adf7d2214b4707"
 }

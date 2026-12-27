@@ -17,7 +17,7 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def source_hashes():
     paths=list((ROOT/'src/hawa').glob('*.py'))+list((ROOT/'vendor/lettuce/lettuce').rglob('*.py'))+list((ROOT/'plugin').rglob('*.cs'))+list((ROOT/'tests/matrix').glob('*.py'))+[ROOT/'scripts/run_compatibility_matrix.py',ROOT/'pyproject.toml',ROOT/'uv.lock']
-    return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths) if not {'obj','bin'}&set(p.parts)}
+    return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(paths) if not {'obj','bin','slate'}&set(p.parts)}
 
 
 def environment():
@@ -81,7 +81,7 @@ def verify_examples(report):
         if example['true_toggles'] or example['archive_errors'] or not example['guide_panels']:raise ValueError('Unsafe/unannotated archive: '+example['file'])
         used.update(example['nodes'])
     declared=set()
-    for source in (ROOT/'plugin/Hawa.Grasshopper').glob('*.cs'):
+    for source in (ROOT/'plugin/Hawa.Grasshopper/src').glob('*.cs'):
         declared.update(re.findall(r'public sealed class (\w+Component)\s*:',source.read_text()))
     declared.discard('LegacyHullComponent')  # Explicit hidden compatibility reader, preserved user example 09.
     declared.discard('ParticlesComponent')  # Hidden archive stub: Particles was removed by owner decision.

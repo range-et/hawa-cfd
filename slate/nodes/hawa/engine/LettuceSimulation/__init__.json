@@ -45,12 +45,6 @@
     "hawa/backends/select_backend",
     "hawa/cases/make_case"
   ],
-  "code": [
-    "def __init__(self, case: str = \"tgv2d-bgk\", device: str = \"auto\", size: Optional[int] = None) -> None:",
-    "    self.backend = select_backend(device)",
-    "    self.context = lt.Context(device=self.backend.device, dtype=torch.float32, use_native=False)",
-    "    self.flow, self.simulation = make_case(case, self.context, size)",
-    "    self.case = case",
-    "    self.elapsed_seconds = 0.0"
-  ]
+  "codeFile": "__init__.py",
+  "codeHash": "sha256:5e14934dafbad3255dc0e82241c1275d3100d8ea4f50c87639a1d5ad0b0f33fb"
 }

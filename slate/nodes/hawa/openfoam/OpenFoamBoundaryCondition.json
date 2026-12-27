@@ -10,6 +10,7 @@
     "hawa/openfoam/OpenFoamPayload"
   ],
   "locked": true,
+  "order": 2,
   "imports": [
     "from typing import Literal, Optional",
     "from pydantic import StrictFloat",
@@ -19,13 +20,6 @@
     "hawa/openfoam/_prelude",
     "hawa/openfoam/OpenFoamPayload"
   ],
-  "code": [
-    "class OpenFoamBoundaryCondition(OpenFoamPayload):",
-    "    type: Literal[\"velocity\", \"pressure\", \"wall\", \"slip\", \"periodic\"]",
-    "    velocity: Optional[Vector] = None",
-    "    pressure_pa: Optional[StrictFloat] = None",
-    "    profile: Literal[\"uniform\", \"parabolic\"] = \"uniform\"",
-    "    profile_axis: Optional[Literal[0, 1, 2]] = None"
-  ],
-  "order": 2
+  "codeFile": "OpenFoamBoundaryCondition.py",
+  "codeHash": "sha256:abc7b1485e0c351b3178265a7e23df1aa0f8ab23fba70f416f58b88b7e9728c8"
 }

@@ -15,6 +15,7 @@
     "hawa/motion/geometry_type"
   ],
   "locked": true,
+  "order": 8,
   "imports": [
     "from __future__ import annotations",
     "from typing import Annotated, Literal, Union",
@@ -29,17 +30,6 @@
     "hawa/motion/Sdf",
     "hawa/motion/geometry_type"
   ],
-  "code": [
-    "class Body(Payload):",
-    "    \"\"\"One prescribed-motion body; Motion Case removes Grasshopper's domain_key.\"\"\"",
-    "    kind: Literal['Body'] = Field('Body', description='Grasshopper object tag')",
-    "    id: Annotated[StrictStr, Field(min_length=1)]",
-    "    pivot: Vector = Field(description='Rotation pivot at time zero, m')",
-    "    motion: Motion = Field(default_factory=Motion)",
-    "    geometry: Annotated[",
-    "        Union[Annotated[Sphere, Tag('sphere')], Annotated[Cylinder, Tag('cylinder')], Annotated[Sdf, Tag('sdf')]],",
-    "        Discriminator(geometry_type, custom_error_type='geometry_type', custom_error_message='use type sphere, cylinder or sdf'),",
-    "    ]"
-  ],
-  "order": 8
+  "codeFile": "Body.py",
+  "codeHash": "sha256:a5b543d6c04aea1542afe9b6c78fa006c609ef12e0d08b94b92b4d4de92099ea"
 }

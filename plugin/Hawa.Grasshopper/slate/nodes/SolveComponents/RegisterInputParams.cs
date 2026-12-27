@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p) { p.AddBooleanParameter("Initialize", "I", "First use downloads compatible dependencies inside Rhino", GH_ParamAccess.item, false); }

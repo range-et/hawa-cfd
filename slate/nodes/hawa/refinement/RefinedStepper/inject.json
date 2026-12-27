@@ -50,12 +50,6 @@
     "hawa/refinement/RefinedStepper/interpolate",
     "hawa/refinement/RefinedStepper/equilibrium"
   ],
-  "code": [
-    "def inject(self, coarse: torch.Tensor) -> None:",
-    "    f = self.fine.flow",
-    "    value = self.interpolate(coarse)",
-    "    eq = self.equilibrium(f, value)",
-    "    value = eq + self.scale * (value - eq)",
-    "    f.f[:, self.boundary] = value[:, self.boundary]"
-  ]
+  "codeFile": "inject.py",
+  "codeHash": "sha256:03f83211b712bbcb516c09d6493b8e60bc288284c44ed2bef25f17f47dc426a6"
 }

@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p){p.AddGenericParameter("Solution","S","Solution",GH_ParamAccess.item);p.AddBooleanParameter("Mean","M","Mean sampled every five iterations",GH_ParamAccess.item,false);}

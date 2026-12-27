@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 7,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "Runtime/DeepClone",
+    "Runtime/ReadObject"
+  ],
+  "modulePath": "BoundaryPreviewComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "CaseComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class CaseComponent : HawaComponent",
+  "codeFile": "SolveHawa.cs",
+  "codeHash": "sha256:40111dccdd5d403ecee2e98f50bfb4c4b7199c724ef2cca992b15b1a86c8066f"
+}

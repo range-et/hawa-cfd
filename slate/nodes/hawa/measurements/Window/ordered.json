@@ -36,11 +36,6 @@
     "from __future__ import annotations",
     "from pydantic import model_validator"
   ],
-  "code": [
-    "@model_validator(mode='after')",
-    "def ordered(self) -> Window:",
-    "    if self.end_s <= self.start_s:",
-    "        raise ValueError('Window end must be after start')",
-    "    return self"
-  ]
+  "codeFile": "ordered.py",
+  "codeHash": "sha256:f4c416d5840a5e8ec80b12a3fe3107a71b0c5d93a59814fba1f973d437b8afee"
 }

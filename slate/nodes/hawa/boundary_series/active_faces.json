@@ -42,14 +42,6 @@
   "uses": [
     "hawa/boundary_series/_prelude"
   ],
-  "code": [
-    "def active_faces(spec: Dict[str, Any]) -> List[str]:",
-    "    if spec.get('neutral_precursor', {}).get('mode') != 'external':",
-    "        raise ValueError('BoundarySeries v2 requires a neutral external child with velocity/open patches')",
-    "    patches = spec.get('boundary_set', {}).get('patches', [])",
-    "    faces = [f for f in FACES if any(p.get('face') == f and p.get('condition', {}).get('type') in ('velocity', 'open') for p in patches)]",
-    "    if not faces:",
-    "        raise ValueError('BoundarySeries v2 requires a neutral external child with velocity/open patches')",
-    "    return faces"
-  ]
+  "codeFile": "active_faces.py",
+  "codeHash": "sha256:2650800a0be86c8e6d6b5a529a1db6241c7ecd8fd80ba6bf457877efa56f48cd"
 }

@@ -1,0 +1,20 @@
+{
+  "slate": 3,
+  "name": "TriangleFraction",
+  "language": "csharp",
+  "intent": "MeshLine can omit a crossing on a Brep meshing seam. Fall back only when the segment endpoint is inside this mesh; ordinary misses stay cheap.",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino.Geometry;",
+    "using Rhino.Geometry.Intersect;"
+  ],
+  "modulePath": "WallLinks.cs",
+  "namespace": "Hawa.Shared",
+  "className": "WallLinks",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class WallLinks",
+  "codeFile": "TriangleFraction.cs",
+  "codeHash": "sha256:b27f0ee78468e534c5e60e3ac398ffe666966b51c9c1f0a8d1c69445a62f2442"
+}

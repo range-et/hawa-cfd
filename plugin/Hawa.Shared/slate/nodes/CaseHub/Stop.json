@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "Stop",
+  "language": "csharp",
+  "locked": false,
+  "order": 35,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseData/CloseData",
+    "CaseExports/CloseExport",
+    "CaseHub/Cancel",
+    "CaseHub/CloseQuery",
+    "CaseHub/Release"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Stop.cs",
+  "codeHash": "sha256:f8f0e3f47a0d515d669873c9e27eecd5f7f8a7a56a881dcde96b68ea94a8059d"
+}

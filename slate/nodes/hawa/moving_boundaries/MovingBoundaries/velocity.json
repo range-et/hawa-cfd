@@ -62,11 +62,6 @@
     "from typing import Any, Dict",
     "import torch"
   ],
-  "code": [
-    "def velocity(self, state: Dict[str, Any], points: torch.Tensor) -> torch.Tensor:",
-    "    v = self.tensor(state['velocity'])",
-    "    omega = self.tensor(state['omega']).expand_as(points)",
-    "    pivot = self.tensor(state['pivot'])",
-    "    return v + torch.linalg.cross(omega, points - pivot, dim=-1)"
-  ]
+  "codeFile": "velocity.py",
+  "codeHash": "sha256:453090959be15f7261f73d66cfe332019d381aa1b00b370762f64725a70af276"
 }

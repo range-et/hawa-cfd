@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddMeshParameter("Voxels","M","Exposed voxel faces",GH_ParamAccess.item);p.AddNumberParameter("Volume","V","Occupied volume in m³",GH_ParamAccess.item);}

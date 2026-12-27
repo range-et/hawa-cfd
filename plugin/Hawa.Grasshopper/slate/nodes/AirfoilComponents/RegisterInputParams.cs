@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p){p.AddTextParameter("NACA or file","S","Four digits or a local coordinate file path",GH_ParamAccess.item,"2412");p.AddNumberParameter("Chord","C","Model length",GH_ParamAccess.item,1);p.AddPlaneParameter("Plane","P","Profile plane",GH_ParamAccess.item,Plane.WorldXY);}

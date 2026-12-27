@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Special;"
+  ],
+  "uses": [
+    "SearchComponent/Schedule"
+  ],
+  "modulePath": "SearchComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "SearchComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class SearchComponent : HawaComponent",
+  "codeFile": "SolveHawa.cs",
+  "codeHash": "sha256:830dabc6a91ca8147f2e9a9f2c198ae4ff4d1de0e7d0b452de1ee8797f056f0e"
+}

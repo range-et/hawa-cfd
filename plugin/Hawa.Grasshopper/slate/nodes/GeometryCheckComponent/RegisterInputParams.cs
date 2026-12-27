@@ -1,0 +1,1 @@
+protected override void RegisterInputParams(GH_InputParamManager p) { p.AddMeshParameter("Meshes", "M", "Obstacles", GH_ParamAccess.list); p.AddNumberParameter("Spacing", "dx", "Proposed cell size in model units", GH_ParamAccess.item, 1); }

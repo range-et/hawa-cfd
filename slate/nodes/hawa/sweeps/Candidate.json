@@ -10,6 +10,7 @@
     "hawa/sweeps/Payload"
   ],
   "locked": true,
+  "order": 2,
   "imports": [
     "from pydantic import Field, StrictFloat, StrictStr"
   ],
@@ -17,13 +18,6 @@
     "hawa/sweeps/_prelude",
     "hawa/sweeps/Payload"
   ],
-  "code": [
-    "class Candidate(Payload):",
-    "    candidate_id: StrictStr = Field(min_length=1)",
-    "    angle_deg: StrictFloat = Field(allow_inf_nan=False)",
-    "    speed_m_s: StrictFloat = Field(gt=0, allow_inf_nan=False)",
-    "    geometry_hash: StrictStr = Field(min_length=1)",
-    "    case_hash: StrictStr = Field(min_length=1)"
-  ],
-  "order": 2
+  "codeFile": "Candidate.py",
+  "codeHash": "sha256:a6aaf99c9c44bef56c853ffab8fc9e0bc078a082f926f18c9ab2d0858f6ee11d"
 }

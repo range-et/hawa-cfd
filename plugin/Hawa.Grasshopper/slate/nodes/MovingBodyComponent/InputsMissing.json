@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "InputsMissing",
+  "language": "csharp",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "PollScheduler/Cancel"
+  ],
+  "modulePath": "MovingBodyComponent.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "MovingBodyComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class MovingBodyComponent : HawaComponent",
+  "codeFile": "InputsMissing.cs",
+  "codeHash": "sha256:9ad41ffb2187a29faf7cccfa43b27c6acbdb88a0e84ea92e793bef25fff836b8"
+}

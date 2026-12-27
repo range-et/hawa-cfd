@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "PollView",
+  "language": "csharp",
+  "locked": false,
+  "order": 41,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/CloseQuery",
+    "CaseHub/Matches",
+    "CaseHub/ValidateSlice",
+    "CaseHub/_prelude",
+    "CaseState/ResultStamp",
+    "JsonCompatibility/DeepClone"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "PollView.cs",
+  "codeHash": "sha256:df9c676f7be7addc5b921eb4b04c653b79d0155fd9e659946a25bfa384910a29"
+}

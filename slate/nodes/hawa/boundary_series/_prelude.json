@@ -5,8 +5,8 @@
   "kind": "prelude",
   "intent": "Constants and shared imports for BoundarySeries v2.",
   "contract": "Expose SCHEMA and SERIES_MAX_BYTES.",
-  "context": [],
   "locked": true,
+  "order": 0,
   "imports": [
     "import copy",
     "import hashlib",
@@ -20,10 +20,6 @@
     "from hawa.boundary_data import MAX_BYTES, digest, geometry, grid_key",
     "from hawa.boundary_contracts import FACES"
   ],
-  "uses": [],
-  "code": [
-    "SCHEMA = 'hawa-boundary-series-2'",
-    "SERIES_MAX_BYTES = 256 * 1024 ** 2"
-  ],
-  "order": 0
+  "codeFile": "_prelude.py",
+  "codeHash": "sha256:dc2e36b3af4696c4fcebe33ee9a18c78c5bb2c4d6d1501b74faabc1b715d871c"
 }

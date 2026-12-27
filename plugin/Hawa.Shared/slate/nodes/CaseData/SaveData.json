@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "SaveData",
+  "language": "csharp",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseData/DataContext",
+    "CaseData/StartData",
+    "CaseHub/Change",
+    "CaseHub/Find",
+    "CaseHub/Notify",
+    "CaseHub/UI",
+    "CaseState/Settings",
+    "JsonCompatibility/DeepClone"
+  ],
+  "modulePath": "CaseData.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "SaveData.cs",
+  "codeHash": "sha256:e74e2bff10949f42951c491aa68bad6410b340b2223279754648e5b22bdc8b5e"
+}

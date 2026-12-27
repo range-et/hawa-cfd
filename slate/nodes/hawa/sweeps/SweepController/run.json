@@ -49,13 +49,6 @@
   "imports": [
     "from __future__ import annotations"
   ],
-  "code": [
-    "def run(self) -> None:",
-    "    if self._mode in ('cancelled', 'disposed'):",
-    "        raise ValueError('Create a new controller to restart a stopped sweep')",
-    "    if self._mode == 'paused':",
-    "        self.resume()",
-    "    else:",
-    "        self._mode = 'running'"
-  ]
+  "codeFile": "run.py",
+  "codeHash": "sha256:22d763fed7b80dcb3c96318131995f88ce2f712b441d33e8d3db33010e67b3d3"
 }

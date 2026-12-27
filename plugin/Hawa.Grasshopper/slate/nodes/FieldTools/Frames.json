@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "Frames",
+  "language": "csharp",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "FieldTools/Unwrap",
+    "Runtime/DeepClone"
+  ],
+  "modulePath": "FieldTools.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "FieldTools",
+  "classModifiers": "internal static",
+  "classDeclaration": "internal static class FieldTools",
+  "codeFile": "Frames.cs",
+  "codeHash": "sha256:db73d7b7a80cf2b22f13b9516670e853acb3a79e7597433f9e4058a02e61c0f5"
+}

@@ -5,8 +5,8 @@
   "kind": "prelude",
   "intent": "Sweep executor phase tag, required entry keys, and core runtime imports.",
   "contract": "Expose PHASE, _KEYS, and top-level imports (including Session, check_case, case_key, sample_arrays, summarize, assess) so caller monkeypatches resolve on hawa.sweep_executor.",
-  "context": [],
   "locked": true,
+  "order": 0,
   "imports": [
     "from copy import deepcopy",
     "import hashlib",
@@ -23,10 +23,6 @@
     "from hawa.boundary_data import geometry as domain_geometry",
     "from hawa.sweeps import validate_candidates"
   ],
-  "uses": [],
-  "code": [
-    "PHASE = 'after-collision-before-obstacle-reflection-and-stream'",
-    "_KEYS = {'candidate', 'spec', 'body_indices', 'request', 'probes', 'origin_world_m', 'basis', 'steps', 'selected_body_id', 'dtype', 'geometry'}"
-  ],
-  "order": 0
+  "codeFile": "_prelude.py",
+  "codeHash": "sha256:e88642a247543c6a409faddc071d5707679027d9106dde3211042460ccdc2bc5"
 }

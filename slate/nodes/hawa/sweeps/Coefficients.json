@@ -10,6 +10,7 @@
     "hawa/sweeps/Payload"
   ],
   "locked": true,
+  "order": 4,
   "imports": [
     "from pydantic import Field, StrictFloat"
   ],
@@ -17,10 +18,6 @@
     "hawa/sweeps/_prelude",
     "hawa/sweeps/Payload"
   ],
-  "code": [
-    "class Coefficients(Payload):",
-    "    CL: StrictFloat = Field(allow_inf_nan=False)",
-    "    CD: StrictFloat = Field(allow_inf_nan=False)"
-  ],
-  "order": 4
+  "codeFile": "Coefficients.py",
+  "codeHash": "sha256:5cb21825ee306171ecb9aacfb2794e49765d3a99cdc28fcf217e04a529e16bbb"
 }

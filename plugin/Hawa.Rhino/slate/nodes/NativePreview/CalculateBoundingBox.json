@@ -1,0 +1,22 @@
+{
+  "slate": 3,
+  "name": "CalculateBoundingBox",
+  "language": "csharp",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;",
+    "using Hawa.Shared;"
+  ],
+  "modulePath": "NativePreview.cs",
+  "namespace": "Hawa.Native",
+  "className": "NativePreview",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class NativePreview : DisplayConduit, IDisposable",
+  "codeFile": "CalculateBoundingBox.cs",
+  "codeHash": "sha256:b3946fa7cf364e36768587ec3ed7897cda1fe9d4f2e83d70e56ac0df59c38f00"
+}

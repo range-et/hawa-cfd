@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p) { p.AddGenericParameter("Domain", "D", "Hawa lattice domain", GH_ParamAccess.item); p.AddBoxParameter("Bounds", "B", "Actual expanded lattice bounds", GH_ParamAccess.item); p.AddTextParameter("Grid", "G", "Resolution and cell count", GH_ParamAccess.item); }

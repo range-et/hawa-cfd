@@ -1,0 +1,21 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;"
+  ],
+  "uses": [
+    "Runtime/Call"
+  ],
+  "modulePath": "SolveComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "RuntimeComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class RuntimeComponent : HawaComponent",
+  "codeFile": "SolveHawa.cs",
+  "codeHash": "sha256:24f3cf285249ff09fe9f2c2d51b702d2e9495b61fb05d64ede495ccc5cce560a"
+}

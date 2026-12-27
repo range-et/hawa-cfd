@@ -1,0 +1,36 @@
+{
+  "slate": 3,
+  "name": "Tick",
+  "language": "csharp",
+  "locked": false,
+  "order": 42,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/Parse",
+    "CaseData/PollData",
+    "CaseExports/PollExport",
+    "CaseHub/Change",
+    "CaseHub/Close",
+    "CaseHub/Failure",
+    "CaseHub/Find",
+    "CaseHub/GeometryChanged",
+    "CaseHub/Notify",
+    "CaseHub/PollCleanup",
+    "CaseHub/PollView",
+    "CaseHub/Request",
+    "CaseHub/UI",
+    "CaseHub/_prelude",
+    "JsonCompatibility/DeepClone",
+    "MeshContainment/Contains"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "Tick.cs",
+  "codeHash": "sha256:81d667b7e91b412395b821ae0bae1293ec79bc59cd12a632b25ab51e2e88f6f6"
+}

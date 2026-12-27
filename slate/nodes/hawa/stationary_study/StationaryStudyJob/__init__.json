@@ -44,13 +44,6 @@
   "uses": [
     "hawa/stationary_study/_prelude"
   ],
-  "code": [
-    "def __init__(self, request: Any) -> None:",
-    "    super().__init__(request)",
-    "    self.target = len(request['operating_points'])",
-    "    self.details = {}",
-    "    self.frames = set()",
-    "    self.progress = None",
-    "    self.cleanup = None"
-  ]
+  "codeFile": "__init__.py",
+  "codeHash": "sha256:f79720eab9a43d09c0a279eb1a58501c2cf539bcdb3f8c9ceb7604460bcf6651"
 }

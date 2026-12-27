@@ -1,0 +1,24 @@
+{
+  "slate": 3,
+  "name": "Bounds",
+  "language": "csharp",
+  "locked": false,
+  "order": 2,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "CaseGeometry/GridShape",
+    "JsonCompatibility/DeepClone",
+    "SurfaceMeshing/Create"
+  ],
+  "modulePath": "CaseGeometry.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseGeometry",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class CaseGeometry",
+  "codeFile": "Bounds.cs",
+  "codeHash": "sha256:a85da37ea729b67eced1e7f48899a8173c6b485755a9b8947037adeb699b422a"
+}

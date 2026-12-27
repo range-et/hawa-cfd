@@ -41,10 +41,6 @@
     "from __future__ import annotations",
     "import torch"
   ],
-  "code": [
-    "def _equilibrium(self, rho: torch.Tensor, u: torch.Tensor) -> torch.Tensor:",
-    "    cu = self.c[:, 0, None, None] * u[0] + self.c[:, 1, None, None] * u[1]",
-    "    uu = (u * u).sum(dim=0)",
-    "    return self.w * rho * (1.0 + 3.0 * cu + 4.5 * cu * cu - 1.5 * uu)"
-  ]
+  "codeFile": "_equilibrium.py",
+  "codeHash": "sha256:349e7920a90e7980487b6caec33e459c40c31325e79e88000941e6f86a37695c"
 }

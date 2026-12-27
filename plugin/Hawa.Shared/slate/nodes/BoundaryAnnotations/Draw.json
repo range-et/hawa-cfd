@@ -1,0 +1,28 @@
+{
+  "slate": 3,
+  "name": "Draw",
+  "language": "csharp",
+  "intent": "Drawn without depth testing so obstacles and opaque field previews cannot hide them.",
+  "locked": false,
+  "order": 12,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Runtime.CompilerServices;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/Anchor",
+    "BoundaryAnnotations/Arrow",
+    "BoundaryAnnotations/BoundaryAnnotationSet",
+    "BoundaryAnnotations/Tick"
+  ],
+  "modulePath": "BoundaryAnnotations.cs",
+  "namespace": "Hawa.Shared",
+  "className": "BoundaryAnnotations",
+  "classModifiers": "public static",
+  "classDeclaration": "public static class BoundaryAnnotations",
+  "codeFile": "Draw.cs",
+  "codeHash": "sha256:b64c8fac89d6aadad4c1c3b88f3f49bd778619f80e9faba4aa26e4196ac96a90"
+}

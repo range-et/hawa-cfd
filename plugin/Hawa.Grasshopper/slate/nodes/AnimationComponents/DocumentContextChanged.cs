@@ -1,0 +1,1 @@
+public override void DocumentContextChanged(GH_Document document, GH_DocumentContext context){if(context==GH_DocumentContext.Close||context==GH_DocumentContext.Unloaded||context==GH_DocumentContext.Lock)requireOff=true;if(context==GH_DocumentContext.Unloaded&&job!=null)offReason=Hawa.Shared.LifecycleText.DocumentInactive;base.DocumentContextChanged(document,context);}

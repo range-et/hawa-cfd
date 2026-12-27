@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "OptimizationComponents/Close",
+    "PollScheduler/Request",
+    "Runtime/Call",
+    "Runtime/DeepClone",
+    "Runtime/ReadObject"
+  ],
+  "modulePath": "OptimizationComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "EvaluateComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class EvaluateComponent : HawaComponent",
+  "codeFile": "SolveHawa.cs",
+  "codeHash": "sha256:1f17a0f49c7b009d3a94737ee0cb38fb76f0457b598f93eedec72f4ea21b13d9"
+}

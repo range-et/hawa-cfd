@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "ReleaseJob",
+  "language": "csharp",
+  "intent": "Transfer a detached GH job to process-owned, retryable cleanup.",
+  "locked": false,
+  "order": 27,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "CaseHub/Release",
+    "CaseHub/UI"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "ReleaseJob.cs",
+  "codeHash": "sha256:5fabbd56f29ab018090b3077b71c779c3b389fb0c64a38a545064333e7cd0f0d"
+}

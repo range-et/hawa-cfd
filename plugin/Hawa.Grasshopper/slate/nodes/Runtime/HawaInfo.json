@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "HawaInfo",
+  "language": "csharp",
+  "locked": false,
+  "order": 20,
+  "imports": [
+    "using System.Reflection;",
+    "using System.Text;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Grasshopper.Kernel.Types;",
+    "using GH_IO.Serialization;"
+  ],
+  "uses": [
+    "Icons/Get"
+  ],
+  "modulePath": "Runtime.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "HawaInfo",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class HawaInfo : GH_AssemblyInfo",
+  "codeFile": "HawaInfo.cs",
+  "codeHash": "sha256:9363ba58aae408762de48cfe1824d6b71011f3a477aa0d817503b7f983aa45cc"
+}

@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddGenericParameter("Case","C","Case with ground material field",GH_ParamAccess.item);p.AddTextParameter("Report","R","Coverage, order and limits",GH_ParamAccess.item);}

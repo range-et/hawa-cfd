@@ -1,0 +1,18 @@
+{
+  "slate": 3,
+  "name": "_wall_mask",
+  "language": "python",
+  "intent": "Build a boolean mask combining obstacle solids and no-slip domain-face walls.",
+  "contract": "Accept (session: Session, spec: Dict[str, Any]) -> np.ndarray. Start from session.flow.solid if present else zeros(session.flow.resolution, bool); mark domain-face walls from spec boundary_set or boundaries list.",
+  "context": [
+    "hawa/dispatch_v06/_prelude"
+  ],
+  "describedBy": "human",
+  "locked": false,
+  "order": 1,
+  "uses": [
+    "hawa/dispatch_v06/_prelude"
+  ],
+  "codeFile": "_wall_mask.py",
+  "codeHash": "sha256:f1b98377c66255453b7fa1e12f2bb81d5da1a3a233395ac9cfc7a7b376c3526d"
+}

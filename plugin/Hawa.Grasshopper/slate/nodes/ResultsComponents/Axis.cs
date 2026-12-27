@@ -1,0 +1,1 @@
+internal static Vector3d Axis(JsonObject s, int i) { var basis = s["case"]!["basis"]; if (basis == null) return i == 0 ? Vector3d.XAxis : i == 1 ? Vector3d.YAxis : Vector3d.ZAxis; var a = basis[i]!; return new Vector3d(a[0]!.GetValue<double>(), a[1]!.GetValue<double>(), a[2]!.GetValue<double>()); }

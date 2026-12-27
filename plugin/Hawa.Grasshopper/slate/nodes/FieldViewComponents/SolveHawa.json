@@ -1,0 +1,32 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 3,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "FieldTools/ColorAt",
+    "FieldTools/Frames",
+    "FieldTools/Mesh",
+    "FieldTools/Request",
+    "FieldTools/World",
+    "ResultsComponents/Grid",
+    "ResultsComponents/World",
+    "Runtime/Numbers",
+    "Runtime/ReadObject",
+    "Runtime/View"
+  ],
+  "modulePath": "FieldViewComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "PlaneFieldComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class PlaneFieldComponent:HawaQueryComponent",
+  "codeFile": "SolveHawa.cs",
+  "codeHash": "sha256:bbaf809af9ab72d97d93a981776b3560d7875b19d5abf9febcd52449507e6880"
+}

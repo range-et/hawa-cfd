@@ -1,0 +1,23 @@
+{
+  "slate": 3,
+  "name": "Prepare",
+  "language": "csharp",
+  "locked": false,
+  "order": 0,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Hawa.Shared;",
+    "using Rhino;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "NativeSelection/CheckGeometry"
+  ],
+  "modulePath": "NativePreparation.cs",
+  "namespace": "Hawa.Native",
+  "className": "NativeGeometry",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class NativeGeometry",
+  "codeFile": "Prepare.cs",
+  "codeHash": "sha256:98c1ba0987d8ff0c24fbc49e7af119a5dac5828dea0e9598c7df27955b0e9015"
+}

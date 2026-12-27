@@ -1,0 +1,27 @@
+{
+  "slate": 3,
+  "name": "SolveHawa",
+  "language": "csharp",
+  "locked": false,
+  "order": 17,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Grasshopper.Kernel;",
+    "using Rhino.Geometry;"
+  ],
+  "uses": [
+    "FieldTools/Frames",
+    "FieldTools/Mesh",
+    "FieldTools/Request",
+    "Runtime/View"
+  ],
+  "modulePath": "VisualizationComponents.cs",
+  "namespace": "Hawa.Grasshopper",
+  "className": "IsosurfaceComponent",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class IsosurfaceComponent:HawaQueryComponent",
+  "overloadIndex": 5,
+  "codeFile": "SolveHawa__overload_5.cs",
+  "codeHash": "sha256:ae5339ae46f28d45e5c9ced0f40937388de6394236d4fd1a93275918f1644edc"
+}

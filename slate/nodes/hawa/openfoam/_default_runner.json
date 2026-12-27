@@ -35,9 +35,6 @@
     "from typing import List, Tuple",
     "import subprocess"
   ],
-  "code": [
-    "def _default_runner(cmd: List[str], timeout_s: float = 300) -> Tuple[int, str, str]:",
-    "    proc = subprocess.run(cmd, text=True, capture_output=True, timeout=timeout_s)",
-    "    return proc.returncode, proc.stdout, proc.stderr"
-  ]
+  "codeFile": "_default_runner.py",
+  "codeHash": "sha256:d4b366a2708043031b27ef3c597d66a8938154606bdafcf4a6dcdc1e696e516b"
 }

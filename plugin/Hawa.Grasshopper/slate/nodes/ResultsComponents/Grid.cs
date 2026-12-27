@@ -1,0 +1,1 @@
+internal static JsonArray Grid(JsonObject s, Point3d p) { var o = Origin(s); var d = Spacing(s); var delta = p - new Point3d(o[0], o[1], o[2]); return new JsonArray(delta * Axis(s, 0) / d, delta * Axis(s, 1) / d, delta * Axis(s, 2) / d); }

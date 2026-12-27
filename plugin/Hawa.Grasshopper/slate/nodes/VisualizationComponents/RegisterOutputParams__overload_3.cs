@@ -1,0 +1,1 @@
+protected override void RegisterOutputParams(GH_OutputParamManager p){p.AddGenericParameter("Frame","F","Last completed immutable frame",GH_ParamAccess.item);p.AddNumberParameter("Time","T","Physical time of the displayed frame",GH_ParamAccess.item);}

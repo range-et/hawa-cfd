@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "Dispose",
+  "language": "csharp",
+  "locked": false,
+  "order": 1,
+  "imports": [
+    "using System.Drawing;",
+    "using System.Text.Json.Nodes;",
+    "using Rhino;",
+    "using Rhino.Display;",
+    "using Rhino.Geometry;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "NativePreview/Changed"
+  ],
+  "modulePath": "NativePreview.cs",
+  "namespace": "Hawa.Native",
+  "className": "NativePreview",
+  "classModifiers": "public sealed",
+  "classDeclaration": "public sealed class NativePreview : DisplayConduit, IDisposable",
+  "codeFile": "Dispose.cs",
+  "codeHash": "sha256:a78cd3dbd6938558ecdf378c684fa210bbd98f3c8596641bd79fd4719b029f22"
+}

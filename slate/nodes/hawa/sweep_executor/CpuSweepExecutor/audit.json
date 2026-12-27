@@ -43,18 +43,6 @@
     "from __future__ import annotations",
     "from typing import Any, Dict"
   ],
-  "code": [
-    "def audit(self) -> Dict[str, Any]:",
-    "    with self._lock:",
-    "        sessions = []",
-    "        for run in self._handles.values():",
-    "            with run.condition:",
-    "                if run.session is not None:",
-    "                    sessions.append(run.session.id)",
-    "        return {",
-    "            'handles': len(self._handles),",
-    "            'live_workers': sum(run.thread.is_alive() for run in self._handles.values()),",
-    "            'session_ids': sessions",
-    "        }"
-  ]
+  "codeFile": "audit.py",
+  "codeHash": "sha256:a1e71acd9403b41e6a073ca2f2fd7cf7a5a45c907e55992625ece4b26adba219"
 }

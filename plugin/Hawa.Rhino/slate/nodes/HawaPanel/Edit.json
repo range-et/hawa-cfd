@@ -1,0 +1,25 @@
+{
+  "slate": 3,
+  "name": "Edit",
+  "language": "csharp",
+  "locked": false,
+  "order": 13,
+  "imports": [
+    "using System.Runtime.InteropServices;",
+    "using System.Text.Json.Nodes;",
+    "using Eto.Forms;",
+    "using Eto.Drawing;",
+    "using Rhino;",
+    "using Hawa.Shared;"
+  ],
+  "uses": [
+    "HawaPanel/Safe"
+  ],
+  "modulePath": "HawaPanel.cs",
+  "namespace": "Hawa.Native",
+  "className": "HawaPanel",
+  "classModifiers": "public sealed partial",
+  "classDeclaration": "[Guid(\"34472112-31d7-4d1e-98f9-fb6130a50501\")]\npublic sealed partial class HawaPanel : Panel",
+  "codeFile": "Edit.cs",
+  "codeHash": "sha256:c1155a5ad076ee72e3a262224d5c6ca9abe292a3e29ec9f35d429582d12070d7"
+}

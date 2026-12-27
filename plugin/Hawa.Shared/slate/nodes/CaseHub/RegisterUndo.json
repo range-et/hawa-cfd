@@ -1,0 +1,26 @@
+{
+  "slate": 3,
+  "name": "RegisterUndo",
+  "language": "csharp",
+  "locked": false,
+  "order": 13,
+  "imports": [
+    "using System.Text.Json.Nodes;",
+    "using Rhino;"
+  ],
+  "uses": [
+    "BoundaryAnnotations/Parse",
+    "CaseHub/Apply",
+    "CaseHub/Change",
+    "CaseHub/Find",
+    "CaseHub/Notify",
+    "CaseState/Settings"
+  ],
+  "modulePath": "CaseHub.cs",
+  "namespace": "Hawa.Shared",
+  "className": "CaseHub",
+  "classModifiers": "public static partial",
+  "classDeclaration": "public static partial class CaseHub",
+  "codeFile": "RegisterUndo.cs",
+  "codeHash": "sha256:ae52bedec845a07be5a842a3bdf38284c9e1df678c2e04e79eef2339b01a6c72"
+}
